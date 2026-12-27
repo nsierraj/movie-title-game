@@ -27,7 +27,7 @@ Eighteen of the 20 Mexican titles have two sources each, Cruel Intentions includ
 | 7 | White Chicks (2004) | ¿Y dónde están las rubias? | Dos rubias de pelo en pecho | Easy | Two sources |
 | 8 | The Hangover (2009) | ¿Qué pasó ayer? | Resacón en Las Vegas | Easy | Two sources |
 | 9 | Airplane! (1980) | ¿Y dónde está el piloto? | Aterriza como puedas | Medium | Two sources |
-| 10 | Some Like It Hot (1959) | Una Eva y dos Adanes | Con faldas y a lo loco | Medium | Needs a check |
+| 10 | Some Like It Hot (1959) | Una Eva y dos Adanes | Con faldas y a lo loco | Medium | Dropped |
 | 11 | Pulp Fiction (1994) | Tiempos violentos | Pulp Fiction | Medium | Two sources |
 | 12 | The Shawshank Redemption (1994) | Sueño de fuga | Cadena perpetua | Medium | Two sources |
 | 13 | Goodfellas (1990) | Buenos muchachos | Uno de los nuestros | Medium | Two sources |
@@ -203,7 +203,7 @@ Sources for Mexico: [FilmAffinity México](https://www.filmaffinity.com/mx/film4
 
 - [ ] Approved
 
-### 10. Some Like It Hot
+### 10. Some Like It Hot (drop)
 
 1959 · Comedy · Pre-1968 · Medium
 
