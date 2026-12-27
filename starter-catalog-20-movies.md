@@ -7,7 +7,7 @@ For step 1 of the PRD. Drafted 2026-12-27. Nothing here is approved until you ma
 ## Check these first
 
 - **Some Like It Hot:** sources disagree on the Mexican title.
-- **Brokeback Mountain:** only one source for the Mexican title.
+- **Brokeback Mountain:** now has three sources for the Mexican title (two added 2026-12-27).
 - **Cruel Intentions:** the Mexican title is *Juegos sexuales*. Your call for a family game.
 
 Eighteen of the 20 Mexican titles have two sources each, Cruel Intentions included. Some of those sources say "Latin America" instead of naming Mexico, so your ear matters.
@@ -32,7 +32,7 @@ Eighteen of the 20 Mexican titles have two sources each, Cruel Intentions includ
 | 12 | The Shawshank Redemption (1994) | Sueño de fuga | Cadena perpetua | Medium | Two sources |
 | 13 | Goodfellas (1990) | Buenos muchachos | Uno de los nuestros | Medium | Two sources |
 | 14 | Eternal Sunshine of the Spotless Mind (2004) | Eterno resplandor de una mente sin recuerdos | ¡Olvídate de mí! | Medium | Two sources |
-| 15 | Brokeback Mountain (2005) | Secreto en la montaña | Brokeback Mountain | Medium | Needs a check |
+| 15 | Brokeback Mountain (2005) | Secreto en la montaña | Brokeback Mountain | Medium | Three sources |
 | 16 | Cruel Intentions (1999) | Juegos sexuales | Crueles intenciones | Medium | Two sources |
 | 17 | North by Northwest (1959) | Intriga internacional | Con la muerte en los talones | Hard | Two sources |
 | 18 | Silver Linings Playbook (2012) | Los juegos del destino | El lado bueno de las cosas | Hard | Two sources |
@@ -303,9 +303,9 @@ Sources for Mexico: [SensaCine México](https://www.sensacine.com.mx/peliculas/p
 | Spain's title | None | None |
 | Invented | El verano de los vaqueros | The Cowboys' Summer |
 
-Only one source so far. Spain appears to have kept the original title, so there is no Spain choice.
+Spain appears to have kept the original title, so there is no Spain choice.
 
-Sources for Mexico: [Espinof](https://www.espinof.com/otros/hay-paises-donde-traducen-los-titulos-peor-que-en-espana-y-tenemos-las-pruebas)
+Sources for Mexico: [Espinof](https://www.espinof.com/otros/hay-paises-donde-traducen-los-titulos-peor-que-en-espana-y-tenemos-las-pruebas), [SensaCine México](https://www.sensacine.com.mx/peliculas/pelicula-54989/), [FilmAffinity México](https://www.filmaffinity.com/mx/film662342.html)
 
 - [ ] Approved
 
