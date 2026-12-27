@@ -20,7 +20,8 @@
     "build:fixture": "npm run catalog:fixture && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test:e2e": "playwright test",
-    "size": "node scripts/check-size.ts"
+    "size": "node scripts/check-size.ts",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

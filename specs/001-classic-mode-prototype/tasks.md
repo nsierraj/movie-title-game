@@ -296,9 +296,9 @@ US2 (P2), US4 (P3).
 
 **Purpose**: performance budget, secret scanning, CI/CD, docs and validation
 
-- [ ] T050 [P] Implement `scripts/check-size.ts` (`npm run size`). It gzips every `dist/assets/*.js` and fails if the total exceeds 50 KB (research.md R10). It also fails if any file under `dist/` contains the strings `ZodError` or `YAMLParseError` (build-time-only rule).
-- [ ] T051 [P] Create `.githooks/pre-push`, which runs `gitleaks git --redact` and blocks the push if it finds anything. If gitleaks isn't installed, the hook blocks the push with the hint `brew install gitleaks`, unless `SKIP_GITLEAKS=1` is set for that push on purpose. Add a `prepare` script to `package.json` that runs `git config core.hooksPath .githooks`.
-- [ ] T052 Create `.github/workflows/ci.yml` per research.md R11:
+- [X] T050 [P] Implement `scripts/check-size.ts` (`npm run size`). It gzips every `dist/assets/*.js` and fails if the total exceeds 50 KB (research.md R10). It also fails if any file under `dist/` contains the strings `ZodError` or `YAMLParseError` (build-time-only rule).
+- [X] T051 [P] Create `.githooks/pre-push`, which runs `gitleaks git --redact` and blocks the push if it finds anything. If gitleaks isn't installed, the hook blocks the push with the hint `brew install gitleaks`, unless `SKIP_GITLEAKS=1` is set for that push on purpose. Add a `prepare` script to `package.json` that runs `git config core.hooksPath .githooks`.
+- [X] T052 Create `.github/workflows/ci.yml` per research.md R11:
   - Job `verify` (pull requests and pushes):
     1. checkout with full history;
     2. gitleaks secret scan (gitleaks/gitleaks-action);
@@ -310,8 +310,8 @@ US2 (P2), US4 (P3).
     8. `npx playwright install --with-deps chromium webkit`, then `npm run test:e2e`;
     9. if `catalog/movies.yaml` exists, `npm run catalog`, so the release check gates every pull request once the real catalog lands.
   - Job `deploy` (push to `main` only, `needs: verify`, and `if: vars.PAGES_ENABLED == 'true'`, so it stays skipped until T055): run `npm run build`, whose pre-hook builds and checks the real catalog; upload `dist/` with `actions/upload-pages-artifact`; deploy with `actions/deploy-pages`. Set permissions `pages: write` and `id-token: write`, and the environment `github-pages`.
-- [ ] T053 [P] Create `README.md`. Cover what the game is (one paragraph); the `npm` commands; the catalog workflow (edit `catalog/movies.yaml`, set `status`, push, and CI re-checks); the language rule (Mexican Spanish and American English only); a pointer to the spec and quickstart; and a note that development works best from a clone outside Google Drive.
-- [ ] T054 Run quickstart.md §2 (all automated checks and the negative RC-04 check) and §3 (manual checks 1 to 7, including the VoiceOver and phone portrait checks). Record the results in `specs/001-classic-mode-prototype/validation.md`.
+- [X] T053 [P] Create `README.md`. Cover what the game is (one paragraph); the `npm` commands; the catalog workflow (edit `catalog/movies.yaml`, set `status`, push, and CI re-checks); the language rule (Mexican Spanish and American English only); a pointer to the spec and quickstart; and a note that development works best from a clone outside Google Drive.
+- [X] T054 Run quickstart.md §2 (all automated checks and the negative RC-04 check) and §3 (manual checks 1 to 7, including the VoiceOver and phone portrait checks). Record the results in `specs/001-classic-mode-prototype/validation.md`.
 - [ ] T055 **Owner confirmation required, outward-facing.** Ask the owner before enabling GitHub Pages with the "GitHub Actions" source on `nsierraj/movie-title-game` (`gh api -X POST repos/nsierraj/movie-title-game/pages -f build_type=workflow`), then set the repository variable `PAGES_ENABLED=true` (`gh variable set PAGES_ENABLED --body true`). Then push, confirm the deploy job succeeds, and record the live URL in `README.md`.
 - [ ] T056 Run the Lighthouse mobile check against the live URL (SC-003: first question under 3 s) and add the result to `specs/001-classic-mode-prototype/validation.md`.
 - [ ] T057 **Owner task.** Run the playtest per quickstart.md §5 with 5 family members. Record per-person time to first question, score, whether they asked for another round, and any title disputes in `specs/001-classic-mode-prototype/playtest-results.md`. Decide go or no-go for step 2 against SC-001 (3 of 5) and SC-005.

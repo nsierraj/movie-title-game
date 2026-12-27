@@ -1,0 +1,20 @@
+#!/bin/sh
+# Block pushes that contain secrets (T051). Enabled by `npm install` via the `prepare` script.
+# To skip on purpose for one push: SKIP_GITLEAKS=1 git push
+
+if [ "$SKIP_GITLEAKS" = "1" ]; then
+  echo "pre-push: SKIP_GITLEAKS=1, secret scan skipped for this push." >&2
+  exit 0
+fi
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-push: gitleaks is not installed, so the push is blocked." >&2
+  echo "          Install it with: brew install gitleaks" >&2
+  echo "          Or skip once on purpose: SKIP_GITLEAKS=1 git push" >&2
+  exit 1
+fi
+
+if ! gitleaks git --redact --no-banner; then
+  echo "pre-push: gitleaks found a possible secret. Push blocked." >&2
+  exit 1
+fi

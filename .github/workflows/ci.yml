@@ -1,0 +1,87 @@
+# CI per research.md R11. `verify` runs on every pull request and push.
+# `deploy` stays skipped until the owner enables Pages and sets PAGES_ENABLED=true (T055).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+
+      - name: Unit tests (pre-hook builds the fixture catalog)
+        run: npm test
+
+      - name: Build on the fixture catalog
+        run: npm run build:fixture
+
+      - name: Size budget
+        run: npm run size
+
+      - name: End-to-end tests
+        run: |
+          npx playwright install --with-deps chromium webkit
+          npm run test:e2e
+
+      - name: Release check on the real catalog
+        if: hashFiles('catalog/movies.yaml') != ''
+        run: npm run catalog
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build (pre-hook runs the release check on catalog/movies.yaml)
+        run: npm run build
+
+      - name: Size budget
+        run: npm run size
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+      - id: deployment
+        uses: actions/deploy-pages@v5
