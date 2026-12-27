@@ -196,7 +196,7 @@ US2 (P2), US4 (P3).
 
 ### Tests for User Story 3 (write first, must fail)
 
-- [ ] T034 [P] [US3] Write `tests/unit/release-check.test.ts`, covering contracts/release-check.md:
+- [X] T034 [P] [US3] Write `tests/unit/release-check.test.ts`, covering contracts/release-check.md:
   - every rule from RC-01 to RC-11 fires on a minimal bad input and stays silent on a good one;
   - RC-02 reads `release.minApproved` from config;
   - RC-03 needs 2 or more sources only for data-model.md MovieRecord.status `approved`;
@@ -204,24 +204,24 @@ US2 (P2), US4 (P3).
   - messages match the format in the contract;
   - on any error the function reports failure and produces no output;
   - every `id` in the generated catalog belongs to an approved record (FR-013).
-- [ ] T035 [P] [US3] Create `tests/fixtures/starter-sample.md`, a 4-movie excerpt in the exact format of `starter-catalog-20-movies.md` that includes the Some Like It Hot section. Write `tests/unit/import.test.ts` per contracts/catalog-schema.md, "Import from the starter markdown (one time)":
+- [X] T035 [P] [US3] Create `tests/fixtures/starter-sample.md`, a 4-movie excerpt in the exact format of `starter-catalog-20-movies.md` that includes the Some Like It Hot section. Write `tests/unit/import.test.ts` per contracts/catalog-schema.md, "Import from the starter markdown (one time)":
   - the field mapping is correct, including `Pre-1968` → `NR` and `None` → `null`;
   - "drop" is detected only on the `### N.` heading or the Approved line, so Some Like It Hot's prose note "drop the movie" leaves it `draft`;
   - a movie marked both `[x]` and "drop" fails;
   - a mismatch between the overview Mexico title and the "Right answer" cell fails;
   - the import refuses to overwrite an existing output file.
-- [ ] T036 [P] [US3] Write `tests/e2e/leak.spec.ts`. Read every file in `dist/` and decode `\uXXXX` escapes. Then confirm that the original and Mexican titles of the fixture's draft and dropped records are absent, unless an approved record uses the same text (FR-013).
+- [X] T036 [P] [US3] Write `tests/e2e/leak.spec.ts`. Read every file in `dist/` and decode `\uXXXX` escapes. Then confirm that the original and Mexican titles of the fixture's draft and dropped records are absent, unless an approved record uses the same text (FR-013).
 
 ### Implementation for User Story 3
 
-- [ ] T037 [US3] Implement `src/catalog/release-check.ts`, making T034 pass. Export `runReleaseCheck(records, config, localeKeys)`, which returns `{errors, warnings, summary, playable}`. It applies RC-01 to RC-11 from contracts/release-check.md and reuses `buildChoiceOptions` from `src/game/choices.ts` for RC-04 to RC-08 and RC-11. It filters on data-model.md MovieRecord.status and projects to data-model.md PlayableMovie.
-- [ ] T038 [US3] Refactor `scripts/build-catalog.ts` to call `runReleaseCheck`:
+- [X] T037 [US3] Implement `src/catalog/release-check.ts`, making T034 pass. Export `runReleaseCheck(records, config, localeKeys)`, which returns `{errors, warnings, summary, playable}`. It applies RC-01 to RC-11 from contracts/release-check.md and reuses `buildChoiceOptions` from `src/game/choices.ts` for RC-04 to RC-08 and RC-11. It filters on data-model.md MovieRecord.status and projects to data-model.md PlayableMovie.
+- [X] T038 [US3] Refactor `scripts/build-catalog.ts` to call `runReleaseCheck`:
   - print the message lines and the `✔ N approved (… easy, … medium, … hard) · E errors · W warnings` summary;
   - exit 1 without writing anything on error;
   - keep the T019 rule that a missing catalog file is an error.
 
   Confirm that `catalog:fixture`, `build:fixture` and `playwright.config.ts` still use `tests/fixtures/catalog.yaml` explicitly.
-- [ ] T039 [US3] Implement `scripts/import-starter-catalog.ts`, making T035 pass:
+- [X] T039 [US3] Implement `scripts/import-starter-catalog.ts`, making T035 pass:
   - parse `starter-catalog-20-movies.md` into `catalog/movies.yaml` per contracts/catalog-schema.md;
   - seed data-model.md MovieRecord.alsoValid.es / MovieRecord.alsoValid.en and MovieRecord.pinned for the five starter cases listed in that contract, and map genres to genre keys;
   - print the per-movie status table;
