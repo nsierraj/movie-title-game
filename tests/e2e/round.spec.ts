@@ -32,7 +32,7 @@ for (const start of ['en', 'es'] as const) {
       await expect(page.getByTestId('reveal')).toBeVisible()
       for (let i = 0; i < 4; i++) await expect(choices.nth(i)).toHaveAttribute('aria-disabled', 'true')
       await choices.nth(2).click({ force: true })
-      await expect(page.getByTestId('reveal-choice').filter({ hasText: /Your pick|Tu respuesta/ })).toHaveCount(1)
+      await expect(page.getByTestId('choice').filter({ hasText: /Your pick|Tu respuesta/ })).toHaveCount(1)
       await expect(page.getByTestId('choice').nth(1)).toHaveAttribute('data-picked', 'true')
     })
 
@@ -53,7 +53,7 @@ for (const start of ['en', 'es'] as const) {
         } else {
           await expect(reveal.getByTestId('title-spain')).toHaveText(q.movie.titles.spain)
         }
-        const wrong = reveal.locator('[data-testid="reveal-choice"][data-correct="false"]')
+        const wrong = page.locator('[data-testid="choice"][data-correct="false"]')
         await expect(wrong).toHaveCount(config.choices.perQuestion - 1)
         for (const item of await wrong.all()) {
           await expect(item.getByTestId('source-labels')).not.toBeEmpty()

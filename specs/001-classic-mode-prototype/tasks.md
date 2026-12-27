@@ -178,7 +178,7 @@ US2 (P2), US4 (P3).
 - [X] T031 [P] [US1] Implement `src/ui/RevealCard.tsx` per contracts/ui-screens.md "Reveal card":
   - an `aria-live` result line with ✓/✗, which receives focus;
   - the original, Mexican and Spain titles tagged `en-US`/`es-MX`/`es-ES`, or `reveal.spainKeptOriginal`;
-  - every choice marked as your pick, the right one, or wrong with all its source labels joined by ", " (`source.spainBack` replaces `source.spain` when starting in Spanish);
+  - every locked choice marked in place (no repeated list) as your pick, the right one, or wrong with all its source labels joined by ", " (`source.spainBack` replaces `source.spain` when starting in Spanish);
   - a "Next movie" button, or "See results" after the last question;
   - a "Report this title" button per contracts/ui-screens.md "Reveal card" and spec FR-021, using `navigator.share` with a clipboard fallback and `reveal.reportCopied` in a polite live region.
 - [X] T032 [P] [US1] Implement `src/ui/ResultsScreen.tsx` per contracts/ui-screens.md "Results". It shows `results.score` and the Play again and Change language buttons, and focus goes to the score heading. It shows no points or best score (FR-012).

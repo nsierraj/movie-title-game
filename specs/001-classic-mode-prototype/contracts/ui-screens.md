@@ -22,16 +22,17 @@ goes, and its language rules. The state changes are in
 - **Focus on load**: the prompt heading, which is announced, then Tab moves to the first
   choice.
 - **Behavior**: the first click, tap, Enter or Space on a choice locks the question. All four
-  buttons become disabled (`aria-disabled`) and later input is ignored (FR-010). The reveal card
-  then appears below the question.
+  buttons become disabled (`aria-disabled`) and later input is ignored (FR-010). Each choice is
+  then marked in place: ✓ on the correct one, ✗ on a wrong pick, and under every choice its labels
+  ("Right answer", "Your pick", and all its source labels, for example "A literal translation,
+  Spain's title"). The reveal card then appears below the choices.
 - **Layout**: on a 360 × 640 portrait screen, all four choices fit without scrolling, and long
   titles wrap and are never cut off.
 
 ## Reveal card
 
-- **Shows**: ✓ Right or ✗ Not quite. Then the original (`en-US`), Mexican (`es-MX`) and Spain (`es-ES`) titles, or "Spain kept the original title". Then each of the four choices, marked: the
-  player's pick, the correct choice, and every wrong choice with all its source labels (for
-  example "A literal translation, Spain's title").
+- **Shows**: ✓ Right or ✗ Not quite. Then the original (`en-US`), Mexican (`es-MX`) and Spain (`es-ES`) titles, or "Spain kept the original title". The choices are not repeated here; their marks and
+  labels are on the locked choice buttons above.
 - **Focus**: moves to the result line, which is also an `aria-live="polite"` region.
 - **Controls**: "Next movie", or "See results" after the 10th question. Also "Report this title"
   (FR-021). It calls the Web Share API with `reveal.reportText`. If sharing isn't available or is

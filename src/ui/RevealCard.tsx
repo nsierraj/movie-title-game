@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
-import type { Choice, Question, SourceType, StartLanguage } from '../game/types.ts'
-import { format, t, type MessageKey } from '../i18n/index.ts'
+import type { Question, StartLanguage } from '../game/types.ts'
+import { format, t } from '../i18n/index.ts'
 
 type Props = {
   question: Question
@@ -8,19 +8,6 @@ type Props = {
   language: StartLanguage
   isLast: boolean
   onNext: () => void
-}
-
-function sourceKey(type: SourceType, start: StartLanguage): MessageKey {
-  if (type === 'spain' && start === 'es') return 'source.spainBack'
-  return `source.${type}`
-}
-
-function choiceLabels(choice: Choice, isPick: boolean, language: StartLanguage, start: StartLanguage): string {
-  const parts: string[] = []
-  if (choice.correct) parts.push(t(language, 'reveal.rightAnswer'))
-  if (isPick) parts.push(t(language, 'reveal.yourPick'))
-  for (const type of choice.types) parts.push(t(language, sourceKey(type, start)))
-  return parts.join(', ')
 }
 
 /** contracts/ui-screens.md "Reveal card", plus Report this title (FR-021). */
@@ -96,33 +83,6 @@ export function RevealCard({ question, picked, language, isLast, onNext }: Props
           )}
         </div>
       </dl>
-
-      <ul class="reveal-choices">
-        {question.choices.map((choice, i) => {
-          const isPick = i === picked
-          const state = choice.correct ? 'is-correct' : isPick ? 'is-wrong-pick' : ''
-          return (
-            <li
-              key={choice.text}
-              class={`reveal-choice ${state}`}
-              data-testid="reveal-choice"
-              data-correct={choice.correct ? 'true' : 'false'}
-            >
-              <span class="mark" aria-hidden="true">
-                {choice.correct ? '✓' : isPick ? '✗' : ''}
-              </span>
-              <span>
-                <span class="text" lang={choice.lang}>
-                  {choice.text}
-                </span>
-                <span class="labels" data-testid="source-labels">
-                  {choiceLabels(choice, isPick, language, start)}
-                </span>
-              </span>
-            </li>
-          )
-        })}
-      </ul>
 
       <div class="reveal-actions">
         <button class="button" type="button" onClick={onNext} data-testid="next">

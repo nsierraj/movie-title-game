@@ -238,8 +238,20 @@ dd {
   cursor: pointer;
 }
 
+.choice-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
 .choice .choice-text {
   overflow-wrap: anywhere;
+}
+
+.choice .labels {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .choice[aria-disabled='true'] {
@@ -335,45 +347,6 @@ dd {
   font-weight: 500;
   font-size: 1rem;
   color: var(--bulb-dim);
-}
-
-.reveal-choices {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 6px;
-}
-
-.reveal-choice {
-  display: flex;
-  gap: 10px;
-  align-items: baseline;
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-}
-
-.reveal-choice.is-correct {
-  border-color: var(--right);
-  background: var(--right-bg);
-}
-
-.reveal-choice.is-wrong-pick {
-  border-color: var(--wrong);
-  background: var(--wrong-bg);
-}
-
-.reveal-choice .text {
-  font-weight: 650;
-  overflow-wrap: anywhere;
-}
-
-.reveal-choice .labels {
-  display: block;
-  font-size: 0.88rem;
-  color: var(--muted);
 }
 
 .reveal-actions {
