@@ -33,7 +33,10 @@ goes, and its language rules. The state changes are in
   player's pick, the correct choice, and every wrong choice with all its source labels (for
   example "A literal translation · Spain's title").
 - **Focus**: moves to the result line, which is also an `aria-live="polite"` region.
-- **Controls**: "Next movie", or "See results" after the 10th question.
+- **Controls**: "Next movie", or "See results" after the 10th question. Also "Report this title"
+  (FR-021). It calls the Web Share API with `reveal.reportText`. If sharing isn't available or is
+  cancelled with an error, it copies the text to the clipboard and shows `reveal.reportCopied` in a
+  polite live region. Reporting never locks or changes the round.
 - **Meaning without color**: right and wrong use ✓ and ✗ and text as well as color (FR-019).
 
 ## Results

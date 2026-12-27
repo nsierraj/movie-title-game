@@ -70,7 +70,9 @@ producing correct asset paths).
 For one movie and one starting language:
 
 1. Take the four wrong-answer options for that language and drop empty ones.
-2. Drop the Spain option if Spain kept the original title or shares Mexico's (normalized).
+2. **Release error (RC-06)** if a Spain option is set while Spain kept the original title or
+   shares Mexico's (normalized). A missing Spain option is fine; a Spain option that shouldn't
+   exist is a data mistake.
 3. Merge options whose normalized text matches, combining their source types. A choice that
    matches Spain's title also gets the Spain type, so *Solo en casa* is labeled both "literal" and
    "Spain's title".
@@ -154,7 +156,8 @@ For one movie and one starting language:
   (release check, which writes `src/generated/`), then unit tests, then `build`, then end-to-end
   tests, then the size budget, then deploy to GitHub Pages. `src/generated/` is git-ignored, so
   the catalog step has to come first: TypeScript, Vitest and Vite all import its output. Locally,
-  `predev`, `pretest` and `prebuild` npm scripts run `catalog` first, so a fresh clone works. Deploy runs only on `main`, and only if every earlier step passes.
+  `predev` and `pretest` build the test catalog (`catalog:fixture`), and `prebuild` builds the
+  real one, so development and tests never depend on the owner's catalog being ready. Deploy runs only on `main`, and only if every earlier step passes.
   Locally, a pre-push hook runs gitleaks when it is installed, to meet the constitution's "before
   pushing" wording.
 - **Rationale**: the release check gates players directly (FR-014), and the public repo needs a

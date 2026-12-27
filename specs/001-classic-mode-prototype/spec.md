@@ -84,9 +84,12 @@ the start screen is in Spanish with Spanish preselected.
 
 1. **Given** the player last played in Spanish on this device, **When** they reopen the game,
    **Then** the interface is in Spanish and Spanish is the preselected starting language.
-2. **Given** the player is on the start or results screen, **When** they switch language,
-   **Then** every interface string switches at once, with no mixed-language text other than the
-   titles being tested.
+2. **Given** the player is on the start screen, **When** they switch language, **Then** every
+   interface string switches at once, with no mixed-language text other than the titles being
+   tested and the language picker.
+3. **Given** the player is on the results screen, **When** they choose "Change language",
+   **Then** they return to the start screen with their current language preselected, and can
+   switch there.
 
 ---
 
@@ -176,7 +179,7 @@ contains no movie from the first, as long as enough approved movies exist at eac
 - **FR-004**: The player MUST be able to choose English or Spanish as the starting language before
   each round. The interface, prompt and choices MUST all follow that choice (PRD F1).
 - **FR-005**: The game MUST remember the last starting language on the device and preselect it.
-- **FR-006**: Every interface string, including genre names, error messages and screen-reader
+- **FR-006**: Every interface string, including genre names, status messages and screen-reader
   labels, MUST exist in both American English and Mexican Spanish. No other variant is used.
   Spanish copy addresses the player as tú. English copy uses US spelling and vocabulary.
 - **FR-006a**: Titles written for the game MUST follow the same two variants. That covers literal
@@ -212,7 +215,8 @@ contains no movie from the first, as long as enough approved movies exist at eac
 - **FR-014**: A release check MUST run every approved record through FR-008 and FR-009 in both
   starting languages, and confirm at least 10 approved movies exist. Release MUST be blocked if
   any check fails, with a message naming the movie, language and rule (PRD F3).
-- **FR-015**: Approving or editing a record MUST be possible by editing the catalog document, so
+- **FR-015**: Approving or editing a record MUST be possible by editing the catalog file
+  (`catalog/movies.yaml`), so
   the owner doesn't need to change game logic. A dedicated review tool (PRD F9) is not required in
   step 1.
 
@@ -232,12 +236,19 @@ contains no movie from the first, as long as enough approved movies exist at eac
   or identifiers anywhere. Only the starting language and the recently seen movies are kept, on the
   player's own device.
 
+**Reporting**
+
+- **FR-021**: The reveal card MUST offer a one-tap "Report this title" (constitution Principle I). It
+  opens the device's share sheet, or copies to the clipboard and confirms where sharing isn't
+  available. The text is prefilled, in the interface language, with the movie ID, the starting
+  language and the Mexican title. The game itself sends nothing, so FR-020 still holds.
+
 ### Out of Scope for Step 1
 
 Survival and the daily challenge; points, combos, XP, levels, badges and personal bests (step 2);
 leaderboards, nicknames and sharing; posters and any TMDB import (which also removes the need for
-TMDB attribution in step 1); decade and classification filters; the report-a-wrong-title
-button (PRD F10, playtesters tell the owner directly); the catalog review tool (F9); recovery
+TMDB attribution in step 1); decade and classification filters; a server-side report queue
+(PRD F10 arrives with the backend in step 2; step 1 uses FR-021); the catalog review tool (F9); recovery
 codes, sound and "titles I missed"; installing to the home screen; any backend or account.
 
 ### Key Entities

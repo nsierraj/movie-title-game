@@ -43,13 +43,15 @@ US2 (P2), US4 (P3).
 **Purpose**: Project initialization and tooling
 
 - [ ] T001 Create `package.json` (private, `"type": "module"`, `"engines": {"node": ">=26"}`). Pin the dev dependencies to the versions in plan.md Technical Context: vite 8, @preact/preset-vite, preact 11, typescript 7, vitest 5, @playwright/test, @axe-core/playwright, yaml, zod. Add scripts:
-  - `catalog`: `node scripts/build-catalog.ts`
+  - `catalog`: `node scripts/build-catalog.ts` (real catalog, strict, no fallback)
+  - `catalog:fixture`: `node scripts/build-catalog.ts --catalog tests/fixtures/catalog.yaml`
   - `catalog:import`: `node scripts/import-starter-catalog.ts`
-  - `predev`, `pretest` and `prebuild`: `npm run catalog`
+  - `predev` and `pretest`: `npm run catalog:fixture`
+  - `prebuild`: `npm run catalog`
   - `dev`: `vite`
   - `test`: `vitest run`
   - `build`: `tsc --noEmit && vite build`
-  - `build:fixture`: `node scripts/build-catalog.ts --catalog tests/fixtures/catalog.yaml && tsc --noEmit && vite build` (no pre-hook, so the fixture catalog is used)
+  - `build:fixture`: `npm run catalog:fixture && tsc --noEmit && vite build` (no pre-hook, so the fixture catalog is used)
   - `preview`: `vite preview`
   - `test:e2e`: `playwright test`
   - `size`: `node scripts/check-size.ts`
@@ -60,7 +62,7 @@ US2 (P2), US4 (P3).
 - [ ] T004 [P] Append `node_modules/`, `dist/`, `src/generated/`, `test-results/` and `playwright-report/` to the repository root `.gitignore`.
 - [ ] T005 [P] Create `index.html` with `<html lang="en-US">`, a mobile viewport meta tag, `<title>That's Not What It's Called</title>`, `<div id="app">` and a module script pointing to `/src/main.tsx`. Load no web fonts or images (research.md R10).
 - [ ] T006 [P] Create `playwright.config.ts` with two projects: desktop Chromium and mobile WebKit in portrait, using the `iPhone 13` device. The `webServer` runs `npm run build:fixture && npx vite preview`; `baseURL` includes `/movie-title-game/`. Tests live in `tests/e2e/`.
-- [ ] T007 [P] Create the test fixture `tests/fixtures/catalog.yaml` following contracts/catalog-schema.md. Copy 15 starter movies from `starter-catalog-20-movies.md`, all `approved`: 6 easy, 6 medium and 3 hard. Then add 2 `draft` records and 1 `dropped` record, each with a unique Mexican title, for the leak test. The fixture must include these cases:
+- [ ] T007 [P] Create the test fixture `tests/fixtures/catalog.yaml` following contracts/catalog-schema.md. Add 15 `approved` records (6 easy, 6 medium, 3 hard), chosen from `starter-catalog-20-movies.md` but **excluding** Some Like It Hot, Brokeback Mountain and Cruel Intentions. Every approved record must pass RC-01 to RC-09. Add those three as the non-approved records for the leak test: Some Like It Hot and Brokeback Mountain as `draft`, and Cruel Intentions as `dropped`. The fixture must include these cases:
   - Home Alone (literal option equals Spain's title);
   - Pulp Fiction (`titles.spain: null`);
   - Eternal Sunshine (`pinned: [literal, invented]`);
@@ -89,6 +91,7 @@ US2 (P2), US4 (P3).
   - Fewer than 3 options gives error RC-07.
   - A pinned type with no option gives error RC-08.
   - A length ratio outside the config bounds gives warning RC-11.
+  - A record with exactly 3 wrong options after merging uses all 3.
   - Exactly 4 choices come back, exactly one with `correct: true`, and the order is deterministic for a fixed seed.
 - [ ] T012 [P] Write `tests/unit/i18n.test.ts`. `en` and `es` have identical key sets with no empty values. Every key listed in contracts/locale-keys.md exists. `format('results.score', {n: 7, total: 10})` gives "7 of 10 right" / "7 de 10 correctas".
 
@@ -117,10 +120,10 @@ US2 (P2), US4 (P3).
   - On any error, print the errors and exit 1 without writing anything.
   - Otherwise write `src/generated/catalog.json`, containing only approved records reduced to the data-model.md PlayableMovie fields, and `src/generated/config.json`.
 
-  Until T035 runs, `catalog/movies.yaml` doesn't exist. Make `npm run catalog` fall back to `tests/fixtures/catalog.yaml` with a printed `WARN using test fixture`. Remove this fallback in T038.
+  There is no fallback: if the requested catalog file is missing, it prints an error and exits 1. Until T040, use `npm run catalog:fixture`, which `predev` and `pretest` already do.
 - [ ] T020 [P] Create `src/i18n/en.ts`, `src/i18n/es.ts` and `src/i18n/index.ts` with every key and value from contracts/locale-keys.md (makes T012 pass):
   - `es.ts` is typed `satisfies Record<keyof typeof en, string>`.
-  - `index.ts` exports `t(lang, key)`, `format(lang, key, params)` for `{n}`/`{total}`, and `langTag(lang)`, which maps `en` to `en-US` and `es` to `es-MX`.
+  - `index.ts` exports `t(lang, key)`, `format(lang, key, params)` for any `{name}` placeholder, and `langTag(lang)`, which maps `en` to `en-US` and `es` to `es-MX`.
 - [ ] T021 [P] Create `src/ui/styles.css`: system font stack; portrait-first layout that fits a 360 × 640 viewport; large tap targets (at least 44 px); visible focus outlines; right and wrong colors that meet WCAG AA contrast and always appear with ✓/✗ text (FR-019); titles that wrap (`overflow-wrap: anywhere`).
 - [ ] T022 Create `src/main.tsx` and `src/ui/App.tsx` (depends on T019, T020):
   - Import `src/generated/catalog.json` and `config.json`.
@@ -151,15 +154,17 @@ US2 (P2), US4 (P3).
   - the prompt shows the title, year and genre label, and the four choices are in the other language;
   - a click locks the answer, and a fast double click changes nothing;
   - the reveal card shows the original, Mexican and Spain titles, or "Spain kept the original title" (Pulp Fiction), with source labels on every wrong choice;
-  - the results screen shows "N of 10 right", with working "Play again" and "Change language" buttons.
+  - the results screen shows "N of 10 right", with working "Play again" and "Change language" buttons;
+  - "Report this title" on the reveal card (FR-021). Stub `navigator.share`, and check that it is called with text containing the movie ID, the starting language and the Mexican title in the interface language. With `navigator.share` removed, the text is copied to the clipboard and `reveal.reportCopied` is shown. Reporting doesn't change the round.
 
-  Also check the layout at a 360 × 640 viewport: all four choices are visible without scrolling, and the Eternal Sunshine title wraps without being cut off.
+  Also check that reloading mid-round returns to Start and discards the round (spec edge case). Check the layout at a 360 × 640 viewport: all four choices are visible without scrolling, and the Eternal Sunshine title wraps without being cut off.
 - [ ] T026 [P] [US1] Write `tests/e2e/accessibility.spec.ts`:
   - a full round played only with Tab, Enter and Space (FR-017);
   - every title element has the right `lang` (`en-US`, `es-MX`, or `es-ES` for Spain's real titles, per data-model.md Choice.lang and FR-018);
   - `<html lang>` follows the interface language;
   - the reveal result is in an `aria-live="polite"` region and uses ✓/✗ text (FR-019);
-  - `@axe-core/playwright` reports no violations on Start, Question, Reveal and Results.
+  - `@axe-core/playwright` reports no violations on Start, Question, Reveal and Results;
+  - no network requests happen after the initial page load during a full round, including a report (FR-020). Record them with `page.on('request')`.
 
 ### Implementation for User Story 1
 
@@ -174,7 +179,8 @@ US2 (P2), US4 (P3).
   - an `aria-live` result line with ✓/✗, which receives focus;
   - the original, Mexican and Spain titles tagged `en-US`/`es-MX`/`es-ES`, or `reveal.spainKeptOriginal`;
   - every choice marked as your pick, the right one, or wrong with all its source labels joined by " · " (`source.spainBack` replaces `source.spain` when starting in Spanish);
-  - a "Next movie" button, or "See results" after the last question.
+  - a "Next movie" button, or "See results" after the last question;
+  - a "Report this title" button per contracts/ui-screens.md "Reveal card" and spec FR-021, using `navigator.share` with a clipboard fallback and `reveal.reportCopied` in a polite live region.
 - [ ] T032 [P] [US1] Implement `src/ui/ResultsScreen.tsx` per contracts/ui-screens.md "Results". It shows `results.score` and the Play again and Change language buttons, and focus goes to the score heading. It shows no points or best score (FR-012).
 - [ ] T033 [US1] Wire up the flow in `src/ui/App.tsx` (depends on T027 to T032): Start → deal a round → Question and Reveal × 10 → Results. Play again deals a new round in the same language; Change language goes back to Start. Make T025 and T026 pass.
 
@@ -212,9 +218,9 @@ US2 (P2), US4 (P3).
 - [ ] T038 [US3] Refactor `scripts/build-catalog.ts` to call `runReleaseCheck`:
   - print the message lines and the `✔ N approved (… easy, … medium, … hard) · E errors · W warnings` summary;
   - exit 1 without writing anything on error;
-  - remove the T019 fixture fallback, so a missing `catalog/movies.yaml` becomes an error unless `--catalog` is given.
+  - keep the T019 rule that a missing catalog file is an error.
 
-  Confirm that `build:fixture` and `playwright.config.ts` still pass `--catalog tests/fixtures/catalog.yaml` explicitly.
+  Confirm that `catalog:fixture`, `build:fixture` and `playwright.config.ts` still use `tests/fixtures/catalog.yaml` explicitly.
 - [ ] T039 [US3] Implement `scripts/import-starter-catalog.ts`, making T035 pass:
   - parse `starter-catalog-20-movies.md` into `catalog/movies.yaml` per contracts/catalog-schema.md;
   - seed data-model.md MovieRecord.alsoValid.es / MovieRecord.alsoValid.en and MovieRecord.pinned for the five starter cases listed in that contract, and map genres to genre keys;
@@ -226,8 +232,9 @@ US2 (P2), US4 (P3).
   1. The owner completes and times the review in `starter-catalog-20-movies.md` and records the time (SC-007).
   2. Run `npm run catalog:import` to create `catalog/movies.yaml`.
   3. The owner checks the inferred `alsoValid`, `pinned`, `rating` and `genre` values, and resolves Some Like It Hot and Brokeback Mountain per quickstart.md §1.
-  4. Run `npm run catalog` until it reports 0 errors.
-  5. Move the markdown to `docs/archive/starter-catalog-20-movies.md` with `git mv`.
+  4. The owner reads every literal, invented and translated-back title for Mexican Spanish and American English wording (spec FR-006a). The owner also confirms the † draft strings and the Spanish `question.prompt` in contracts/locale-keys.md; update `src/i18n/es.ts` and the contract if anything changes.
+  5. Run `npm run catalog` until it reports 0 errors.
+  6. Move the markdown to `docs/archive/starter-catalog-20-movies.md` with `git mv`.
 
 **Checkpoint**: the build uses the real, approved catalog. The release check passes with 0 errors, and T034 to T036 pass.
 
@@ -247,7 +254,8 @@ US2 (P2), US4 (P3).
   - a `localStorage` that throws falls back to memory without errors.
 - [ ] T042 [P] [US2] Write `tests/e2e/language-memory.spec.ts` for spec US2 scenarios 1 and 2:
   - after a Spanish round and a reload, the interface is Spanish and Spanish is preselected and focused;
-  - switching language on Start, and again on Results, changes every interface string at once with no mixed-language text.
+  - switching language on Start changes every interface string at once, with no mixed-language text other than titles and the language picker (US2 scenario 2);
+  - "Change language" on Results returns to Start with the current language preselected (US2 scenario 3).
 
 ### Implementation for User Story 2
 
@@ -288,14 +296,23 @@ US2 (P2), US4 (P3).
 
 **Purpose**: performance budget, secret scanning, CI/CD, docs and validation
 
-- [ ] T050 [P] Implement `scripts/check-size.ts` (`npm run size`). It gzips every `dist/assets/*.js` and fails if the total exceeds 50 KB (research.md R10). It also fails if any file under `dist/` contains a `zod` or `yaml` package marker (build-time-only rule).
-- [ ] T051 [P] Create `.githooks/pre-push`, which runs `gitleaks git --redact` when gitleaks is installed and prints an install hint when it isn't. Add a `prepare` script to `package.json` that runs `git config core.hooksPath .githooks`.
+- [ ] T050 [P] Implement `scripts/check-size.ts` (`npm run size`). It gzips every `dist/assets/*.js` and fails if the total exceeds 50 KB (research.md R10). It also fails if any file under `dist/` contains the strings `ZodError` or `YAMLParseError` (build-time-only rule).
+- [ ] T051 [P] Create `.githooks/pre-push`, which runs `gitleaks git --redact` and blocks the push if it finds anything. If gitleaks isn't installed, the hook blocks the push with the hint `brew install gitleaks`, unless `SKIP_GITLEAKS=1` is set for that push on purpose. Add a `prepare` script to `package.json` that runs `git config core.hooksPath .githooks`.
 - [ ] T052 Create `.github/workflows/ci.yml` per research.md R11:
-  - Job `verify` (pull requests and pushes): checkout with full history; gitleaks secret scan (gitleaks/gitleaks-action); setup Node 26 with npm cache; `npm ci`; `npm run catalog`; `npm test`; `npm run build`; `npm run size`; then `npx playwright install --with-deps chromium webkit` and `npm run test:e2e`, which uses the fixture build.
-  - Job `deploy` (push to `main` only, `needs: verify`): rebuild with the real catalog; upload `dist/` with `actions/upload-pages-artifact`; deploy with `actions/deploy-pages`. Set permissions `pages: write` and `id-token: write`, and the environment `github-pages`.
+  - Job `verify` (pull requests and pushes):
+    1. checkout with full history;
+    2. gitleaks secret scan (gitleaks/gitleaks-action);
+    3. setup Node 26 with npm cache;
+    4. `npm ci`;
+    5. `npm test` (its pre-hook builds the fixture catalog);
+    6. `npm run build:fixture`;
+    7. `npm run size`;
+    8. `npx playwright install --with-deps chromium webkit`, then `npm run test:e2e`;
+    9. if `catalog/movies.yaml` exists, `npm run catalog`, so the release check gates every pull request once the real catalog lands.
+  - Job `deploy` (push to `main` only, `needs: verify`, and `if: vars.PAGES_ENABLED == 'true'`, so it stays skipped until T055): run `npm run build`, whose pre-hook builds and checks the real catalog; upload `dist/` with `actions/upload-pages-artifact`; deploy with `actions/deploy-pages`. Set permissions `pages: write` and `id-token: write`, and the environment `github-pages`.
 - [ ] T053 [P] Create `README.md`. Cover what the game is (one paragraph); the `npm` commands; the catalog workflow (edit `catalog/movies.yaml`, set `status`, push, and CI re-checks); the language rule (Mexican Spanish and American English only); a pointer to the spec and quickstart; and a note that development works best from a clone outside Google Drive.
 - [ ] T054 Run quickstart.md §2 (all automated checks and the negative RC-04 check) and §3 (manual checks 1 to 7, including the VoiceOver and phone portrait checks). Record the results in `specs/001-classic-mode-prototype/validation.md`.
-- [ ] T055 **Owner confirmation required, outward-facing.** Ask the owner before enabling GitHub Pages with the "GitHub Actions" source on `nsierraj/movie-title-game` (`gh api -X POST repos/nsierraj/movie-title-game/pages -f build_type=workflow`). Then push, confirm the deploy job succeeds, and record the live URL in `README.md`.
+- [ ] T055 **Owner confirmation required, outward-facing.** Ask the owner before enabling GitHub Pages with the "GitHub Actions" source on `nsierraj/movie-title-game` (`gh api -X POST repos/nsierraj/movie-title-game/pages -f build_type=workflow`), then set the repository variable `PAGES_ENABLED=true` (`gh variable set PAGES_ENABLED --body true`). Then push, confirm the deploy job succeeds, and record the live URL in `README.md`.
 - [ ] T056 Run the Lighthouse mobile check against the live URL (SC-003: first question under 3 s) and add the result to `specs/001-classic-mode-prototype/validation.md`.
 - [ ] T057 **Owner task.** Run the playtest per quickstart.md §5 with 5 family members. Record per-person time to first question, score, whether they asked for another round, and any title disputes in `specs/001-classic-mode-prototype/playtest-results.md`. Decide go or no-go for step 2 against SC-001 (3 of 5) and SC-005.
 

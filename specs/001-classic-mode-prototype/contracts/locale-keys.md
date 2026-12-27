@@ -27,6 +27,11 @@ owner to confirm.
 | `reveal.yourPick` | Your pick | Tu respuesta |
 | `reveal.next` | Next movie | Siguiente película |
 | `reveal.seeResults` | See results | Ver resultados |
+| `reveal.report` | Report this title | Reportar este título |
+| `reveal.reportText` | Possible wrong title in That's Not What It's Called: {title} ({id}), starting in {start}. | Posible título equivocado en That's Not What It's Called: {title} ({id}), empezando en {start}. |
+| `reveal.reportCopied` | Copied. Send it to Amado. | Copiado. Mándaselo a Amado. |
+| `language.en` | English | inglés |
+| `language.es` | Spanish | español |
 | `source.similar` | A similar real movie | Una película parecida |
 | `source.literal` | A literal translation | Una traducción literal |
 | `source.spain` | Spain's title | El título de España |
@@ -53,5 +58,6 @@ Notes:
   Mexican title, and a Spanish-start player for the English one.
 - `source.spainBack` labels the Spain choice when starting in Spanish, since that choice is
   Spain's title translated back into English.
-- `{n}` and `{total}` are filled by a small formatter; no plural rules are needed.
+- `{n}`, `{total}`, `{title}`, `{id}` and `{start}` are filled by a small formatter; no plural
+  rules are needed. `{start}` is filled with `language.en` or `language.es`.
 - Symbols ✓ and ✗ carry meaning alongside color (FR-019).

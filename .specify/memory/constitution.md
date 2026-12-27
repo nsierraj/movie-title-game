@@ -45,7 +45,8 @@ English and Spanish are equal first-class languages, not a source and a translat
 - Every player-facing string, including errors, badges, levels, ratings, About page text and
   screen-reader labels, MUST exist in both languages before a feature counts as done.
 - The interface, prompt and choices MUST all follow the chosen starting language. No mixed
-  language screens except the titles being tested.
+  language screens except the titles being tested, and the language picker, where each language is
+  named in its own language.
 - Strings MUST NOT be hard-coded in components. They MUST live in locale resources keyed by ID.
 - Spanish interface copy uses Mexican usage, matching the titles the game is about.
 
@@ -120,8 +121,8 @@ matters until that is answered.
   The daily challenge allows one attempt per day per player, has no filters, and a reload resumes
   the same attempt.
 - **Shared results:** a shared daily result MUST NOT contain any movie title.
-- **Licensing:** the project is non-commercial, with no ads, payments or sponsorship. The About
-  page MUST show TMDB attribution and its required notice. Introducing any revenue requires a
+- **Licensing:** the project is non-commercial, with no ads, payments or sponsorship. When the
+  game uses TMDB data or images, the About page MUST show TMDB attribution and its required notice. Introducing any revenue requires a
   commercial agreement with TMDB first. TMDB data and images MUST be stored and cached only
   within what TMDB's API terms allow.
 
@@ -158,4 +159,4 @@ matters until that is answered.
 - Compliance review: at the start of each build step and before launch, review open specs and
   plans against this document and record any drift.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27
+**Version**: 1.0.1 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27

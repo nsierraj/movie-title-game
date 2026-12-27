@@ -40,7 +40,7 @@ No NEEDS CLARIFICATION items remain. The stack was confirmed by a test build (se
 
 | Principle | How this plan complies | Pre | Post |
 |---|---|---|---|
-| I. Title accuracy | `status: approved` is the only path into the build. Two sources are required for approval (RC-03). Disputed titles are blocked through `alsoValid` (RC-05). The leak test confirms that no unapproved title ships. The report button (F10) is out of scope for step 1 by spec, and playtesters tell the owner directly. | ✅ | ✅ |
+| I. Title accuracy | `status: approved` is the only path into the build. Two sources are required for approval (RC-03). Disputed titles are blocked through `alsoValid` (RC-05). The leak test confirms that no unapproved title ships. The reveal card has a one-tap "Report this title" that uses the share sheet or clipboard (FR-021), with no server needed. The server-side report queue (F10) arrives in step 2. | ✅ | ✅ |
 | II. Fair questions | The section 3 rules are coded once in `src/game/choices.ts` and run by the release check for every approved movie in both languages (RC-04 to RC-08). Any failure blocks the deploy. The length rule is a warning (RC-11), matching its SHOULD. | ✅ | ✅ |
 | III. Bilingual parity | Typed `en`/`es` dictionaries hold only American English (`en-US`) and Mexican Spanish (`es-MX`, tú). A missing key fails the TypeScript build, and a unit test catches extra or empty keys. Every title carries its own `lang`, and Spain's real titles are tagged `es-ES`. | ✅ | ✅ |
 | IV. Server holds answers | **Exception claimed**: step 1 records nothing anyone can cheat (no score saved, no leaderboard), so answers may ship in the browser, as the constitution allows. No secrets exist in step 1. | ✅ (exception) | ✅ (exception) |
