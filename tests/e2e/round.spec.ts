@@ -39,6 +39,8 @@ for (const start of ['en', 'es'] as const) {
     test('reveal card shows all titles and labels every wrong choice (scenario 5)', async ({ page }) => {
       const seed = 21
       const round = expectedRound(seed, start)
+      // The seed must cover the kept-original case (Pulp Fiction, spain: null).
+      expect(round.some((q) => q.movie.titles.spain === null)).toBe(true)
       await startRound(page, start, seed)
       for (let i = 0; i < round.length; i++) {
         const q = round[i]

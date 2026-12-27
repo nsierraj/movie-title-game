@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { answerAndContinue, config, openStart, startRound } from './helpers.ts'
+import { answerAndContinue, config, expectedRound, openStart, startRound } from './helpers.ts'
 
 const total = config.classic.questionsPerRound
 
@@ -38,20 +38,21 @@ test('a full round can be played with the keyboard alone (FR-017)', async ({ pag
 
 for (const start of ['en', 'es'] as const) {
   test(`titles and page carry their language tags, starting in ${start} (FR-018)`, async ({ page }) => {
+    const q = expectedRound(21, start)[0]
+    if (start === 'en') expect(q.choices.some((c) => c.lang === 'es-ES'), 'seed must deal a Spain-title choice').toBe(true)
     await startRound(page, start, 21)
     await expect(page.locator('html')).toHaveAttribute('lang', start === 'en' ? 'en-US' : 'es-MX')
     await expect(page.getByTestId('prompt-title')).toHaveAttribute('lang', start === 'en' ? 'en-US' : 'es-MX')
-    for (const choice of await page.getByTestId('choice-text').all()) {
-      const lang = await choice.getAttribute('lang')
-      expect(start === 'en' ? ['es-MX', 'es-ES'] : ['en-US']).toContain(lang)
-    }
+    const langs = await page.getByTestId('choice-text').evaluateAll((els) => els.map((e) => e.getAttribute('lang')))
+    expect(langs.sort()).toEqual(q.choices.map((c) => c.lang).sort())
+    if (start === 'en') expect(langs).toContain('es-ES')
     await page.getByTestId('choice').first().click()
     const reveal = page.getByTestId('reveal')
     await expect(reveal.getByTestId('title-original')).toHaveAttribute('lang', 'en-US')
     await expect(reveal.getByTestId('title-mexico')).toHaveAttribute('lang', 'es-MX')
-    const spain = reveal.getByTestId('title-spain')
-    const spainLang = await spain.getAttribute('lang')
-    expect(['es-ES', start === 'en' ? 'en-US' : 'es-MX']).toContain(spainLang)
+    if (q.movie.titles.spain !== null) {
+      await expect(reveal.getByTestId('title-spain')).toHaveAttribute('lang', 'es-ES')
+    }
   })
 
   test(`reveal result is announced and uses symbols, starting in ${start} (FR-019)`, async ({ page }) => {
