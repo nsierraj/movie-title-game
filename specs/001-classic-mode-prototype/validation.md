@@ -50,10 +50,28 @@ Secret scan: `gitleaks git --redact` through `.githooks/pre-push`, no leaks.
 | 3 | Language memory | Pass (automated) | `language-memory.spec.ts` scenarios 1 to 3 |
 | 4 | Fresh movies | Partly (automated) | The fixture can't fill two rounds without repeats (6 easy for 8 slots). `fresh-movies.spec.ts` proves round 2 deals every unseen movie and repeats only the rest. The real catalog has 8 easy, 7 medium and 4 hard, so a full no-repeat second round still falls one medium movie short. |
 | 5 | Screen reader (VoiceOver) | **Owner** | `lang` attributes on every title are tested (`accessibility.spec.ts`); spoken pronunciation needs a person |
-| 6 | Load time (Lighthouse, live URL) | **Owner, after T055** | T056 |
+| 6 | Load time (Lighthouse, live URL) | Pass | T056, below |
 | 7 | Phone portrait | Partly (automated) | 360×640 emulation passes (four choices visible, Eternal Sunshine wraps); a real phone check is still to do |
+
+## T056 Lighthouse (SC-003)
+
+Lighthouse 13.9.1, mobile profile (simulated slow 4G, mid-range phone), headless Chromium,
+against https://nsierraj.github.io/movie-title-game/ on 2026-12-27:
+
+| Metric | Result |
+|---|---|
+| Performance / Accessibility / Best practices | 100 / 100 / 96 |
+| First Contentful Paint | 1.0 s |
+| Largest Contentful Paint | 1.0 s |
+| Time to Interactive | 1.0 s |
+| Total Blocking Time | 0 ms |
+| Cumulative Layout Shift | 0 |
+
+SC-003 (first question under 3 s): the Start screen is interactive at 1.0 s, and dealing the
+first question is local work after one tap, with no network request. Pass. The 96 came from a
+404 on `/favicon.ico`; an inline icon in `index.html` fixes it from the next deploy.
 
 ## Open items
 
-- §3 checks 5, 6 and 7 (VoiceOver, live Lighthouse after T055, real phone).
+- §3 checks 5 and 7 (VoiceOver, real phone).
 - Check 4 needs one more approved medium movie for a fully fresh second round.
