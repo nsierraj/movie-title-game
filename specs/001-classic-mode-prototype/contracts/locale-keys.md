@@ -9,6 +9,7 @@ owner to confirm.
 | Key | English | Spanish |
 |---|---|---|
 | `app.title` | That's Not What It's Called | That's Not What It's Called |
+| `start.tagline` | Hollywood movies, Mexican titles. | Películas de Hollywood, títulos de México. |
 | `start.chooseLanguage` | Which language do you want to start in? | ¿En qué idioma quieres empezar? |
 | `start.english` | English | English |
 | `start.spanish` | Español | Español |

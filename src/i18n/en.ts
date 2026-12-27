@@ -1,6 +1,7 @@
 // American English (en-US). Keys and values: contracts/locale-keys.md.
 export const en = {
   'app.title': "That's Not What It's Called",
+  'start.tagline': 'Hollywood movies, Mexican titles.',
   'start.chooseLanguage': 'Which language do you want to start in?',
   'start.english': 'English',
   'start.spanish': 'Español',

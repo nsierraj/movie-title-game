@@ -31,7 +31,7 @@ goes, and its language rules. The state changes are in
 
 - **Shows**: ✓ Right or ✗ Not quite. Then the original (`en-US`), Mexican (`es-MX`) and Spain (`es-ES`) titles, or "Spain kept the original title". Then each of the four choices, marked: the
   player's pick, the correct choice, and every wrong choice with all its source labels (for
-  example "A literal translation · Spain's title").
+  example "A literal translation, Spain's title").
 - **Focus**: moves to the result line, which is also an `aria-live="polite"` region.
 - **Controls**: "Next movie", or "See results" after the 10th question. Also "Report this title"
   (FR-021). It calls the Web Share API with `reveal.reportText`. If sharing isn't available or is

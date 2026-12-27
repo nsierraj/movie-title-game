@@ -143,14 +143,14 @@ US2 (P2), US4 (P3).
 
 ### Tests for User Story 1 (write first, must fail)
 
-- [ ] T023 [P] [US1] Write `tests/unit/deal.test.ts`, with an empty seen history. Check that:
+- [X] T023 [P] [US1] Write `tests/unit/deal.test.ts`, with an empty seen history. Check that:
   - the round has `classic.questionsPerRound` questions in the `classic.mix` proportions from `config/game.yaml`;
   - questions run from easy to hard;
   - no movie repeats within a round;
   - a short difficulty borrows in `classic.borrowOrder` order (for example, only 2 hard movies approved);
   - a fixed seed gives a fixed round.
-- [ ] T024 [P] [US1] Write `tests/unit/round.test.ts`. Starting a round gives question 0 open. The first answer locks it, and a second answer on the same question is ignored (FR-010). `next` after the last question goes to results with the correct count. The state changes follow data-model.md Question and data-model.md Round.
-- [ ] T025 [P] [US1] Write `tests/e2e/round.spec.ts` on the fixture build, covering spec US1 scenarios 1 to 6 in both starting languages:
+- [X] T024 [P] [US1] Write `tests/unit/round.test.ts`. Starting a round gives question 0 open. The first answer locks it, and a second answer on the same question is ignored (FR-010). `next` after the last question goes to results with the correct count. The state changes follow data-model.md Question and data-model.md Round.
+- [X] T025 [P] [US1] Write `tests/e2e/round.spec.ts` on the fixture build, covering spec US1 scenarios 1 to 6 in both starting languages:
   - the prompt shows the title, year and genre label, and the four choices are in the other language;
   - a click locks the answer, and a fast double click changes nothing;
   - the reveal card shows the original, Mexican and Spain titles, or "Spain kept the original title" (Pulp Fiction), with source labels on every wrong choice;
@@ -158,7 +158,7 @@ US2 (P2), US4 (P3).
   - "Report this title" on the reveal card (FR-021). Stub `navigator.share`, and check that it is called with text containing the movie ID, the starting language and the Mexican title in the interface language. With `navigator.share` removed, the text is copied to the clipboard and `reveal.reportCopied` is shown. Reporting doesn't change the round.
 
   Also check that reloading mid-round returns to Start and discards the round (spec edge case). Check the layout at a 360 × 640 viewport: all four choices are visible without scrolling, and the Eternal Sunshine title wraps without being cut off.
-- [ ] T026 [P] [US1] Write `tests/e2e/accessibility.spec.ts`:
+- [X] T026 [P] [US1] Write `tests/e2e/accessibility.spec.ts`:
   - a full round played only with Tab, Enter and Space (FR-017);
   - every title element has the right `lang` (`en-US`, `es-MX`, or `es-ES` for Spain's real titles, per data-model.md Choice.lang and FR-018);
   - `<html lang>` follows the interface language;
@@ -168,21 +168,21 @@ US2 (P2), US4 (P3).
 
 ### Implementation for User Story 1
 
-- [ ] T027 [US1] Implement `src/game/deal.ts`, making T023 pass: `dealRound(movies, config, lastShown, start, rng)` per research.md R6. It takes a `lastShown: Record<id, isoTime>` argument, which is empty in US1. It builds each question with `buildChoiceOptions` and `pickChoices` from `src/game/choices.ts`.
-- [ ] T028 [US1] Implement `src/game/round.ts`, making T024 pass. It is a pure round state machine per data-model.md Round, with `start`, `answer(index)`, `next` and `correctCount`.
-- [ ] T029 [P] [US1] Implement `src/ui/StartScreen.tsx` per contracts/ui-screens.md "Start". It shows the two language options, each labeled in its own language (`start.english` and `start.spanish`), Play, and an About toggle that shows `about.body`. Choosing a language switches the interface right away. In US1 the choice is held only in memory.
-- [ ] T030 [P] [US1] Implement `src/ui/QuestionScreen.tsx` per contracts/ui-screens.md "Question":
+- [X] T027 [US1] Implement `src/game/deal.ts`, making T023 pass: `dealRound(movies, config, lastShown, start, rng)` per research.md R6. It takes a `lastShown: Record<id, isoTime>` argument, which is empty in US1. It builds each question with `buildChoiceOptions` and `pickChoices` from `src/game/choices.ts`.
+- [X] T028 [US1] Implement `src/game/round.ts`, making T024 pass. It is a pure round state machine per data-model.md Round, with `start`, `answer(index)`, `next` and `correctCount`.
+- [X] T029 [P] [US1] Implement `src/ui/StartScreen.tsx` per contracts/ui-screens.md "Start". It shows the two language options, each labeled in its own language (`start.english` and `start.spanish`), Play, and an About toggle that shows `about.body`. Choosing a language switches the interface right away. In US1 the choice is held only in memory.
+- [X] T030 [P] [US1] Implement `src/ui/QuestionScreen.tsx` per contracts/ui-screens.md "Question":
   - it shows progress, the prompt title with its `lang`, year, `genre.*` label, the `question.prompt` text, and four buttons, each with its own `lang`;
   - the first activation locks the question and sets `aria-disabled` on all four buttons;
   - focus goes to the prompt heading when the screen loads.
-- [ ] T031 [P] [US1] Implement `src/ui/RevealCard.tsx` per contracts/ui-screens.md "Reveal card":
+- [X] T031 [P] [US1] Implement `src/ui/RevealCard.tsx` per contracts/ui-screens.md "Reveal card":
   - an `aria-live` result line with ✓/✗, which receives focus;
   - the original, Mexican and Spain titles tagged `en-US`/`es-MX`/`es-ES`, or `reveal.spainKeptOriginal`;
-  - every choice marked as your pick, the right one, or wrong with all its source labels joined by " · " (`source.spainBack` replaces `source.spain` when starting in Spanish);
+  - every choice marked as your pick, the right one, or wrong with all its source labels joined by ", " (`source.spainBack` replaces `source.spain` when starting in Spanish);
   - a "Next movie" button, or "See results" after the last question;
   - a "Report this title" button per contracts/ui-screens.md "Reveal card" and spec FR-021, using `navigator.share` with a clipboard fallback and `reveal.reportCopied` in a polite live region.
-- [ ] T032 [P] [US1] Implement `src/ui/ResultsScreen.tsx` per contracts/ui-screens.md "Results". It shows `results.score` and the Play again and Change language buttons, and focus goes to the score heading. It shows no points or best score (FR-012).
-- [ ] T033 [US1] Wire up the flow in `src/ui/App.tsx` (depends on T027 to T032): Start → deal a round → Question and Reveal × 10 → Results. Play again deals a new round in the same language; Change language goes back to Start. Make T025 and T026 pass.
+- [X] T032 [P] [US1] Implement `src/ui/ResultsScreen.tsx` per contracts/ui-screens.md "Results". It shows `results.score` and the Play again and Change language buttons, and focus goes to the score heading. It shows no points or best score (FR-012).
+- [X] T033 [US1] Wire up the flow in `src/ui/App.tsx` (depends on T027 to T032): Start → deal a round → Question and Reveal × 10 → Results. Play again deals a new round in the same language; Change language goes back to Start. Make T025 and T026 pass.
 
 **Checkpoint**: US1 is fully playable on the fixture build, and T023 to T026 pass.
 
