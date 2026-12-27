@@ -608,3 +608,34 @@
     - label: AllMovie
       url: https://www.allmovie.com/movie/v22384
   notes: JustWatch in Mexico lists it under Spain's title.
+- id: grease-1978
+  status: approved
+  year: 1978
+  genre: musical
+  rating: PG
+  difficulty: medium
+  titles:
+    original: Grease
+    mexico: Vaselina
+    spain: null
+  alsoValid:
+    es:
+      - Brillantina
+    en: []
+  startEn:
+    similar: Fiebre de sábado por la noche
+    literal: Grasa
+    spain: null
+    invented: Verano en Rydell
+  startEs:
+    similar: Saturday Night Fever
+    literal: Vaseline
+    spain: null
+    invented: Summer at Rydell
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-579/
+    - label: El Universal
+      url: https://www.eluniversal.com.mx/tendencias/47-anos-de-vaselina-conoce-algunos-datos-curiosos-de-la-legendaria-pelicula/
+  notes: Added 2026-12-27 as the 8th medium movie. Spain kept the original title, so there is no Spain choice. Brillantina (Chile, Colombia) is accepted as correct so it never shows as a wrong choice. The Mexican title of Saturday Night Fever has one source (Abandomoviez).

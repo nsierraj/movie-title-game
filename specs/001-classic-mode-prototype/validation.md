@@ -20,7 +20,7 @@ catalog (`tests/fixtures/catalog.yaml`, 15 approved, 6 easy / 5 medium / 4 hard)
 
 | Command | Result | Notes |
 |---|---|---|
-| `npm run catalog` | Pass (after T040) | `✔ 19 approved (8 easy, 7 medium, 4 hard) · 0 errors · 7 warnings`, all RC-11 length warnings |
+| `npm run catalog` | Pass (after T040) | `✔ 20 approved (8 easy, 8 medium, 4 hard) · 0 errors · 9 warnings`, all RC-11 length warnings (19 from the review plus Grease, added the same day) |
 | `npm test` | Pass | 10 files, 116 tests |
 | `npm run build` | Pass (after T040) | Real catalog; `tsc` clean, `dist/` created |
 | `npm run test:e2e` | Pass | 56 passed, 4 skipped on purpose (keyboard round and leak scan run on desktop Chromium only; clipboard fallback is Chromium-only in Playwright) |
@@ -48,7 +48,7 @@ Secret scan: `gitleaks git --redact` through `.githooks/pre-push`, no leaks.
 | 1 | Round in English | Pass (automated) | `round.spec.ts` "Classic round starting in en", every scenario; screenshots reviewed at iPhone 13 size |
 | 2 | Round in Spanish | Pass (automated) | `round.spec.ts` "starting in es"; `language-memory.spec.ts` checks no leftover English interface text after switching |
 | 3 | Language memory | Pass (automated) | `language-memory.spec.ts` scenarios 1 to 3 |
-| 4 | Fresh movies | Partly (automated) | The fixture can't fill two rounds without repeats (6 easy for 8 slots). `fresh-movies.spec.ts` proves round 2 deals every unseen movie and repeats only the rest. The real catalog has 8 easy, 7 medium and 4 hard, so a full no-repeat second round still falls one medium movie short. |
+| 4 | Fresh movies | Pass | `fresh-movies.spec.ts` proves round 2 deals every unseen movie on the fixture. With Grease added, the real catalog is 8 easy, 8 medium, 4 hard; a simulation of two back-to-back rounds over 500 seeds found 0 repeats. |
 | 5 | Screen reader (VoiceOver) | **Owner** | `lang` attributes on every title are tested (`accessibility.spec.ts`); spoken pronunciation needs a person |
 | 6 | Load time (Lighthouse, live URL) | Pass | T056, below |
 | 7 | Phone portrait | Partly (automated) | 360×640 emulation passes (four choices visible, Eternal Sunshine wraps); a real phone check is still to do |
@@ -74,4 +74,3 @@ first question is local work after one tap, with no network request. Pass. The 9
 ## Open items
 
 - §3 checks 5 and 7 (VoiceOver, real phone).
-- Check 4 needs one more approved medium movie for a fully fresh second round.
