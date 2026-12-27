@@ -1,0 +1,45 @@
+import { describe, expect, test } from 'vitest'
+import { en } from '../../src/i18n/en.ts'
+import { es } from '../../src/i18n/es.ts'
+import { format, langTag, t } from '../../src/i18n/index.ts'
+import { readRepoFile } from './helpers.ts'
+
+describe('locale completeness (constitution Principle III)', () => {
+  test('en and es have identical key sets', () => {
+    expect(Object.keys(es).sort()).toEqual(Object.keys(en).sort())
+  })
+
+  test('no empty values', () => {
+    for (const [key, value] of [...Object.entries(en), ...Object.entries(es)]) {
+      expect(value.trim(), key).not.toBe('')
+    }
+  })
+
+  test('every key in contracts/locale-keys.md exists', () => {
+    const contract = readRepoFile('specs/001-classic-mode-prototype/contracts/locale-keys.md')
+    const keys = [...contract.matchAll(/^\| `([a-zA-Z.]+)` \|/gm)].map((m) => m[1])
+    expect(keys.length).toBeGreaterThan(30)
+    for (const key of keys) expect(Object.keys(en), key).toContain(key)
+  })
+
+  test('language picker labels stay in their own language', () => {
+    expect(en['start.english']).toBe(es['start.english'])
+    expect(en['start.spanish']).toBe(es['start.spanish'])
+  })
+})
+
+describe('formatting', () => {
+  test('fills placeholders', () => {
+    expect(format('en', 'results.score', { n: 7, total: 10 })).toBe('7 of 10 right')
+    expect(format('es', 'results.score', { n: 7, total: 10 })).toBe('7 de 10 correctas')
+  })
+
+  test('t returns the raw string', () => {
+    expect(t('es', 'start.play')).toBe('Jugar')
+  })
+
+  test('langTag maps to the two variants', () => {
+    expect(langTag('en')).toBe('en-US')
+    expect(langTag('es')).toBe('es-MX')
+  })
+})

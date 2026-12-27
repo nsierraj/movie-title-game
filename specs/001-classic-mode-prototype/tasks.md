@@ -42,7 +42,7 @@ US2 (P2), US4 (P3).
 
 **Purpose**: Project initialization and tooling
 
-- [ ] T001 Create `package.json` (private, `"type": "module"`, `"engines": {"node": ">=26"}`). Pin the dev dependencies to the versions in plan.md Technical Context: vite 8, @preact/preset-vite, preact 11, typescript 7, vitest 5, @playwright/test, @axe-core/playwright, yaml, zod. Add scripts:
+- [X] T001 Create `package.json` (private, `"type": "module"`, `"engines": {"node": ">=26"}`). Pin the dev dependencies to the versions in plan.md Technical Context: vite 8, @preact/preset-vite, preact 11, typescript 7, vitest 5, @playwright/test, @axe-core/playwright, yaml, zod. Add scripts:
   - `catalog`: `node scripts/build-catalog.ts` (real catalog, strict, no fallback)
   - `catalog:fixture`: `node scripts/build-catalog.ts --catalog tests/fixtures/catalog.yaml`
   - `catalog:import`: `node scripts/import-starter-catalog.ts`
@@ -57,12 +57,12 @@ US2 (P2), US4 (P3).
   - `size`: `node scripts/check-size.ts`
 
   Then run `npm install` to create `package-lock.json`.
-- [ ] T002 [P] Create `tsconfig.json`. Set `strict`, `target` ES2022, `module` ESNext, `moduleResolution` bundler, `jsx` react-jsx, `jsxImportSource` preact, `noEmit`, `allowImportingTsExtensions`, `erasableSyntaxOnly`, `verbatimModuleSyntax`, `resolveJsonModule` and `skipLibCheck`. Include `src`, `scripts` and `tests`.
-- [ ] T003 [P] Create `vite.config.ts` with `base: '/movie-title-game/'` and the Preact preset. Add a `test` block for Vitest: include `tests/unit/**/*.test.ts`, environment node.
-- [ ] T004 [P] Append `node_modules/`, `dist/`, `src/generated/`, `test-results/` and `playwright-report/` to the repository root `.gitignore`.
-- [ ] T005 [P] Create `index.html` with `<html lang="en-US">`, a mobile viewport meta tag, `<title>That's Not What It's Called</title>`, `<div id="app">` and a module script pointing to `/src/main.tsx`. Load no web fonts or images (research.md R10).
-- [ ] T006 [P] Create `playwright.config.ts` with two projects: desktop Chromium and mobile WebKit in portrait, using the `iPhone 13` device. The `webServer` runs `npm run build:fixture && npx vite preview`; `baseURL` includes `/movie-title-game/`. Tests live in `tests/e2e/`.
-- [ ] T007 [P] Create the test fixture `tests/fixtures/catalog.yaml` following contracts/catalog-schema.md. Add 15 `approved` records (6 easy, 6 medium, 3 hard), chosen from `starter-catalog-20-movies.md` but **excluding** Some Like It Hot, Brokeback Mountain and Cruel Intentions. Every approved record must pass RC-01 to RC-09. Add those three as the non-approved records for the leak test: Some Like It Hot and Brokeback Mountain as `draft`, and Cruel Intentions as `dropped`. The fixture must include these cases:
+- [X] T002 [P] Create `tsconfig.json`. Set `strict`, `target` ES2022, `module` ESNext, `moduleResolution` bundler, `jsx` react-jsx, `jsxImportSource` preact, `noEmit`, `allowImportingTsExtensions`, `erasableSyntaxOnly`, `verbatimModuleSyntax`, `resolveJsonModule` and `skipLibCheck`. Include `src`, `scripts` and `tests`.
+- [X] T003 [P] Create `vite.config.ts` with `base: '/movie-title-game/'` and the Preact preset. Add a `test` block for Vitest: include `tests/unit/**/*.test.ts`, environment node.
+- [X] T004 [P] Append `node_modules/`, `dist/`, `src/generated/`, `test-results/` and `playwright-report/` to the repository root `.gitignore`.
+- [X] T005 [P] Create `index.html` with `<html lang="en-US">`, a mobile viewport meta tag, `<title>That's Not What It's Called</title>`, `<div id="app">` and a module script pointing to `/src/main.tsx`. Load no web fonts or images (research.md R10).
+- [X] T006 [P] Create `playwright.config.ts` with two projects: desktop Chromium and mobile WebKit in portrait, using the `iPhone 13` device. The `webServer` runs `npm run build:fixture && npx vite preview`; `baseURL` includes `/movie-title-game/`. Tests live in `tests/e2e/`.
+- [X] T007 [P] Create the test fixture `tests/fixtures/catalog.yaml` following contracts/catalog-schema.md. Add 15 `approved` records (6 easy, 5 medium, 4 hard; only 5 medium starter movies remain after the exclusions), chosen from `starter-catalog-20-movies.md` but **excluding** Some Like It Hot, Brokeback Mountain and Cruel Intentions. Every approved record must pass RC-01 to RC-09. Add those three as the non-approved records for the leak test: Some Like It Hot and Brokeback Mountain as `draft`, and Cruel Intentions as `dropped`. The fixture must include these cases:
   - Home Alone (literal option equals Spain's title);
   - Pulp Fiction (`titles.spain: null`);
   - Eternal Sunshine (`pinned: [literal, invented]`);
@@ -78,10 +78,10 @@ US2 (P2), US4 (P3).
 
 ### Tests (write first, must fail)
 
-- [ ] T008 [P] Write `tests/unit/normalize.test.ts`. Accents, case, `¿?¡!`, other punctuation and repeated whitespace are all ignored. Articles are kept: *La cruda* ≠ *Cruda*. Cover the *Rápido y furioso* / *Rapido y furioso!* case (research.md R4).
-- [ ] T009 [P] Write `tests/unit/random.test.ts`. The same seed gives the same sequence. `shuffle` keeps every element exactly once.
-- [ ] T010 [P] Write `tests/unit/schema.test.ts`. A valid record passes. Each field rule in contracts/catalog-schema.md "Field rules" rejects a bad value, including a bad `id` pattern, an unknown `rating`, a non-https source URL and a repeated `pinned` type. Each rule in contracts/config-schema.md rejects a bad value: a `mix` that doesn't sum to `questionsPerRound`, a bad `borrowOrder`, `perQuestion` ≠ 4, and a bad `lengthWarning`.
-- [ ] T011 [P] Write `tests/unit/choices.test.ts`, covering research.md R5 with fixture records:
+- [X] T008 [P] Write `tests/unit/normalize.test.ts`. Accents, case, `¿?¡!`, other punctuation and repeated whitespace are all ignored. Articles are kept: *La cruda* ≠ *Cruda*. Cover the *Rápido y furioso* / *Rapido y furioso!* case (research.md R4).
+- [X] T009 [P] Write `tests/unit/random.test.ts`. The same seed gives the same sequence. `shuffle` keeps every element exactly once.
+- [X] T010 [P] Write `tests/unit/schema.test.ts`. A valid record passes. Each field rule in contracts/catalog-schema.md "Field rules" rejects a bad value, including a bad `id` pattern, an unknown `rating`, a non-https source URL and a repeated `pinned` type. Each rule in contracts/config-schema.md rejects a bad value: a `mix` that doesn't sum to `questionsPerRound`, a bad `borrowOrder`, `perQuestion` ≠ 4, and a bad `lengthWarning`.
+- [X] T011 [P] Write `tests/unit/choices.test.ts`, covering research.md R5 with fixture records:
   - Home Alone, starting in English: *Solo en casa* appears once, with types `literal` and `spain` and `lang` `es-ES`.
   - Pulp Fiction: no Spain choice.
   - Eternal Sunshine: always includes the literal and invented choices.
@@ -93,39 +93,39 @@ US2 (P2), US4 (P3).
   - A length ratio outside the config bounds gives warning RC-11.
   - A record with exactly 3 wrong options after merging uses all 3.
   - Exactly 4 choices come back, exactly one with `correct: true`, and the order is deterministic for a fixed seed.
-- [ ] T012 [P] Write `tests/unit/i18n.test.ts`. `en` and `es` have identical key sets with no empty values. Every key listed in contracts/locale-keys.md exists. `format('results.score', {n: 7, total: 10})` gives "7 of 10 right" / "7 de 10 correctas".
+- [X] T012 [P] Write `tests/unit/i18n.test.ts`. `en` and `es` have identical key sets with no empty values. Every key listed in contracts/locale-keys.md exists. `format('results.score', {n: 7, total: 10})` gives "7 of 10 right" / "7 de 10 correctas".
 
 ### Implementation
 
-- [ ] T013 [P] Create `src/game/types.ts` with type aliases (no enums):
+- [X] T013 [P] Create `src/game/types.ts` with type aliases (no enums):
   - `StartLanguage = 'en' | 'es'` and `LangTag = 'en-US' | 'es-MX' | 'es-ES'`;
   - `Difficulty`, `SourceType`, `Rating` and `GenreKey`;
   - the record types `MovieRecord` (data-model.md MovieRecord), `PlayableMovie` (data-model.md PlayableMovie), `Choice` (data-model.md Choice.text, Choice.lang, Choice.correct, Choice.types), `Question` (data-model.md Question) and `GameConfig` (data-model.md GameConfig).
-- [ ] T014 [P] Implement `src/game/normalize.ts`, exporting `normalize(title)` per research.md R4 (makes T008 pass).
-- [ ] T015 [P] Implement `src/game/random.ts`: a seedable generator (mulberry32 or similar), `createRng(seed?)`, `shuffle(items, rng)` and `pick(items, n, rng)` (makes T009 pass).
-- [ ] T016 Implement `src/catalog/schema.ts` (build time only) with zod schemas for the catalog and the config (makes T010 pass):
+- [X] T014 [P] Implement `src/game/normalize.ts`, exporting `normalize(title)` per research.md R4 (makes T008 pass).
+- [X] T015 [P] Implement `src/game/random.ts`: a seedable generator (mulberry32 or similar), `createRng(seed?)`, `shuffle(items, rng)` and `pick(items, n, rng)` (makes T009 pass).
+- [X] T016 Implement `src/catalog/schema.ts` (build time only) with zod schemas for the catalog and the config (makes T010 pass):
   - `MovieRecordSchema` covers data-model.md MovieRecord.id, MovieRecord.status, MovieRecord.year, MovieRecord.genre, MovieRecord.rating, MovieRecord.difficulty, MovieRecord.titles.original, MovieRecord.titles.mexico, MovieRecord.titles.spain, MovieRecord.alsoValid.en, MovieRecord.alsoValid.es, MovieRecord.startEn, MovieRecord.startEs, MovieRecord.pinned, MovieRecord.sources, MovieRecord.notes and MovieRecord.tmdbId, as specified in contracts/catalog-schema.md.
   - `GameConfigSchema` covers data-model.md GameConfig, as specified in contracts/config-schema.md.
 
   Export the inferred types and check that they match `src/game/types.ts`.
-- [ ] T017 [P] Create `config/game.yaml`, exactly as in contracts/config-schema.md (data-model.md GameConfig).
-- [ ] T018 Implement `src/game/choices.ts` (depends on T013 to T015), making T011 pass. Export two functions:
+- [X] T017 [P] Create `config/game.yaml`, exactly as in contracts/config-schema.md (data-model.md GameConfig).
+- [X] T018 Implement `src/game/choices.ts` (depends on T013 to T015), making T011 pass. Export two functions:
   - `buildChoiceOptions(movie, start, config)` returns `{options, errors, warnings}` per research.md R5 steps 1 to 5 and 8. Issues use the RC codes in contracts/release-check.md.
   - `pickChoices(movie, start, options, rng)` returns four `Choice` objects per R5 steps 6 and 7.
 
   Assign data-model.md Choice.lang per its rule: `es-ES` for a choice whose types include `spain` when starting in English. Merge duplicates into data-model.md Choice.types.
-- [ ] T019 Implement `scripts/build-catalog.ts`, the base version (depends on T016 to T018):
+- [X] T019 Implement `scripts/build-catalog.ts`, the base version (depends on T016 to T018):
   - Read `--catalog <path>` (default `catalog/movies.yaml`) and `config/game.yaml`, and validate both (RC-01).
   - Run `buildChoiceOptions` for every approved record in both languages.
   - On any error, print the errors and exit 1 without writing anything.
   - Otherwise write `src/generated/catalog.json`, containing only approved records reduced to the data-model.md PlayableMovie fields, and `src/generated/config.json`.
 
   There is no fallback: if the requested catalog file is missing, it prints an error and exits 1. Until T040, use `npm run catalog:fixture`, which `predev` and `pretest` already do.
-- [ ] T020 [P] Create `src/i18n/en.ts`, `src/i18n/es.ts` and `src/i18n/index.ts` with every key and value from contracts/locale-keys.md (makes T012 pass):
+- [X] T020 [P] Create `src/i18n/en.ts`, `src/i18n/es.ts` and `src/i18n/index.ts` with every key and value from contracts/locale-keys.md (makes T012 pass):
   - `es.ts` is typed `satisfies Record<keyof typeof en, string>`.
   - `index.ts` exports `t(lang, key)`, `format(lang, key, params)` for any `{name}` placeholder, and `langTag(lang)`, which maps `en` to `en-US` and `es` to `es-MX`.
-- [ ] T021 [P] Create `src/ui/styles.css`: system font stack; portrait-first layout that fits a 360 × 640 viewport; large tap targets (at least 44 px); visible focus outlines; right and wrong colors that meet WCAG AA contrast and always appear with ✓/✗ text (FR-019); titles that wrap (`overflow-wrap: anywhere`).
-- [ ] T022 Create `src/main.tsx` and `src/ui/App.tsx` (depends on T019, T020):
+- [X] T021 [P] Create `src/ui/styles.css`: system font stack; portrait-first layout that fits a 360 × 640 viewport; large tap targets (at least 44 px); visible focus outlines; right and wrong colors that meet WCAG AA contrast and always appear with ✓/✗ text (FR-019); titles that wrap (`overflow-wrap: anywhere`).
+- [X] T022 Create `src/main.tsx` and `src/ui/App.tsx` (depends on T019, T020):
   - Import `src/generated/catalog.json` and `config.json`.
   - Hold the interface language in state.
   - Keep `document.documentElement.lang` in sync with `langTag()`.

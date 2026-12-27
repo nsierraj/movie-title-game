@@ -25,6 +25,7 @@ owner to confirm.
 | `reveal.spain` | In Spain | En España |
 | `reveal.spainKeptOriginal` | Spain kept the original title | España dejó el título original |
 | `reveal.yourPick` | Your pick | Tu respuesta |
+| `reveal.rightAnswer` | Right answer | Respuesta correcta |
 | `reveal.next` | Next movie | Siguiente película |
 | `reveal.seeResults` | See results | Ver resultados |
 | `reveal.report` | Report this title | Reportar este título |
