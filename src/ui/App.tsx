@@ -6,6 +6,7 @@ import { createRng } from '../game/random.ts'
 import { answer, correctCount, currentQuestion, next, startRound, type RoundState } from '../game/round.ts'
 import type { GameConfig, PlayableMovie, StartLanguage } from '../game/types.ts'
 import { langTag, t } from '../i18n/index.ts'
+import { loadLanguage, loadSeen, markShown, saveLanguage } from '../storage/device.ts'
 import { QuestionScreen } from './QuestionScreen.tsx'
 import { ResultsScreen } from './ResultsScreen.tsx'
 import { RevealCard } from './RevealCard.tsx'
@@ -13,6 +14,7 @@ import { StartScreen } from './StartScreen.tsx'
 
 const catalog = catalogJson as PlayableMovie[]
 const config = configJson as GameConfig
+const catalogIds = catalog.map((m) => m.id)
 
 /** First visit: follow the browser, falling back to English. */
 function browserLanguage(): StartLanguage {
@@ -28,22 +30,37 @@ function seedFromUrl(): number | undefined {
 }
 
 export function App() {
-  const [language, setLanguage] = useState<StartLanguage>(browserLanguage)
+  // Saved language wins; a first visit follows the browser but preselects nothing (US2).
+  const [selected, setSelected] = useState<StartLanguage | null>(loadLanguage)
+  const [language, setLanguage] = useState<StartLanguage>(() => selected ?? browserLanguage())
   const [round, setRound] = useState<RoundState | null>(null)
   const rng = useMemo(() => createRng(seedFromUrl()), [])
+
+  // A movie counts as seen when its question is shown (research R6), not when the round ends.
+  const shownId = round && round.phase !== 'results' ? currentQuestion(round).movieId : null
+  useEffect(() => {
+    if (shownId !== null) markShown(shownId)
+  }, [round?.questions, round?.index])
 
   useEffect(() => {
     document.documentElement.lang = langTag(language)
     document.title = t(language, 'app.title')
   }, [language])
 
+  function chooseLanguage(lang: StartLanguage) {
+    setLanguage(lang)
+    setSelected(lang)
+    saveLanguage(lang)
+  }
+
   function play() {
-    const questions = dealRound(catalog, config, {}, language, rng)
+    chooseLanguage(language)
+    const questions = dealRound(catalog, config, loadSeen(catalogIds), language, rng)
     setRound(startRound(questions, language))
   }
 
   if (round === null) {
-    return <StartScreen language={language} onLanguageChange={setLanguage} onPlay={play} />
+    return <StartScreen language={language} selected={selected} onLanguageChange={chooseLanguage} onPlay={play} />
   }
 
   if (round.phase === 'results') {

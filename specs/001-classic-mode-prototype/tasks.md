@@ -248,19 +248,19 @@ US2 (P2), US4 (P3).
 
 ### Tests for User Story 2 (write first, must fail)
 
-- [ ] T041 [P] [US2] Write `tests/unit/device.test.ts`, the language part, per contracts/device-storage.md:
+- [X] T041 [P] [US2] Write `tests/unit/device.test.ts`, the language part, per contracts/device-storage.md:
   - `ntwic.v1.language` round-trips `en`/`es` (data-model.md DeviceMemory.language);
   - a malformed value gives the default (none preselected);
   - a `localStorage` that throws falls back to memory without errors.
-- [ ] T042 [P] [US2] Write `tests/e2e/language-memory.spec.ts` for spec US2 scenarios 1 and 2:
+- [X] T042 [P] [US2] Write `tests/e2e/language-memory.spec.ts` for spec US2 scenarios 1 and 2:
   - after a Spanish round and a reload, the interface is Spanish and Spanish is preselected and focused;
   - switching language on Start changes every interface string at once, with no mixed-language text other than titles and the language picker (US2 scenario 2);
   - "Change language" on Results returns to Start with the current language preselected (US2 scenario 3).
 
 ### Implementation for User Story 2
 
-- [ ] T043 [US2] Implement `src/storage/device.ts`, the language part, making T041 pass. Export `loadLanguage()` and `saveLanguage(lang)`, which implement data-model.md DeviceMemory.language per contracts/device-storage.md, with the in-memory fallback.
-- [ ] T044 [US2] Wire language memory into `src/ui/App.tsx` and `src/ui/StartScreen.tsx`:
+- [X] T043 [US2] Implement `src/storage/device.ts`, the language part, making T041 pass. Export `loadLanguage()` and `saveLanguage(lang)`, which implement data-model.md DeviceMemory.language per contracts/device-storage.md, with the in-memory fallback.
+- [X] T044 [US2] Wire language memory into `src/ui/App.tsx` and `src/ui/StartScreen.tsx`:
   - load the saved language at startup, set the interface language, and preselect and focus that option;
   - save on every choice or switch;
   - make sure Results → Change language returns to Start with the current language preselected.
@@ -279,14 +279,14 @@ US2 (P2), US4 (P3).
 
 ### Tests for User Story 4 (write first, must fail)
 
-- [ ] T045 [P] [US4] Extend `tests/unit/deal.test.ts`. Unseen movies are chosen before seen ones within each difficulty. When every movie at a difficulty is seen, the least recently shown come first. Borrowing still respects seen order (research.md R6).
-- [ ] T046 [P] [US4] Extend `tests/unit/device.test.ts`, the seen part. `ntwic.v1.seen` round-trips the map (data-model.md DeviceMemory.seen). Malformed JSON gives an empty map. IDs not in the current catalog are pruned on load.
-- [ ] T047 [P] [US4] Write `tests/e2e/fresh-movies.spec.ts`. Two rounds back to back on the fixture build share no movie.
+- [X] T045 [P] [US4] Extend `tests/unit/deal.test.ts`. Unseen movies are chosen before seen ones within each difficulty. When every movie at a difficulty is seen, the least recently shown come first. Borrowing still respects seen order (research.md R6).
+- [X] T046 [P] [US4] Extend `tests/unit/device.test.ts`, the seen part. `ntwic.v1.seen` round-trips the map (data-model.md DeviceMemory.seen). Malformed JSON gives an empty map. IDs not in the current catalog are pruned on load.
+- [X] T047 [P] [US4] Write `tests/e2e/fresh-movies.spec.ts`. The fixture (6/5/4 approved) can't fill two 4/4/2 rounds without repeats, so round 2 must deal all 5 movies round 1 left unseen and repeat only the rest; also check a movie is saved as seen as soon as its question shows.
 
 ### Implementation for User Story 4
 
-- [ ] T048 [US4] Extend `src/storage/device.ts` with `loadSeen(validIds)` and `markShown(id, now)`, which implement data-model.md DeviceMemory.seen per contracts/device-storage.md (pruning and in-memory fallback). This makes T046 pass.
-- [ ] T049 [US4] Wire seen history into `src/ui/App.tsx`. Pass `loadSeen(...)` into `dealRound` as `lastShown`, and call `markShown` when each question is displayed, not when the round ends (research.md R6). This makes T045 and T047 pass.
+- [X] T048 [US4] Extend `src/storage/device.ts` with `loadSeen(validIds)` and `markShown(id, now)`, which implement data-model.md DeviceMemory.seen per contracts/device-storage.md (pruning and in-memory fallback). This makes T046 pass.
+- [X] T049 [US4] Wire seen history into `src/ui/App.tsx`. Pass `loadSeen(...)` into `dealRound` as `lastShown`, and call `markShown` when each question is displayed, not when the round ends (research.md R6). This makes T045 and T047 pass.
 
 **Checkpoint**: all four stories pass on the fixture build and the real catalog.
 

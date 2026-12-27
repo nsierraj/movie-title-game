@@ -68,4 +68,44 @@ describe('dealRound (research R6, FR-001/FR-002)', () => {
     const ids = new Set(approved.map((m) => m.id))
     for (const q of dealRound(approved, config, {}, 'en', createRng(6))) expect(ids.has(q.movieId)).toBe(true)
   })
+
+  // US4: fresh movies across rounds (research R6).
+  const ofDifficulty = (round: ReturnType<typeof dealRound>, d: string) =>
+    round.filter((q) => q.movie.difficulty === d).map((q) => q.movieId)
+
+  test('unseen movies come before seen ones within a difficulty', () => {
+    const easy = approved.filter((m) => m.difficulty === 'easy').map((m) => m.id)
+    const seen = { [easy[0]]: '2027-01-01T00:00:00Z', [easy[1]]: '2027-01-02T00:00:00Z' }
+    for (let seed = 0; seed < 20; seed++) {
+      const picked = ofDifficulty(dealRound(approved, config, seen, 'en', createRng(seed)), 'easy')
+      expect(picked).not.toContain(easy[0])
+      expect(picked).not.toContain(easy[1])
+    }
+  })
+
+  test('when every movie at a difficulty is seen, the least recently shown come first', () => {
+    const hard = approved.filter((m) => m.difficulty === 'hard').map((m) => m.id)
+    const seen = Object.fromEntries(hard.map((id, i) => [id, `2027-01-0${4 - i}T00:00:00Z`]))
+    // hard[3] is the oldest, then hard[2].
+    for (let seed = 0; seed < 20; seed++) {
+      const picked = ofDifficulty(dealRound(approved, config, seen, 'en', createRng(seed)), 'hard')
+      expect(picked.sort()).toEqual([hard[3], hard[2]].sort())
+    }
+  })
+
+  test('borrowing takes leftovers in seen order too', () => {
+    // Only 2 easy: easy borrows 1 from medium's leftover, then 1 from hard's leftovers.
+    const easy = approved.filter((m) => m.difficulty === 'easy').map((m) => m.id)
+    const pool = approved.filter((m) => m.difficulty !== 'easy' || easy.slice(0, 2).includes(m.id))
+    const hard = pool.filter((m) => m.difficulty === 'hard').map((m) => m.id)
+    const seen = Object.fromEntries(hard.map((id, i) => [id, `2027-01-0${i + 1}T00:00:00Z`]))
+    // hard keeps hard[0] and hard[1] (oldest); leftovers hard[2], hard[3]; easy borrows hard[2].
+    for (let seed = 0; seed < 20; seed++) {
+      const round = dealRound(pool, config, seen, 'en', createRng(seed))
+      const ids = round.map((q) => q.movieId)
+      expect(ids).toContain(hard[2])
+      expect(ids).not.toContain(hard[3])
+      expect(round).toHaveLength(config.classic.questionsPerRound)
+    }
+  })
 })

@@ -3,28 +3,32 @@ import type { StartLanguage } from '../game/types.ts'
 import { t } from '../i18n/index.ts'
 
 type Props = {
+  /** Interface language: the saved one, else the browser's. */
   language: StartLanguage
+  /** The option to show as chosen; null on a first visit (contracts/ui-screens.md "Start"). */
+  selected: StartLanguage | null
   onLanguageChange: (lang: StartLanguage) => void
   onPlay: () => void
 }
 
 /** contracts/ui-screens.md "Start". */
-export function StartScreen({ language, onLanguageChange, onPlay }: Props) {
+export function StartScreen({ language, selected, onLanguageChange, onPlay }: Props) {
   const [aboutOpen, setAboutOpen] = useState(false)
-  const selected = useRef<HTMLInputElement>(null)
+  const focusTarget = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    selected.current?.focus()
+    // The preselected option, or the first option when none is preselected.
+    focusTarget.current?.focus()
   }, [])
 
   const option = (lang: StartLanguage, labelKey: 'start.english' | 'start.spanish', tag: string) => (
     <label class="language-option">
       <input
-        ref={language === lang ? selected : undefined}
+        ref={(selected ?? 'en') === lang ? focusTarget : undefined}
         type="radio"
         name="start-language"
         value={lang}
-        checked={language === lang}
+        checked={selected === lang}
         onChange={() => onLanguageChange(lang)}
       />
       <span lang={tag}>{t(language, labelKey)}</span>
