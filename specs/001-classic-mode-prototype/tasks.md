@@ -228,7 +228,7 @@ US2 (P2), US4 (P3).
   - refuse to overwrite.
 
   Accept `--in` and `--out` arguments, so tests can use the sample file.
-- [ ] T040 [US3] **Owner gate, blocked until the owner finishes the review.** This task produces `catalog/movies.yaml`.
+- [X] T040 [US3] **Owner gate, blocked until the owner finishes the review.** This task produces `catalog/movies.yaml`.
   1. The owner completes and times the review in `starter-catalog-20-movies.md` and records the time (SC-007).
   2. Run `npm run catalog:import` to create `catalog/movies.yaml`.
   3. The owner checks the inferred `alsoValid`, `pinned`, `rating` and `genre` values, and resolves Some Like It Hot and Brokeback Mountain per quickstart.md §1.
@@ -312,7 +312,7 @@ US2 (P2), US4 (P3).
   - Job `deploy` (push to `main` only, `needs: verify`, and `if: vars.PAGES_ENABLED == 'true'`, so it stays skipped until T055): run `npm run build`, whose pre-hook builds and checks the real catalog; upload `dist/` with `actions/upload-pages-artifact`; deploy with `actions/deploy-pages`. Set permissions `pages: write` and `id-token: write`, and the environment `github-pages`.
 - [X] T053 [P] Create `README.md`. Cover what the game is (one paragraph); the `npm` commands; the catalog workflow (edit `catalog/movies.yaml`, set `status`, push, and CI re-checks); the language rule (Mexican Spanish and American English only); a pointer to the spec and quickstart; and a note that development works best from a clone outside Google Drive.
 - [X] T054 Run quickstart.md §2 (all automated checks and the negative RC-04 check) and §3 (manual checks 1 to 7, including the VoiceOver and phone portrait checks). Record the results in `specs/001-classic-mode-prototype/validation.md`.
-- [ ] T055 **Owner confirmation required, outward-facing.** Ask the owner before enabling GitHub Pages with the "GitHub Actions" source on `nsierraj/movie-title-game` (`gh api -X POST repos/nsierraj/movie-title-game/pages -f build_type=workflow`), then set the repository variable `PAGES_ENABLED=true` (`gh variable set PAGES_ENABLED --body true`). Then push, confirm the deploy job succeeds, and record the live URL in `README.md`.
+- [X] T055 **Owner confirmation required, outward-facing.** Ask the owner before enabling GitHub Pages with the "GitHub Actions" source on `nsierraj/movie-title-game` (`gh api -X POST repos/nsierraj/movie-title-game/pages -f build_type=workflow`), then set the repository variable `PAGES_ENABLED=true` (`gh variable set PAGES_ENABLED --body true`). Then push, confirm the deploy job succeeds, and record the live URL in `README.md`.
 - [ ] T056 Run the Lighthouse mobile check against the live URL (SC-003: first question under 3 s) and add the result to `specs/001-classic-mode-prototype/validation.md`.
 - [ ] T057 **Owner task.** Run the playtest per quickstart.md §5 with 5 family members. Record per-person time to first question, score, whether they asked for another round, and any title disputes in `specs/001-classic-mode-prototype/playtest-results.md`. Decide go or no-go for step 2 against SC-001 (3 of 5) and SC-005.
 

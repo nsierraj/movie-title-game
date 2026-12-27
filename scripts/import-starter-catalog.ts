@@ -14,7 +14,7 @@ function argValue(flag: string): string | undefined {
   return i >= 0 ? process.argv[i + 1] : undefined
 }
 
-const inPath = resolve(root, argValue('--in') ?? 'starter-catalog-20-movies.md')
+const inPath = resolve(root, argValue('--in') ?? 'docs/archive/starter-catalog-20-movies.md')
 const outPath = resolve(root, argValue('--out') ?? 'catalog/movies.yaml')
 
 function fail(message: string): never {

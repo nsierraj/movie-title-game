@@ -3,8 +3,8 @@
 Both files export the same keys. The Spanish file is typed against the English one, so a missing
 key fails the TypeScript build. A unit test also fails on extra keys or empty values
 (constitution Principle III). English values are American English (`en-US`). Spanish values are Mexican Spanish (`es-MX`) and
-address the player as tú. No other variant is used. Values marked † are drafts for the
-owner to confirm.
+address the player as tú. No other variant is used. All Spanish values were confirmed by
+the owner on 2026-12-27 (T040).
 
 | Key | English | Spanish |
 |---|---|---|
@@ -17,7 +17,7 @@ owner to confirm.
 | `start.about` | About this game | Acerca del juego |
 | `about.body` | What the game stores: your language and which movies you've seen, on this device only. Nothing is sent anywhere. | Qué guarda el juego: tu idioma y qué películas ya viste, solo en este dispositivo. No se envía nada. |
 | `question.progress` | Movie {n} of {total} | Película {n} de {total} |
-| `question.prompt` | What was it called in Mexico? | ¿Cuál es su título original en inglés? |
+| `question.prompt` | What was it called in Mexico? | ¿Cómo se llama en inglés? |
 | `question.choicesLabel` | Choose a title | Elige un título |
 | `reveal.correct` | ✓ Right | ✓ Correcto |
 | `reveal.wrong` | ✗ Not quite | ✗ No exactamente |
@@ -44,12 +44,12 @@ owner to confirm.
 | `results.changeLanguage` | Change language | Cambiar idioma |
 | `genre.action` | Action | Acción |
 | `genre.comedy` | Comedy | Comedia |
-| `genre.crime` | Crime | Policiaca † |
+| `genre.crime` | Crime | Crimen |
 | `genre.drama` | Drama | Drama |
 | `genre.musical` | Musical | Musical |
 | `genre.romance` | Romance | Romance |
-| `genre.thriller` | Thriller | Suspenso † |
-| `genre.western` | Western | Del oeste † |
+| `genre.thriller` | Thriller | Suspenso |
+| `genre.western` | Western | Del oeste |
 
 Notes:
 

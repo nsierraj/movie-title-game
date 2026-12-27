@@ -59,7 +59,7 @@ The literal translation is also Spain's title, so it counts once. "Alone at Home
 
 Sources for Mexico: [SensaCine México](https://www.sensacine.com.mx/album/album-1000026305/), [Espinof](https://www.espinof.com/otros/hay-paises-donde-traducen-los-titulos-peor-que-en-espana-y-tenemos-las-pruebas)
 
-- [ ] Approved
+- [x] Approved
 
 ### 2. Die Hard
 
@@ -77,7 +77,7 @@ Sources for Mexico: [SensaCine México](https://www.sensacine.com.mx/album/album
 
 Sources for Mexico: [Xataka](https://www.xataka.com/magnet/es-espana-el-pais-que-peor-traduce-los-titulos-de-las-peliculas-hay-muchas-razones-para-pensar-que-si), [Telediario](https://www.telediario.mx/tendencias/eterna-batalla-titulos-peliculas-espana-latinoamerica)
 
-- [ ] Approved
+- [x] Approved
 
 ### 3. The Fast and the Furious
 
@@ -95,7 +95,7 @@ No literal choice: "Rápidos y furiosos" is used for this series, so it could be
 
 Sources for Mexico: [SensaCine México](https://www.sensacine.com.mx/peliculas/pelicula-29173/), [Abandomoviez](https://www.abandomoviez.net/indie/p-687-the-fast-and-the-furious-a-todo-gas)
 
-- [ ] Approved
+- [x] Approved
 
 ### 4. The Sound of Music
 
@@ -113,7 +113,7 @@ A 1971 Spanish movie is also called La novicia rebelde. The year on screen settl
 
 Sources for Mexico: [SensaCine México](https://www.sensacine.com.mx/peliculas/pelicula-238/), [FilmAffinity México](https://www.filmaffinity.com/mx/film760003.html)
 
-- [ ] Approved
+- [x] Approved
 
 ### 5. The Silence of the Lambs
 
@@ -131,7 +131,7 @@ The literal translation is also Spain's title. Spain's title still needs a sourc
 
 Sources for Mexico: [IMDb](https://imdb.com/title/tt0102926/business), [El Siglo de Torreón](https://www.elsiglodetorreon.com.mx/blogs/2020/el-silencio-de-los-inocentes.html)
 
-- [ ] Approved
+- [x] Approved
 
 ### 6. Mrs. Doubtfire
 
@@ -149,7 +149,7 @@ JustWatch in Mexico lists it under Spain's title, so some players may complain.
 
 Sources for Mexico: [FilmAffinity México](https://www.filmaffinity.com/mx/film475209.html), [SensaCine México](https://www.sensacine.com.mx/noticias/noticia-1000235497/)
 
-- [ ] Approved
+- [x] Approved
 
 ### 7. White Chicks
 
@@ -165,7 +165,7 @@ Sources for Mexico: [FilmAffinity México](https://www.filmaffinity.com/mx/film4
 
 Sources for Mexico: [SensaCine México](https://www.sensacine.com.mx/peliculas/pelicula-54456/), [FilmAffinity México](https://www.filmaffinity.com/mx/film772068.html)
 
-- [ ] Approved
+- [x] Approved
 
 ### 8. The Hangover
 
@@ -183,7 +183,7 @@ No English version of Spain's title: it would contain the word "hangover".
 
 Sources for Mexico: [SensaCine México](https://www.sensacine.com.mx/noticias/noticia-1000161919/), [IMDb](https://m.imdb.com/es/list/ls527297930)
 
-- [ ] Approved
+- [x] Approved
 
 ### 9. Airplane!
 
@@ -201,7 +201,7 @@ Good trap: the Mexican titles of Airplane! and The Naked Gun follow the same jok
 
 Sources for Mexico: [FilmAffinity México](https://www.filmaffinity.com/mx/film445878.html), [IMDb](https://m.imdb.com/es/list/ls070922558)
 
-- [ ] Approved
+- [x] Approved
 
 ### 10. Some Like It Hot (drop)
 
@@ -237,7 +237,7 @@ Spain kept the original title, so there is no Spain choice. That still needs a s
 
 Sources for Mexico: [SensaCine México](https://www.sensacine.com.mx/peliculas/mejores-peliculas/prensa/genero-13008/pais-5002/decada-1990/), [IMDb](https://m.imdb.com/es/list/ls594572196)
 
-- [ ] Approved
+- [x] Approved
 
 ### 12. The Shawshank Redemption
 
@@ -253,7 +253,7 @@ Sources for Mexico: [SensaCine México](https://www.sensacine.com.mx/peliculas/m
 
 Sources for Mexico: [SensaCine México](https://www.sensacine.com.mx/peliculas/mejores-peliculas/prensa/genero-13008/decada-1990/), [IMDb](https://m.imdb.com/es/list/ls594572196)
 
-- [ ] Approved
+- [x] Approved
 
 ### 13. Goodfellas
 
@@ -271,7 +271,7 @@ The Mexican title is already close to literal. Spain's title still needs a sourc
 
 Sources for Mexico: [SensaCine México](https://www.sensacine.com.mx/peliculas/mejores-peliculas/prensa/genero-13018/decada-1990/), [IMDb](https://m.imdb.com/es/list/ls529456321)
 
-- [ ] Approved
+- [x] Approved
 
 ### 14. Eternal Sunshine of the Spotless Mind
 
@@ -289,7 +289,7 @@ The right answer is long. Always use the literal and invented choices here so le
 
 Sources for Mexico: [SensaCine México](https://www.sensacine.com.mx/peliculas/pelicula-40191/), [MUBI México](https://mubi.com/es/mx/films/eternal-sunshine-of-the-spotless-mind)
 
-- [ ] Approved
+- [x] Approved
 
 ### 15. Brokeback Mountain
 
@@ -307,7 +307,7 @@ Spain appears to have kept the original title, so there is no Spain choice.
 
 Sources for Mexico: [Espinof](https://www.espinof.com/otros/hay-paises-donde-traducen-los-titulos-peor-que-en-espana-y-tenemos-las-pruebas), [SensaCine México](https://www.sensacine.com.mx/peliculas/pelicula-54989/), [FilmAffinity México](https://www.filmaffinity.com/mx/film662342.html)
 
-- [ ] Approved
+- [x] Approved
 
 ### 16. Cruel Intentions
 
@@ -325,7 +325,7 @@ The literal translation is also Spain's title. The SensaCine page is for the 202
 
 Sources for Mexico: [SensaCine México](https://www.sensacine.com.mx/series/serie-30249/), [Digital Trends](https://es.digitaltrends.com/?p=1045074)
 
-- [ ] Approved
+- [x] Approved
 
 ### 17. North by Northwest
 
@@ -341,7 +341,7 @@ Sources for Mexico: [SensaCine México](https://www.sensacine.com.mx/series/seri
 
 Sources for Mexico: [AllMovie](https://www.allmovie.com/movie/vm1064349), [IMDb](https://m.imdb.com/es/list/ls029516328)
 
-- [ ] Approved
+- [x] Approved
 
 ### 18. Silver Linings Playbook
 
@@ -359,7 +359,7 @@ El lado luminoso de la vida is the Argentine title and can't be a wrong answer.
 
 Sources for Mexico: [SensaCine México](https://www.sensacine.com.mx/peliculas/pelicula-145397/), [MUBI México](https://mubi.com/es/mx/films/silver-linings-playbook)
 
-- [ ] Approved
+- [x] Approved
 
 ### 19. The Searchers
 
@@ -375,7 +375,7 @@ Sources for Mexico: [SensaCine México](https://www.sensacine.com.mx/peliculas/p
 
 Sources for Mexico: [SensaCine México](https://www.sensacine.com.mx/peliculas/pelicula-5168/), [EcuRed](https://www.ecured.cu/Centauros_del_desierto)
 
-- [ ] Approved
+- [x] Approved
 
 ### 20. High Noon
 
@@ -393,7 +393,7 @@ JustWatch in Mexico lists it under Spain's title.
 
 Sources for Mexico: [SensaCine México](https://www.sensacine.com.mx/peliculas/pelicula-3370/), [AllMovie](https://www.allmovie.com/movie/v22384)
 
-- [ ] Approved
+- [x] Approved
 
 ## Left out
 

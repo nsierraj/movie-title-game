@@ -8,6 +8,8 @@ remembers only your language and which movies you've seen, on your device.
 
 Step 1 (this version) is Classic mode on a 20-movie starter catalog, a static site with no backend.
 
+Play it: https://nsierraj.github.io/movie-title-game/
+
 ## Commands
 
 Requires Node 26 or later.
@@ -23,7 +25,7 @@ Requires Node 26 or later.
 | `npm run build:fixture` | Production build of the test catalog (works before the real catalog exists) |
 | `npm run preview` | Serves `dist/` |
 | `npm run size` | Fails if the shipped JavaScript is over 50 KB gzipped |
-| `npm run catalog:import` | One-time import of `starter-catalog-20-movies.md` into `catalog/movies.yaml` |
+| `npm run catalog:import` | One-time import of the starter markdown into `catalog/movies.yaml` (done 2026-12-27; the source is in `docs/archive/`, and the import refuses to overwrite) |
 
 ## The catalog
 

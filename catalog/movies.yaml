@@ -1,0 +1,610 @@
+# Source of truth for the catalog. Imported once from starter-catalog-20-movies.md.
+# Format: specs/001-classic-mode-prototype/contracts/catalog-schema.md
+# Check alsoValid, pinned, rating and genre, then run `npm run catalog`.
+- id: home-alone-1990
+  status: approved
+  year: 1990
+  genre: comedy
+  rating: PG
+  difficulty: easy
+  titles:
+    original: Home Alone
+    mexico: Mi pobre angelito
+    spain: Solo en casa
+  alsoValid:
+    es: []
+    en:
+      - Alone at Home
+  startEn:
+    similar: Mi pobre diablillo
+    literal: Solo en casa
+    spain: null
+    invented: Navidad sin permiso
+  startEs:
+    similar: Problem Child
+    literal: My Poor Little Angel
+    spain: null
+    invented: Left Behind for Christmas
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/album/album-1000026305/
+    - label: Espinof
+      url: https://www.espinof.com/otros/hay-paises-donde-traducen-los-titulos-peor-que-en-espana-y-tenemos-las-pruebas
+  notes: The literal translation is also Spain's title, so it counts once. "Alone at Home" is left out because it means the same as the right answer.
+- id: die-hard-1988
+  status: approved
+  year: 1988
+  genre: action
+  rating: R
+  difficulty: easy
+  titles:
+    original: Die Hard
+    mexico: Duro de matar
+    spain: Jungla de cristal
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Arma mortal
+    literal: Morir difícil
+    spain: Jungla de cristal
+    invented: Nochebuena a balazos
+  startEs:
+    similar: Lethal Weapon
+    literal: Tough to Kill
+    spain: Crystal Jungle
+    invented: Bullets for Christmas
+  pinned: []
+  sources:
+    - label: Xataka
+      url: https://www.xataka.com/magnet/es-espana-el-pais-que-peor-traduce-los-titulos-de-las-peliculas-hay-muchas-razones-para-pensar-que-si
+    - label: Telediario
+      url: https://www.telediario.mx/tendencias/eterna-batalla-titulos-peliculas-espana-latinoamerica
+  notes: '"Hard to Kill" was avoided because it is a real 1990 movie and too close a match.'
+- id: the-fast-and-the-furious-2001
+  status: approved
+  year: 2001
+  genre: action
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: The Fast and the Furious
+    mexico: Rápido y furioso
+    spain: A todo gas
+  alsoValid:
+    es:
+      - Rápidos y furiosos
+    en: []
+  startEn:
+    similar: 60 segundos
+    literal: null
+    spain: A todo gas
+    invented: Sin frenos en Los Ángeles
+  startEs:
+    similar: Gone in 60 Seconds
+    literal: null
+    spain: Full Throttle
+    invented: No Brakes in L.A.
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-29173/
+    - label: Abandomoviez
+      url: https://www.abandomoviez.net/indie/p-687-the-fast-and-the-furious-a-todo-gas
+  notes: 'No literal choice: "Rápidos y furiosos" is used for this series, so it could be argued as correct.'
+- id: the-sound-of-music-1965
+  status: approved
+  year: 1965
+  genre: musical
+  rating: G
+  difficulty: easy
+  titles:
+    original: The Sound of Music
+    mexico: La novicia rebelde
+    spain: Sonrisas y lágrimas
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Mi bella dama
+    literal: El sonido de la música
+    spain: Sonrisas y lágrimas
+    invented: La niñera de los Alpes
+  startEs:
+    similar: My Fair Lady
+    literal: The Rebel Novice
+    spain: Smiles and Tears
+    invented: The Nanny of the Alps
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-238/
+    - label: FilmAffinity México
+      url: https://www.filmaffinity.com/mx/film760003.html
+  notes: A 1971 Spanish movie is also called La novicia rebelde. The year on screen settles it.
+- id: the-silence-of-the-lambs-1991
+  status: approved
+  year: 1991
+  genre: thriller
+  rating: R
+  difficulty: easy
+  titles:
+    original: The Silence of the Lambs
+    mexico: El silencio de los inocentes
+    spain: El silencio de los corderos
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Dragón rojo
+    literal: El silencio de los corderos
+    spain: null
+    invented: La celda del doctor
+  startEs:
+    similar: Red Dragon
+    literal: The Silence of the Innocents
+    spain: null
+    invented: The Doctor's Cell
+  pinned: []
+  sources:
+    - label: IMDb
+      url: https://imdb.com/title/tt0102926/business
+    - label: El Siglo de Torreón
+      url: https://www.elsiglodetorreon.com.mx/blogs/2020/el-silencio-de-los-inocentes.html
+  notes: The literal translation is also Spain's title. Spain's title still needs a source.
+- id: mrs-doubtfire-1993
+  status: approved
+  year: 1993
+  genre: comedy
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: Mrs. Doubtfire
+    mexico: Papá por siempre
+    spain: Señora Doubtfire, papá de por vida
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Un detective en el kínder
+    literal: null
+    spain: Señora Doubtfire, papá de por vida
+    invented: Mi papá es la niñera
+  startEs:
+    similar: Kindergarten Cop
+    literal: Dad Forever
+    spain: null
+    invented: My Dad Is the Nanny
+  pinned: []
+  sources:
+    - label: FilmAffinity México
+      url: https://www.filmaffinity.com/mx/film475209.html
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/noticias/noticia-1000235497/
+  notes: JustWatch in Mexico lists it under Spain's title, so some players may complain.
+- id: white-chicks-2004
+  status: approved
+  year: 2004
+  genre: comedy
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: White Chicks
+    mexico: ¿Y dónde están las rubias?
+    spain: Dos rubias de pelo en pecho
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Miss Simpatía
+    literal: Chicas blancas
+    spain: Dos rubias de pelo en pecho
+    invented: Agentes en tacones
+  startEs:
+    similar: Miss Congeniality
+    literal: And Where Are the Blondes?
+    spain: Two Hairy-Chested Blondes
+    invented: Agents in Heels
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-54456/
+    - label: FilmAffinity México
+      url: https://www.filmaffinity.com/mx/film772068.html
+- id: the-hangover-2009
+  status: approved
+  year: 2009
+  genre: comedy
+  rating: R
+  difficulty: easy
+  titles:
+    original: The Hangover
+    mexico: ¿Qué pasó ayer?
+    spain: Resacón en Las Vegas
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Despedida de soltero
+    literal: La cruda
+    spain: Resacón en Las Vegas
+    invented: Se nos perdió el novio
+  startEs:
+    similar: Bachelor Party
+    literal: What Happened Yesterday?
+    spain: null
+    invented: We Lost the Groom
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/noticias/noticia-1000161919/
+    - label: IMDb
+      url: https://m.imdb.com/es/list/ls527297930
+  notes: "No English version of Spain's title: it would contain the word \"hangover\"."
+- id: airplane-1980
+  status: approved
+  year: 1980
+  genre: comedy
+  rating: PG
+  difficulty: medium
+  titles:
+    original: Airplane!
+    mexico: ¿Y dónde está el piloto?
+    spain: Aterriza como puedas
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: ¿Y dónde está el policía?
+    literal: ¡Avión!
+    spain: Aterriza como puedas
+    invented: Vuelo sin remedio
+  startEs:
+    similar: The Naked Gun
+    literal: Where Is the Pilot?
+    spain: Land However You Can
+    invented: Hopeless Flight
+  pinned: []
+  sources:
+    - label: FilmAffinity México
+      url: https://www.filmaffinity.com/mx/film445878.html
+    - label: IMDb
+      url: https://m.imdb.com/es/list/ls070922558
+  notes: "Good trap: the Mexican titles of Airplane! and The Naked Gun follow the same joke."
+- id: some-like-it-hot-1959
+  status: dropped
+  year: 1959
+  genre: comedy
+  rating: NR
+  difficulty: medium
+  titles:
+    original: Some Like It Hot
+    mexico: Una Eva y dos Adanes
+    spain: Con faldas y a lo loco
+  alsoValid:
+    es:
+      - Algunos prefieren quemarse
+      - Con faldas y a lo loco
+    en: []
+  startEn:
+    similar: La comezón del séptimo año
+    literal: A algunos les gusta caliente
+    spain: Con faldas y a lo loco
+    invented: Dos fugitivos en tacones
+  startEs:
+    similar: The Seven Year Itch
+    literal: One Eve and Two Adams
+    spain: In Skirts and Going Wild
+    invented: Two Fugitives in Heels
+  pinned: []
+  sources:
+    - label: FilmAffinity México
+      url: https://www.filmaffinity.com/mx/film353180.html
+    - label: IMDb
+      url: https://imdb.com/title/tt0053291
+    - label: SensaCine México, disagrees
+      url: https://www.sensacine.com.mx/peliculas/pelicula-26186/
+  notes: SensaCine México lists it as Con faldas y a lo loco. If both were used in Mexico, drop the movie. Algunos prefieren quemarse is another real title and can't be a wrong answer.
+- id: pulp-fiction-1994
+  status: approved
+  year: 1994
+  genre: crime
+  rating: R
+  difficulty: medium
+  titles:
+    original: Pulp Fiction
+    mexico: Tiempos violentos
+    spain: null
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Perros de reserva
+    literal: Ficción barata
+    spain: null
+    invented: El maletín maldito
+  startEs:
+    similar: Reservoir Dogs
+    literal: Violent Times
+    spain: null
+    invented: The Cursed Briefcase
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/mejores-peliculas/prensa/genero-13008/pais-5002/decada-1990/
+    - label: IMDb
+      url: https://m.imdb.com/es/list/ls594572196
+  notes: Spain kept the original title, so there is no Spain choice. That still needs a source.
+- id: the-shawshank-redemption-1994
+  status: approved
+  year: 1994
+  genre: drama
+  rating: R
+  difficulty: medium
+  titles:
+    original: The Shawshank Redemption
+    mexico: Sueño de fuga
+    spain: Cadena perpetua
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Milagros inesperados
+    literal: La redención de Shawshank
+    spain: Cadena perpetua
+    invented: El banquero de la celda 245
+  startEs:
+    similar: The Green Mile
+    literal: Dream of Escape
+    spain: Life Sentence
+    invented: The Banker in Cell 245
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/mejores-peliculas/prensa/genero-13008/decada-1990/
+    - label: IMDb
+      url: https://m.imdb.com/es/list/ls594572196
+- id: goodfellas-1990
+  status: approved
+  year: 1990
+  genre: crime
+  rating: R
+  difficulty: medium
+  titles:
+    original: Goodfellas
+    mexico: Buenos muchachos
+    spain: Uno de los nuestros
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Érase una vez en América
+    literal: null
+    spain: Uno de los nuestros
+    invented: La otra familia de Henry
+  startEs:
+    similar: Once Upon a Time in America
+    literal: Good Boys
+    spain: One of Us
+    invented: Henry's Other Family
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/mejores-peliculas/prensa/genero-13018/decada-1990/
+    - label: IMDb
+      url: https://m.imdb.com/es/list/ls529456321
+  notes: The Mexican title is already close to literal. Spain's title still needs a source.
+- id: eternal-sunshine-of-the-spotless-mind-2004
+  status: approved
+  year: 2004
+  genre: romance
+  rating: R
+  difficulty: medium
+  titles:
+    original: Eternal Sunshine of the Spotless Mind
+    mexico: Eterno resplandor de una mente sin recuerdos
+    spain: ¡Olvídate de mí!
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Perdidos en Tokio
+    literal: El eterno sol de la mente inmaculada
+    spain: ¡Olvídate de mí!
+    invented: Cómo borrar a Clementine de mi memoria
+  startEs:
+    similar: Lost in Translation
+    literal: Eternal Glow of a Mind Without Memories
+    spain: Forget About Me!
+    invented: How to Erase Clementine from My Memory
+  pinned:
+    - literal
+    - invented
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-40191/
+    - label: MUBI México
+      url: https://mubi.com/es/mx/films/eternal-sunshine-of-the-spotless-mind
+  notes: The right answer is long. Always use the literal and invented choices here so length doesn't give it away.
+- id: brokeback-mountain-2005
+  status: approved
+  year: 2005
+  genre: drama
+  rating: R
+  difficulty: medium
+  titles:
+    original: Brokeback Mountain
+    mexico: Secreto en la montaña
+    spain: null
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Los puentes de Madison
+    literal: La montaña Brokeback
+    spain: null
+    invented: El verano de los vaqueros
+  startEs:
+    similar: The Bridges of Madison County
+    literal: Secret on the Mountain
+    spain: null
+    invented: The Cowboys' Summer
+  pinned: []
+  sources:
+    - label: Espinof
+      url: https://www.espinof.com/otros/hay-paises-donde-traducen-los-titulos-peor-que-en-espana-y-tenemos-las-pruebas
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-54989/
+    - label: FilmAffinity México
+      url: https://www.filmaffinity.com/mx/film662342.html
+  notes: Spain appears to have kept the original title, so there is no Spain choice.
+- id: cruel-intentions-1999
+  status: approved
+  year: 1999
+  genre: drama
+  rating: R
+  difficulty: medium
+  titles:
+    original: Cruel Intentions
+    mexico: Juegos sexuales
+    spain: Crueles intenciones
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Relaciones peligrosas
+    literal: Crueles intenciones
+    spain: null
+    invented: La apuesta de Manhattan
+  startEs:
+    similar: Dangerous Liaisons
+    literal: Sexual Games
+    spain: null
+    invented: The Manhattan Bet
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/series/serie-30249/
+    - label: Digital Trends
+      url: https://es.digitaltrends.com/?p=1045074
+  notes: The literal translation is also Spain's title. The SensaCine page is for the 2024 series and says the 1999 movie has the same name. Replace it if you don't want this title in front of the family.
+- id: north-by-northwest-1959
+  status: approved
+  year: 1959
+  genre: thriller
+  rating: NR
+  difficulty: hard
+  titles:
+    original: North by Northwest
+    mexico: Intriga internacional
+    spain: Con la muerte en los talones
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: La ventana indiscreta
+    literal: Al norte por el noroeste
+    spain: Con la muerte en los talones
+    invented: El pasajero sin nombre
+  startEs:
+    similar: Rear Window
+    literal: International Intrigue
+    spain: With Death at Your Heels
+    invented: The Nameless Passenger
+  pinned: []
+  sources:
+    - label: AllMovie
+      url: https://www.allmovie.com/movie/vm1064349
+    - label: IMDb
+      url: https://m.imdb.com/es/list/ls029516328
+- id: silver-linings-playbook-2012
+  status: approved
+  year: 2012
+  genre: romance
+  rating: R
+  difficulty: hard
+  titles:
+    original: Silver Linings Playbook
+    mexico: Los juegos del destino
+    spain: El lado bueno de las cosas
+  alsoValid:
+    es:
+      - El lado luminoso de la vida
+    en: []
+  startEn:
+    similar: 500 días con ella
+    literal: El manual del lado positivo
+    spain: El lado bueno de las cosas
+    invented: Bailar sin permiso
+  startEs:
+    similar: (500) Days of Summer
+    literal: Games of Destiny
+    spain: The Good Side of Things
+    invented: Dance Without Permission
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-145397/
+    - label: MUBI México
+      url: https://mubi.com/es/mx/films/silver-linings-playbook
+  notes: El lado luminoso de la vida is the Argentine title and can't be a wrong answer.
+- id: the-searchers-1956
+  status: approved
+  year: 1956
+  genre: western
+  rating: NR
+  difficulty: hard
+  titles:
+    original: The Searchers
+    mexico: Más corazón que odio
+    spain: Centauros del desierto
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Temple de acero
+    literal: Los buscadores
+    spain: Centauros del desierto
+    invented: Rumbo a Texas
+  startEs:
+    similar: True Grit
+    literal: More Heart Than Hate
+    spain: Centaurs of the Desert
+    invented: Trail to Texas
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-5168/
+    - label: EcuRed
+      url: https://www.ecured.cu/Centauros_del_desierto
+- id: high-noon-1952
+  status: approved
+  year: 1952
+  genre: western
+  rating: NR
+  difficulty: hard
+  titles:
+    original: High Noon
+    mexico: A la hora señalada
+    spain: Solo ante el peligro
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Los imperdonables
+    literal: Mediodía
+    spain: Solo ante el peligro
+    invented: El último tren a Hadleyville
+  startEs:
+    similar: Unforgiven
+    literal: At the Appointed Hour
+    spain: Alone Against Danger
+    invented: Last Train to Hadleyville
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-3370/
+    - label: AllMovie
+      url: https://www.allmovie.com/movie/v22384
+  notes: JustWatch in Mexico lists it under Spain's title.

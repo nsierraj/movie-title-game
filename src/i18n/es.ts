@@ -1,5 +1,5 @@
 // Mexican Spanish (es-MX), tú. Keys and values: contracts/locale-keys.md.
-// Values marked † in the contract are drafts for the owner to confirm (T040).
+// All values confirmed by the owner on 2026-12-27 (T040).
 import type { MessageKey } from './en.ts'
 
 export const es = {
@@ -13,7 +13,7 @@ export const es = {
   'about.body':
     'Qué guarda el juego: tu idioma y qué películas ya viste, solo en este dispositivo. No se envía nada.',
   'question.progress': 'Película {n} de {total}',
-  'question.prompt': '¿Cuál es su título original en inglés?',
+  'question.prompt': '¿Cómo se llama en inglés?',
   'question.choicesLabel': 'Elige un título',
   'reveal.correct': '✓ Correcto',
   'reveal.wrong': '✗ No exactamente',
@@ -41,7 +41,7 @@ export const es = {
   'results.changeLanguage': 'Cambiar idioma',
   'genre.action': 'Acción',
   'genre.comedy': 'Comedia',
-  'genre.crime': 'Policiaca',
+  'genre.crime': 'Crimen',
   'genre.drama': 'Drama',
   'genre.musical': 'Musical',
   'genre.romance': 'Romance',
