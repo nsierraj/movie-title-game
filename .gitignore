@@ -1,0 +1,10 @@
+# Local Claude Code settings and credentials (keep .claude/skills tracked)
+.claude/settings.local.json
+.claude/*.local.*
+
+# Secrets
+.env
+.env.*
+
+# macOS
+.DS_Store
