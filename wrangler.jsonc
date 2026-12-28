@@ -11,8 +11,7 @@
     {
       "binding": "DB",
       "database_name": "ntwic",
-      // Placeholder until the owner runs `npx wrangler d1 create ntwic` (T082).
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "664726e0-b71e-498e-bdcc-6015c15ea29a",
       "migrations_dir": "migrations"
     }
   ]
