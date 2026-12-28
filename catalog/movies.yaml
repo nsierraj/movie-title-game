@@ -640,7 +640,7 @@
       url: https://www.eluniversal.com.mx/tendencias/47-anos-de-vaselina-conoce-algunos-datos-curiosos-de-la-legendaria-pelicula/
   notes: Added 2026-12-27 as the 8th medium movie. Spain kept the original title, so there is no Spain choice. Brillantina (Chile, Colombia) is accepted as correct so it never shows as a wrong choice. The Mexican title of Saturday Night Fever has one source (Abandomoviez).
 - id: the-nightmare-before-christmas-1993
-  status: draft
+  status: approved
   year: 1993
   genre: musical
   rating: PG
@@ -670,7 +670,7 @@
       url: https://www.eluniversal.com.mx/espectaculos/que-ver-el-extrano-mundo-de-jack-la-forma-mas-horrorosa-de-celebrar-la-navidad/
   notes: "Spain's title is almost the literal translation, so there is no separate literal choice. Translated back into English it gives the answer away, so there is no Spain choice when starting in Spanish."
 - id: sister-act-1992
-  status: draft
+  status: approved
   year: 1992
   genre: comedy
   rating: PG
@@ -700,7 +700,7 @@
       url: https://www.eluniversal.com.mx/articulo/espectaculos/cine/2015/06/3/disney-filmara-nueva-version-de-cambio-de-habito/
   notes: "\"Change of Habit\" was avoided because it is a real 1969 movie, also about nuns."
 - id: inside-out-2015
-  status: draft
+  status: approved
   year: 2015
   genre: comedy
   rating: PG
@@ -730,7 +730,7 @@
       url: https://confabulario.eluniversal.com.mx/intensa-mente-y-la-filosofia-pixar/
   notes: "SensaCine México spells it Intensamente. Spain's title translated back into English is the right answer, so there is no Spain choice when starting in Spanish."
 - id: the-parent-trap-1998
-  status: draft
+  status: approved
   year: 1998
   genre: comedy
   rating: PG
@@ -760,7 +760,7 @@
       url: https://www.eluniversal.com.mx/tendencias/esta-es-la-relacion-del-11-de-octubre-con-la-pelicula-juego-de-gemelas/
   notes: "A remake of the 1961 movie. The year on screen settles it."
 - id: cool-runnings-1993
-  status: draft
+  status: approved
   year: 1993
   genre: comedy
   rating: PG
@@ -790,7 +790,7 @@
       url: https://www.excelsior.com.mx/deportes/vuelve-leyenda-jamaica-cero-equipo-clasifica-juegos-olimpicos-2026
   notes: "Both sources use the Mexican title for the Jamaican bobsled movie; neither page was found to print the original title."
 - id: big-1988
-  status: draft
+  status: approved
   year: 1988
   genre: comedy
   rating: PG
@@ -820,7 +820,7 @@
       url: https://cinepremiere.com.mx/tom-hanks-peliculas.html
   notes: "Spain kept the original title, so there is no Spain choice."
 - id: groundhog-day-1993
-  status: draft
+  status: approved
   year: 1993
   genre: comedy
   rating: PG
@@ -850,7 +850,7 @@
       url: https://www.sensacine.com.mx/noticias/noticia-1000120456/
   notes: "Another SensaCine México article says it is also called El día de la marmota. That is also the literal translation, so it is accepted as valid and never shown as a wrong choice."
 - id: mean-girls-2004
-  status: draft
+  status: approved
   year: 2004
   genre: comedy
   rating: PG-13
@@ -880,7 +880,7 @@
       url: https://www.informador.mx/entretenimiento/Chicas-Pesadas-regresa-a-cine-10-curiosidades-de-la-pelicula-20241118-0174.html
   notes: "The literal translation is also Spain's title, so it counts once. Spain's title was seen only in a FilmAffinity user review. The 2024 musical shares the title; the year on screen settles it."
 - id: lost-in-translation-2003
-  status: draft
+  status: approved
   year: 2003
   genre: drama
   rating: R
@@ -910,7 +910,7 @@
       url: https://cinepremiere.com.mx/mejores-peliculas-bill-murray.html
   notes: "Spain kept the original title, so there is no Spain choice. This movie is also the similar-movie wrong choice for Eternal Sunshine of the Spotless Mind."
 - id: 50-first-dates-2004
-  status: draft
+  status: approved
   year: 2004
   genre: romance
   rating: PG-13
@@ -940,7 +940,7 @@
       url: https://www.informador.mx/entretenimiento/Lanzan-trailer-de-version-mexicana-de-Como-si-fuera-la-primera-vez-20190716-0153.html
   notes: "The literal translation is also Spain's title, so it counts once, and translated back it gives the answer away. A 2019 Mexican remake has the same title; the year on screen settles it."
 - id: no-country-for-old-men-2007
-  status: draft
+  status: approved
   year: 2007
   genre: thriller
   rating: R
@@ -970,7 +970,7 @@
       url: https://cinepremiere.com.mx/oscar-mejor-pelicula-todas-las-ganadoras.html
   notes: "Spain's title is almost the literal translation, so there is no separate literal choice. Translated back it gives the answer away."
 - id: there-will-be-blood-2007
-  status: draft
+  status: approved
   year: 2007
   genre: drama
   rating: R
@@ -999,7 +999,7 @@
     - label: "El Universal"
       url: https://www.eluniversal.com.mx/espectaculos/la-pelicula-aclamada-por-la-critica-en-netflix-que-te-mantendra-de-pie-durante-158-minutos/
 - id: the-hurt-locker-2008
-  status: draft
+  status: approved
   year: 2008
   genre: thriller
   rating: R
@@ -1029,7 +1029,7 @@
       url: https://www.informador.mx/Entretenimiento/Zona-de-miedo-arrasa-con-seis-estatuillas-en-los-Oscar-20100307-0002.html
   notes: "Year 2008 follows SensaCine; it opened in US theaters in 2009."
 - id: double-indemnity-1944
-  status: draft
+  status: approved
   year: 1944
   genre: crime
   rating: NR
@@ -1058,7 +1058,7 @@
     - label: "La Jornada"
       url: https://www.jornada.com.mx/2026/07/12/espectaculos/a11a1esp
 - id: the-french-connection-1971
-  status: draft
+  status: approved
   year: 1971
   genre: crime
   rating: R
@@ -1088,7 +1088,7 @@
       url: https://www.informador.mx/ideas/Contacto-en-Francia-20200407-0025.html
   notes: "Spain's title follows SensaCine Spain."
 - id: crash-2004
-  status: draft
+  status: approved
   year: 2004
   genre: drama
   rating: R
@@ -1118,7 +1118,7 @@
       url: https://www.excelsior.com.mx/opinion/lucero-solorzano/2015/03/20/1014489
   notes: "Year 2004 follows SensaCine; it opened in US theaters in 2005. A different movie called Crash came out in 1996; the year on screen settles it. Spain's title contains the original, so there is no Spain choice when starting in Spanish."
 - id: american-hustle-2013
-  status: draft
+  status: approved
   year: 2013
   genre: crime
   rating: R
@@ -1148,7 +1148,7 @@
       url: https://cinepremiere.com.mx/31206-trailer-escandalo-americano.html
   notes: "The literal translation is too close to Spain's title, so there is no separate literal choice."
 - id: million-dollar-baby-2004
-  status: draft
+  status: approved
   year: 2004
   genre: drama
   rating: PG-13
@@ -1178,7 +1178,7 @@
       url: https://cinepremiere.com.mx/oscar-mejor-pelicula-todas-las-ganadoras.html
   notes: "Spain kept the original title, so there is no Spain choice."
 - id: out-of-africa-1985
-  status: draft
+  status: approved
   year: 1985
   genre: romance
   rating: PG
@@ -1207,7 +1207,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/oscar-mejor-pelicula-todas-las-ganadoras.html
 - id: play-misty-for-me-1971
-  status: draft
+  status: approved
   year: 1971
   genre: thriller
   rating: R

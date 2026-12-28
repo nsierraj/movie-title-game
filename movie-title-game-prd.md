@@ -243,7 +243,7 @@ Without a login, progress belongs to one browser. Clearing it wipes XP and badge
 | Name clearance | Step 3 | Two web searches on 2026-12-27 found no game or app with this exact name. App stores, domains and the USPTO database still need a direct check |
 | Icon label | Step 2 | [Proposed] "Not Its Name"; the full name is too long to fit under a phone icon |
 | Tagline | Step 3 | [Proposed] "Hollywood movies, Mexican titles." / "Películas de Hollywood, títulos de México." |
-| Launch catalog size | End of step 1 | 150 movies, confirmed after timing the first 20 |
+| Launch catalog size | End of step 1 | 150 movies, confirmed after timing the first 20. Evidence from step 2: the owner reviewed 20 new movies in 71 minutes, at most 3.6 minutes each, not counting research and drafting |
 | TMDB full API terms | Before importing anything | Read them yourself; I could not open the page |
 | Launch date | End of step 1 | [TBD] |
 

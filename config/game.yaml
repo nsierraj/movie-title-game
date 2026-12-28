@@ -13,9 +13,8 @@ choices:
   perQuestion: 4                               # 1 correct + (perQuestion - 1) wrong
 lengthWarning: { min: 0.6, max: 1.6 }          # ratio of correct length to avg wrong length
 release:
-  # Temporary: what the 20-movie catalog passes. T079 raises this to 12/14/14 once the
-  # catalog reaches 40 (spec FR-025, plan "Sequencing constraints" item 1).
-  minPerDifficulty: { easy: 4, medium: 4, hard: 2 }
+  # The step 2 catalog minimum, 40 movies (spec FR-025).
+  minPerDifficulty: { easy: 12, medium: 14, hard: 14 }
 scoring:
   points: { easy: 100, medium: 150, hard: 200 }
 combo:                       # multiplier of the highest row whose `from` <= right answers in a row

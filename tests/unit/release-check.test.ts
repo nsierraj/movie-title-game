@@ -7,7 +7,12 @@ import { loadConfig, loadFixtureCatalog, readRepoFile } from './helpers.ts'
 
 const localeKeys: LocaleKeys = { en: Object.keys(en), es: Object.keys(es) }
 const good = () => structuredClone(loadFixtureCatalog())
-const config = () => structuredClone(loadConfig())
+/** The real config, with minimums the 15-movie fixture meets (the real ones need 40 movies). */
+const config = () => {
+  const cfg = structuredClone(loadConfig())
+  cfg.release.minPerDifficulty = { easy: 4, medium: 4, hard: 2 }
+  return cfg
+}
 const byId = (records: MovieRecord[], id: string) => records.find((r) => r.id === id)!
 const codes = (r: ReturnType<typeof runReleaseCheck>) => [...r.errors, ...r.warnings].map((i) => i.code)
 

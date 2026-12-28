@@ -442,18 +442,18 @@ label, and open it from the icon.
 any time, in parallel with Phases 1 to 7, and must finish before the family release.
 
 - [X] T072 Create `specs/002-progression-survival/catalog-review.md` to log the review: start and end time per session, and each movie's decision (approve, edit or drop). Use no personal names.
-- [ ] T073 Draft and get owner approval for **4 new easy movies**:
+- [X] T073 Draft and get owner approval for **4 new easy movies**:
   - one at a time through AskUserQuestion;
   - each needs two Mexico sources, wrong choices for both starts, `alsoValid` and notes, in the step 1 format;
   - sources that disagree mean drop or hold (constitution Principle I).
 
   Add each approved movie to `catalog/movies.yaml` and run `npm run catalog` after each one.
-- [ ] T074 Same as T073 for **6 new medium movies**.
-- [ ] T075 Same as T073 for **10 new hard movies**: famous movies with far-off Mexican titles, or lesser-known ones.
-- [ ] T076 Record the total review time in `specs/002-progression-survival/catalog-review.md` (SC-009) and in the PRD's "Launch catalog size" row as evidence for the 150-movie decision.
+- [X] T074 Same as T073 for **6 new medium movies**.
+- [X] T075 Same as T073 for **10 new hard movies**: famous movies with far-off Mexican titles, or lesser-known ones.
+- [X] T076 Record the total review time in `specs/002-progression-survival/catalog-review.md` (SC-009) and in the PRD's "Launch catalog size" row as evidence for the 150-movie decision.
 - [ ] T077 [P] Check the 40-movie catalog: `npm run catalog` reports `✔ 40 approved (12 easy, 14 medium, 14 hard)` or more, with 0 errors, and RC-11 warnings are reviewed with the owner.
-- [ ] T078 [P] Run a simulation of 500 seeded Survival runs that answer everything right, against the real catalog. Confirm that `hard-to-beat` (25 right) is reachable and that no run repeats a movie. Record the result in `specs/002-progression-survival/validation.md`.
-- [ ] T079 Raise `release.minPerDifficulty` in `config/game.yaml` to `{ easy: 12, medium: 14, hard: 14 }` in the same commit as, or after, T077 (plan, "Sequencing constraints", item 1). Confirm `npm run catalog` still passes and that the fixture build still passes only because of `--fixture`.
+- [X] T078 [P] Run a simulation of 500 seeded Survival runs that answer everything right, against the real catalog. Confirm that `hard-to-beat` (25 right) is reachable and that no run repeats a movie. Record the result in `specs/002-progression-survival/validation.md`.
+- [X] T079 Raise `release.minPerDifficulty` in `config/game.yaml` to `{ easy: 12, medium: 14, hard: 14 }` in the same commit as, or after, T077 (plan, "Sequencing constraints", item 1). Confirm `npm run catalog` still passes and that the fixture build still passes only because of `--fixture`.
 
 ---
 
