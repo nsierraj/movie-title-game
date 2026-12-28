@@ -1,0 +1,98 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+A bilingual quiz about the titles American movies were released under in Mexico: a Preact frontend
+on GitHub Pages, and a Cloudflare Worker with a D1 database that deals and scores every round.
+
+**The README describes step 1 (no backend), which is what the live site still serves.** `main` holds
+step 2: server-side scoring, XP, levels and Survival. Where they differ, trust
+`specs/002-progression-survival/`.
+
+## Commands
+
+Requires Node 26 or later: scripts run `.ts` files directly.
+
+```sh
+npm run dev:api          # Worker + local D1 on :8787 (run first, in its own terminal)
+npm run dev              # frontend, pointed at :8787
+npm run typecheck        # browser and server tsconfigs
+npm test                 # unit tests (Vitest project "unit")
+npm run test:worker      # Worker tests against local D1 (Vitest project "worker")
+npm run test:e2e         # Playwright, desktop Chromium + mobile WebKit; starts its own API and build
+npm run catalog          # release check on the real catalog
+npm run build && npm run size   # production build, 50 KB gzip budget, no titles in dist/
+```
+
+Single tests:
+
+```sh
+npx vitest run --project unit tests/unit/survival.test.ts -t "never repeats"
+npx vitest run --project worker tests/worker/classic.test.ts
+npx playwright test survival --project=desktop-chromium --retries=0
+```
+
+There is no linter. `npm run owner` points at a script that isn't written yet.
+
+`src/generated/` (git-ignored) holds the catalog and config JSON that the Worker and browser import.
+`dev`, `dev:api`, `test`, `test:worker`, `build:fixture` and the e2e scripts fill it with the
+15-movie test catalog; `catalog` and `build` fill it with the real one. Calling `npx vitest` directly
+skips that step, so run `npm run catalog:fixture` first if the last command was `catalog` or `build`.
+For the same reason, a Worker deploy must come right after `npm run catalog`.
+
+## Architecture
+
+- **`src/game/`** is pure logic (dealing, choices, scoring, levels) shared by the Worker, the browser
+  and the tests. It takes config and a seeded RNG as arguments.
+- **`server/`** is the Worker. `index.ts` handles CORS and routing, `routes/` the flow, `db.ts` the
+  queries. `migrations/` is the D1 schema.
+- **`src/ui/`** only shows what the API returns; `App.tsx` holds the screen state. The browser stores
+  its device ID, language, mode and the last results shown, never progress.
+- **`src/catalog/`** and `scripts/` run at build time only: they validate `catalog/movies.yaml` and
+  `config/game.yaml` (the RC-xx release checks) and write `src/generated/`.
+
+Rules that span files:
+
+- **No answer leaks before the lock.** `server/views.ts` is the only place that builds question
+  responses. A `QuestionView` is four bare texts with one shared language tag. Never add a field that
+  hints at the answer, including a Spain title's `es-ES` tag; `tests/worker/no-leak.test.ts` fixes the
+  exact key set. Browser code must not import `catalog.json` or anything in `server/`.
+- **Requests can repeat or race.** The client retries, so `answer` and `next` are idempotent: a D1
+  batch inserts with `ON CONFLICT DO NOTHING`, and dependent statements run only
+  `WHERE ... changes() = 1`. Statement order in those batches matters.
+- **Classic deals all 10 questions at the start; Survival deals one per `next`**, because difficulty
+  depends on position and no movie may repeat.
+- **API calls are CORS simple requests**: POST, `text/plain`, device ID in the body, no custom
+  headers. Anything else adds a preflight.
+- **`src/api/types.ts` is a hand-kept copy** of the response types in `server/views.ts`. Change both,
+  plus `contracts/api.md`.
+- **Balance values live in `config/game.yaml`**, not in code. Tests derive expected values from it,
+  with fixed checks for the published maximums (2,825 Classic, 950 daily).
+- `?seed=N` gives a repeatable deal, only when `TEST_SEED_ENABLED` is set (local scripts and tests).
+  In Survival it covers the first question only.
+
+TypeScript: imports need explicit `.ts`/`.tsx` extensions, and syntax must be erasable (no enums or
+parameter properties).
+
+## Content and language
+
+- The interface is American English and Mexican Spanish (tú) only. Spain's real titles are game
+  content, tagged `es-ES`. Every string goes in both `src/i18n/en.ts` and `es.ts`, and in
+  `contracts/locale-keys.md`.
+- Only `approved` movies reach players. Approval needs two independent sources for the Mexican title
+  (TMDB alone doesn't count) and is the owner's decision, so never set a record to `approved`
+  without it.
+
+## Workflow
+
+- The project uses GitHub Spec Kit. `.specify/memory/constitution.md` overrides other practices;
+  `movie-title-game-prd.md` defines product behavior. Each feature's spec, plan, contracts and
+  `tasks.md` are in `specs/`; tick tasks off there and keep the contracts in step with the code.
+- `.specify/feature.json` is git-ignored. In a fresh clone, recreate it with
+  `{"feature_directory": "specs/002-progression-survival"}`.
+- The pre-push hook runs gitleaks and blocks the push if it isn't installed.
+- CI deploys `main` to Pages only when the repository variables `PAGES_ENABLED` and `API_ENABLED` are
+  both `true`. Leave `API_ENABLED` unset until the Worker is deployed and the release build sets
+  `VITE_API_URL` (tasks T080 and T082); otherwise the live site gets a game with no backend.
+- The repo is public. Playtesters appear as P1 to P5, never by name.
+- Work from a clone outside Google Drive or other synced folders.
