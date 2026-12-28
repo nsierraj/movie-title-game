@@ -76,6 +76,9 @@ jobs:
           node-version: 26
           cache: npm
 
+      # The container's user doesn't own the checkout, and npm's prepare script runs `git config`.
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
       - run: npm ci
 
       - name: End-to-end tests
