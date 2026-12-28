@@ -114,7 +114,7 @@ export const en = {
   'badge.lost-both-ways.condition': "Get none right in a Classic round",
   'badge.film-critic.name': "Film Critic",
   'badge.film-critic.condition': "Report a title that turns out to be wrong",
-  // Daily challenge (specs/003-daily-challenge/contracts/locale-keys.md). [Proposed]: awaiting the owner (T031).
+  // Daily challenge (specs/003-daily-challenge/contracts/locale-keys.md). Confirmed by the owner on 2026-12-28 (T031).
   'daily.title': "Daily challenge",
   'daily.description': "5 movies, the same for everyone.",
   'daily.oneTry': "You get one try a day.",

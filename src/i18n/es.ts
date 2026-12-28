@@ -117,7 +117,7 @@ export const es = {
   'badge.lost-both-ways.condition': "No atines ninguna en una ronda de Clásico",
   'badge.film-critic.name': "Crítico de cine",
   'badge.film-critic.condition': "Reporta un título que resulte estar mal",
-  // Daily challenge (specs/003-daily-challenge/contracts/locale-keys.md). [Proposed]: awaiting the owner (T031).
+  // Daily challenge (specs/003-daily-challenge/contracts/locale-keys.md). Confirmed by the owner on 2026-12-28 (T031).
   'daily.title': "Reto del día",
   'daily.description': "5 películas, las mismas para todos.",
   'daily.oneTry': "Tienes un solo intento al día.",

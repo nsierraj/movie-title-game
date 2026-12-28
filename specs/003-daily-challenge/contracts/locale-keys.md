@@ -1,6 +1,6 @@
 # Contract: Locale keys
 
-**Status**: every value is [Proposed] until the owner approves it. `{x}` marks a placeholder.
+**Status**: the owner approved every value below on 2026-12-28 (T031). `{x}` marks a placeholder.
 
 | Key | en | es |
 |---|---|---|
@@ -32,7 +32,7 @@
 **Changed**: `about.body`. After "badges" / "insignias" add "daily results and streak" / "resultados del reto
 del día y racha".
 
-## Shared text [Proposed]
+## Shared text
 
 ```text
 That's Not What It's Called · Dec 28, 2026        That's Not What It's Called · 28 dic 2026

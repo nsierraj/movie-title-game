@@ -65,7 +65,7 @@
 - [X] T028 [P] Run axe on every daily state and check keyboard use in `tests/e2e/accessibility.spec.ts`
 - [X] T029 Update `README.md` and `CLAUDE.md` to describe what is live and the daily
 - [X] T030 Run every check in `quickstart.md` section 2 and fix what fails
-- [ ] T031 **Owner task**: approve or edit every value in `specs/003-daily-challenge/contracts/locale-keys.md` before the PR merges
+- [X] T031 **Owner task**: approve or edit every value in `specs/003-daily-challenge/contracts/locale-keys.md` before the PR merges
 - [ ] T032 **Owner task**: run `npm run owner -- export` just before the PR merges
 - [ ] T033 **Owner task**: do the checks in `quickstart.md` section 4 after the deploy
 
