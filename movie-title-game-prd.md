@@ -234,6 +234,7 @@ Without a login, progress belongs to one browser. Clearing it wipes XP and badge
 | Filtered rounds | Don't count for the leaderboard |
 | Leaderboard | Anyone with the link |
 | Scoring and levels | As drafted, with more badges |
+| Backend provider | Cloudflare Workers with D1, free plan (decided 2026-12-27): no sleep when idle, full SQL export, no card needed |
 
 **Still open**
 
@@ -243,7 +244,6 @@ Without a login, progress belongs to one browser. Clearing it wipes XP and badge
 | Icon label | Step 2 | [Proposed] "Not Its Name"; the full name is too long to fit under a phone icon |
 | Tagline | Step 3 | [Proposed] "Hollywood movies, Mexican titles." / "Películas de Hollywood, títulos de México." |
 | Launch catalog size | End of step 1 | 150 movies, confirmed after timing the first 20 |
-| Backend provider | Start of step 2 | [TBD]; free tier and easy export are the criteria |
 | TMDB full API terms | Before importing anything | Read them yourself; I could not open the page |
 | Launch date | End of step 1 | [TBD] |
 
