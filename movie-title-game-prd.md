@@ -5,8 +5,8 @@ A bilingual quiz about what American movies are called in Mexico.
 | | |
 |---|---|
 | Owner | Amado Sierra |
-| Status | v1.3, 2026-12-27 |
-| Next step | Build step 2 (section 13); spec in `specs/002-progression-survival/` |
+| Status | v1.4, 2026-12-28 |
+| Next step | Build step 3 (section 13), starting with the daily challenge and sharing; spec in `specs/003-daily-challenge/` |
 
 **How to read this.** Items marked **[You]** are your answers. Items marked **[Proposed]** are defaults that stand unless you change them. **[TBD]** means nobody knows yet.
 
@@ -250,8 +250,8 @@ Without a login, progress belongs to one browser. Clearing it wipes XP and badge
 ## 13. Build order
 
 1. **Prove the content.** 20 approved movies, Classic mode, no backend. Five family members play it. Go on only if they ask for another round.
-2. **Prove the loop.** Backend, scoring, XP, badges and Survival, with the catalog grown to 40 movies. Go on only if at least 3 of 5 family players come back unprompted on 2 different days within 2 weeks. [You]
-3. **Launch.** Daily challenge, leaderboards, sharing, the full catalog and the filters, which need that catalog to be useful.
+2. **Prove the loop.** Backend, scoring, XP, badges and Survival, with the catalog grown to 40 movies. Go on only if at least 3 of 5 family players come back unprompted on 2 different days within 2 weeks. [You] *Changed 2026-12-28:* step 2 is live and its playtest runs to 2027-01-10, but the owner chose to start step 3 without waiting. The playtest result is now information, not a gate. [You]
+3. **Launch.** Daily challenge, leaderboards, sharing, the full catalog and the filters, which need that catalog to be useful. Built in slices, each released when ready; the daily challenge and sharing come first. [You]
 
 ## Appendix: starter titles
 
