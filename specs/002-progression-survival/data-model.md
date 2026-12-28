@@ -32,7 +32,7 @@ One Classic round or Survival run (spec Key Entities).
 | `status` | TEXT | `active`, `finished`, `completed` (Survival ran out of movies) or `abandoned` |
 | `config_version` | INTEGER | `config.version` when dealt, so old rounds stay explainable after a tuning change |
 | `lives_left` | INTEGER NULL | Survival only; starts at `survival.lives` |
-| `next_idx` | INTEGER | index of the question on screen; equals the number of questions dealt minus 1 |
+| `next_idx` | INTEGER | index of the question currently shown, counting from 0; moves forward on `next`. Not tied to how many are dealt: Classic deals all 10 up front, Survival one at a time |
 | `score` | INTEGER | running total |
 | `combo` | INTEGER | current run of right answers |
 | `correct` | INTEGER | count of right answers |
@@ -55,7 +55,8 @@ before the answer locks (research R5).
 | `movie_id` | TEXT | an approved movie in the deployed catalog |
 | `difficulty` | TEXT | as dealt; scoring uses this, not the current catalog |
 | `choices_json` | TEXT | the four choices in display order: `{text, lang, correct, types[]}` |
-| `shown_at` | TEXT | when first sent; used for freshness (step 1 FR-003, now per device) |
+| `titles_json` | TEXT | the original, Mexican and Spain titles as dealt, so the reveal never depends on the current catalog |
+| `shown_at` | TEXT NULL | NULL until the question is first sent. Freshness reads only filled values (step 1 FR-003, now per device), so questions dealt but never shown in an abandoned round don't count as seen |
 
 Classic deals all 10 questions when the round starts and sends them one at a time. Survival deals
 each question when the previous one is answered, because difficulty depends on position and no

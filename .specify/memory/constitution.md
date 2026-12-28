@@ -73,8 +73,9 @@ Game balance and content change often. Changing them MUST NOT require editing lo
 
 - Points, difficulty mix per mode, combo thresholds, XP rules, level costs, level names, badge
   criteria and mode rules MUST live in one versioned config file.
-- The owner MUST be able to approve, edit or reject a catalog record through a review tool,
-  without touching code.
+- By launch (build step 3), the owner MUST be able to approve, edit or reject a catalog record
+  through a review tool, without touching code. Until then, editing `catalog/movies.yaml` and
+  passing the release check is the approved route.
 - Logic reads its values from config. Tests MUST derive expected values from that config, with
   fixed regression checks for the current published maximums (2,825 per Classic round and 950
   per daily challenge).
@@ -159,4 +160,4 @@ matters until that is answered.
 - Compliance review: at the start of each build step and before launch, review open specs and
   plans against this document and record any drift.
 
-**Version**: 1.0.1 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27
+**Version**: 1.1.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27

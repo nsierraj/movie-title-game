@@ -44,7 +44,8 @@ Step 1 rules still apply:
 ## Reveal card
 
 - The result line (`reveal.correct` or `reveal.wrong`) is followed by `reveal.points` or
-  `reveal.noPoints`, then `reveal.lifeLost` in Survival when a life was lost.
+  `reveal.noPoints`, then `reveal.lifeLost` in Survival when a life was lost. The combo after this
+  answer (`hud.combo`) shows when the multiplier is above ×1.
 - The choice marks and source labels come from `RevealView` (unchanged from step 1).
 - **Report button**: one tap calls `POST /v1/reports`. The `report-status` region
   (`role="status"`) then shows `reveal.reportSent` or `reveal.reportAlready`, and the button

@@ -44,7 +44,7 @@ Open `http://localhost:5173/movie-title-game/`, then:
 | 1 | Approve level names, badge names and new interface text | Every [Proposed] value in contracts/locale-keys.md and contracts/config-schema.md is approved or edited |
 | 2 | Review the 20 new movies, timed | 40 or more approved, 12/14/14 at least; time recorded (SC-009) |
 | 3 | First question speed (SC-004) | A fresh browser profile (no stored device) with 4G throttling on the live site: open the link, tap Play, and the first question is visible in under 3 s. The network panel shows two API requests and no OPTIONS preflight |
-| 4 | Install on Android and iPhone (US5) | Icon reads "Not Its Name", opens full screen in portrait, progress matches |
+| 4 | Install on Android and iPhone (US5) | Icon reads "Not Its Name" and opens full screen in portrait. On Android, progress matches the browser; on iPhone, starting as a new device is accepted |
 | 5 | Persistence (SC-006) | Close and reopen 10 times: level, XP, bests and badges unchanged |
 | 6 | Connection (SC-005) | Airplane mode mid-question 10 times: banner shows, the question stays, the answer counts once |
 | 7 | Report flow | Report from the reveal card; `npm run owner -- reports` lists it; `confirm` awards *Crítico de cine*, shown at the next visit |

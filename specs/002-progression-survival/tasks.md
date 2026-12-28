@@ -146,7 +146,7 @@ startup call and the browser's API client. No story can start until this phase i
 - [ ] T022 Create `migrations/0001_step2.sql` with every table and constraint in data-model.md:
   - data-model.md Device.id (PK), Device.created_at and Device.last_seen_at;
   - data-model.md Round.id, Round.device_id (indexed FK), Round.mode (`CHECK IN ('classic','survival')`), Round.start_lang (`CHECK IN ('en','es')`), Round.status (`CHECK IN ('active','finished','completed','abandoned')`), Round.config_version, Round.lives_left (NULL for Classic), Round.next_idx, Round.score, Round.combo, Round.correct, Round.xp_awarded (NULL until the round ends), Round.started_at, Round.ended_at and Round.day. Add a partial unique index allowing one `active` round per `device_id`.
-  - data-model.md RoundQuestion.round_id and RoundQuestion.idx (composite PK), RoundQuestion.movie_id, RoundQuestion.difficulty, RoundQuestion.choices_json and RoundQuestion.shown_at;
+  - data-model.md RoundQuestion.round_id and RoundQuestion.idx (composite PK), RoundQuestion.movie_id, RoundQuestion.difficulty, RoundQuestion.choices_json, RoundQuestion.titles_json and RoundQuestion.shown_at (nullable until first sent);
   - data-model.md Answer.round_id and Answer.idx (composite PK), Answer.choice (`CHECK BETWEEN 0 AND 3`), Answer.correct (`CHECK IN (0,1)`), Answer.picked_types, Answer.points, Answer.combo_after, Answer.answered_at and Answer.ms;
   - data-model.md Progress.device_id (PK), Progress.xp, Progress.best_classic and Progress.best_survival (both nullable), Progress.rounds_finished, Progress.spain_rejected, Progress.literal_picked, Progress.langs_finished and Progress.last_day (nullable);
   - data-model.md MovieCorrect (PK `device_id, movie_id`);
@@ -196,7 +196,9 @@ and confirm the score, XP, level and best match PRD section 5.
   - `POST /v1/session` mid-round returns `current.question` with the same choices, and after an answer returns `current.reveal`;
   - Progress.xp, Progress.best_classic and Progress.rounds_finished update once per finished round;
   - `limits.roundsPerDevicePerDay` + 1 rounds get 429;
-  - freshness: a second round on the same device repeats no movie from the first, on the fixture where that's possible.
+  - freshness: a second round on the same device repeats no movie from the first, on the fixture where that's possible;
+  - an abandoned Classic round marks as seen only the questions actually shown (data-model.md RoundQuestion.shown_at stays NULL for the rest);
+  - a reveal still works after the movie is removed from the catalog mid-round, because it reads data-model.md RoundQuestion.titles_json.
 - [ ] T030 [P] [US1] Write `tests/worker/no-leak.test.ts`, the constitution gate. Every pre-lock response (`/v1/rounds`, `/v1/rounds/next` and `/v1/session`'s `current.question`) must:
   - have exactly the `QuestionView` keys;
   - have `choicesLang` equal to the answer language, for both starting languages, including a fixture movie whose Spain choice is shown;
@@ -207,7 +209,7 @@ and confirm the score, XP, level and best match PRD section 5.
 - [ ] T032 [P] [US1] Rewrite `tests/e2e/round.spec.ts` against the local API:
   - a keyboard-only Classic round in each language;
   - the status bar shows score and combo;
-  - the reveal shows points;
+  - the reveal shows points, and the combo once it is above ×1;
   - results show points, right count, XP, level progress and "new personal best" on the first round;
   - after a reload, the level line on the start screen matches.
 - [ ] T033 [P] [US1] Write `tests/e2e/resume.spec.ts`:
@@ -233,14 +235,14 @@ and confirm the score, XP, level and best match PRD section 5.
 - [ ] T037 [US1] Change `src/game/deal.ts` to take a `lastShown: Record<movieId, iso>` built by the server from data-model.md RoundQuestion.shown_at, so freshness is per device across both modes. Delete `src/game/round.ts` and `tests/unit/round.test.ts`. Round state now lives on the server.
 - [ ] T038 [US1] Implement `server/views.ts`, the no-leak boundary:
   - `toQuestionView(question, round)` sends only the keys in contracts/api.md, with one `choicesLang`;
-  - `toRevealView(question, answer, round)` adds each choice's real tag, the types and the titles;
+  - `toRevealView(question, answer, round)` adds each choice's real tag, the types and the titles, read from data-model.md RoundQuestion.titles_json and RoundQuestion.choices_json, never from the current catalog;
   - `toResults(round, progressBefore, progressAfter)` builds the results.
 
   This is the only file allowed to build responses.
 - [ ] T039 [US1] Implement the Classic flow in `server/routes/rounds.ts`:
-  - **start**: abandon any data-model.md Round.status `active` round; check `limits.roundsPerDevicePerDay`; deal 10 with `dealRound` using the device's `lastShown`; insert Round and 10 RoundQuestion rows in one batch; set `shown_at` on question 0.
+  - **start**: abandon any data-model.md Round.status `active` round; check `limits.roundsPerDevicePerDay`; deal 10 with `dealRound` using the device's `lastShown`; insert Round and 10 RoundQuestion rows in one batch, each with data-model.md RoundQuestion.titles_json; set RoundQuestion.shown_at on question 0 only, and Round.next_idx to 0.
   - **answer**: `INSERT … ON CONFLICT DO NOTHING` into Answer (data-model.md Answer.round_id/Answer.idx); on conflict, return the stored reveal. Use `pointsFor` and `nextCombo` to update Round.score, Round.combo and Round.correct in the same batch.
-  - **next**: set `shown_at` and return the next `QuestionView`. After question 10, end the round in one batch: Round.status `finished`, Round.xp_awarded, Round.ended_at, Round.day via `easternDay`; Progress.xp, Progress.best_classic and Progress.rounds_finished; PlayDay. Then return `Results`.
+  - **next**: advance Round.next_idx, set that question's `shown_at`, and return the next `QuestionView`. After question 10, end the round in one batch: Round.status `finished`, Round.xp_awarded, Round.ended_at, Round.day via `easternDay`; Progress.xp, Progress.best_classic and Progress.rounds_finished; PlayDay. Then return `Results`.
   - Honor `seed` only when `env.TEST_SEED_ENABLED === "1"`.
 
   Fill `current` in `server/routes/session.ts`. Depends on T037 and T038.
@@ -250,7 +252,7 @@ and confirm the score, XP, level and best match PRD section 5.
   - every choice button gets `lang={choicesLang}`;
   - all choices disable on the first input;
   - `aria-busy` is set on the group while the answer is sent.
-- [ ] T043 [P] [US1] Update `src/ui/RevealCard.tsx` to render a `RevealView`: the result line, `reveal.points` or `reveal.noPoints`, the per-choice ✓/✗ marks with real tags, and the source labels. Keep the step 1 report button until T068.
+- [ ] T043 [P] [US1] Update `src/ui/RevealCard.tsx` to render a `RevealView`: the result line, `reveal.points` or `reveal.noPoints`, the combo after this answer (`hud.combo`, shown only above ×1), the per-choice ✓/✗ marks with real tags, and the source labels. Keep the step 1 report button until T068.
 - [ ] T044 [P] [US1] Update `src/ui/ResultsScreen.tsx` to render `Results` per contracts/ui-screens.md, "Results screen": an `h1` with the points, the right count, XP, the level progress bar with `aria-valuetext`, the level-up line and the personal-best line. The buttons are Play again and `results.change`.
 - [ ] T045 [US1] Rewrite `src/ui/App.tsx`:
   - call `POST /v1/session` on load and resume `current`;

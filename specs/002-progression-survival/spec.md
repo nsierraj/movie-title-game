@@ -10,7 +10,7 @@
 badges and Survival mode"
 
 **Sources**: `movie-title-game-prd.md` v1.3 (sections 4, 5, 7, 8, 9, 12, 13; F2, F5, F10, F11),
-constitution v1.0.1, step 1 spec and playtest result (`specs/001-classic-mode-prototype/`)
+constitution v1.1.0, step 1 spec and playtest result (`specs/001-classic-mode-prototype/`)
 
 ## Clarifications
 
@@ -167,8 +167,9 @@ the icon label, and open it from the icon.
    **Then** the icon shows the label decided in PRD section 12 ("Not Its Name" unless the owner
    changes it).
 2. **Given** the game was installed, **When** the player opens it from the icon, **Then** it opens
-   full screen in portrait and their progress is the same as in the browser where it was
-   installed.
+   full screen in portrait. On Android it shows the same progress as the browser where it was
+   installed. On iPhone, the installed app may keep its own storage and start as a new device;
+   this is accepted until recovery codes exist.
 
 ---
 
