@@ -9,6 +9,7 @@ Target: 4 new easy, 6 new medium and 10 new hard movies.
 
 | Session | Date | Start | End | Movies decided |
 |---|---|---|---|---|
+| 1 | 2026-12-28 | 11:15 | | |
 
 ## Decisions
 

@@ -639,3 +639,599 @@
     - label: El Universal
       url: https://www.eluniversal.com.mx/tendencias/47-anos-de-vaselina-conoce-algunos-datos-curiosos-de-la-legendaria-pelicula/
   notes: Added 2026-12-27 as the 8th medium movie. Spain kept the original title, so there is no Spain choice. Brillantina (Chile, Colombia) is accepted as correct so it never shows as a wrong choice. The Mexican title of Saturday Night Fever has one source (Abandomoviez).
+- id: the-nightmare-before-christmas-1993
+  status: draft
+  year: 1993
+  genre: musical
+  rating: PG
+  difficulty: easy
+  titles:
+    original: "The Nightmare Before Christmas"
+    mexico: "El extraño mundo de Jack"
+    spain: "Pesadilla antes de Navidad"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "El cadáver de la novia"
+    literal: null
+    spain: "Pesadilla antes de Navidad"
+    invented: "El rey de las calabazas"
+  startEs:
+    similar: "Corpse Bride"
+    literal: "Jack's Strange World"
+    spain: null
+    invented: "The Pumpkin King"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-27633/
+    - label: "El Universal"
+      url: https://www.eluniversal.com.mx/espectaculos/que-ver-el-extrano-mundo-de-jack-la-forma-mas-horrorosa-de-celebrar-la-navidad/
+  notes: "Spain's title is almost the literal translation, so there is no separate literal choice. Translated back into English it gives the answer away, so there is no Spain choice when starting in Spanish."
+- id: sister-act-1992
+  status: draft
+  year: 1992
+  genre: comedy
+  rating: PG
+  difficulty: easy
+  titles:
+    original: "Sister Act"
+    mexico: "Cambio de hábito"
+    spain: "Sister Act: una monja de cuidado"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Escuela de rock"
+    literal: "Acto de hermanas"
+    spain: "Sister Act: una monja de cuidado"
+    invented: "El coro del casino"
+  startEs:
+    similar: "School of Rock"
+    literal: "Switching Habits"
+    spain: "A Nun to Watch Out For"
+    invented: "The Casino Choir"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-28351/
+    - label: "El Universal"
+      url: https://www.eluniversal.com.mx/articulo/espectaculos/cine/2015/06/3/disney-filmara-nueva-version-de-cambio-de-habito/
+  notes: "\"Change of Habit\" was avoided because it is a real 1969 movie, also about nuns."
+- id: inside-out-2015
+  status: draft
+  year: 2015
+  genre: comedy
+  rating: PG
+  difficulty: easy
+  titles:
+    original: "Inside Out"
+    mexico: "Intensa-Mente"
+    spain: "Del revés"
+  alsoValid:
+    es: ["Intensamente"]
+    en: []
+  startEn:
+    similar: "Valiente"
+    literal: "De adentro hacia afuera"
+    spain: "Del revés"
+    invented: "El cuartel de las emociones"
+  startEs:
+    similar: "Brave"
+    literal: "Intensely"
+    spain: null
+    invented: "The Emotion Team"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-196960/
+    - label: "Confabulario, El Universal"
+      url: https://confabulario.eluniversal.com.mx/intensa-mente-y-la-filosofia-pixar/
+  notes: "SensaCine México spells it Intensamente. Spain's title translated back into English is the right answer, so there is no Spain choice when starting in Spanish."
+- id: the-parent-trap-1998
+  status: draft
+  year: 1998
+  genre: comedy
+  rating: PG
+  difficulty: easy
+  titles:
+    original: "The Parent Trap"
+    mexico: "Juego de gemelas"
+    spain: "Tú a Londres y yo a California"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Un viernes de locos"
+    literal: "La trampa para padres"
+    spain: "Tú a Londres y yo a California"
+    invented: "Cambio en el campamento"
+  startEs:
+    similar: "Freaky Friday"
+    literal: "Twin Game"
+    spain: "You to London, Me to California"
+    invented: "The Summer Camp Switch"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-10294/
+    - label: "El Universal"
+      url: https://www.eluniversal.com.mx/tendencias/esta-es-la-relacion-del-11-de-octubre-con-la-pelicula-juego-de-gemelas/
+  notes: "A remake of the 1961 movie. The year on screen settles it."
+- id: cool-runnings-1993
+  status: draft
+  year: 1993
+  genre: comedy
+  rating: PG
+  difficulty: medium
+  titles:
+    original: "Cool Runnings"
+    mexico: "Jamaica bajo cero"
+    spain: "Elegidos para el triunfo"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Duelo de titanes"
+    literal: "Carreras geniales"
+    spain: "Elegidos para el triunfo"
+    invented: "El trineo tropical"
+  startEs:
+    similar: "Remember the Titans"
+    literal: "Jamaica Below Zero"
+    spain: "Chosen for Victory"
+    invented: "The Tropical Sled"
+  pinned: []
+  sources:
+    - label: "El Universal"
+      url: https://www.eluniversal.com.mx/universal-deportes/mas-deportes/30-anos-de-jamaica-bajo-cero-el-pais-caribeno-quiere-volver-dejar/
+    - label: "Excélsior"
+      url: https://www.excelsior.com.mx/deportes/vuelve-leyenda-jamaica-cero-equipo-clasifica-juegos-olimpicos-2026
+  notes: "Both sources use the Mexican title for the Jamaican bobsled movie; neither page was found to print the original title."
+- id: big-1988
+  status: draft
+  year: 1988
+  genre: comedy
+  rating: PG
+  difficulty: medium
+  titles:
+    original: "Big"
+    mexico: "Quisiera ser grande"
+    spain: null
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Si yo tuviera 30"
+    literal: "Grande"
+    spain: null
+    invented: "El deseo de Zoltar"
+  startEs:
+    similar: "13 Going on 30"
+    literal: "I Wish I Were Grown Up"
+    spain: null
+    invented: "Zoltar's Wish"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-38386/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/tom-hanks-peliculas.html
+  notes: "Spain kept the original title, so there is no Spain choice."
+- id: groundhog-day-1993
+  status: draft
+  year: 1993
+  genre: comedy
+  rating: PG
+  difficulty: medium
+  titles:
+    original: "Groundhog Day"
+    mexico: "Hechizo del tiempo"
+    spain: "Atrapado en el tiempo"
+  alsoValid:
+    es: ["El día de la marmota", "Día de la marmota"]
+    en: []
+  startEn:
+    similar: "Click: Perdiendo el control"
+    literal: null
+    spain: "Atrapado en el tiempo"
+    invented: "El pronóstico sin fin"
+  startEs:
+    similar: "Click"
+    literal: "Time Spell"
+    spain: "Trapped in Time"
+    invented: "The Endless Forecast"
+  pinned: []
+  sources:
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/mejores-peliculas-bill-murray.html
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/noticias/noticia-1000120456/
+  notes: "Another SensaCine México article says it is also called El día de la marmota. That is also the literal translation, so it is accepted as valid and never shown as a wrong choice."
+- id: mean-girls-2004
+  status: draft
+  year: 2004
+  genre: comedy
+  rating: PG-13
+  difficulty: medium
+  titles:
+    original: "Mean Girls"
+    mexico: "Chicas pesadas"
+    spain: "Chicas malas"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Ni idea"
+    literal: "Chicas malas"
+    spain: null
+    invented: "Las reinas de la prepa"
+  startEs:
+    similar: "Clueless"
+    literal: "Heavy Girls"
+    spain: "Bad Girls"
+    invented: "The Queens of North Shore"
+  pinned: []
+  sources:
+    - label: "Excélsior"
+      url: https://www.excelsior.com.mx/estilo-de-vida/curiosidades-sobre-chicas-pesadas
+    - label: "El Informador"
+      url: https://www.informador.mx/entretenimiento/Chicas-Pesadas-regresa-a-cine-10-curiosidades-de-la-pelicula-20241118-0174.html
+  notes: "The literal translation is also Spain's title, so it counts once. Spain's title was seen only in a FilmAffinity user review. The 2024 musical shares the title; the year on screen settles it."
+- id: lost-in-translation-2003
+  status: draft
+  year: 2003
+  genre: drama
+  rating: R
+  difficulty: medium
+  titles:
+    original: "Lost in Translation"
+    mexico: "Perdidos en Tokio"
+    spain: null
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Antes de amanecer"
+    literal: "Perdidos en la traducción"
+    spain: null
+    invented: "Medianoche en Shibuya"
+  startEs:
+    similar: "Before Sunrise"
+    literal: "Lost in Tokyo"
+    spain: null
+    invented: "Midnight in Shibuya"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-47395/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/mejores-peliculas-bill-murray.html
+  notes: "Spain kept the original title, so there is no Spain choice. This movie is also the similar-movie wrong choice for Eternal Sunshine of the Spotless Mind."
+- id: 50-first-dates-2004
+  status: draft
+  year: 2004
+  genre: romance
+  rating: PG-13
+  difficulty: medium
+  titles:
+    original: "50 First Dates"
+    mexico: "Como si fuera la primera vez"
+    spain: "50 primeras citas"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "La mejor de mis bodas"
+    literal: "50 primeras citas"
+    spain: null
+    invented: "Amnesia en Hawái"
+  startEs:
+    similar: "The Wedding Singer"
+    literal: "Like It Was the First Time"
+    spain: null
+    invented: "Forget Me Tomorrow"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-49077/
+    - label: "El Informador"
+      url: https://www.informador.mx/entretenimiento/Lanzan-trailer-de-version-mexicana-de-Como-si-fuera-la-primera-vez-20190716-0153.html
+  notes: "The literal translation is also Spain's title, so it counts once, and translated back it gives the answer away. A 2019 Mexican remake has the same title; the year on screen settles it."
+- id: no-country-for-old-men-2007
+  status: draft
+  year: 2007
+  genre: thriller
+  rating: R
+  difficulty: hard
+  titles:
+    original: "No Country for Old Men"
+    mexico: "Sin lugar para los débiles"
+    spain: "No es país para viejos"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Enemigo de todos"
+    literal: null
+    spain: "No es país para viejos"
+    invented: "El maletín del desierto"
+  startEs:
+    similar: "Hell or High Water"
+    literal: "No Place for the Weak"
+    spain: null
+    invented: "The Desert Briefcase"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-110096/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/oscar-mejor-pelicula-todas-las-ganadoras.html
+  notes: "Spain's title is almost the literal translation, so there is no separate literal choice. Translated back it gives the answer away."
+- id: there-will-be-blood-2007
+  status: draft
+  year: 2007
+  genre: drama
+  rating: R
+  difficulty: hard
+  titles:
+    original: "There Will Be Blood"
+    mexico: "Petróleo sangriento"
+    spain: "Pozos de ambición"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Pandillas de Nueva York"
+    literal: "Habrá sangre"
+    spain: "Pozos de ambición"
+    invented: "El rey del oro negro"
+  startEs:
+    similar: "Gangs of New York"
+    literal: "Bloody Oil"
+    spain: "Wells of Ambition"
+    invented: "The King of Black Gold"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-109788/
+    - label: "El Universal"
+      url: https://www.eluniversal.com.mx/espectaculos/la-pelicula-aclamada-por-la-critica-en-netflix-que-te-mantendra-de-pie-durante-158-minutos/
+- id: the-hurt-locker-2008
+  status: draft
+  year: 2008
+  genre: thriller
+  rating: R
+  difficulty: hard
+  titles:
+    original: "The Hurt Locker"
+    mexico: "Zona de miedo"
+    spain: "En tierra hostil"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "La caída del Halcón Negro"
+    literal: "El casillero del dolor"
+    spain: "En tierra hostil"
+    invented: "El último cable"
+  startEs:
+    similar: "Black Hawk Down"
+    literal: "Fear Zone"
+    spain: "In Hostile Land"
+    invented: "The Last Wire"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-123021/
+    - label: "El Informador"
+      url: https://www.informador.mx/Entretenimiento/Zona-de-miedo-arrasa-con-seis-estatuillas-en-los-Oscar-20100307-0002.html
+  notes: "Year 2008 follows SensaCine; it opened in US theaters in 2009."
+- id: double-indemnity-1944
+  status: draft
+  year: 1944
+  genre: crime
+  rating: NR
+  difficulty: hard
+  titles:
+    original: "Double Indemnity"
+    mexico: "Pacto de sangre"
+    spain: "Perdición"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "El cartero llama dos veces"
+    literal: "Doble indemnización"
+    spain: "Perdición"
+    invented: "La póliza del crimen"
+  startEs:
+    similar: "The Postman Always Rings Twice"
+    literal: "Blood Pact"
+    spain: "Damnation"
+    invented: "The Murder Policy"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-105/
+    - label: "La Jornada"
+      url: https://www.jornada.com.mx/2026/07/12/espectaculos/a11a1esp
+- id: the-french-connection-1971
+  status: draft
+  year: 1971
+  genre: crime
+  rating: R
+  difficulty: hard
+  titles:
+    original: "The French Connection"
+    mexico: "Contacto en Francia"
+    spain: "Contra el imperio de la droga"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Harry el sucio"
+    literal: "La conexión francesa"
+    spain: "Contra el imperio de la droga"
+    invented: "El cargamento de Marsella"
+  startEs:
+    similar: "Dirty Harry"
+    literal: "Contact in France"
+    spain: "Against the Drug Empire"
+    invented: "The Marseille Shipment"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-4423/
+    - label: "El Informador"
+      url: https://www.informador.mx/ideas/Contacto-en-Francia-20200407-0025.html
+  notes: "Spain's title follows SensaCine Spain."
+- id: crash-2004
+  status: draft
+  year: 2004
+  genre: drama
+  rating: R
+  difficulty: hard
+  titles:
+    original: "Crash"
+    mexico: "Alto impacto"
+    spain: "Crash (Colisión)"
+  alsoValid:
+    es: ["Crash: Alto impacto"]
+    en: []
+  startEn:
+    similar: "Tráfico"
+    literal: "Choque"
+    spain: "Crash (Colisión)"
+    invented: "36 horas en Los Ángeles"
+  startEs:
+    similar: "Traffic"
+    literal: "High Impact"
+    spain: null
+    invented: "36 Hours in Los Angeles"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-54587/
+    - label: "Excélsior"
+      url: https://www.excelsior.com.mx/opinion/lucero-solorzano/2015/03/20/1014489
+  notes: "Year 2004 follows SensaCine; it opened in US theaters in 2005. A different movie called Crash came out in 1996; the year on screen settles it. Spain's title contains the original, so there is no Spain choice when starting in Spanish."
+- id: american-hustle-2013
+  status: draft
+  year: 2013
+  genre: crime
+  rating: R
+  difficulty: hard
+  titles:
+    original: "American Hustle"
+    mexico: "Escándalo americano"
+    spain: "La gran estafa americana"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Atrápame si puedes"
+    literal: null
+    spain: "La gran estafa americana"
+    invented: "El precio de la mentira"
+  startEs:
+    similar: "Catch Me If You Can"
+    literal: "American Scandal"
+    spain: "The Great American Swindle"
+    invented: "The Price of a Lie"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-205330/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/31206-trailer-escandalo-americano.html
+  notes: "The literal translation is too close to Spain's title, so there is no separate literal choice."
+- id: million-dollar-baby-2004
+  status: draft
+  year: 2004
+  genre: drama
+  rating: PG-13
+  difficulty: hard
+  titles:
+    original: "Million Dollar Baby"
+    mexico: "Golpes del destino"
+    spain: null
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "El peleador"
+    literal: "La chica del millón de dólares"
+    spain: null
+    invented: "El último round"
+  startEs:
+    similar: "The Fighter"
+    literal: "Blows of Fate"
+    spain: null
+    invented: "The Last Round"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-56714/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/oscar-mejor-pelicula-todas-las-ganadoras.html
+  notes: "Spain kept the original title, so there is no Spain choice."
+- id: out-of-africa-1985
+  status: draft
+  year: 1985
+  genre: romance
+  rating: PG
+  difficulty: hard
+  titles:
+    original: "Out of Africa"
+    mexico: "África mía"
+    spain: "Memorias de África"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "El paciente inglés"
+    literal: "Fuera de África"
+    spain: "Memorias de África"
+    invented: "Una granja en Kenia"
+  startEs:
+    similar: "The English Patient"
+    literal: "My Africa"
+    spain: "Memories of Africa"
+    invented: "A Farm in Kenya"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-1592/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/oscar-mejor-pelicula-todas-las-ganadoras.html
+- id: play-misty-for-me-1971
+  status: draft
+  year: 1971
+  genre: thriller
+  rating: R
+  difficulty: hard
+  titles:
+    original: "Play Misty for Me"
+    mexico: "Obsesión mortal"
+    spain: "Escalofrío en la noche"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Atracción fatal"
+    literal: "Toca Misty para mí"
+    spain: "Escalofrío en la noche"
+    invented: "La voz de medianoche"
+  startEs:
+    similar: "Fatal Attraction"
+    literal: "Deadly Obsession"
+    spain: "A Chill in the Night"
+    invented: "The Midnight Voice"
+  pinned: []
+  sources:
+    - label: "La Jornada"
+      url: https://www.jornada.com.mx/2026/12/27/espectaculos/a07a1esp
+    - label: "FilmAffinity México"
+      url: https://www.filmaffinity.com/mx/reviews/1/972736.html
