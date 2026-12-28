@@ -39,6 +39,6 @@ https://nsierraj.github.io/movie-title-game/
 | SC-006 accessible round | at least 1 player, keyboard or screen reader only, no help | |
 | SC-008 average score (informational) | 6 to 7 of 10; outside 5 to 8 means re-rate difficulty | |
 
-**Go / no-go for step 2:** _(go only if SC-001 and SC-005 pass)_
+**Go / no-go for step 2:** Go. The owner reviewed the playtest on 2026-12-27 and judged every criterion acceptable.
 
-**Notes:**
+**Notes:** The owner chose not to record per-player figures, so the tables above stay blank. No title was reported wrong, so the catalog is unchanged.

@@ -314,7 +314,7 @@ US2 (P2), US4 (P3).
 - [X] T054 Run quickstart.md §2 (all automated checks and the negative RC-04 check) and §3 (manual checks 1 to 7, including the VoiceOver and phone portrait checks). Record the results in `specs/001-classic-mode-prototype/validation.md`.
 - [X] T055 **Owner confirmation required, outward-facing.** Ask the owner before enabling GitHub Pages with the "GitHub Actions" source on `nsierraj/movie-title-game` (`gh api -X POST repos/nsierraj/movie-title-game/pages -f build_type=workflow`), then set the repository variable `PAGES_ENABLED=true` (`gh variable set PAGES_ENABLED --body true`). Then push, confirm the deploy job succeeds, and record the live URL in `README.md`.
 - [X] T056 Run the Lighthouse mobile check against the live URL (SC-003: first question under 3 s) and add the result to `specs/001-classic-mode-prototype/validation.md`.
-- [ ] T057 **Owner task.** Run the playtest per quickstart.md §5 with 5 family members. Record per-person time to first question, score, whether they asked for another round, and any title disputes in `specs/001-classic-mode-prototype/playtest-results.md`. Decide go or no-go for step 2 against SC-001 (3 of 5) and SC-005.
+- [X] T057 **Owner task.** Run the playtest per quickstart.md §5 with 5 family members. Record per-person time to first question, score, whether they asked for another round, and any title disputes in `specs/001-classic-mode-prototype/playtest-results.md`. Decide go or no-go for step 2 against SC-001 (3 of 5) and SC-005. *Done 2026-12-27: the owner judged it acceptable (go); per-player figures were not recorded.*
 
 ---
 
