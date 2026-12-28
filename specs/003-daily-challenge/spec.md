@@ -11,7 +11,7 @@ challenge of 5 movies a day, the same for everyone, one attempt, daily scoring a
 streak badges, and a spoiler-free text result to share"
 
 **Sources**: `movie-title-game-prd.md` v1.4 (sections 3, 4, 5, 7, 8, 9, 13; F2, F5, F7, F8),
-constitution v1.1.0, step 2 spec (`specs/002-progression-survival/spec.md`)
+constitution v1.2.0, step 2 spec (`specs/002-progression-survival/spec.md`)
 
 ## Clarifications
 
@@ -257,7 +257,6 @@ shared images.
 
 ## Dependencies
 
-- An owner-approved amendment to constitution Principle VII, which says a later step can't start until
-  the earlier step's exit test passes. The owner's decision is recorded in the PRD (section 13), but
-  the constitution still needs to allow it before the plan's Constitution Check.
+- Constitution v1.2.0 (approved 2026-12-28), which lets the owner start a later step early by recording
+  the decision in the PRD. It is recorded in PRD section 13.
 - Owner approval of the two badge texts, the shared text and the new interface strings in both languages.

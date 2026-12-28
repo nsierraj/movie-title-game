@@ -33,4 +33,4 @@
 
 - "The backend", "the config file" and "share sheet" are product constraints or things the player sees,
   not technology choices, as in the step 2 spec.
-- Open before `/speckit-plan`: the amendment to constitution Principle VII listed under Dependencies.
+- The owner approved the amendment to constitution Principle VII (v1.2.0) on 2026-12-28.
