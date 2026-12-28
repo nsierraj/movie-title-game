@@ -20,7 +20,7 @@ xp:
   scoreDivisor: 10           # XP = floor(score / 10)
 levels:
   costBase: 100              # leaving level n costs costBase × n XP
-  names:                     # index 0 = level 1. Levels past the list reuse the last name [Proposed 2–9]
+  names:                     # index 0 = level 1. Levels past the list reuse the last name
     - { en: Popcorn Seller, es: Palomero }
     - { en: Ticket Seller, es: Taquillero }
     - { en: Usher, es: Acomodador }
@@ -50,7 +50,7 @@ badges:                      # names and conditions live in the locale files: ba
   - { id: not-a-scratch, rule: survivalFlawlessStart, n: 15 }
   - { id: not-from-madrid, rule: spainRejected, n: 25 }
   - { id: lost-in-translation, rule: literalPicked, n: 10 }
-  - { id: movie-buff, rule: distinctMoviesCorrect, n: 100 }
+  - { id: movie-buff, rule: distinctMoviesCorrect, n: 30 }
   - { id: large-popcorn, rule: classicRoundsOneDay, n: 5 }
   - { id: the-sequel, rule: beatPersonalBest }
   - { id: the-return, rule: returnAfterDays, n: 14 }
@@ -99,7 +99,7 @@ is added.
 | `survivalFlawlessStart` n | the first n answers of a Survival run all right | 15 right, then a miss | a miss at question 15 |
 | `spainRejected` n | after.spain_rejected ≥ n | the 25th rejection | 24; a question with no Spain choice doesn't count |
 | `literalPicked` n | after.literal_picked ≥ n | the 10th literal pick | a pick that is both literal and Spain counts once as literal (Home Alone) |
-| `distinctMoviesCorrect` n | distinct movies answered right ≥ n | 100 distinct | the same movie right twice counts once |
+| `distinctMoviesCorrect` n | distinct movies answered right ≥ n | 30 distinct | the same movie right twice counts once |
 | `classicRoundsOneDay` n | ≥ n Classic rounds finished on one US Eastern day | 5 on one day | 4 before midnight and 1 after |
 | `beatPersonalBest` | this round's score > the mode's previous best, and a previous best exists | second round higher | first round ever; equal score |
 | `returnAfterDays` n | days between the previous finished round's day and this one ≥ n | 14 days | 13 days; tested across a daylight saving change |

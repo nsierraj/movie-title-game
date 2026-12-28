@@ -26,6 +26,11 @@ constitution v1.1.0, step 1 spec and playtest result (`specs/001-classic-mode-pr
 - Q: What result moves the project to step 3? → A: At least 3 of 5 family players come back
   unprompted on at least 2 different days within 2 weeks, as shown by the backend's records.
 
+### Session 2026-12-28
+
+- Q: *Cinéfilo* needs 100 different movies, but the catalog has 40. What should it need? → A: 30, so
+  it can be earned in step 2. This replaces the "can't be earned" part of the badge answer above.
+
 ## Purpose
 
 Step 1 showed that the content is fun: the family playtest was judged a go on 2026-12-27. Step 2
@@ -256,8 +261,8 @@ the icon label, and open it from the icon.
 - **FR-014**: Step 2 MUST include 15 of the PRD's 18 badges: *Función de estreno*, *Cartelera
   llena*, *Doble función*, *Duro de vencer*, *Sin rasguños*, *No soy de Madrid*, *Traductor
   traicionero*, *Cinéfilo*, *Palomitas grandes*, *La secuela*, *El regreso*, *Final feliz*,
-  *Maratón*, *Ni en inglés ni en español* and *Crítico de cine*. *Cinéfilo* is shown and its count
-  kept, but it can't be earned until more than 100 movies are approved. *Permanencia voluntaria*,
+  *Maratón*, *Ni en inglés ni en español* and *Crítico de cine*. *Cinéfilo* needs 30
+  different movies, so the 40-movie catalog can award it. *Permanencia voluntaria*,
   *Clásico de culto* and *Taquillazo* are not shown in step 2.
 - **FR-015**: Badge conditions MUST be read as follows. *No soy de Madrid*: a question where Spain's
   title was among the choices and the player didn't pick it. *Traductor traicionero*: the player

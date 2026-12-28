@@ -131,7 +131,7 @@ With questions ordered easy to hard, a perfect Classic round scores 2,825 and a 
 | Sin rasguños | First 15 in Survival without losing a life |
 | No soy de Madrid | Rejecting Spain's title 25 times |
 | Traductor traicionero | Falling for 10 literal translations |
-| Cinéfilo | 100 different movies answered correctly |
+| Cinéfilo | 30 different movies answered correctly (was 100; lowered for the 40-movie catalog, can rise as it grows) |
 | Palomitas grandes | 5 Classic rounds in one day |
 | Taquillazo | First place on any leaderboard |
 | La secuela | Beating your personal best |

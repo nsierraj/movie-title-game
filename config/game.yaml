@@ -28,7 +28,7 @@ levels:
   costBase: 100              # leaving level n costs costBase × n XP
   names:                     # index 0 = level 1; levels past the list reuse the last name
     - { en: Popcorn Seller, es: Palomero }
-    - { en: Ticket Seller, es: Taquillero }        # [Proposed] 2–9, awaiting owner approval (T081)
+    - { en: Ticket Seller, es: Taquillero }
     - { en: Usher, es: Acomodador }
     - { en: Projectionist, es: Proyeccionista }
     - { en: Extra, es: Extra }
@@ -56,7 +56,7 @@ badges:                      # names and conditions live in the locale files: ba
   - { id: not-a-scratch, rule: survivalFlawlessStart, n: 15 }
   - { id: not-from-madrid, rule: spainRejected, n: 25 }
   - { id: lost-in-translation, rule: literalPicked, n: 10 }
-  - { id: movie-buff, rule: distinctMoviesCorrect, n: 100 }
+  - { id: movie-buff, rule: distinctMoviesCorrect, n: 30 }
   - { id: large-popcorn, rule: classicRoundsOneDay, n: 5 }
   - { id: the-sequel, rule: beatPersonalBest }
   - { id: the-return, rule: returnAfterDays, n: 14 }

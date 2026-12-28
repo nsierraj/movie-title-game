@@ -451,7 +451,7 @@ any time, in parallel with Phases 1 to 7, and must finish before the family rele
 - [X] T074 Same as T073 for **6 new medium movies**.
 - [X] T075 Same as T073 for **10 new hard movies**: famous movies with far-off Mexican titles, or lesser-known ones.
 - [X] T076 Record the total review time in `specs/002-progression-survival/catalog-review.md` (SC-009) and in the PRD's "Launch catalog size" row as evidence for the 150-movie decision.
-- [ ] T077 [P] Check the 40-movie catalog: `npm run catalog` reports `✔ 40 approved (12 easy, 14 medium, 14 hard)` or more, with 0 errors, and RC-11 warnings are reviewed with the owner.
+- [X] T077 [P] Check the 40-movie catalog: `npm run catalog` reports `✔ 40 approved (12 easy, 14 medium, 14 hard)` or more, with 0 errors, and RC-11 warnings are reviewed with the owner.
 - [X] T078 [P] Run a simulation of 500 seeded Survival runs that answer everything right, against the real catalog. Confirm that `hard-to-beat` (25 right) is reachable and that no run repeats a movie. Record the result in `specs/002-progression-survival/validation.md`.
 - [X] T079 Raise `release.minPerDifficulty` in `config/game.yaml` to `{ easy: 12, medium: 14, hard: 14 }` in the same commit as, or after, T077 (plan, "Sequencing constraints", item 1). Confirm `npm run catalog` still passes and that the fixture build still passes only because of `--fixture`.
 
@@ -466,7 +466,7 @@ checks and the exit test.
   - **`verify`**: gitleaks, `npm test`, `npm run test:worker`, the real-catalog `npm run catalog`, `build:fixture`, size, and e2e (Playwright starts `wrangler dev` itself). Add a step that runs `npx wrangler deploy --dry-run --outdir .wrangler/dry` and fails if the output lists `TEST_SEED_ENABLED`.
   - **`deploy-api`**: needs `verify`; runs only on push to `main` with `vars.API_ENABLED == 'true'`. It runs `npm run catalog`, then `npx wrangler d1 migrations apply ntwic --remote`, then `npx wrangler deploy`, with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from secrets, then smoke-tests `GET ${vars.API_URL}/v1/health`.
   - **`deploy-pages`**: needs `deploy-api`; builds with `VITE_API_URL=${{ vars.API_URL }}`, runs size, then uploads and deploys Pages. It requires `vars.PAGES_ENABLED` and `vars.API_ENABLED`.
-- [ ] T081 Owner approval of every [Proposed] value:
+- [X] T081 Owner approval of every [Proposed] value:
   - level names 2 to 9 in `config/game.yaml`;
   - English badge names and both languages' conditions;
   - all new interface strings in `src/i18n/en.ts` and `src/i18n/es.ts`.

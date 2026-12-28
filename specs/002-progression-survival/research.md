@@ -281,10 +281,9 @@ the backend toolchain works with the step 1 code style:
 - **Alternatives considered**: a fixture with 40 movies (slow to maintain, and it tests nothing
   extra).
 
-## R18. Proposed names awaiting owner approval
+## R18. Proposed names (approved by the owner on 2026-12-28)
 
-Drafts in American English and Mexican Spanish. The owner approves or edits each before release
-(spec Dependencies). They live in [contracts/locale-keys.md](./contracts/locale-keys.md) and
+Drafts in American English and Mexican Spanish. The owner approved them all (T081). They live in [contracts/locale-keys.md](./contracts/locale-keys.md) and
 [contracts/config-schema.md](./contracts/config-schema.md).
 
 | Level | Spanish (es-MX) | English (en-US) |

@@ -43,7 +43,7 @@ export const es = {
   'genre.romance': 'Romance',
   'genre.thriller': 'Suspenso',
   'genre.western': 'Del oeste',
-  // Step 2 (specs/002-progression-survival/contracts/locale-keys.md). [Proposed] until T081.
+  // Step 2 (specs/002-progression-survival/contracts/locale-keys.md). Confirmed by the owner on 2026-12-28 (T081).
   'results.change': "Cambiar modo o idioma",
   'start.level': "Nivel {n}: {name}",
   'hud.score': "Puntos: {n}",
@@ -102,7 +102,7 @@ export const es = {
   'badge.lost-in-translation.name': "Traductor traicionero",
   'badge.lost-in-translation.condition': "Cae en una traducción literal 10 veces",
   'badge.movie-buff.name': "Cinéfilo",
-  'badge.movie-buff.condition': "Atina 100 películas distintas",
+  'badge.movie-buff.condition': "Atina 30 películas distintas",
   'badge.large-popcorn.name': "Palomitas grandes",
   'badge.large-popcorn.condition': "Termina 5 rondas de Clásico en un día",
   'badge.the-sequel.name': "La secuela",

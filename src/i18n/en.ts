@@ -40,7 +40,7 @@ export const en = {
   'genre.romance': 'Romance',
   'genre.thriller': 'Thriller',
   'genre.western': 'Western',
-  // Step 2 (specs/002-progression-survival/contracts/locale-keys.md). [Proposed] until T081.
+  // Step 2 (specs/002-progression-survival/contracts/locale-keys.md). Confirmed by the owner on 2026-12-28 (T081).
   'results.change': "Change mode or language",
   'start.level': "Level {n}: {name}",
   'hud.score': "Score: {n}",
@@ -99,7 +99,7 @@ export const en = {
   'badge.lost-in-translation.name': "Lost in Translation",
   'badge.lost-in-translation.condition': "Fall for a literal translation 10 times",
   'badge.movie-buff.name': "Movie Buff",
-  'badge.movie-buff.condition': "Get 100 different movies right",
+  'badge.movie-buff.condition': "Get 30 different movies right",
   'badge.large-popcorn.name': "Large Popcorn",
   'badge.large-popcorn.condition': "Finish 5 Classic rounds in one day",
   'badge.the-sequel.name': "The Sequel",

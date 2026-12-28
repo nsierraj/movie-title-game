@@ -4,8 +4,7 @@ Extends [../../001-classic-mode-prototype/contracts/locale-keys.md](../../001-cl
 Same rules: American English (`en-US`) and Mexican Spanish (`es-MX`, tú), every key in both files,
 checked by the i18n unit test.
 
-**Status**: every value below is a [Proposed] draft. The owner approves or edits each one before
-release (spec Dependencies), as in step 1. `{x}` marks a placeholder.
+**Status**: the owner approved every value below on 2026-12-28 (T081). `{x}` marks a placeholder.
 
 ## Changed
 
@@ -99,7 +98,7 @@ the server.
 
 Every badge in `config.badges` needs `badge.<id>.name` and `badge.<id>.condition` in both
 languages. The Spanish names come from the PRD; the English names are the drafts in
-[../research.md](../research.md#r18-proposed-names-awaiting-owner-approval).
+[../research.md](../research.md#r18-proposed-names-approved-by-the-owner-on-2026-12-28).
 
 | ID | name en / es | condition en | condition es |
 |---|---|---|---|
@@ -110,7 +109,7 @@ languages. The Spanish names come from the PRD; the English names are the drafts
 | not-a-scratch | Not a Scratch / Sin rasguños | Get the first 15 right in Survival without losing a life | Atina las primeras 15 en Supervivencia sin perder una vida |
 | not-from-madrid | Not From Madrid / No soy de Madrid | Pass on Spain's title 25 times | No caigas en el título de España 25 veces |
 | lost-in-translation | Lost in Translation / Traductor traicionero | Fall for a literal translation 10 times | Cae en una traducción literal 10 veces |
-| movie-buff | Movie Buff / Cinéfilo | Get 100 different movies right | Atina 100 películas distintas |
+| movie-buff | Movie Buff / Cinéfilo | Get 30 different movies right | Atina 30 películas distintas |
 | large-popcorn | Large Popcorn / Palomitas grandes | Finish 5 Classic rounds in one day | Termina 5 rondas de Clásico en un día |
 | the-sequel | The Sequel / La secuela | Beat your personal best | Supera tu récord personal |
 | the-return | The Comeback / El regreso | Come back and play after 14 days away | Regresa a jugar después de 14 días |
