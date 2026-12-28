@@ -46,7 +46,7 @@ are removed, because the report now goes to the server.
 |---|---|---|
 | `reveal.points` | +{n} points | +{n} puntos |
 | `reveal.noPoints` | No points this time | Esta vez no sumas puntos |
-| `reveal.lifeLost` | You lost a life. {n} left. | Perdiste una vida. Te quedan {n}. |
+| `reveal.lifeLost` | You lost a life. {n} left. | Perdiste una vida. Vidas restantes: {n}. |
 | `reveal.reportSent` | Thanks. We'll check this title. | Gracias. Vamos a revisar este título. |
 | `reveal.reportAlready` | You already reported this title. | Ya reportaste este título. |
 

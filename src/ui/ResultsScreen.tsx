@@ -32,6 +32,11 @@ export function ResultsScreen({ language, results, onPlayAgain, onChange }: Prop
         <h1 id="results-heading" class="score" tabIndex={-1} ref={heading} data-testid="score">
           {format(language, 'results.points', { n: results.score })}
         </h1>
+        {results.status === 'completed' && (
+          <p class="highlight" data-testid="results-completed">
+            {t(language, 'results.completed')}
+          </p>
+        )}
         <p data-testid="results-right">{format(language, 'results.right', { n: results.correct })}</p>
         <p data-testid="results-xp">{format(language, 'results.xp', { n: results.xp })}</p>
         <p class="level-line" data-testid="results-level">

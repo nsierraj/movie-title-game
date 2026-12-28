@@ -1,9 +1,10 @@
 // Rounds: start, answer, next (contracts/api.md; data-model.md "State changes").
 import { nextCombo, pointsFor } from '../../src/game/scoring.ts'
 import { xpFor } from '../../src/game/progress.ts'
-import { dealRound } from '../../src/game/deal.ts'
+import { buildQuestion, dealRound } from '../../src/game/deal.ts'
 import { createRng } from '../../src/game/random.ts'
-import type { Choice } from '../../src/game/types.ts'
+import { nextMovie } from '../../src/game/survival.ts'
+import type { Choice, Question } from '../../src/game/types.ts'
 import { ApiError, type Ctx } from '../context.ts'
 import { parseQuestion, type AnswerRow, type RoundRow, type StoredQuestion, type StoredTitles } from '../db.ts'
 import { easternDay } from '../day.ts'
@@ -28,33 +29,62 @@ async function storedQuestion(ctx: Ctx, roundId: string, idx: number): Promise<S
   return row ? parseQuestion(row) : null
 }
 
-/** The HUD as it stood right after answer `idx`, rebuilt from the stored answers. */
-async function hudAfter(ctx: Ctx, round: RoundRow, idx: number): Promise<Hud> {
-  const rows = await ctx.db.all<{ points: number; correct: number; combo_after: number }>(
-    'SELECT points, correct, combo_after FROM answer WHERE round_id = ? AND idx <= ? ORDER BY idx',
-    round.id,
+/** A dealt question in the form round_question stores. */
+function toStored(q: Question, idx: number, shownAt: string | null): StoredQuestion {
+  const titles: StoredTitles = { ...q.movie.titles, year: q.movie.year, genre: q.movie.genre }
+  return { idx, movieId: q.movieId, difficulty: q.movie.difficulty, choices: q.choices, titles, shownAt }
+}
+
+/** The movies dealt in this round up to question `idx`. */
+async function dealtMovies(ctx: Ctx, roundId: string, idx: number): Promise<Set<string>> {
+  const rows = await ctx.db.all<{ movie_id: string }>(
+    'SELECT movie_id FROM round_question WHERE round_id = ? AND idx <= ?',
+    roundId,
     idx,
   )
-  const misses = rows.filter((r) => r.correct === 0).length
+  return new Set(rows.map((r) => r.movie_id))
+}
+
+/**
+ * The HUD as it stood right after answer `idx`, rebuilt from the stored answers. Lives count back
+ * from the run's own lives_left, so a config change mid-run can't make the two disagree.
+ */
+async function hudAfter(ctx: Ctx, round: RoundRow, idx: number): Promise<Hud> {
+  const rows = await ctx.db.all<{ idx: number; points: number; correct: number; combo_after: number; lives_left: number | null }>(
+    `SELECT a.idx, a.points, a.correct, a.combo_after, r.lives_left FROM answer a JOIN round r ON r.id = a.round_id
+     WHERE a.round_id = ? ORDER BY a.idx`,
+    round.id,
+  )
+  const upTo = rows.filter((r) => r.idx <= idx)
+  const livesNow = rows[0]?.lives_left ?? null
+  const missesSince = rows.filter((r) => r.idx > idx && r.correct === 0).length
   return {
-    score: rows.reduce((sum, r) => sum + r.points, 0),
-    combo: rows.at(-1)?.combo_after ?? 0,
-    lives: round.mode === 'survival' ? Math.max(0, ctx.config.survival.lives - misses) : null,
+    score: upTo.reduce((sum, r) => sum + r.points, 0),
+    combo: upTo.at(-1)?.combo_after ?? 0,
+    lives: livesNow === null ? null : livesNow + missesSince,
   }
 }
 
-function isLastClassic(ctx: Ctx, round: RoundRow, idx: number): boolean {
-  return round.mode === 'classic' && idx === (totalFor(round, ctx.config) ?? 0) - 1
+/**
+ * How the round ends once question `idx` is answered, or null if it goes on. Classic ends after its
+ * last question; Survival when no life is left, or as completed when every movie has been dealt.
+ */
+async function endingAt(ctx: Ctx, round: RoundRow, idx: number, lives: number | null): Promise<'finished' | 'completed' | null> {
+  if (round.mode === 'classic') return idx === (totalFor(round, ctx.config) ?? 0) - 1 ? 'finished' : null
+  if (lives === 0) return 'finished'
+  const used = await dealtMovies(ctx, round.id, idx)
+  return ctx.catalog.every((m) => used.has(m.id)) ? 'completed' : null
 }
 
 async function reveal(ctx: Ctx, round: RoundRow, q: StoredQuestion, a: AnswerRow): Promise<RevealView> {
   const hud = await hudAfter(ctx, round, q.idx)
-  return toRevealView(q, a, round, hud, isLastClassic(ctx, round, q.idx), ctx.config)
+  const ending = await endingAt(ctx, round, q.idx, hud.lives)
+  return toRevealView(q, a, round, hud, ending !== null, ctx.config)
 }
 
 export async function startRound(ctx: Ctx, deviceId: string, body: Record<string, unknown>): Promise<QuestionView> {
   const { mode, lang } = body
-  if (mode !== 'classic') throw new ApiError(400, 'bad-request') // Survival arrives with US2
+  if (mode !== 'classic' && mode !== 'survival') throw new ApiError(400, 'bad-request')
   if (lang !== 'en' && lang !== 'es') throw new ApiError(400, 'bad-request')
 
   const now = ctx.now()
@@ -68,7 +98,14 @@ export async function startRound(ctx: Ctx, deviceId: string, body: Record<string
   const seed = ctx.env.TEST_SEED_ENABLED === '1' ? int(body.seed) : null
   const rng = seed === null ? createRng() : createRng(seed)
   const lastShown = await ctx.db.lastShown(deviceId)
-  const dealt = dealRound(ctx.catalog, ctx.config, lastShown, lang, rng)
+  let dealt: Question[]
+  if (mode === 'classic') dealt = dealRound(ctx.catalog, ctx.config, lastShown, lang, rng)
+  else {
+    // Survival deals one question at a time: the next one depends on how the run goes.
+    const movie = nextMovie(ctx.catalog, new Set(), 0, ctx.config, lastShown, rng)
+    if (!movie) throw new Error('the catalog has no movies')
+    dealt = [buildQuestion(movie, lang, ctx.config, rng)]
+  }
 
   const id = crypto.randomUUID()
   const db = ctx.db
@@ -76,19 +113,18 @@ export async function startRound(ctx: Ctx, deviceId: string, body: Record<string
     db.prepare("UPDATE round SET status = 'abandoned', ended_at = ? WHERE device_id = ? AND status = 'active'", now, deviceId),
     db.prepare(
       `INSERT INTO round (id, device_id, mode, start_lang, status, config_version, lives_left, next_idx, started_at)
-       VALUES (?, ?, 'classic', ?, 'active', ?, NULL, 0, ?)`,
+       VALUES (?, ?, ?, ?, 'active', ?, ?, 0, ?)`,
       id,
       deviceId,
+      mode,
       lang,
       ctx.config.version,
+      mode === 'survival' ? ctx.config.survival.lives : null,
       now,
     ),
     db.prepare('UPDATE device SET last_seen_at = ? WHERE id = ?', now, deviceId),
   ]
-  const stored: StoredQuestion[] = dealt.map((q, idx) => {
-    const titles: StoredTitles = { ...q.movie.titles, year: q.movie.year, genre: q.movie.genre }
-    return { idx, movieId: q.movieId, difficulty: q.movie.difficulty, choices: q.choices, titles, shownAt: idx === 0 ? now : null }
-  })
+  const stored = dealt.map((q, idx) => toStored(q, idx, idx === 0 ? now : null))
   for (const q of stored) {
     statements.push(
       db.prepare(
@@ -143,10 +179,13 @@ export async function answerQuestion(ctx: Ctx, deviceId: string, body: Record<st
       ms,
     ),
     ctx.db.prepare(
-      `UPDATE round SET score = score + ?, combo = ?, correct = correct + ? WHERE id = ? AND changes() = 1`,
+      // lives_left stays NULL in Classic: NULL minus anything is NULL.
+      `UPDATE round SET score = score + ?, combo = ?, correct = correct + ?, lives_left = lives_left - ?
+       WHERE id = ? AND changes() = 1`,
       points,
       comboAfter,
       picked.correct ? 1 : 0,
+      picked.correct ? 0 : 1,
       round.id,
     ),
   ])
@@ -252,7 +291,7 @@ export async function nextQuestion(
   if (idx === null) throw new ApiError(400, 'bad-request')
 
   if (round.status === 'finished' || round.status === 'completed') {
-    if (isLastClassic(ctx, round, idx)) return { results: await resultsOf(ctx, round) }
+    if (idx === round.next_idx) return { results: await resultsOf(ctx, round) }
     throw new ApiError(409, 'stale')
   }
   if (round.status !== 'active') throw new ApiError(409, 'stale')
@@ -264,16 +303,47 @@ export async function nextQuestion(
   }
   if (round.next_idx !== idx || !(await ctx.db.answer(round.id, idx))) throw new ApiError(409, 'stale')
 
-  if (isLastClassic(ctx, round, idx)) return { results: await endRound(ctx, round, 'finished') }
+  const ending = await endingAt(ctx, round, idx, round.lives_left)
+  if (ending) return { results: await endRound(ctx, round, ending) }
 
   const now = ctx.now()
+  const deal = round.mode === 'survival' ? [await survivalDeal(ctx, round, idx + 1, now)] : []
   await ctx.db.batch([
+    ...deal,
     ctx.db.prepare('UPDATE round SET next_idx = ? WHERE id = ? AND next_idx = ?', idx + 1, round.id, idx),
     ctx.db.prepare('UPDATE round_question SET shown_at = COALESCE(shown_at, ?) WHERE round_id = ? AND idx = ?', now, round.id, idx + 1),
   ])
   round = (await ctx.db.round(round.id))!
-  const q = (await storedQuestion(ctx, round.id, idx + 1))!
+  const q = await storedQuestion(ctx, round.id, idx + 1)
+  if (!q) throw new ApiError(409, 'stale') // the run was abandoned while this request was dealing
   return { question: toQuestionView(q, round, ctx.config) }
+}
+
+/**
+ * The insert that deals a run's next question. It writes nothing unless the run is still active and
+ * on the question before, so of two requests at once only the first deals and both read that one.
+ */
+async function survivalDeal(ctx: Ctx, round: RoundRow, idx: number, now: string): Promise<D1PreparedStatement> {
+  const rng = createRng()
+  // Only the questions before this one: if another request already dealt it, that row is the one read.
+  const used = await dealtMovies(ctx, round.id, idx - 1)
+  const movie = nextMovie(ctx.catalog, used, idx, ctx.config, await ctx.db.lastShown(round.device_id), rng)
+  if (!movie) throw new Error('no movie left, but endingAt said the run goes on')
+  const q = toStored(buildQuestion(movie, round.start_lang, ctx.config, rng), idx, now)
+  return ctx.db.prepare(
+    `INSERT INTO round_question (round_id, idx, movie_id, difficulty, choices_json, titles_json, shown_at)
+     SELECT ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM round WHERE id = ? AND status = 'active' AND next_idx = ?)
+     ON CONFLICT DO NOTHING`,
+    round.id,
+    idx,
+    q.movieId,
+    q.difficulty,
+    JSON.stringify(q.choices),
+    JSON.stringify(q.titles),
+    now,
+    round.id,
+    idx - 1,
+  )
 }
 
 const RESULTS_RESUME_MS = 10 * 60_000

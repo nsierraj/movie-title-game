@@ -138,7 +138,8 @@ dd {
 }
 
 /* Start: language picker */
-.language-picker {
+.language-picker,
+.mode-picker {
   border: none;
   margin: 0;
   padding: 0;
@@ -146,7 +147,8 @@ dd {
   gap: 10px;
 }
 
-.language-picker legend {
+.language-picker legend,
+.mode-picker legend {
   padding: 0;
   margin-bottom: 10px;
   font-size: 1.15rem;
@@ -169,15 +171,42 @@ dd {
   font-size: 1.35rem;
 }
 
-.language-option:has(input:checked) {
+.language-option:has(input:checked),
+.mode-option:has(input:checked) {
   border-color: var(--rosa);
 }
 
-.language-option input {
+.language-option input,
+.mode-option input {
   width: 22px;
   height: 22px;
   margin: 0;
   accent-color: var(--rosa);
+}
+
+.mode-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 10px 16px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.mode-text {
+  display: grid;
+}
+
+.mode-name {
+  font-weight: 650;
+}
+
+.mode-description {
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
 .about {
@@ -452,4 +481,13 @@ dd {
 
 .results p {
   margin: 0;
+}
+
+.hearts {
+  color: var(--rosa);
+}
+
+.life-lost {
+  margin: 0;
+  font-weight: 650;
 }

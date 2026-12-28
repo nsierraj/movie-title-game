@@ -288,17 +288,17 @@ third miss with the right count, score and best.
 
 ### Tests for User Story 2 (write first, must fail)
 
-- [ ] T047 [P] [US2] Write `tests/unit/survival.test.ts` for `src/game/survival.ts`:
+- [X] T047 [P] [US2] Write `tests/unit/survival.test.ts` for `src/game/survival.ts`:
   - `difficultyAt(position, config)` follows `survival.sequence`, with the last entry repeating;
   - `nextMovie(...)` never repeats a movie in a run, borrows using `classic.borrowOrder` when a difficulty runs out, and returns `null` when no unused movie is left.
-- [ ] T048 [P] [US2] Write `tests/worker/survival.test.ts`:
+- [X] T048 [P] [US2] Write `tests/worker/survival.test.ts`:
   - lives start at `survival.lives` and drop by one per miss (data-model.md Round.lives_left);
   - the third miss ends the run as `finished`, with `roundOver: true` on that reveal;
   - a seeded run that answers everything right on the 15-movie fixture ends as `completed`, with `results.completed`, after all 15;
   - Progress.best_survival updates;
   - `total` is `null`;
   - the no-leak checks from T030 hold for Survival questions.
-- [ ] T049 [P] [US2] Write `tests/e2e/survival.spec.ts`:
+- [X] T049 [P] [US2] Write `tests/e2e/survival.spec.ts`:
   - choose Survival with the keyboard;
   - the lives text and ♥ symbols show;
   - a wrong answer shows `reveal.lifeLost`;
@@ -307,16 +307,16 @@ third miss with the right count, score and best.
 
 ### Implementation for User Story 2
 
-- [ ] T050 [US2] Implement `src/game/survival.ts` (T047 should pass).
-- [ ] T051 [US2] Add the Survival flow to `server/routes/rounds.ts`:
+- [X] T050 [US2] Implement `src/game/survival.ts` (T047 should pass).
+- [X] T051 [US2] Add the Survival flow to `server/routes/rounds.ts`:
   - **start**: data-model.md Round.mode `survival`, Round.lives_left = `survival.lives`; deal only question 0.
   - **answer**: a miss decrements Round.lives_left; at 0 the reveal has `roundOver: true`.
   - **next**: deal the next question with `nextMovie`, or end the run as `finished` (no lives) or `completed` (no movie left). End-of-round updates use Progress.best_survival.
 
   Depends on T050.
-- [ ] T052 [P] [US2] Add the US2 keys from contracts/locale-keys.md to both locale files: `start.chooseMode`, `mode.*`, `hud.lives`, `hud.livesSymbols`, `question.progressSurvival`, `reveal.lifeLost` and `results.completed`.
-- [ ] T053 [US2] Update `src/ui/StartScreen.tsx` with the mode radio group per contracts/ui-screens.md: preselected from `ntwic.v1.mode`, and saved on Play.
-- [ ] T054 [US2] Add the Survival pieces to `src/ui/StatusBar.tsx`, `src/ui/RevealCard.tsx` and `src/ui/ResultsScreen.tsx`:
+- [X] T052 [P] [US2] Add the US2 keys from contracts/locale-keys.md to both locale files: `start.chooseMode`, `mode.*`, `hud.lives`, `hud.livesSymbols`, `question.progressSurvival`, `reveal.lifeLost` and `results.completed`.
+- [X] T053 [US2] Update `src/ui/StartScreen.tsx` with the mode radio group per contracts/ui-screens.md: preselected from `ntwic.v1.mode`, and saved on Play.
+- [X] T054 [US2] Add the Survival pieces to `src/ui/StatusBar.tsx`, `src/ui/RevealCard.tsx` and `src/ui/ResultsScreen.tsx`:
   - lives as text plus `aria-hidden` ♥ symbols;
   - `question.progressSurvival`;
   - `reveal.lifeLost`;

@@ -67,6 +67,11 @@ export function RevealCard({ reveal, language, onNext }: Props) {
           </span>
         )}
       </p>
+      {reveal.hud.lives !== null && !right && (
+        <p class="life-lost" data-testid="life-lost">
+          {format(language, 'reveal.lifeLost', { n: reveal.hud.lives })}
+        </p>
+      )}
 
       <dl class="marquee">
         <div class="marquee-row">

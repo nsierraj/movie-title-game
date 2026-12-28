@@ -5,7 +5,7 @@ import { ApiError, createClient, type ApiStatus } from '../api/client.ts'
 import type { Current, LevelView, QuestionView, Results, RevealView, Session } from '../api/types.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { langTag, t, type MessageKey } from '../i18n/index.ts'
-import { clearLegacy, loadLanguage, loadResultsShown, saveLanguage, saveResultsShown } from '../storage/device.ts'
+import { clearLegacy, loadLanguage, loadMode, loadResultsShown, saveLanguage, saveMode, saveResultsShown, type Mode } from '../storage/device.ts'
 import { ConnectionBanner } from './ConnectionBanner.tsx'
 import { QuestionScreen } from './QuestionScreen.tsx'
 import { ResultsScreen } from './ResultsScreen.tsx'
@@ -58,6 +58,7 @@ const ERROR_MESSAGES: Record<string, MessageKey> = {
 export function App() {
   const [selected, setSelected] = useState<StartLanguage | null>(loadLanguage)
   const [language, setLanguage] = useState<StartLanguage>(() => selected ?? browserLanguage())
+  const [mode, setMode] = useState<Mode>(loadMode)
   const [screen, setScreen] = useState<Screen>({ kind: 'start' })
   const [level, setLevel] = useState<LevelView | null>(null)
   const [busy, setBusy] = useState(false)
@@ -129,14 +130,16 @@ export function App() {
     saveLanguage(lang)
   }
 
-  async function play() {
+  async function play(chosen: Mode) {
     if (busy) return
     chooseLanguage(language)
+    setMode(chosen)
+    saveMode(chosen)
     setBusy(true)
     try {
       await ready.current
       if (ready.current === null) await startSession(false)
-      const question = await client.post<QuestionView>('/v1/rounds', { mode: 'classic', lang: language, seed: seedFromUrl() })
+      const question = await client.post<QuestionView>('/v1/rounds', { mode: chosen, lang: language, seed: seedFromUrl() })
       setNetMessage(null)
       setScreen({ kind: 'question', question, pending: null, reveal: null })
     } catch (err) {
@@ -185,14 +188,21 @@ export function App() {
         language={language}
         selected={selected}
         onLanguageChange={chooseLanguage}
-        onPlay={play}
+        mode={mode}
+        onModeChange={setMode}
+        onPlay={() => play(mode)}
         level={level}
         busy={busy}
       />
     )
   } else if (screen.kind === 'results') {
     body = (
-      <ResultsScreen language={language} results={screen.results} onPlayAgain={play} onChange={() => setScreen({ kind: 'start' })} />
+      <ResultsScreen
+        language={language}
+        results={screen.results}
+        onPlayAgain={() => play(screen.results.mode)}
+        onChange={() => setScreen({ kind: 'start' })}
+      />
     )
   } else {
     body = (

@@ -14,7 +14,7 @@ import {
 export type LastShown = Readonly<Record<string, string>>
 
 /** Unseen movies first in random order, then seen ones from least to most recently shown. */
-function orderPool(movies: PlayableMovie[], lastShown: LastShown, rng: Rng): PlayableMovie[] {
+export function orderPool(movies: PlayableMovie[], lastShown: LastShown, rng: Rng): PlayableMovie[] {
   const unseen = shuffle(
     movies.filter((m) => !(m.id in lastShown)),
     rng,

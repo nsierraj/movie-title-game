@@ -44,7 +44,7 @@ type RevealView = {
   movieId: string
   points: number
   hud: { score: number; combo: number; lives: number | null }
-  roundOver: boolean
+  roundOver: boolean          // `next` will return results: last Classic question, no lives left, or every movie dealt
 }
 
 type Results = {

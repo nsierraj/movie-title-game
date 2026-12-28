@@ -2,7 +2,7 @@
 // the API sends can mark the right answer, including a Spain title's es-ES tag.
 import { env } from 'cloudflare:workers'
 import { describe, expect, test } from 'vitest'
-import { newDevice, playClassic, post } from './helpers.ts'
+import { newDevice, playClassic, playSurvival, post } from './helpers.ts'
 
 const FORBIDDEN_KEYS = ['movieId', 'correct', 'correctIdx', 'types', 'titles', 'difficulty']
 const ANSWER_LANG = { en: 'es-MX', es: 'en-US' } as const
@@ -47,6 +47,17 @@ describe.each(['en', 'es'] as const)('starting in %s', (lang) => {
     }
     // The test means something only if Spain choices were actually shown.
     expect(spainShown).toBeGreaterThan(0)
+  })
+
+  test('Survival questions, dealt one at a time, are bare QuestionViews too', async () => {
+    const id = await newDevice()
+    const played = await playSurvival(id, lang, { seed: 11 }) // all 15 fixture movies
+    for (const q of played.questions) checkQuestionView(q, lang)
+    await post('/v1/rounds', { deviceId: id, mode: 'survival', lang })
+    const s = await post('/v1/session', { deviceId: id })
+    checkQuestionView(s.json.current.question, lang)
+    const rows = (await env.DB.prepare('SELECT choices_json FROM round_question WHERE round_id = ?').bind(played.results.roundId).all<{ choices_json: string }>()).results
+    expect(rows.some((r) => (JSON.parse(r.choices_json) as { types: string[] }[]).some((c) => c.types.includes('spain')))).toBe(true)
   })
 })
 
