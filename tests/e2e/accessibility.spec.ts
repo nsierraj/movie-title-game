@@ -13,7 +13,7 @@ test('a full round can be played with the keyboard alone (FR-017)', async ({ pag
   test.skip(isMobile || browserName !== 'chromium', 'keyboard play is checked on desktop')
   await openStart(page, 4)
   // Focus starts on the preselected language option; Space selects, Tab reaches Play.
-  await expect(page.getByLabel('English', { exact: true })).toBeFocused()
+  await expect(page.getByLabel('Español', { exact: true })).toBeFocused()
   await page.keyboard.press('Space')
   for (let i = 0; i < 4; i++) {
     const name = await page.evaluate(() => document.activeElement?.textContent ?? '')

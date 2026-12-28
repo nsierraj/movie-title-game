@@ -19,11 +19,8 @@ type Screen =
   | { kind: 'results'; results: Results }
   | { kind: 'progress'; from: Screen }
 
-/** First visit: follow the browser, falling back to English. */
-function browserLanguage(): StartLanguage {
-  const langs = navigator.languages?.length ? navigator.languages : [navigator.language]
-  return langs.some((l) => l?.toLowerCase().startsWith('es')) ? 'es' : 'en'
-}
+/** First visit, whatever the browser's language. index.html is written in it too. */
+const DEFAULT_LANGUAGE: StartLanguage = 'es'
 
 /** `?seed=N` goes to the server, which honors it only in local test runs (contracts/api.md). */
 function seedFromUrl(): number | undefined {
@@ -58,8 +55,7 @@ const ERROR_MESSAGES: Record<string, MessageKey> = {
 }
 
 export function App() {
-  const [selected, setSelected] = useState<StartLanguage | null>(loadLanguage)
-  const [language, setLanguage] = useState<StartLanguage>(() => selected ?? browserLanguage())
+  const [language, setLanguage] = useState<StartLanguage>(() => loadLanguage() ?? DEFAULT_LANGUAGE)
   const [mode, setMode] = useState<Mode>(loadMode)
   const [screen, setScreen] = useState<Screen>({ kind: 'start' })
   const [level, setLevel] = useState<LevelView | null>(null)
@@ -134,7 +130,6 @@ export function App() {
 
   function chooseLanguage(lang: StartLanguage) {
     setLanguage(lang)
-    setSelected(lang)
     saveLanguage(lang)
   }
 
@@ -220,7 +215,6 @@ export function App() {
     body = (
       <StartScreen
         language={language}
-        selected={selected}
         onLanguageChange={chooseLanguage}
         mode={mode}
         onModeChange={setMode}

@@ -55,9 +55,20 @@ test('Change mode or language on Results returns to Start with the current langu
   await expect(page.getByLabel('Español', { exact: true })).toBeChecked()
 })
 
-test('a first visit preselects nothing and focuses the first option', async ({ page }) => {
+test('a first visit is in Spanish, with Spanish preselected, even in an English browser', async ({ page }) => {
   await page.goto('./')
-  await expect(page.getByLabel('English', { exact: true })).not.toBeChecked()
-  await expect(page.getByLabel('Español', { exact: true })).not.toBeChecked()
-  await expect(page.getByLabel('English', { exact: true })).toBeFocused()
+  expect(await page.evaluate(() => navigator.language)).toMatch(/^en/)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es-MX')
+  await expect(page.getByLabel('Español', { exact: true })).toBeChecked()
+  await expect(page.getByLabel('Español', { exact: true })).toBeFocused()
+  await page.getByRole('button', { name: es['start.play'], exact: true }).click()
+  await expect(page.getByTestId('prompt-title')).toHaveAttribute('lang', 'es-MX')
+})
+
+test('a player who chose English gets English on the next visit', async ({ page }) => {
+  await page.goto('./')
+  await page.getByLabel('English', { exact: true }).check()
+  await page.reload()
+  await expect(page.getByLabel('English', { exact: true })).toBeChecked()
+  await expect(page.getByRole('button', { name: en['start.play'], exact: true })).toBeVisible()
 })

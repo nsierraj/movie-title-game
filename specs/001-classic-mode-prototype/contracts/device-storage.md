@@ -9,7 +9,7 @@ This is all the game keeps, and it never leaves the device (FR-020).
 
 ## Rules
 
-- On load, an unknown or malformed value is replaced with the default: no language preselected,
+- On load, an unknown or malformed value is replaced with the default: Spanish (step 2; no language preselected in step 1),
   and an empty `seen` map. A bad value never stops the game.
 - `seen` entries for IDs that are not in the current catalog are dropped on load.
 - If `localStorage` throws on read or write (for example some private-browsing modes), the game

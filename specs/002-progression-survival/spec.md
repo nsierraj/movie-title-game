@@ -30,6 +30,8 @@ constitution v1.1.0, step 1 spec and playtest result (`specs/001-classic-mode-pr
 
 - Q: *Cinéfilo* needs 100 different movies, but the catalog has 40. What should it need? → A: 30, so
   it can be earned in step 2. This replaces the "can't be earned" part of the badge answer above.
+- Q: Which language does a first-time player get? → A: Spanish, for the interface and the
+  preselected starting language, whatever the browser's language. A saved choice still wins.
 
 ## Purpose
 
@@ -277,7 +279,7 @@ the icon label, and open it from the icon.
 **Screens**
 
 - **FR-017**: The start screen MUST offer Classic and Survival, along with the starting language,
-  and show the player's level.
+  and show the player's level. On a first visit the game MUST be in Spanish with Spanish preselected.
 - **FR-018**: The results screen MUST show, for the finished round: number correct, score, XP
   earned, level and progress to the next level, any level-up, any new badge, and whether it is a
   new personal best. It MUST offer "play again", "change mode or language" and "see progress".

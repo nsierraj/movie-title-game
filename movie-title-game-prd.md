@@ -33,7 +33,7 @@ All targets are [Proposed], measured 30 days after launch.
 
 ## 3. How a question works
 
-1. The player picks a starting language. The whole interface follows it. [Proposed]
+1. The player picks a starting language. The whole interface follows it. Spanish is the default on a first visit. [You]
 2. The prompt shows the title, year, genre and poster. [You]
 3. Four choices appear in the other language, in random order. One is correct.
 4. The answer locks on tap.

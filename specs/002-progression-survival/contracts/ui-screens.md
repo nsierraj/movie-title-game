@@ -12,7 +12,7 @@ Step 1 rules still apply:
 ## Start screen
 
 - Order: tagline, level line (`start.level`, only after the first finished round), language picker
-  (unchanged), mode picker, Play, "Your progress", About.
+  (first visit: Spanish, preselected; after that the saved choice), mode picker, Play, "Your progress", About.
 - **Mode picker**: a radio group labeled `start.chooseMode` with two options, Classic and Survival,
   each with its one-line description. Classic is preselected the first time; after that the last
   mode used is preselected (`ntwic.v1.mode`).

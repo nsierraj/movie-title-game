@@ -6,10 +6,8 @@ import type { Mode } from '../storage/device.ts'
 import { levelLabel } from './config.ts'
 
 type Props = {
-  /** Interface language: the saved one, else the browser's. */
+  /** Interface language and preselected option: the saved one, else Spanish. */
   language: StartLanguage
-  /** The option to show as chosen; null on a first visit (contracts/ui-screens.md "Start"). */
-  selected: StartLanguage | null
   onLanguageChange: (lang: StartLanguage) => void
   /** The mode last played, Classic on a first visit. Saved on Play. */
   mode: Mode
@@ -30,7 +28,6 @@ type Props = {
 /** contracts/ui-screens.md "Start". */
 export function StartScreen({
   language,
-  selected,
   onLanguageChange,
   mode,
   onModeChange,
@@ -46,7 +43,7 @@ export function StartScreen({
   const focusTarget = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    // The preselected option, or the first option when none is preselected.
+    // The preselected language option.
     focusTarget.current?.focus()
   }, [])
 
@@ -62,11 +59,11 @@ export function StartScreen({
   const option = (lang: StartLanguage, labelKey: 'start.english' | 'start.spanish', tag: string) => (
     <label class="language-option">
       <input
-        ref={(selected ?? 'en') === lang ? focusTarget : undefined}
+        ref={language === lang ? focusTarget : undefined}
         type="radio"
         name="start-language"
         value={lang}
-        checked={selected === lang}
+        checked={language === lang}
         onChange={() => onLanguageChange(lang)}
       />
       <span lang={tag}>{t(language, labelKey)}</span>
