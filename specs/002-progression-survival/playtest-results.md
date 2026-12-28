@@ -6,7 +6,7 @@ https://nsierraj.github.io/movie-title-game/
 ## How to run it
 
 1. Send the link to the same 5 family members as in step 1. Don't send reminders or prompts.
-2. Write the date sent here: **____-__-__**. It is day 1 of 14.
+2. Date sent: **2026-12-28**. It is day 1 of 14, so day 14 is 2027-01-10.
 3. After day 14, run `npm run owner -- exit-test --since <date sent> --exclude <start of your device ID>`.
    Repeat `--exclude` for each of your own devices.
 4. Match devices to players by their first-seen dates. One player can have two devices, for example
