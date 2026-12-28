@@ -482,7 +482,7 @@ checks and the exit test.
 
   Claude can do the commit and the `gh` variable and secret commands only with the owner's confirmation.
 - [X] T083 [P] Update `README.md`: the step 2 architecture (Pages and Worker), `npm run dev:api`, `test:worker`, the `owner` commands, the Cloudflare setup pointer, and the privacy note matching `about.body`.
-- [ ] T084 First deploy: confirm with the owner, then push. Watch `verify`, `deploy-api` and `deploy-pages`, then confirm:
+- [X] T084 First deploy: confirm with the owner, then push. Watch `verify`, `deploy-api` and `deploy-pages`, then confirm:
   - `/v1/health` reports 40 or more movies and config 2;
   - the live JS contains no catalog title;
   - a Classic round plays on the live site.
