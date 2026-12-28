@@ -8,7 +8,7 @@ export const en = {
   'start.play': 'Play',
   'start.about': 'About this game',
   'about.body':
-    "What the game stores: a random ID for this device, your answers, scores, level and badges, on the game's server. No name, email or login. Your progress belongs to this browser on this device; clearing the browser's data erases it.",
+    "What the game stores: a random ID for this device, your answers, scores, level, badges and any titles you report, on the game's server. No name, email or login. Your progress belongs to this browser on this device; clearing the browser's data erases it.",
   'question.progress': 'Movie {n} of {total}',
   'question.prompt': 'What was it called in Mexico?',
   'question.choicesLabel': 'Choose a title',

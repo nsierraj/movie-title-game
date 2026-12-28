@@ -11,7 +11,7 @@ export const es = {
   'start.play': 'Jugar',
   'start.about': 'Acerca del juego',
   'about.body':
-    "Qué guarda el juego: un identificador al azar para este dispositivo, tus respuestas, puntos, nivel e insignias, en el servidor del juego. Sin nombre, correo ni cuenta. Tu progreso es de este navegador en este dispositivo; si borras los datos del navegador, se pierde.",
+    "Qué guarda el juego: un identificador al azar para este dispositivo, tus respuestas, puntos, nivel, insignias y los títulos que reportes, en el servidor del juego. Sin nombre, correo ni cuenta. Tu progreso es de este navegador en este dispositivo; si borras los datos del navegador, se pierde.",
   'question.progress': 'Película {n} de {total}',
   'question.prompt': '¿Cómo se llama en inglés?',
   'question.choicesLabel': 'Elige un título',
