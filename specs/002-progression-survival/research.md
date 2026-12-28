@@ -63,13 +63,14 @@ the backend toolchain works with the step 1 code style:
 
 ## R4. Device identity
 
-- **Decision**: on first use, the browser calls `POST /v1/devices`. The server creates a random ID
-  with `crypto.randomUUID()` and returns it. The browser keeps it in `localStorage` under
-  `ntwic.v1.device` and sends it in an `X-Device-Id` header. No cookies.
+- **Decision**: the browser's first call, `POST /v1/session`, has no device ID. The server
+  creates a random ID with `crypto.randomUUID()` and returns it. The browser keeps it in
+  `localStorage` under `ntwic.v1.device` and sends it in the JSON body of every later request. No
+  cookies and no custom headers.
 - **Rationale**:
   - A server-made ID can't be chosen by the player.
-  - A header works across origins (the page on `github.io`, the API on `workers.dev`). Safari
-    blocks the third-party cookies a cookie-based ID would need.
+  - A body field works across origins (the page on `github.io`, the API on `workers.dev`) without
+    a CORS preflight (R12). Safari blocks the third-party cookies a cookie-based ID would need.
   - The ID acts like a password for that device's progress, so it is never shown on screen,
     logged in the browser console, or put in a URL.
 - **Alternatives considered**: an ID made in the browser (a player could pick or copy anyone's);
@@ -78,14 +79,17 @@ the backend toolchain works with the step 1 code style:
 ## R5. Keeping the answer hidden until it locks
 
 - **Decision**: when a question is dealt, the server stores the full question: choices, which one
-  is correct, and each wrong choice's source types. The browser gets only the prompt and four
-  choices, each with its text and language tag, in display order. Choices are identified by
-  position 0 to 3. The answer response is the first to include the correct position, the source
-  types and the Spain title.
-- **Rationale**: this is the constitution's no-leak gate. The language tag is safe to send: every
-  choice in a question has the same tag, except a Spain title (`es-ES`). That one is always wrong,
-  so its tag reveals nothing about which answer is right. The Worker tests assert the exact keys of
-  every pre-lock response.
+  is correct, and each wrong choice's source types. The browser gets only the prompt, the four
+  choice texts in display order, and one language tag for all four: the answer language (`es-MX`
+  for an English start, `en-US` for a Spanish start). Choices are identified by position 0 to 3.
+  The answer response is the first to include the correct position, the source types, the Spain
+  title, and each choice's real tag (`es-ES` for Spain's title).
+- **Rationale**: this is the constitution's no-leak gate. Sending each choice's own tag before the
+  lock would mark Spain's title as `es-ES`. Anyone reading the page could rule it out, and screen
+  readers would audibly switch voice on it. That would break spec FR-001, which forbids revealing
+  any choice's source type early. So until the lock, a Spain title is read with Mexican Spanish
+  pronunciation, a deliberate exception to step 1's FR-018. The Worker tests assert the exact keys
+  of every pre-lock response and that all four choices share one tag.
 - **Alternatives considered**: sending an encrypted or hashed answer (still breakable, and it adds
   keys).
 
@@ -149,8 +153,8 @@ the backend toolchain works with the step 1 code style:
   - **While retrying**, a banner with `role="status"` says the connection was lost and is retrying
     (`net.offline`), and the question stays on screen.
   - **When it reconnects**, it sends the stored answer again; R6 makes that safe.
-  - **On page load**, `GET /v1/rounds/current` returns the round in progress: the current question,
-    or the reveal if the answer was already locked.
+  - **On page load**, `POST /v1/session` returns the round in progress: the current question, or
+    the reveal if the answer was already locked.
   - **Starting a new round** marks any round in progress as abandoned.
 - **Rationale**: this meets FR-021 and FR-022 and constitution Principle VI with one retry loop.
   The server holds the state, so a reload can't lose or change anything.
@@ -165,7 +169,7 @@ the backend toolchain works with the step 1 code style:
     also awards *Crítico de cine*.
   - `npm run owner -- delete-device <id>` deletes everything stored for one device.
   - `npm run owner -- export` writes a full `.sql` dump.
-  - `npm run owner -- exit-test` reports SC-001.
+  - `npm run owner -- exit-test --since <date the link was sent>` reports SC-001.
 
   They call `wrangler d1 execute --remote` and `wrangler d1 export --remote`.
 - **Rationale**: no admin route and no admin secret in the Worker, so there is nothing to attack.
@@ -177,27 +181,40 @@ the backend toolchain works with the step 1 code style:
 
 ## R12. Cross-origin setup
 
-- **Decision**: the Worker answers CORS only for `https://nsierraj.github.io`, plus
-  `http://localhost:*` when running locally. It allows the `X-Device-Id` and `Content-Type`
-  headers and sends `Access-Control-Max-Age: 86400`, so the browser doesn't repeat the preflight
-  before every answer. Vite gets the API address at build time from `VITE_API_URL`.
-- **Rationale**: the page and the API are on different origins, and a cached preflight saves one
-  round trip per request on a phone.
+- **Decision**: every call is a CORS "simple request": a `POST` with
+  `Content-Type: text/plain;charset=UTF-8`, a JSON body, and no custom headers. The device ID goes
+  in the body. The Worker sends `Access-Control-Allow-Origin` only for
+  `https://nsierraj.github.io`, plus `http://localhost:*` when running locally. Startup is one call,
+  `POST /v1/session`, which creates the device if needed and returns progress and any round to
+  resume. A first visit reaches the first question in two requests: session, then round. Vite gets
+  the API address at build time from `VITE_API_URL`.
+- **Rationale**:
+  - The page and the API are on different origins. A custom header or a JSON content type would
+    trigger a preflight before each new URL, doubling the round trips on a phone over 4G.
+  - Browsers cap how long they cache preflights, so relying on `Access-Control-Max-Age` doesn't
+    help a first visit.
+  - Merging device creation, progress and resume into one call removes two more round trips from
+    the path that SC-004 measures.
+- **Alternatives considered**: an `X-Device-Id` header with a long preflight cache (a preflight
+  per URL on every first visit); separate `devices`, `me` and `current` endpoints (four
+  sequential requests before the first question).
 
 ## R13. Abuse and the daily limits
 
 - **Decision**: anyone with the URL can create device IDs and play, and with no login that can't
-  be prevented. The plan adds three cheap checks:
+  be prevented. The plan adds two cheap checks:
   - at most `limits.roundsPerDevicePerDay` new rounds per device per day (default 100);
-  - at most `limits.devicesPerIpPerDay` new devices per IP address per day (default 20), counted
-    in D1 using a hash of the IP, never the IP itself;
   - a 2 KB cap on request bodies.
+
+  It stores nothing about IP addresses, not even a hash. The constitution and spec FR-028 limit
+  stored data to the device ID, rounds, answers, progress, badges and reports.
 
   If D1's daily allowance runs out anyway, the API answers 503 with `{"error":"daily-limit"}`, and
   the game shows `net.dailyLimit` instead of retrying forever.
-- **Rationale**: a family game faces low risk. These checks stop a casual script without adding a
-  service. If the game ever gets real abuse, the Free plan's single rate-limiting rule is the next
-  step, outside the code.
+- **Rationale**: a family game faces low risk. Mass device creation is the remaining gap. If it
+  ever happens, the next step is a limit enforced by Cloudflare itself that stores nothing in D1.
+  What the Free plan offers for a `workers.dev` address has to be checked at that point; this plan
+  doesn't count on it.
 
 ## R14. Installing to the home screen
 
@@ -222,8 +239,11 @@ the backend toolchain works with the step 1 code style:
     and the owner SQL.
 
   Playwright's webServer starts `wrangler dev` (fixture catalog, local D1) and `vite preview`
-  (`VITE_API_URL` pointing at it). The deck seed is a Worker variable, `TEST_SEED_ENABLED`, that
-  is set only in the local config. Production ignores `?seed`.
+  (`VITE_API_URL` pointing at it). The deck seed is a Worker variable, `TEST_SEED_ENABLED`. It is
+  set only by `wrangler dev --var TEST_SEED_ENABLED:1` in the local scripts and by the Vitest
+  bindings, never in `wrangler.jsonc`, whose top-level `vars` would deploy to production. CI fails
+  if `wrangler deploy --dry-run` lists the variable, because a seeded deal in production would make
+  the answers predictable.
 - **Rationale**: every rule is tested at the lowest level that can show it. End-to-end tests keep
   the step 1 coverage for keyboard, axe, `lang` tags and reloads, and add the offline banner using
   Playwright's offline mode.

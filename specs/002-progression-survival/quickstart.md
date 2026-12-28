@@ -18,7 +18,7 @@
 ## 2. Run locally
 
 ```sh
-npm run dev:api     # fixture catalog → wrangler dev on :8787 with local D1 (migrations applied, TEST_SEED_ENABLED=1)
+npm run dev:api     # fixture catalog → wrangler dev on :8787 with local D1 (migrations applied, --var TEST_SEED_ENABLED:1)
 npm run dev         # Vite on :5173 with VITE_API_URL=http://localhost:8787
 ```
 
@@ -43,7 +43,7 @@ Open `http://localhost:5173/movie-title-game/`, then:
 |---|---|---|
 | 1 | Approve level names, badge names and new interface text | Every [Proposed] value in contracts/locale-keys.md and contracts/config-schema.md is approved or edited |
 | 2 | Review the 20 new movies, timed | 40 or more approved, 12/14/14 at least; time recorded (SC-009) |
-| 3 | First question speed (SC-004) | Lighthouse mobile on the live site after at least an hour idle: first question visible in under 3 s |
+| 3 | First question speed (SC-004) | A fresh browser profile (no stored device) with 4G throttling on the live site: open the link, tap Play, and the first question is visible in under 3 s. The network panel shows two API requests and no OPTIONS preflight |
 | 4 | Install on Android and iPhone (US5) | Icon reads "Not Its Name", opens full screen in portrait, progress matches |
 | 5 | Persistence (SC-006) | Close and reopen 10 times: level, XP, bests and badges unchanged |
 | 6 | Connection (SC-005) | Airplane mode mid-question 10 times: banner shows, the question stays, the answer counts once |
@@ -54,6 +54,7 @@ Open `http://localhost:5173/movie-title-game/`, then:
 ## 5. Exit test (SC-001)
 
 1. Send the link to the same 5 family members. Don't send reminders or prompts.
-2. After 14 days, run `npm run owner -- exit-test --since <date sent>`.
+2. After 14 days, run `npm run owner -- exit-test --since <date sent> --exclude <your device prefixes>`.
+   Match devices to people using the first-seen dates; one person may have two devices.
 3. Record the result in `specs/002-progression-survival/playtest-results.md`, using P1 to P5.
 4. Step 3 starts only if at least 3 of the 5 finished a round on 2 or more different days.

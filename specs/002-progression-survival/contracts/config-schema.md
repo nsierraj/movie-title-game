@@ -42,7 +42,6 @@ daily:                       # not playable in step 2; used only by the 950 regr
 dayTimeZone: America/New_York
 limits:
   roundsPerDevicePerDay: 100
-  devicesPerIpPerDay: 20
 badges:                      # names and conditions live in the locale files: badge.<id>.name / .condition
   - { id: opening-night, rule: roundsFinished, n: 1 }
   - { id: full-marquee, rule: perfectClassic }

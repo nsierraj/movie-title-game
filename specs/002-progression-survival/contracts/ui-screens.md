@@ -16,12 +16,15 @@ Step 1 rules still apply:
 - **Mode picker**: a radio group labeled `start.chooseMode` with two options, Classic and Survival,
   each with its one-line description. Classic is preselected the first time; after that the last
   mode used is preselected (`ntwic.v1.mode`).
+- **Startup**: one call, `POST /v1/session`, before the start screen shows its level line. The
+  start screen renders right away with the language and mode pickers, and the level line fills in
+  when the call returns.
 - **Play**: calls `POST /v1/rounds`. While waiting it shows `net.loading`. On failure it shows the
   matching `net.*` message.
-- **Unannounced badges**: if `GET /v1/me` returns any, a dismissible note shows
+- **Unannounced badges**: if the session's `me.unannounced` has any, a dismissible note shows
   `progress.newSinceLastTime` for each one, in a `role="status"` region. Then the browser calls
   `POST /v1/me/announced`.
-- **Resume**: if `GET /v1/rounds/current` returns a question, reveal or results, the game opens
+- **Resume**: if the session's `current` holds a question, reveal or results, the game opens
   straight on that screen instead of the start screen (FR-022).
 
 ## Question screen
@@ -32,7 +35,9 @@ Step 1 rules still apply:
   - `hud.combo`, shown only when the multiplier is above ×1;
   - in Survival, `hud.lives`: the text plus ♥ symbols with `aria-hidden="true"`, so the meaning
     never depends on color or symbols alone.
-- **Choices**: unchanged. On the first input the buttons disable right away, and the answer is
+- **Choices**: before the lock, all four buttons carry the question's single `choicesLang` tag. A
+  Spain title is retagged `es-ES` only on the reveal, so neither the markup nor a screen reader's
+  voice gives it away (contracts/api.md). On the first input the buttons disable right away, and the answer is
   sent. Until the reveal arrives, the picked button shows a pending state, marked by
   `aria-busy="true"` on the group.
 
@@ -44,7 +49,7 @@ Step 1 rules still apply:
 - **Report button**: one tap calls `POST /v1/reports`. The `report-status` region
   (`role="status"`) then shows `reveal.reportSent` or `reveal.reportAlready`, and the button
   disables. The share sheet and clipboard fallback are removed.
-- **Next**: calls `POST /v1/rounds/:id/next`. On the last Classic question, or when `roundOver` is
+- **Next**: calls `POST /v1/rounds/next`. On the last Classic question, or when `roundOver` is
   true, its label is `reveal.seeResults`.
 
 ## Results screen

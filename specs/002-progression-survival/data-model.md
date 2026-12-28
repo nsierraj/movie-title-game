@@ -16,7 +16,8 @@ The random identity that owns all progress (spec FR-003).
 | `id` | TEXT PK | `crypto.randomUUID()`, made by the server |
 | `created_at` | TEXT | set once |
 | `last_seen_at` | TEXT | updated on each request that changes state |
-| `ip_hash` | TEXT | SHA-256 of the IP address with a per-deploy salt; used only for the new-device limit (R13); never the IP |
+
+Nothing about the device's IP address, browser or location is stored (research R13).
 
 ## Round
 
@@ -124,11 +125,6 @@ query.
 Confirming a report sets the status and inserts the *Crítico de cine* award for its device with
 `ON CONFLICT DO NOTHING`, in one batch (owner script, research R11).
 
-## IpDay
-
-`(ip_hash, day)` PK with a `devices` counter, for the new-device limit (R13). Rows older than
-7 days are deleted when a device is created.
-
 ## GameConfig (extended)
 
 Adds `scoring`, `combo`, `xp`, `levels`, `survival`, `badges` and `limits`, and replaces
@@ -156,7 +152,7 @@ Round: (none) --POST /rounds--> active --last answer (Classic) or 3rd miss (Surv
                                   active --POST /rounds while active--> abandoned
 Report: open --owner confirm--> confirmed (+ film-critic badge)
         open --owner dismiss--> dismissed
-BadgeAward: announced 0 --GET /me or round results shown--> 1
+BadgeAward: announced 0 --round results shown, or POST /me/announced--> 1
 ```
 
 ## Removed from the browser

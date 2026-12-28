@@ -208,7 +208,9 @@ the icon label, and open it from the icon.
 
 - **FR-001**: Every round that earns points, XP or badges MUST be dealt, checked and scored by the
   backend. The browser MUST NOT receive which choice is correct, or the source type of any choice,
-  until the player's answer for that question is locked.
+  until the player's answer for that question is locked. Until then, all four choices carry the
+  same language tag, so a Spain title isn't marked or pronounced as Spain's Spanish. This replaces
+  step 1's FR-018 for choices before the lock; the reveal card tags each title as in step 1.
 - **FR-002**: Scores, XP, levels, personal bests and badges MUST be calculated by the backend from
   the answers it recorded. The backend MUST NOT accept any of them from the browser.
 - **FR-003**: Each device MUST get a random device ID the first time it plays. Progress belongs to

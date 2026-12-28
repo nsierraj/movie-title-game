@@ -28,7 +28,7 @@ wrangler bundles them.
 
 **Primary Dependencies**:
 - Front end: Preact 11 and Vite 8, unchanged.
-- Worker: no runtime dependencies. Routing is a small hand-written `switch` over 9 routes.
+- Worker: no runtime dependencies. Routing is a small hand-written `switch` over 7 routes.
 - Dev only: `wrangler` 4.177, `@cloudflare/vitest-plugin` 1.13, `@cloudflare/workers-types`.
 - Build time only, unchanged: `yaml` and `zod`.
 
@@ -49,7 +49,8 @@ wrangler bundles them.
 **Project Type**: web app, with a static front end and a serverless API in one repository.
 
 **Performance Goals**:
-- First question in under 3 s on a mid-range phone over 4G, including after the API has been idle.
+- First question in under 3 s on a mid-range phone over 4G, on a first visit: page load plus two
+  requests (session, round), with no CORS preflights (R12).
 - Each answer's reveal in under 500 ms on 4G.
 - Browser JS at or under 50 KB gzipped, now without the catalog.
 
@@ -79,7 +80,7 @@ No NEEDS CLARIFICATION items remain. Every choice is in [research.md](./research
 | V. Tunable without code | Points, combo, XP, level costs and names, Survival sequence and lives, badge numbers and limits all live in `config/game.yaml`. Tests derive expected values from it, plus fixed regression checks for 2,825 and 950 (RC-12). The catalog review tool (F9) is still deferred; YAML editing plus owner scripts cover approve, edit and reject, as in step 1. | ✅ | ✅ |
 | VI. Accessible, fast, free | Keyboard, `lang`, ✓/✗ symbols, axe on every screen, the progress bar with `aria-valuetext`, and lives as text plus symbols. Workers don't sleep, so SC-004 isn't hit by cold starts; it is measured after idle. $0 on the Workers Free plan, as the owner decided (PRD row updated). Posters are still not used. Lost connections are announced, keep the question, and retry (R10). | ✅ | ✅ |
 | VII. Prove before building | Step 1's exit test passed (go, 2026-12-27). Scope is PRD step 2 plus the owner's three clarifications. Daily, leaderboards, nicknames, sharing, filters, TMDB and recovery codes stay out. One new service, justified below. | ⚠️ justified | ⚠️ justified |
-| Privacy | Stores only a server-made device ID, rounds, answers, progress, badges and reports. The IP address is never stored, only a salted hash for a per-day counter. The About text says so in both languages. The owner can export everything and delete any device. | ✅ | ✅ |
+| Privacy | Stores only a server-made device ID, rounds, answers, progress, badges and reports. Nothing about IP addresses is stored, not even a hash (R13). The About text says so in both languages. The owner can export everything and delete any device. | ✅ | ✅ |
 | Licensing | No TMDB data or images, so no attribution is needed yet. Non-commercial. | ✅ | ✅ |
 | Workflow gates | All four required tests are in CI: choice rules on every movie in both languages; config-driven scoring with 2,825 and 950; no-leak-before-lock (Worker tests and the leak spec); locale completeness. gitleaks runs in CI and the pre-push hook. | ✅ | ✅ |
 
@@ -115,13 +116,13 @@ catalog/movies.yaml             # grows to 40+ approved
 config/game.yaml                # version 2: scoring, combo, xp, levels, survival, badges, limits
 migrations/
 └── 0001_step2.sql              # D1 tables (data-model.md)
-wrangler.jsonc                  # Worker name, D1 binding, vars (TEST_SEED_ENABLED only in the local env)
+wrangler.jsonc                  # Worker name, D1 binding; no vars (TEST_SEED_ENABLED only via wrangler dev --var and Vitest)
 server/                         # the Worker; imports src/game and src/generated, never src/ui
 ├── index.ts                    # fetch handler: CORS, size cap, routing, errors
 ├── routes/
-│   ├── devices.ts
-│   ├── me.ts
-│   ├── rounds.ts               # start, current, answers, next
+│   ├── session.ts              # device, progress and resume in one call
+│   ├── me.ts                   # announced
+│   ├── rounds.ts               # start, answer, next
 │   └── reports.ts
 ├── db.ts                       # typed D1 queries and batches
 ├── views.ts                    # QuestionView / RevealView / Results builders (the no-leak boundary)
@@ -188,7 +189,7 @@ lint-style unit test checks that no file under `src/ui/` or `src/api/` imports `
 
 | Risk | Response |
 |---|---|
-| Someone with the URL scripts device or round creation and uses up D1's 100k daily writes | Per-IP-hash and per-device daily limits in config (R13). A `daily-limit` message instead of endless retries. A Cloudflare rate-limiting rule as the next step, with no code change |
+| Someone with the URL scripts device or round creation and uses up D1's 100k daily writes | A per-device daily round limit in config and a body-size cap (R13). A `daily-limit` message instead of endless retries. Mass device creation is unguarded by design, since nothing about IPs is stored; if it happens, a Cloudflare-side limit is the next step (to be checked against the Free plan then) |
 | iPhone home-screen app and Safari keep separate storage, so a player "loses" progress | Accepted in step 2 and stated in the spec's edge cases. The recovery code is the first should-have after launch |
 | Free-plan terms change | D1 export is one command (`npm run owner -- export`). The game logic is plain TypeScript, so moving providers means rewriting `server/db.ts`, not the rules |
 | Proposed names are unwelcome to the owner | Every name is config or locale data; editing it changes no logic |
