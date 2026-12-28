@@ -273,7 +273,7 @@ After reporting, check if `.specify/extensions.yml` exists in the project root.
 ### Analysis Guidelines
 
 - **NEVER modify files** (this is read-only analysis)
-- **NEVER hallucinate missing sections** (if absent, report them accurately)
+- **Report absent sections as missing**
 - **Prioritize constitution violations** (these are always CRITICAL)
 - **Use examples over exhaustive rules** (cite specific instances, not generic patterns)
 - **Report zero issues gracefully** (emit success report with coverage statistics)

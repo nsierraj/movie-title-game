@@ -118,14 +118,9 @@ Command ends after Phase 1 design. Report branch, IMPL_PLAN path, and generated 
    - For each dependency → best practices task
    - For each integration → patterns task
 
-2. **Generate and dispatch research agents**:
-
-   ```text
-   For each unknown in Technical Context:
-     Task: "Research {unknown} for {feature context}"
-   For each technology choice:
-     Task: "Find best practices for {tech} in {domain}"
-   ```
+2. **Research each task from step 1** in the context of this feature and its domain.
+   Work in the main session; delegate only large, independent investigations.
+   Cover every unknown and every technology choice.
 
 3. **Consolidate findings** in `research.md` using format:
    - Decision: [what was chosen]
