@@ -423,14 +423,14 @@ label, and open it from the icon.
 
 ### Tests for User Story 5 (write first, must fail)
 
-- [ ] T070 [P] [US5] Write `tests/e2e/install.spec.ts`:
+- [X] T070 [P] [US5] Write `tests/e2e/install.spec.ts`:
   - `index.html` links `manifest.webmanifest`, an `apple-touch-icon` and `theme-color`;
   - the manifest has `short_name` "Not Its Name", the full `name`, `display: standalone`, `orientation: portrait`, and `start_url` and `scope` both `/movie-title-game/`;
   - every icon URL in the manifest returns 200 with the declared size.
 
 ### Implementation for User Story 5
 
-- [ ] T071 [US5] Write `scripts/make-icons.ts`. It renders the existing "¿?" SVG mark with Playwright at 192, 512, maskable 512 (with safe-zone padding) and 180, writes the results to `public/icons/`, and the PNGs are committed. Create `public/manifest.webmanifest` per research R14, and add the `<link rel="manifest">`, `apple-touch-icon` and `theme-color` tags to `index.html`.
+- [X] T071 [US5] Write `scripts/make-icons.ts`. It renders the existing "¿?" SVG mark with Playwright at 192, 512, maskable 512 (with safe-zone padding) and 180, writes the results to `public/icons/`, and the PNGs are committed. Create `public/manifest.webmanifest` per research R14, and add the `<link rel="manifest">`, `apple-touch-icon` and `theme-color` tags to `index.html`.
 
 **Checkpoint**: all story tests pass.
 

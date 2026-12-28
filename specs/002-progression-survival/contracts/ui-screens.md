@@ -100,6 +100,6 @@ Step 1 rules still apply:
 ## Install (FR-027)
 
 - `index.html` links `manifest.webmanifest` and `apple-touch-icon`, and sets
-  `theme-color` to `#2a2036`.
+  `theme-color` to `#2a2036` and `apple-mobile-web-app-title` to "Not Its Name", the iPhone label.
 - When opened from the home screen, the layout matches the browser layout, in portrait, and the
   device ID is read from that context's storage.
