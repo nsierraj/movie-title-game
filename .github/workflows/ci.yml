@@ -62,6 +62,13 @@ jobs:
         if: hashFiles('catalog/movies.yaml') != ''
         run: npm run catalog
 
+      - name: Release build passes the size and no-leak checks, before anything deploys
+        run: |
+          npm run build
+          npm run size
+        env:
+          VITE_API_URL: ${{ vars.API_URL }}
+
   # Its own job, in Playwright's image: the browsers and their system packages are already there, so a
   # slow Ubuntu mirror can't stall a deploy. Keep the tag equal to @playwright/test in package-lock.json.
   e2e:

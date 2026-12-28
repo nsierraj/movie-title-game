@@ -1,11 +1,14 @@
 // Performance budget (research R10): gzipped JS in dist/assets must total 50 KB or less,
 // and build-time-only code (zod, yaml) must never ship.
 // Step 2 no-leak check: no original or Mexican title from src/generated/catalog.json (the catalog
-// this build was made with) may appear in dist/. Answers live only on the server.
+// this build was made with) may appear in dist/. Answers live only on the server. The one exception:
+// interface text that is itself a title (the badge "Lost in Translation") may appear once per use.
 // Usage: npm run size (after a build)
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { gzipSync } from 'node:zlib'
+import { en } from '../src/i18n/en.ts'
+import { es } from '../src/i18n/es.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const dist = resolve(root, 'dist')
@@ -49,9 +52,11 @@ if (existsSync(catalogPath)) {
     .map((f) => readFileSync(f, 'utf8'))
     .join('\n')
     .replace(/\\u([0-9a-fA-F]{4})/g, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)))
+  const interfaceText: string[] = [...Object.values(en), ...Object.values(es)]
   for (const m of catalog) {
     for (const title of [m.titles.original, m.titles.mexico]) {
-      if (shipped.includes(title)) problems.push(`dist/ contains the title "${title}" (${m.id})`)
+      const allowed = interfaceText.filter((text) => text === title).length
+      if (shipped.split(title).length - 1 > allowed) problems.push(`dist/ contains the title "${title}" (${m.id})`)
     }
   }
   if (!problems.some((p) => p.includes('contains the title'))) console.log(`✔ none of ${catalog.length} movies' titles in dist/`)
