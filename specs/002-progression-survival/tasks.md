@@ -472,7 +472,7 @@ checks and the exit test.
   - all new interface strings in `src/i18n/en.ts` and `src/i18n/es.ts`.
 
   Walk the owner through them in groups with AskUserQuestion, apply the edits, and update contracts/locale-keys.md and contracts/config-schema.md to match. Mark the header comments in the locale files as owner-confirmed with the date.
-- [ ] T082 **Owner task**: complete the Cloudflare setup in quickstart.md §1:
+- [X] T082 **Owner task**: complete the Cloudflare setup in quickstart.md §1:
   - create the account;
   - run `npx wrangler login`;
   - run `npx wrangler d1 create ntwic` and put the database ID into `wrangler.jsonc` (a commit);

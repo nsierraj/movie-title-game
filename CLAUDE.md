@@ -94,7 +94,7 @@ parameter properties).
 - `.specify/feature.json` is git-ignored. In a fresh clone, recreate it with
   `{"feature_directory": "specs/002-progression-survival"}`.
 - The pre-push hook runs gitleaks and blocks the push if it isn't installed.
-- On `main`, CI runs `verify`, then `deploy-api`, then `deploy-pages`. Both deploy jobs need the
+- On `main`, CI runs `verify` and `e2e`, then `deploy-api`, then `deploy-pages`. Both deploy jobs need the
   repository variable `API_ENABLED` to be `true`. Leave it unset until the Cloudflare setup is done
   (task T082); until then the live site stays on step 1. Once it is set, every push to `main` deploys.
 - The repo is public. Playtesters appear as P1 to P5, never by name.

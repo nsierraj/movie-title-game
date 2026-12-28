@@ -1,4 +1,5 @@
-# CI per specs/002-progression-survival/research.md R16. `verify` runs on every pull request and push.
+# CI per specs/002-progression-survival/research.md R16. `verify` and `e2e` run on every pull request
+# and push.
 # On main, `deploy-api` then `deploy-pages` follow it, so the API is always live before the page that
 # needs it. Both stay skipped until the owner finishes the Cloudflare setup and sets the repository
 # variables API_URL and, last, API_ENABLED=true (quickstart.md section 1).
@@ -20,6 +21,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
@@ -56,19 +58,34 @@ jobs:
       - name: Size budget
         run: npm run size
 
-      - name: End-to-end tests
-        run: |
-          npx playwright install --with-deps chromium webkit
-          npm run test:e2e
-
       - name: Release check on the real catalog
         if: hashFiles('catalog/movies.yaml') != ''
         run: npm run catalog
 
+  # Its own job, in Playwright's image: the browsers and their system packages are already there, so a
+  # slow Ubuntu mirror can't stall a deploy. Keep the tag equal to @playwright/test in package-lock.json.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+
+      - name: End-to-end tests
+        run: npm run test:e2e
+
   deploy-api:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.API_ENABLED == 'true'
-    needs: verify
+    needs: [verify, e2e]
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       WRANGLER_SEND_METRICS: 'false'
     steps:
@@ -114,6 +131,7 @@ jobs:
     if: vars.PAGES_ENABLED == 'true' && vars.API_ENABLED == 'true'
     needs: deploy-api
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       pages: write
