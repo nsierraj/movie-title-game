@@ -29,7 +29,9 @@ test('a returning player lands in the language used last (US2 scenario 1)', asyn
   const spanish = page.getByLabel('Español', { exact: true })
   await expect(spanish).toBeChecked()
   await expect(spanish).toBeFocused()
-  await expect(page.getByRole('button', { name: 'Jugar' })).toBeVisible()
+  // The daily's button starts with the same word, so wait for it and match Play exactly.
+  await expect(page.getByRole('button', { name: 'Jugar el reto de hoy' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Jugar', exact: true })).toBeVisible()
 })
 
 test('switching language on Start changes every string at once (US2 scenario 2)', async ({ page }) => {
