@@ -11,6 +11,8 @@ import { easternDay } from '../server/day.ts'
 import type { GameConfig, MovieRecord } from '../src/game/types.ts'
 import {
   confirmSql,
+  dailyDatesSql,
+  dailyRegularsSql,
   deleteDeviceSql,
   deviceSql,
   dismissSql,
@@ -18,6 +20,7 @@ import {
   exitTestSql,
   openReportsSql,
   reportSql,
+  type DailyDateRow,
   type DeviceRow,
   type ExitTestRow,
   type OpenReport,
@@ -35,6 +38,8 @@ const USAGE = `Usage: npm run owner -- <command> [--local] [--yes]
   export [--out file]             Save a full copy of the database
   exit-test --since YYYY-MM-DD    Count the days each device played in the ${EXIT_TEST_DAYS} days from that date
             [--exclude <id start>]  Leave out a device; can be repeated
+  daily-stats --since YYYY-MM-DD  Who played each daily challenge from that date
+            [--exclude <id start>]
 
   --local  Use the local development database instead of the live one
   --yes    Don't ask for confirmation`
@@ -164,6 +169,15 @@ async function main() {
       console.log(`Played on 2 or more days: ${rows.filter((r) => r.days >= 2).length} of ${rows.length} devices.`)
       if (dayOf(new Date().toISOString()) <= last) console.log(`The window is still open: it ends after ${last}.`)
       console.log('One person can have several devices. Match them to players before recording the result.')
+      return
+    }
+    case 'daily-stats': {
+      if (!opts.since) throw new Stop(`Missing --since.\n\n${USAGE}`)
+      const rows = query<DailyDateRow>(dailyDatesSql(opts.since, opts.exclude))
+      if (rows.length === 0) console.log(`No daily challenge played since ${opts.since}.`)
+      for (const r of rows) console.log(`  ${r.date}  started: ${r.started}  finished: ${r.finished}  average right: ${r.average ?? '-'}`)
+      const [regulars] = query<{ devices: number }>(dailyRegularsSql(opts.since, opts.exclude))
+      console.log(`Finished 3 or more in the 7 days from ${opts.since}: ${regulars.devices} devices.`)
       return
     }
     default:

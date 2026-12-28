@@ -4,6 +4,8 @@ import { describe, expect, test } from 'vitest'
 import { config } from '../../server/context.ts'
 import {
   confirmSql,
+  dailyDatesSql,
+  dailyRegularsSql,
   deleteDeviceSql,
   deviceSql,
   dismissSql,
@@ -12,7 +14,7 @@ import {
   openReportsSql,
   reportSql,
 } from '../../scripts/owner-sql.ts'
-import { newDevice, playClassic, post } from './helpers.ts'
+import { newDevice, playClassic, playDaily, post } from './helpers.ts'
 
 const db = env.DB
 /** Run each statement in order; return the last one's rows. */
@@ -85,9 +87,12 @@ test('delete-device leaves nothing of that device in any table, and other device
   const [gone, kept] = [await newDevice(), await newDevice()]
   for (const id of [gone, kept]) {
     await playClassic(id, 'en', { seed: 1 })
+    await playDaily(id, 'en')
     await addReport(`del-${id.slice(0, 8)}`, id)
   }
   const tables = (await run("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'd1_%' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '\\_cf%' ESCAPE '\\'")).map((t) => t.name)
+    // The day's shared challenge holds nothing about a device.
+    .filter((t) => !t.startsWith('daily_'))
   expect(tables.length).toBe(9)
   const count = async (id: string) => {
     const counts: Record<string, number> = {}
@@ -105,7 +110,7 @@ test('delete-device leaves nothing of that device in any table, and other device
   }
   const before = await count(kept)
   expect(Object.values(await count(gone)).every((n) => n > 0)).toBe(true)
-  expect(await run(deviceSql(gone))).toMatchObject([{ rounds: 1, reports: 1 }])
+  expect(await run(deviceSql(gone))).toMatchObject([{ rounds: 2, reports: 1 }])
 
   await run(deleteDeviceSql(gone))
   expect(Object.values(await count(gone)).every((n) => n === 0)).toBe(true)
@@ -114,8 +119,11 @@ test('delete-device leaves nothing of that device in any table, and other device
 })
 
 describe('exit-test', () => {
-  const play = (id: string, day: string, mode = 'classic') =>
-    db.prepare('INSERT INTO play_day (device_id, day, mode, rounds) VALUES (?, ?, ?, 1)').bind(id, day, mode).run()
+  const play = (id: string, day: string, mode = 'classic', daily: string | null = null, status = 'finished') =>
+    db
+      .prepare("INSERT INTO round (id, device_id, mode, start_lang, status, config_version, started_at, day, daily_date, correct) VALUES (?, ?, ?, 'en', ?, 3, ?, ?, ?, 4)")
+      .bind(crypto.randomUUID(), id, mode, status, day, day, daily)
+      .run()
 
   test('counts distinct days per device in the 14 days from --since', async () => {
     const [two, one, outside, own] = await Promise.all([newDevice(), newDevice(), newDevice(), newDevice()])
@@ -123,6 +131,8 @@ describe('exit-test', () => {
     await play(two, '2030-03-14') // day 14, the last one that counts
     await play(one, '2030-03-05')
     await play(one, '2030-03-05', 'survival') // same day, other mode
+    await play(one, '2030-03-05', 'classic', '2030-03-05') // and the daily
+    await play(one, '2030-03-06', 'classic', null, 'abandoned')
     await play(outside, '2030-02-28')
     await play(outside, '2030-03-15')
     await play(own, '2030-03-02')
@@ -134,13 +144,28 @@ describe('exit-test', () => {
   })
 })
 
+test('daily-stats: starts, finishes and average per date, and who finished 3 in a week', async () => {
+  const [often, once, own] = await Promise.all([newDevice(), newDevice(), newDevice()])
+  const daily = (id: string, date: string, status = 'finished') =>
+    db
+      .prepare("INSERT INTO round (id, device_id, mode, start_lang, status, config_version, started_at, daily_date, correct) VALUES (?, ?, 'classic', 'en', ?, 3, ?, ?, 4)")
+      .bind(crypto.randomUUID(), id, status, date, date)
+      .run()
+  for (const d of ['2031-03-01', '2031-03-03', '2031-03-07']) await daily(often, d)
+  await daily(once, '2031-03-01', 'abandoned')
+  for (const d of ['2031-03-01', '2031-03-02', '2031-03-08']) await daily(own, d) // the third is outside the week
+  expect((await run(dailyDatesSql('2031-03-01', [own.slice(0, 8)])))[0]).toEqual({ date: '2031-03-01', started: 2, finished: 1, average: 4 })
+  expect(await run(dailyRegularsSql('2031-03-01', []))).toEqual([{ devices: 1 }])
+  expect(await run(dailyRegularsSql('2031-03-01', [often.slice(0, 8)]))).toEqual([{ devices: 0 }])
+})
+
 describe('bad input never reaches SQL', () => {
   const bad = ['', 'short', "x' OR '1'='1", 'abcdef;DROP TABLE report', 'abc%def', 'a'.repeat(41), 'abcdef\n']
   test.each(bad)('%j is refused', (id) => {
     for (const build of [reportSql, confirmSql, dismissSql, deviceSql, deleteDeviceSql]) expect(() => build(id)).toThrow(/ID/)
-    expect(() => exitTestSql('2030-03-01', [id])).toThrow(/ID/)
+    for (const build of [exitTestSql, dailyDatesSql, dailyRegularsSql]) expect(() => build('2030-03-01', [id])).toThrow(/ID/)
   })
   test.each(['', '2030-3-1', '2030-02-31', "2030-03-01'", 'yesterday'])('date %j is refused', (since) => {
-    expect(() => exitTestSql(since, [])).toThrow(/date/)
+    for (const build of [exitTestSql, dailyDatesSql, dailyRegularsSql]) expect(() => build(since, [])).toThrow(/date/)
   })
 })

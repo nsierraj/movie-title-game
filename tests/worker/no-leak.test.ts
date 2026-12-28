@@ -2,7 +2,7 @@
 // the API sends can mark the right answer, including a Spain title's es-ES tag.
 import { env } from 'cloudflare:workers'
 import { describe, expect, test } from 'vitest'
-import { newDevice, playClassic, playSurvival, post } from './helpers.ts'
+import { newDevice, playClassic, playDaily, playSurvival, post } from './helpers.ts'
 
 const FORBIDDEN_KEYS = ['movieId', 'correct', 'correctIdx', 'types', 'titles', 'difficulty']
 const ANSWER_LANG = { en: 'es-MX', es: 'en-US' } as const
@@ -47,6 +47,18 @@ describe.each(['en', 'es'] as const)('starting in %s', (lang) => {
     }
     // The test means something only if Spain choices were actually shown.
     expect(spainShown).toBeGreaterThan(0)
+  })
+
+  test("daily questions are bare QuestionViews, and the start screen's status says nothing about the movies", async () => {
+    const id = await newDevice()
+    const now = '2029-05-01T16:00:00Z'
+    const before = (await post('/v1/session', { deviceId: id, now })).json.me.daily
+    expect(Object.keys(before).sort()).toEqual(['date', 'lang', 'nextAt', 'result', 'status', 'streak', 'unfinished'])
+    const played = await playDaily(id, lang, { now })
+    expect(played.questions).toHaveLength(5)
+    for (const q of played.questions) checkQuestionView(q, lang)
+    const after = (await post('/v1/session', { deviceId: id, now })).json.me.daily
+    expect(Object.keys(after.result).sort()).toEqual(['correct', 'marks', 'score'])
   })
 
   test('Survival questions, dealt one at a time, are bare QuestionViews too', async () => {

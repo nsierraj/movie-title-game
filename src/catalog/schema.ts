@@ -98,7 +98,7 @@ export const GameConfigSchema = z
     // rules such as the 2,825 total live in config-rules.ts and run as RC-12.
     scoring: z.strictObject({ points: perDifficulty(z.number()) }),
     combo: z.array(z.strictObject({ from: z.number().int(), x: z.number().positive() })).min(1),
-    xp: z.strictObject({ scoreDivisor: z.number().int().positive() }),
+    xp: z.strictObject({ scoreDivisor: z.number().int().positive(), dailyBonus: count }),
     levels: z.strictObject({
       costBase: z.number().int().positive(),
       names: z.array(z.strictObject({ en: z.string(), es: z.string() })).min(1),

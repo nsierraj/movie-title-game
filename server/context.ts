@@ -15,6 +15,13 @@ export type Ctx = {
   now: () => string
 }
 
+/** `now` in a request body sets the clock, only where TEST_SEED_ENABLED is set (research R7 of 003). */
+export function testClock(env: Env, body: Record<string, unknown>): string | null {
+  if (env.TEST_SEED_ENABLED !== '1' || typeof body.now !== 'string') return null
+  const ms = Date.parse(body.now)
+  return Number.isNaN(ms) ? null : new Date(ms).toISOString()
+}
+
 export function makeCtx(env: Env): Ctx {
   return { db: new Db(env.DB), env, config, catalog, now: () => new Date().toISOString() }
 }

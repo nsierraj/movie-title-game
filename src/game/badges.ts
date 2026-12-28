@@ -1,7 +1,8 @@
 // Badge rules (specs/002-progression-survival/contracts/config-schema.md "Badges").
-import type { BadgeDef, Choice, GameConfig, StartLanguage } from './types.ts'
+import type { BadgeDef, Choice, GameConfig, RoundMode, StartLanguage } from './types.ts'
 
-type Mode = 'classic' | 'survival'
+/** Modes with a personal best. */
+type Mode = Exclude<RoundMode, 'daily'>
 
 /** A device's totals before or after a round. */
 export type Snapshot = {
@@ -15,15 +16,19 @@ export type Snapshot = {
   moviesCorrect: ReadonlySet<string>
   /** Finished Classic rounds per day. Only the round's own day is needed. */
   classicByDay: Readonly<Record<string, number>>
+  /** Daily challenges completed in a row. */
+  dailyStreak: number
 }
 
 export type FinishedRound = {
-  mode: Mode
+  mode: RoundMode
   lang: StartLanguage
   score: number
   day: string
-  /** null in Classic. */
+  /** null outside Survival. */
   livesAtStart: number | null
+  /** The daily only: the streak counting this one. */
+  dailyStreak?: number
   /** In the order played. */
   answers: readonly { movieId: string; choices: readonly Choice[]; choice: number }[]
 }
@@ -35,17 +40,19 @@ const isRight = (a: Answer) => picked(a).correct
 /** The totals once a finished round is added. */
 export function addRound(before: Snapshot, r: FinishedRound): Snapshot {
   const rejectedSpain = (a: Answer) => a.choices.some((c) => c.types.includes('spain')) && !picked(a).types.includes('spain')
-  const best = before.best[r.mode]
+  const best = { ...before.best }
+  if (r.mode !== 'daily') best[r.mode] = Math.max(best[r.mode] ?? r.score, r.score)
   return {
     roundsFinished: before.roundsFinished + 1,
     spainRejected: before.spainRejected + r.answers.filter(rejectedSpain).length,
     literalPicked: before.literalPicked + r.answers.filter((a) => picked(a).types.includes('literal')).length,
     langs: [...new Set([...before.langs, r.lang])].sort(),
     lastDay: r.day,
-    best: { ...before.best, [r.mode]: best === null ? r.score : Math.max(best, r.score) },
+    best,
     moviesCorrect: new Set([...before.moviesCorrect, ...r.answers.filter(isRight).map((a) => a.movieId)]),
     classicByDay:
       r.mode === 'classic' ? { ...before.classicByDay, [r.day]: (before.classicByDay[r.day] ?? 0) + 1 } : before.classicByDay,
+    dailyStreak: r.dailyStreak ?? before.dailyStreak,
   }
 }
 
@@ -71,13 +78,14 @@ function lastLifeStreak(r: FinishedRound): number {
 function meets(badge: BadgeDef, before: Snapshot, r: FinishedRound, after: Snapshot): boolean {
   const n = badge.n ?? 0
   const survival = r.mode === 'survival'
+  const classic = r.mode === 'classic'
   switch (badge.rule) {
     case 'roundsFinished':
       return after.roundsFinished >= n
     case 'perfectClassic':
-      return !survival && r.answers.every(isRight)
+      return classic && r.answers.every(isRight)
     case 'zeroClassic':
-      return !survival && !r.answers.some(isRight)
+      return classic && !r.answers.some(isRight)
     case 'bothLanguages':
       return after.langs.includes('en') && after.langs.includes('es')
     case 'survivalCorrect':
@@ -93,13 +101,15 @@ function meets(badge: BadgeDef, before: Snapshot, r: FinishedRound, after: Snaps
     case 'distinctMoviesCorrect':
       return after.moviesCorrect.size >= n
     case 'classicRoundsOneDay':
-      return (after.classicByDay[r.day] ?? 0) >= n
+      return classic && (after.classicByDay[r.day] ?? 0) >= n
     case 'beatPersonalBest': {
-      const best = before.best[r.mode]
+      const best = r.mode === 'daily' ? null : before.best[r.mode]
       return best !== null && r.score > best
     }
     case 'returnAfterDays':
       return before.lastDay !== null && daysBetween(before.lastDay, r.day) >= n
+    case 'dailyStreak':
+      return r.mode === 'daily' && after.dailyStreak >= n
     case 'reportConfirmed':
       return false // the owner's confirm script awards it
   }
@@ -113,7 +123,7 @@ export function badgesEarned(before: Snapshot, round: FinishedRound, after: Snap
   return config.badges.filter((b) => meets(b, before, round, after)).map((b) => b.id)
 }
 
-/** How far a device is toward a badge that counts a running total; undefined for the others. */
+/** How far a device is toward a badge that counts a running total or streak; undefined for the others. */
 export function badgeProgress(badge: BadgeDef, s: Snapshot): { n: number; of: number } | undefined {
   const of = badge.n ?? 0
   if (of <= 1) return undefined
@@ -122,6 +132,7 @@ export function badgeProgress(badge: BadgeDef, s: Snapshot): { n: number; of: nu
     spainRejected: s.spainRejected,
     literalPicked: s.literalPicked,
     distinctMoviesCorrect: s.moviesCorrect.size,
+    dailyStreak: s.dailyStreak,
   }[badge.rule as string]
   return count === undefined ? undefined : { n: Math.min(count, of), of }
 }

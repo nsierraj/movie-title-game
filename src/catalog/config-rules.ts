@@ -1,5 +1,6 @@
 // Build-time only. Step 2 config rules (specs/002-progression-survival/contracts/config-schema.md
 // "Rules"), run by the release check as RC-12. Input has already passed GameConfigSchema.
+import { DAILY_QUESTIONS, dailyTotal } from '../game/daily.ts'
 import { perfectScore } from '../game/scoring.ts'
 import { BADGE_RULES_WITH_N, DIFFICULTIES, type GameConfig } from '../game/types.ts'
 
@@ -32,6 +33,8 @@ export function checkConfigRules(c: GameConfig, localeKeys?: { en: readonly stri
     out.push(`a perfect daily round scores ${daily}, not ${PUBLISHED_MAX.daily} (update the PRD with it)`)
   }
 
+  if (dailyTotal(c) !== DAILY_QUESTIONS) out.push(`daily.mix totals ${dailyTotal(c)}, not ${DAILY_QUESTIONS}`)
+
   c.levels.names.forEach((name, i) => {
     if (!name.en.trim() || !name.es.trim()) out.push(`levels.names[${i}] needs both en and es`)
   })
@@ -63,6 +66,9 @@ export function checkConfigRules(c: GameConfig, localeKeys?: { en: readonly stri
   for (const d of DIFFICULTIES) {
     if (c.release.minPerDifficulty[d] < c.classic.mix[d]) {
       out.push(`release.minPerDifficulty.${d} is below classic.mix.${d}`)
+    }
+    if (c.release.minPerDifficulty[d] < c.daily.mix[d]) {
+      out.push(`release.minPerDifficulty.${d} is below daily.mix.${d}`)
     }
   }
   return out

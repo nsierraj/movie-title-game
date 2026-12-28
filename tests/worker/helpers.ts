@@ -62,4 +62,27 @@ async function playRound(mode: 'classic' | 'survival', deviceId: string, lang: '
   }
 }
 
+type DailyOptions = { now?: string; seed?: number; pick?: (idx: number, correct: number) => number }
+
+export const today = async (deviceId: string, now?: string): Promise<string> =>
+  (await post('/v1/session', { deviceId, now })).json.me.daily.date
+
+/** Start or go on with a daily and play it to the end, all at one moment. */
+export async function playDaily(deviceId: string, lang: 'en' | 'es', { now, seed, pick = (_i, c) => c }: DailyOptions = {}): Promise<Played> {
+  const start = await post('/v1/daily', { deviceId, date: await today(deviceId, now), lang, now, seed })
+  if (start.status !== 200) throw new Error(`daily failed: ${start.status} ${JSON.stringify(start.json)}`)
+  let q = start.json.question
+  const out: Played = { responses: [start.json], questions: [q], reveals: [], results: null }
+  for (;;) {
+    const c = await correctIdx(q.roundId, q.idx)
+    const at = { deviceId, now, roundId: q.roundId, idx: q.idx }
+    out.reveals.push((await post('/v1/rounds/answer', { ...at, choice: pick(q.idx, c) })).json)
+    const n = await post('/v1/rounds/next', at)
+    out.responses.push(n.json)
+    if (n.json.results) return { ...out, results: n.json.results }
+    q = n.json.question
+    out.questions.push(q)
+  }
+}
+
 export const wrongOf = (correct: number) => (correct + 1) % 4

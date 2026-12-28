@@ -1,0 +1,41 @@
+// 0002_daily.sql runs on live data: it must keep every step 2 row (003 FR-025).
+import { applyD1Migrations } from 'cloudflare:test'
+import { env } from 'cloudflare:workers'
+import { expect, test } from 'vitest'
+
+const db = env.DB
+const all = async (sql: string) => (await db.prepare(sql).all<any>()).results
+
+test('step 2 data survives, and the new indexes allow exactly one daily per date', async () => {
+  // Back to an empty database, then only the step 2 migration.
+  for (const t of ['answer', 'round_question', 'round', 'progress', 'movie_correct', 'play_day', 'badge_award', 'report', 'daily_movie', 'daily_challenge', 'device', 'd1_migrations']) {
+    await db.prepare(`DROP TABLE IF EXISTS ${t}`).run()
+  }
+  await applyD1Migrations(db, env.TEST_MIGRATIONS.slice(0, 1))
+  await db.batch(
+    [
+      "INSERT INTO device VALUES ('d', 't', 't')",
+      "INSERT INTO progress (device_id, xp, best_classic) VALUES ('d', 500, 2825)",
+      "INSERT INTO round (id, device_id, mode, start_lang, status, config_version, started_at) VALUES ('old', 'd', 'classic', 'en', 'active', 2, 't')",
+      "INSERT INTO round_question VALUES ('old', 0, 'm', 'easy', '[]', '{}', 't')",
+      "INSERT INTO answer VALUES ('old', 0, 1, 1, '[]', 100, 1, 't', 5)",
+      "INSERT INTO badge_award VALUES ('d', 'opening-night', 'old', 't', 1)",
+    ].map((s) => db.prepare(s)),
+  )
+  const tables = ['device', 'progress', 'round_question', 'answer', 'badge_award']
+  const before = await Promise.all(tables.map((t) => all(`SELECT * FROM ${t}`)))
+  const [round] = await all('SELECT * FROM round')
+
+  await applyD1Migrations(db, env.TEST_MIGRATIONS)
+  expect(await Promise.all(tables.map((t) => all(`SELECT * FROM ${t}`)))).toEqual(before)
+  expect(await all('SELECT * FROM round')).toEqual([{ ...round, daily_date: null }])
+
+  const add = (id: string, date: string | null) =>
+    db
+      .prepare("INSERT INTO round (id, device_id, mode, start_lang, status, config_version, started_at, daily_date) VALUES (?, 'd', 'classic', 'es', 'active', 3, 't', ?)")
+      .bind(id, date)
+      .run()
+  await add('daily', '2026-12-29') // beside the active Classic round
+  await expect(add('again', '2026-12-29')).rejects.toThrow(/UNIQUE/)
+  await expect(add('second-classic', null)).rejects.toThrow(/UNIQUE/)
+})

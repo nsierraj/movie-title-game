@@ -2,14 +2,15 @@
 import { addRound, badgesEarned, type FinishedRound } from '../../src/game/badges.ts'
 import { nextCombo, pointsFor } from '../../src/game/scoring.ts'
 import { xpFor } from '../../src/game/progress.ts'
+import { dailyOpen, streakEnding } from '../../src/game/daily.ts'
 import { buildQuestion, dealRound } from '../../src/game/deal.ts'
 import { createRng } from '../../src/game/random.ts'
 import { nextMovie } from '../../src/game/survival.ts'
 import type { Choice, Question } from '../../src/game/types.ts'
 import { ApiError, type Ctx } from '../context.ts'
-import { parseQuestion, type AnswerRow, type RoundRow, type StoredQuestion, type StoredTitles } from '../db.ts'
+import { asRound, parseQuestion, type AnswerRow, type RoundRow, type StoredQuestion, type StoredTitles } from '../db.ts'
 import { easternDay } from '../day.ts'
-import { toQuestionView, toResults, toRevealView, totalFor, type Hud, type QuestionView, type Results, type RevealView } from '../views.ts'
+import { toQuestionView, toResults, toRevealView, totalFor, type DailyResult, type Hud, type QuestionView, type Results, type RevealView } from '../views.ts'
 
 export type Current = { question: QuestionView } | { reveal: RevealView } | { results: Results } | Record<string, never>
 
@@ -31,7 +32,7 @@ async function storedQuestion(ctx: Ctx, roundId: string, idx: number): Promise<S
 }
 
 /** A dealt question in the form round_question stores. */
-function toStored(q: Question, idx: number, shownAt: string | null): StoredQuestion {
+export function toStored(q: Question, idx: number, shownAt: string | null): StoredQuestion {
   const titles: StoredTitles = { ...q.movie.titles, year: q.movie.year, genre: q.movie.genre }
   return { idx, movieId: q.movieId, difficulty: q.movie.difficulty, choices: q.choices, titles, shownAt }
 }
@@ -67,14 +68,26 @@ async function hudAfter(ctx: Ctx, round: RoundRow, idx: number): Promise<Hud> {
 }
 
 /**
- * How the round ends once question `idx` is answered, or null if it goes on. Classic ends after its
- * last question; Survival when no life is left, or as completed when every movie has been dealt.
+ * How the round ends once question `idx` is answered, or null if it goes on. Classic and the daily
+ * end after their last question; Survival when no life is left, or as completed when every movie has been dealt.
  */
 async function endingAt(ctx: Ctx, round: RoundRow, idx: number, lives: number | null): Promise<'finished' | 'completed' | null> {
-  if (round.mode === 'classic') return idx === (totalFor(round, ctx.config) ?? 0) - 1 ? 'finished' : null
+  if (round.mode !== 'survival') return idx === (totalFor(round, ctx.config) ?? 0) - 1 ? 'finished' : null
   if (lives === 0) return 'finished'
   const used = await dealtMovies(ctx, round.id, idx)
   return ctx.catalog.every((m) => used.has(m.id)) ? 'completed' : null
+}
+
+/** A daily can't be played once the day after its date is over (003 research R5). */
+function isClosed(ctx: Ctx, round: RoundRow): boolean {
+  return round.daily_date !== null && !dailyOpen(round.daily_date, easternDay(ctx.now(), ctx.config.dayTimeZone))
+}
+
+/** The daily ends when its last answer locks, so closing the page can't cost the streak (R4). */
+async function endDailyIfDone(ctx: Ctx, roundId: string, idx: number): Promise<void> {
+  const round = await ctx.db.round(roundId)
+  if (round?.mode !== 'daily' || round.status !== 'active' || isClosed(ctx, round)) return
+  if (await endingAt(ctx, round, idx, null)) await endRound(ctx, round, 'finished')
 }
 
 async function reveal(ctx: Ctx, round: RoundRow, q: StoredQuestion, a: AnswerRow): Promise<RevealView> {
@@ -111,7 +124,7 @@ export async function startRound(ctx: Ctx, deviceId: string, body: Record<string
   const id = crypto.randomUUID()
   const db = ctx.db
   const statements = [
-    db.prepare("UPDATE round SET status = 'abandoned', ended_at = ? WHERE device_id = ? AND status = 'active'", now, deviceId),
+    db.prepare("UPDATE round SET status = 'abandoned', ended_at = ? WHERE device_id = ? AND status = 'active' AND daily_date IS NULL", now, deviceId),
     db.prepare(
       `INSERT INTO round (id, device_id, mode, start_lang, status, config_version, lives_left, next_idx, started_at)
        VALUES (?, ?, ?, ?, 'active', ?, ?, 0, ?)`,
@@ -155,7 +168,12 @@ export async function answerQuestion(ctx: Ctx, deviceId: string, body: Record<st
   const q = await storedQuestion(ctx, round.id, idx)
   if (!q) throw new ApiError(409, 'stale')
   const existing = await ctx.db.answer(round.id, idx)
-  if (existing) return reveal(ctx, round, q, existing) // the first answer wins (research R6)
+  if (existing) {
+    // A repeat finishes the job if the request that saved the last answer died before ending the daily.
+    if (round.mode === 'daily') await endDailyIfDone(ctx, round.id, idx)
+    return reveal(ctx, round, q, existing) // the first answer wins (research R6)
+  }
+  if (isClosed(ctx, round)) throw new ApiError(409, 'stale')
   if (round.status !== 'active' || round.next_idx !== idx || q.shownAt === null) throw new ApiError(409, 'stale')
 
   const now = ctx.now()
@@ -191,6 +209,7 @@ export async function answerQuestion(ctx: Ctx, deviceId: string, body: Record<st
     ),
   ])
   const a = (await ctx.db.answer(round.id, idx))!
+  if (round.mode === 'daily') await endDailyIfDone(ctx, round.id, idx)
   return reveal(ctx, round, q, a)
 }
 
@@ -198,7 +217,7 @@ export async function answerQuestion(ctx: Ctx, deviceId: string, body: Record<st
 async function previousBest(ctx: Ctx, round: RoundRow): Promise<number | null> {
   const row = await ctx.db.first<{ best: number | null }>(
     `SELECT MAX(score) AS best FROM round WHERE device_id = ? AND mode = ? AND status IN ('finished', 'completed')
-     AND id != ? AND ended_at <= ?`,
+     AND daily_date IS NULL AND id != ? AND ended_at <= ?`,
     round.device_id,
     round.mode,
     round.id,
@@ -207,20 +226,30 @@ async function previousBest(ctx: Ctx, round: RoundRow): Promise<number | null> {
   return row?.best ?? null
 }
 
-async function resultsOf(ctx: Ctx, round: RoundRow): Promise<Results> {
+/** The date, marks and streak a daily's results show; null for the other modes. */
+async function dailyResult(ctx: Ctx, round: RoundRow): Promise<DailyResult | null> {
+  if (round.daily_date === null) return null
+  const [marks, dates] = await Promise.all([ctx.db.marks(round.id), ctx.db.dailyDates(round.device_id)])
+  return { date: round.daily_date, marks, streak: streakEnding(dates, round.daily_date) }
+}
+
+export async function resultsOf(ctx: Ctx, round: RoundRow): Promise<Results> {
   const answered = await ctx.db.first<{ n: number }>('SELECT COUNT(*) AS n FROM answer WHERE round_id = ?', round.id)
   const progress = await ctx.db.progress(round.device_id)
   const awards = await ctx.db.all<{ badge_id: string }>('SELECT badge_id FROM badge_award WHERE round_id = ?', round.id)
   const awarded = new Set(awards.map((a) => a.badge_id))
   const newBadges = ctx.config.badges.map((b) => b.id).filter((id) => awarded.has(id))
-  return toResults(round, answered?.n ?? 0, progress?.xp ?? 0, await previousBest(ctx, round), newBadges, ctx.config)
+  const daily = await dailyResult(ctx, round)
+  const best = daily ? null : await previousBest(ctx, round)
+  return toResults(round, answered?.n ?? 0, progress?.xp ?? 0, best, newBadges, daily, ctx.config)
 }
 
 /** End a round in one batch: the round row, Progress, PlayDay, BadgeAward and MovieCorrect. */
 async function endRound(ctx: Ctx, round: RoundRow, status: 'finished' | 'completed'): Promise<Results> {
   const now = ctx.now()
   const day = easternDay(now, ctx.config.dayTimeZone)
-  const xp = xpFor(round.score, ctx.config)
+  const daily = round.daily_date
+  const xp = xpFor(round.score, ctx.config) + (daily === null ? 0 : ctx.config.xp.dailyBonus)
   const before = await ctx.db.snapshot(round.device_id, day)
   const rows = await ctx.db.all<{ choices_json: string; movie_id: string; choice: number; correct: number }>(
     `SELECT q.choices_json, q.movie_id, a.choice, a.correct FROM answer a
@@ -235,9 +264,11 @@ async function endRound(ctx: Ctx, round: RoundRow, status: 'finished' | 'complet
     // From the run itself, so a config change mid-run can't shift which life was the last.
     livesAtStart: round.lives_left === null ? null : round.lives_left + rows.filter((r) => r.correct === 0).length,
     answers: rows.map((r) => ({ movieId: r.movie_id, choices: JSON.parse(r.choices_json) as Choice[], choice: r.choice })),
+    ...(daily !== null && { dailyStreak: streakEnding((await ctx.db.dailyDates(round.device_id)).add(daily), daily) }),
   }
   const after = addRound(before, played)
-  const bestColumn = round.mode === 'classic' ? 'best_classic' : 'best_survival'
+  // The daily has no personal best, and PlayDay counts only the other modes' rounds.
+  const bestColumn = { classic: 'best_classic', survival: 'best_survival', daily: null }[round.mode]
 
   const db = ctx.db
   const statements = [
@@ -252,13 +283,12 @@ async function endRound(ctx: Ctx, round: RoundRow, status: 'finished' | 'complet
     // Runs only if the round update above changed a row, so a repeated `next` awards nothing twice.
     db.prepare(
       `UPDATE progress SET xp = xp + ?,
-         ${bestColumn} = CASE WHEN ${bestColumn} IS NULL OR ? > ${bestColumn} THEN ? ELSE ${bestColumn} END,
+         ${bestColumn === null ? '' : `${bestColumn} = MAX(COALESCE(${bestColumn}, ?), ?),`}
          rounds_finished = rounds_finished + 1, spain_rejected = spain_rejected + ?,
          literal_picked = literal_picked + ?, langs_finished = ?, last_day = ?
        WHERE device_id = ? AND changes() = 1`,
       xp,
-      round.score,
-      round.score,
+      ...(bestColumn === null ? [] : [round.score, round.score]),
       after.spainRejected - before.spainRejected,
       after.literalPicked - before.literalPicked,
       JSON.stringify(after.langs),
@@ -266,14 +296,18 @@ async function endRound(ctx: Ctx, round: RoundRow, status: 'finished' | 'complet
       round.device_id,
     ),
     // Also guarded: runs only if the Progress update above changed its row.
-    db.prepare(
-      `INSERT INTO play_day (device_id, day, mode, rounds) SELECT ?, ?, ?, 1 WHERE changes() = 1
-       ON CONFLICT (device_id, day, mode) DO UPDATE SET rounds = rounds + 1`,
-      round.device_id,
-      day,
-      round.mode,
-    ),
-    // Guarded the same way by the PlayDay row. One statement for every badge, because a badge the
+    ...(bestColumn === null
+      ? []
+      : [
+          db.prepare(
+            `INSERT INTO play_day (device_id, day, mode, rounds) SELECT ?, ?, ?, 1 WHERE changes() = 1
+             ON CONFLICT (device_id, day, mode) DO UPDATE SET rounds = rounds + 1`,
+            round.device_id,
+            day,
+            round.mode,
+          ),
+        ]),
+    // Guarded the same way by the statement before it. One statement for every badge, because a badge the
     // device already has inserts nothing and would break the chain for the next one. Announced,
     // since the results screen shows them.
     db.prepare(
@@ -309,7 +343,7 @@ export async function nextQuestion(
     if (idx === round.next_idx) return { results: await resultsOf(ctx, round) }
     throw new ApiError(409, 'stale')
   }
-  if (round.status !== 'active') throw new ApiError(409, 'stale')
+  if (round.status !== 'active' || isClosed(ctx, round)) throw new ApiError(409, 'stale')
 
   // A repeat after the round already moved on returns the same next question.
   if (round.next_idx === idx + 1) {
@@ -369,17 +403,24 @@ const RESULTS_RESUME_MS = 10 * 60_000
  * last 10 minutes and session hasn't returned them before (Round.results_seen).
  */
 export async function currentOf(ctx: Ctx, deviceId: string): Promise<Current> {
-  const round = await ctx.db.activeRound(deviceId)
+  const round = await ctx.db.activeRound(deviceId, easternDay(ctx.now(), ctx.config.dayTimeZone))
   if (!round) {
-    const last = await ctx.db.first<RoundRow>(
-      'SELECT * FROM round WHERE device_id = ? ORDER BY started_at DESC, rowid DESC LIMIT 1',
-      deviceId,
+    const last = asRound(
+      await ctx.db.first<RoundRow>(
+        `SELECT * FROM round WHERE device_id = ? AND status IN ('finished', 'completed') ORDER BY ended_at DESC, rowid DESC LIMIT 1`,
+        deviceId,
+      ),
     )
     const recent = last?.ended_at && Date.parse(ctx.now()) - Date.parse(last.ended_at) <= RESULTS_RESUME_MS
-    if (!last || !recent || last.results_seen === 1 || (last.status !== 'finished' && last.status !== 'completed')) return {}
+    if (!last || !recent || last.results_seen === 1) return {}
     await ctx.db.run('UPDATE round SET results_seen = 1 WHERE id = ?', last.id)
     return { results: await resultsOf(ctx, last) }
   }
+  return resume(ctx, round)
+}
+
+/** An active round's current question, or its reveal once answered. */
+export async function resume(ctx: Ctx, round: RoundRow): Promise<Current> {
   const q = await storedQuestion(ctx, round.id, round.next_idx)
   if (!q) return {}
   const a = await ctx.db.answer(round.id, round.next_idx)
