@@ -5,9 +5,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 A bilingual quiz about the titles American movies were released under in Mexico: a Preact frontend
 on GitHub Pages, and a Cloudflare Worker with a D1 database that deals and scores every round.
 
-**The README describes step 1 (no backend), which is what the live site still serves.** `main` holds
-step 2: server-side scoring, XP, levels and Survival. Where they differ, trust
-`specs/002-progression-survival/`.
+`main` is what the live site serves: Classic, Survival, XP, levels and badges
+(`specs/002-progression-survival/`), and the daily challenge (`specs/003-daily-challenge/`).
 
 ## Commands
 
@@ -65,12 +64,17 @@ Rules that span files:
   `WHERE ... changes() = 1`. Statement order in those batches matters.
 - **Classic deals all 10 questions at the start; Survival deals one per `next`**, because difficulty
   depends on position and no movie may repeat.
+- **A daily is a `round` row with a `daily_date`.** Its `mode` column says `classic`, because the CHECK
+  can't change without rebuilding a table live answers cascade from. Load rounds through `asRound` in
+  `server/db.ts`, which turns them into mode `daily`, and add `daily_date IS NULL` to any SQL that
+  filters rounds by mode. It ends when its last answer locks, not on `next`.
 - **API calls are CORS simple requests**: POST, `text/plain`, device ID in the body, no custom
   headers. Anything else adds a preflight.
 - **`src/api/types.ts` is a hand-kept copy** of the response types in `server/views.ts`. Change both,
   plus `contracts/api.md`.
 - **Balance values live in `config/game.yaml`**, not in code. Tests derive expected values from it,
   with fixed checks for the published maximums (2,825 Classic, 950 daily).
+- `?now=<ISO time>` sets the server's clock, for testing dates; it needs `TEST_SEED_ENABLED` like `seed`.
 - `?seed=N` gives a repeatable deal, only when `TEST_SEED_ENABLED` is set (local scripts and tests).
   In Survival it covers the first question only.
 
@@ -92,10 +96,10 @@ parameter properties).
   `movie-title-game-prd.md` defines product behavior. Each feature's spec, plan, contracts and
   `tasks.md` are in `specs/`; tick tasks off there and keep the contracts in step with the code.
 - `.specify/feature.json` is git-ignored. In a fresh clone, recreate it with
-  `{"feature_directory": "specs/002-progression-survival"}`.
+  `{"feature_directory": "specs/003-daily-challenge"}`.
 - The pre-push hook runs gitleaks and blocks the push if it isn't installed.
-- On `main`, CI runs `verify` and `e2e`, then `deploy-api`, then `deploy-pages`. Both deploy jobs need the
-  repository variable `API_ENABLED` to be `true`. Leave it unset until the Cloudflare setup is done
-  (task T082); until then the live site stays on step 1. Once it is set, every push to `main` deploys.
+- `main` takes changes only through a pull request with `verify` and `e2e` passing. **Merging deploys**:
+  migrations and the API first, then the page. Put `[skip ci]` in the merge message of a docs-only
+  change, never in the pull request's own commits.
 - The repo is public. Playtesters appear as P1 to P5, never by name.
 - Work from a clone outside Google Drive or other synced folders.

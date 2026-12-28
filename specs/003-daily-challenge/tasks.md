@@ -33,9 +33,9 @@
 - [X] T013 [US1] Make badge rules daily-aware in `src/game/badges.ts`, with cases in `tests/unit/badges.test.ts` (FR-011, FR-012)
 - [X] T014 [US1] Add `me.daily` in `server/routes/me.ts` and mirror the shapes in `src/api/types.ts`
 - [X] T015 [US1] Add the daily strings to `src/i18n/en.ts` and `src/i18n/es.ts` (contracts/locale-keys.md)
-- [ ] T016 [US1] Build `src/ui/DailyCard.tsx` and use it in `src/ui/StartScreen.tsx`; add Pause to `src/ui/QuestionScreen.tsx` and the daily results to `src/ui/ResultsScreen.tsx` (contracts/ui-screens.md)
-- [ ] T017 [US1] Wire it up in `src/ui/App.tsx`: start, continue, pause, language of a resumed round, refresh at midnight, and the stale-round fix (research R5)
-- [ ] T018 [US1] Write `tests/e2e/daily.spec.ts`: play, reload, pause, play Classic, continue, finish, can't replay
+- [X] T016 [US1] Build `src/ui/DailyCard.tsx` and use it in `src/ui/StartScreen.tsx`; add Pause to `src/ui/QuestionScreen.tsx` and the daily results to `src/ui/ResultsScreen.tsx` (contracts/ui-screens.md)
+- [X] T017 [US1] Wire it up in `src/ui/App.tsx`: start, continue, pause, language of a resumed round, refresh at midnight, and the stale-round fix (research R5)
+- [X] T018 [US1] Write `tests/e2e/daily.spec.ts`: play, reload, pause, play Classic, continue, finish, can't replay
 
 ## Phase 4: User Story 2 - Share the result (P2)
 
@@ -43,10 +43,10 @@
 
 **Independent test**: share a finished daily; the text has every part and no title.
 
-- [ ] T019 [P] [US2] Write `tests/unit/share.test.ts`: every part present, both languages, and no title or choice from any catalog movie (SC-005)
-- [ ] T020 [US2] Implement the shared text in `src/ui/share.ts` (FR-018 to FR-020)
-- [ ] T021 [US2] Build `src/ui/ShareButton.tsx` with share sheet, copy and manual fallback; use it on the results screen and daily card (FR-017, FR-021)
-- [ ] T022 [US2] Cover share sheet, cancel, copy and manual fallback in `tests/e2e/daily.spec.ts`
+- [X] T019 [P] [US2] Write `tests/unit/share.test.ts`: every part present, both languages, and no title or choice from any catalog movie (SC-005)
+- [X] T020 [US2] Implement the shared text in `src/ui/share.ts` (FR-018 to FR-020)
+- [X] T021 [US2] Build `src/ui/ShareButton.tsx` with share sheet, copy and manual fallback; use it on the results screen and daily card (FR-017, FR-021)
+- [X] T022 [US2] Cover share sheet, cancel, copy and manual fallback in `tests/e2e/daily.spec.ts`
 
 ## Phase 5: User Story 3 - Keep a streak (P3)
 
@@ -57,14 +57,14 @@
 - [X] T023 [P] [US3] Add streak tests to `tests/unit/daily.test.ts`: consecutive, gap, late finish, daylight saving, new year (SC-007)
 - [X] T024 [P] [US3] Add streak and badge tests to `tests/worker/daily.test.ts` and earn/just-miss pairs to `tests/unit/badges.test.ts`
 - [X] T025 [US3] Implement the streak in `src/game/daily.ts` and the `dailyStreak` rule in `src/game/badges.ts` (FR-013, FR-015)
-- [ ] T026 [US3] Show the streak on the card, results and `src/ui/ProgressScreen.tsx` (FR-016)
+- [X] T026 [US3] Show the streak on the card, results and `src/ui/ProgressScreen.tsx` (FR-016)
 
 ## Phase 6: Polish
 
 - [X] T027 [P] Update `scripts/owner-sql.ts` and `scripts/owner.ts` (`exit-test`, `daily-stats`), with tests in `tests/worker/owner-sql.test.ts` (contracts/owner-tools.md)
-- [ ] T028 [P] Run axe on every daily state and check keyboard use in `tests/e2e/accessibility.spec.ts`
-- [ ] T029 Update `README.md` and `CLAUDE.md` to describe what is live and the daily
-- [ ] T030 Run every check in `quickstart.md` section 2 and fix what fails
+- [X] T028 [P] Run axe on every daily state and check keyboard use in `tests/e2e/accessibility.spec.ts`
+- [X] T029 Update `README.md` and `CLAUDE.md` to describe what is live and the daily
+- [X] T030 Run every check in `quickstart.md` section 2 and fix what fails
 - [ ] T031 **Owner task**: approve or edit every value in `specs/003-daily-challenge/contracts/locale-keys.md` before the PR merges
 - [ ] T032 **Owner task**: run `npm run owner -- export` just before the PR merges
 - [ ] T033 **Owner task**: do the checks in `quickstart.md` section 4 after the deploy

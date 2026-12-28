@@ -25,8 +25,8 @@ The card appears when the session returns; the rest of the screen doesn't wait f
 
 ## Results screen (daily)
 
-Order: score, right out of 5, marks, XP, level, streak, new badges, **Share**, when the next one arrives,
-"Change mode or language", "See your progress". No "Play again" and no personal best.
+Order: score, right out of 5, marks, XP, level, streak, new badges, **Share**, "Change mode or language",
+"See your progress". No "Play again" and no personal best.
 
 ## Marks
 
