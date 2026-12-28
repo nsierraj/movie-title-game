@@ -2,11 +2,12 @@
 // scores and remembers everything; this component only shows what the API returns.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { ApiError, createClient, type ApiStatus } from '../api/client.ts'
-import type { Current, LevelView, QuestionView, Results, RevealView, Session } from '../api/types.ts'
+import type { Current, LevelView, Me, QuestionView, Results, RevealView, Session } from '../api/types.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { langTag, t, type MessageKey } from '../i18n/index.ts'
 import { clearLegacy, loadLanguage, loadMode, loadResultsShown, saveLanguage, saveMode, saveResultsShown, type Mode } from '../storage/device.ts'
 import { ConnectionBanner } from './ConnectionBanner.tsx'
+import { ProgressScreen } from './ProgressScreen.tsx'
 import { QuestionScreen } from './QuestionScreen.tsx'
 import { ResultsScreen } from './ResultsScreen.tsx'
 import { RevealCard } from './RevealCard.tsx'
@@ -16,6 +17,7 @@ type Screen =
   | { kind: 'start' }
   | { kind: 'question'; question: QuestionView; pending: number | null; reveal: RevealView | null }
   | { kind: 'results'; results: Results }
+  | { kind: 'progress'; from: Screen }
 
 /** First visit: follow the browser, falling back to English. */
 function browserLanguage(): StartLanguage {
@@ -61,6 +63,10 @@ export function App() {
   const [mode, setMode] = useState<Mode>(loadMode)
   const [screen, setScreen] = useState<Screen>({ kind: 'start' })
   const [level, setLevel] = useState<LevelView | null>(null)
+  /** Badges and bests; null until loaded, and again once a round has changed them. */
+  const [me, setMe] = useState<Me | null>(null)
+  /** Badges earned outside a round, for the start screen's note. */
+  const [news, setNews] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
   const [netMessage, setNetMessage] = useState<MessageKey | null>(null)
   const backTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -92,6 +98,8 @@ export function App() {
 
   async function startSession(resume: boolean) {
     const s = await client.session<Session>()
+    setMe(s.me)
+    setNews(s.me.unannounced)
     setLevel(s.me.best.classic !== null || s.me.best.survival !== null ? s.me.level : null)
     // Resume only from the start screen: a late reply must not undo a round already begun.
     if (resume) setScreen((prev) => (prev.kind === 'start' ? screenFor(s.current) : prev))
@@ -141,6 +149,7 @@ export function App() {
       if (ready.current === null) await startSession(false)
       const question = await client.post<QuestionView>('/v1/rounds', { mode: chosen, lang: language, seed: seedFromUrl() })
       setNetMessage(null)
+      leaveStart()
       setScreen({ kind: 'question', question, pending: null, reveal: null })
     } catch (err) {
       await handleError(err)
@@ -170,6 +179,7 @@ export function App() {
       if ('results' in res) {
         saveResultsShown(res.results.roundId)
         setLevel(res.results.level)
+        setMe(null)
         setScreen({ kind: 'results', results: res.results })
       } else {
         setScreen({ kind: 'question', question: res.question, pending: null, reveal: null })
@@ -179,6 +189,19 @@ export function App() {
     } finally {
       nextBusy.current = false
     }
+  }
+
+  /** The start screen's note has been seen once the player moves on from it. */
+  function leaveStart() {
+    if (screen.kind === 'start') setNews([])
+  }
+
+  async function openProgress() {
+    // Wait for the startup call: it may resume a round, or be the one creating this device.
+    await ready.current
+    leaveStart()
+    setScreen((prev) => (prev.kind === 'start' || prev.kind === 'results' ? { kind: 'progress', from: prev } : prev))
+    if (!me) await startSession(false).catch(handleError)
   }
 
   let body
@@ -193,6 +216,10 @@ export function App() {
         onPlay={() => play(mode)}
         level={level}
         busy={busy}
+        news={news}
+        onNewsShown={() => void client.post('/v1/me/announced', { badges: news }).catch(() => {})}
+        onNewsDismiss={() => setNews([])}
+        onProgress={openProgress}
       />
     )
   } else if (screen.kind === 'results') {
@@ -202,8 +229,11 @@ export function App() {
         results={screen.results}
         onPlayAgain={() => play(screen.results.mode)}
         onChange={() => setScreen({ kind: 'start' })}
+        onProgress={openProgress}
       />
     )
+  } else if (screen.kind === 'progress') {
+    body = <ProgressScreen language={language} me={me} onBack={() => setScreen(screen.from)} />
   } else {
     body = (
       <QuestionScreen

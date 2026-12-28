@@ -1,5 +1,6 @@
 // Typed helpers over D1 (specs/002-progression-survival/data-model.md). Every write that must land
 // together goes through batch(), which D1 runs as one transaction.
+import type { Snapshot } from '../src/game/badges.ts'
 import type { Choice, Difficulty, StartLanguage, Titles } from '../src/game/types.ts'
 import { isDailyLimit } from './limits.ts'
 
@@ -128,6 +129,27 @@ export class Db {
 
   progress(deviceId: string) {
     return this.first<ProgressRow>('SELECT * FROM progress WHERE device_id = ?', deviceId)
+  }
+
+  /** The totals badge rules read. `day` adds that day's Classic rounds. */
+  async snapshot(deviceId: string, day?: string): Promise<Snapshot> {
+    const [p, movies, played] = await Promise.all([
+      this.progress(deviceId),
+      this.all<{ movie_id: string }>('SELECT movie_id FROM movie_correct WHERE device_id = ?', deviceId),
+      day
+        ? this.first<{ rounds: number }>("SELECT rounds FROM play_day WHERE device_id = ? AND day = ? AND mode = 'classic'", deviceId, day)
+        : null,
+    ])
+    return {
+      roundsFinished: p?.rounds_finished ?? 0,
+      spainRejected: p?.spain_rejected ?? 0,
+      literalPicked: p?.literal_picked ?? 0,
+      langs: JSON.parse(p?.langs_finished ?? '[]') as StartLanguage[],
+      lastDay: p?.last_day ?? null,
+      best: { classic: p?.best_classic ?? null, survival: p?.best_survival ?? null },
+      moviesCorrect: new Set(movies.map((m) => m.movie_id)),
+      classicByDay: day && played ? { [day]: played.rounds } : {},
+    }
   }
 
   round(id: string) {

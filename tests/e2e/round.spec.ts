@@ -86,7 +86,7 @@ for (const start of ['en', 'es'] as const) {
         'aria-valuetext',
         start === 'en' ? '182 of 200 XP to level 3' : '182 de 200 XP para el nivel 3',
       )
-      const levelText = await page.getByTestId('results-level').textContent()
+      const levelText = await page.getByTestId('level').textContent()
       await page.reload()
       await expect(page.getByTestId('start-level')).toHaveText(levelText!)
     })

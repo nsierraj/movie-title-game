@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { en } from '../../src/i18n/en.ts'
 import { es } from '../../src/i18n/es.ts'
 import { format, langTag, t } from '../../src/i18n/index.ts'
-import { readRepoFile } from './helpers.ts'
+import { loadConfig, readRepoFile } from './helpers.ts'
 
 describe('locale completeness (constitution Principle III)', () => {
   test('en and es have identical key sets', () => {
@@ -20,6 +20,21 @@ describe('locale completeness (constitution Principle III)', () => {
     const keys = [...contract.matchAll(/^\| `([a-zA-Z.]+)` \|/gm)].map((m) => m[1])
     expect(keys.length).toBeGreaterThan(30)
     for (const key of keys) expect(Object.keys(en), key).toContain(key)
+  })
+
+  test('every badge has a name and a condition, and every level a name, in both languages', () => {
+    const config = loadConfig()
+    for (const { id } of config.badges) {
+      for (const key of [`badge.${id}.name`, `badge.${id}.condition`]) {
+        expect(Object.keys(en), key).toContain(key)
+        expect(Object.keys(es), key).toContain(key)
+      }
+    }
+    expect(config.levels.names.length).toBeGreaterThan(0)
+    for (const name of config.levels.names) {
+      expect(name.en.trim()).not.toBe('')
+      expect(name.es.trim()).not.toBe('')
+    }
   })
 
   test('language picker labels stay in their own language', () => {

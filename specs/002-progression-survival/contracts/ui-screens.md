@@ -22,7 +22,8 @@ Step 1 rules still apply:
 - **Play**: calls `POST /v1/rounds`. While waiting it shows `net.loading`. On failure it shows the
   matching `net.*` message.
 - **Unannounced badges**: if the session's `me.unannounced` has any, a dismissible note shows
-  `progress.newSinceLastTime` for each one, in a `role="status"` region. Then the browser calls
+  `progress.newSinceLastTime` for each one, in a `role="status"` region, with a
+  `progress.dismiss` button. Then the browser calls
   `POST /v1/me/announced`.
 - **Resume**: if the session's `current` holds a question, reveal or results, the game opens
   straight on that screen instead of the start screen (FR-022).
@@ -61,7 +62,7 @@ Step 1 rules still apply:
   - the level line with a progress bar (`role="progressbar"` with `aria-valuenow`,
     `aria-valuemin`, `aria-valuemax` and `aria-valuetext` = `results.levelProgress`);
   - then `results.levelUp`, `results.newBest` or `results.best`, and one `results.newBadge` per
-    new badge, when they apply;
+    new badge with its condition below it (spec US3), when they apply;
   - in Survival, `results.completed` when the run used every movie.
 - **Buttons**: Play again (same mode and language), `results.change` (to the start screen),
   `results.progress`.
@@ -76,8 +77,9 @@ Step 1 rules still apply:
   - the badge name;
   - its condition;
   - `progress.earned` with ✓, or `progress.notEarned`;
-  - `progress.count` when the badge counts toward a number, for example "12 of 25" for
-    `not-from-madrid`.
+  - `progress.count` until it is earned, when the badge counts a running total (rounds finished,
+    Spain titles rejected, literal picks, different movies), for example "12 of 25" for
+    `not-from-madrid`. Badges won in one round or one day show no count.
 
   Earned and not-earned badges differ by text and symbol, not only by color or opacity.
 - A Back button returns to the screen it came from.

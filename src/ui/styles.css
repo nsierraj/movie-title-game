@@ -491,3 +491,53 @@ dd {
   margin: 0;
   font-weight: 650;
 }
+
+/* Badges: progress screen and the start screen's note. */
+.badges-heading {
+  margin-bottom: 8px;
+  font-size: 1.15rem;
+}
+
+.badges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.badge {
+  padding: 10px 0 10px 14px;
+  border-left: 4px solid var(--line);
+}
+
+.badge.is-earned {
+  border-left-color: var(--rosa);
+}
+
+.badge + .badge {
+  margin-top: 8px;
+}
+
+.badge-name {
+  font-weight: 700;
+}
+
+.badge-status {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.is-earned .badge-status {
+  color: var(--right);
+  font-weight: 650;
+}
+
+.news {
+  padding: 10px 14px 2px;
+  border-left: 4px solid var(--rosa);
+  background: var(--surface);
+}
+
+/* The empty note takes no room: cancel the screen's gap. */
+.news-empty {
+  margin-top: -16px;
+}

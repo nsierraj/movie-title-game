@@ -336,16 +336,16 @@ and see *Función de estreno*, then *Doble función*, on results and on the prog
 
 ### Tests for User Story 3 (write first, must fail)
 
-- [ ] T055 [P] [US3] Write `tests/unit/badges.test.ts` with one "earns it" and one "just misses" case for each of the 14 round-evaluated rules in the contracts/config-schema.md "Badges" table. That includes the Home Alone case, where a choice that is both literal and Spain counts once as literal, and *El regreso* across a daylight saving change. Thresholds are read from config.
-- [ ] T056 [P] [US3] Write `tests/worker/badges.test.ts`:
+- [X] T055 [P] [US3] Write `tests/unit/badges.test.ts` with one "earns it" and one "just misses" case for each of the 14 round-evaluated rules in the contracts/config-schema.md "Badges" table. That includes the Home Alone case, where a choice that is both literal and Spain counts once as literal, and *El regreso* across a daylight saving change. Thresholds are read from config.
+- [X] T056 [P] [US3] Write `tests/worker/badges.test.ts`:
   - a badge is awarded once (data-model.md BadgeAward PK);
   - counters update in the round-end batch (data-model.md Progress.spain_rejected, Progress.literal_picked, Progress.langs_finished, Progress.last_day, MovieCorrect and PlayDay.rounds);
   - abandoned rounds change nothing;
   - `Results.newBadges` lists new IDs only;
   - `me.badges` lists all 15 in config order with `progress` counts;
   - `me.unannounced` lists awards with BadgeAward.announced = 0 and no round, and `POST /v1/me/announced` clears them.
-- [ ] T057 [P] [US3] Extend `tests/unit/i18n.test.ts`: every `config.badges[].id` has `badge.<id>.name` and `badge.<id>.condition` in both locales, and every `levels.names` entry has non-empty `en` and `es`.
-- [ ] T058 [P] [US3] Write `tests/e2e/progress.spec.ts`:
+- [X] T057 [P] [US3] Extend `tests/unit/i18n.test.ts`: every `config.badges[].id` has `badge.<id>.name` and `badge.<id>.condition` in both locales, and every `levels.names` entry has non-empty `en` and `es`.
+- [X] T058 [P] [US3] Write `tests/e2e/progress.spec.ts`:
   - *Función de estreno* appears on the first results screen;
   - the progress screen lists 15 badges, with earned ones marked by ✓ and text;
   - counts appear (for example "1 of 25" for *No soy de Madrid*);
@@ -354,8 +354,8 @@ and see *Función de estreno*, then *Doble función*, on results and on the prog
 
 ### Implementation for User Story 3
 
-- [ ] T059 [US3] Implement `src/game/badges.ts` with `badgesEarned(before, round, after, config)` for the 14 round rules and the `progress` counts used by `me.badges` (T055 should pass).
-- [ ] T060 [US3] Extend the round-end batch in `server/routes/rounds.ts`:
+- [X] T059 [US3] Implement `src/game/badges.ts` with `badgesEarned(before, round, after, config)` for the 14 round rules and the `progress` counts used by `me.badges` (T055 should pass).
+- [X] T060 [US3] Extend the round-end batch in `server/routes/rounds.ts`:
   - update data-model.md Progress.spain_rejected (a Spain choice was shown and not picked) and Progress.literal_picked (picked types include `literal`), counting per answer;
   - update Progress.langs_finished and Progress.last_day;
   - insert MovieCorrect with `ON CONFLICT DO NOTHING`;
@@ -363,10 +363,10 @@ and see *Función de estreno*, then *Doble función*, on results and on the prog
   - insert BadgeAward rows (`announced = 1`, since they are shown on results) with `ON CONFLICT DO NOTHING`.
 
   Fill `Results.newBadges`. Depends on T059.
-- [ ] T061 [US3] Fill `me.badges` and `me.unannounced` in `server/routes/session.ts`. Implement `server/routes/me.ts` (`POST /v1/me/announced`, setting data-model.md BadgeAward.announced = 1 for the listed IDs only).
-- [ ] T062 [P] [US3] Add `badge.<id>.name` and `badge.<id>.condition` for all 15 badges, plus `progress.*`, `results.newBadge`, `results.progress` and `start.progress`, from contracts/locale-keys.md to both locale files.
-- [ ] T063 [P] [US3] Implement `src/ui/ProgressScreen.tsx` per contracts/ui-screens.md, "Progress screen".
-- [ ] T064 [US3] Wire the badges into the screens:
+- [X] T061 [US3] Fill `me.badges` and `me.unannounced` in `server/routes/session.ts`. Implement `server/routes/me.ts` (`POST /v1/me/announced`, setting data-model.md BadgeAward.announced = 1 for the listed IDs only).
+- [X] T062 [P] [US3] Add `badge.<id>.name` and `badge.<id>.condition` for all 15 badges, plus `progress.*`, `results.newBadge`, `results.progress` and `start.progress`, from contracts/locale-keys.md to both locale files.
+- [X] T063 [P] [US3] Implement `src/ui/ProgressScreen.tsx` per contracts/ui-screens.md, "Progress screen".
+- [X] T064 [US3] Wire the badges into the screens:
   - `src/ui/ResultsScreen.tsx` shows the `results.newBadge` lines and the `results.progress` button;
   - `src/ui/StartScreen.tsx` gets a "Your progress" link and the unannounced-badge note, then calls `/v1/me/announced`;
   - `src/ui/App.tsx` routes to `ProgressScreen` and back.

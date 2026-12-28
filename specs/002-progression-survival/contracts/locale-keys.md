@@ -79,6 +79,9 @@ are removed, because the report now goes to the server.
 | `progress.count` | {n} of {of} | {n} de {of} |
 | `progress.back` | Back | Regresar |
 | `progress.newSinceLastTime` | New since your last visit: {name} | Nueva desde tu última visita: {name} |
+| `progress.dismiss` | Close | Cerrar |
+
+`progress.noBest` fills `{n}` in the two best lines, for example "Best in Survival: Not played yet".
 
 ## Connection
 

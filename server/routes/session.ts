@@ -1,24 +1,7 @@
 // POST /v1/session: the one startup call (contracts/api.md, research R12).
-import { levelFor, type LevelView } from '../../src/game/progress.ts'
 import type { Ctx } from '../context.ts'
+import { me } from './me.ts'
 import { currentOf, type Current } from './rounds.ts'
-
-export type Me = {
-  level: LevelView
-  best: { classic: number | null; survival: number | null }
-  badges: { id: string; earned: boolean; awardedAt: string | null; progress?: { n: number; of: number } }[]
-  unannounced: string[]
-}
-
-export async function me(ctx: Ctx, deviceId: string): Promise<Me> {
-  const p = await ctx.db.progress(deviceId)
-  return {
-    level: levelFor(p?.xp ?? 0, ctx.config),
-    best: { classic: p?.best_classic ?? null, survival: p?.best_survival ?? null },
-    badges: [], // US3
-    unannounced: [],
-  }
-}
 
 export async function session(ctx: Ctx, body: { deviceId?: unknown }) {
   const now = ctx.now()

@@ -1,4 +1,5 @@
 // Rounds: start, answer, next (contracts/api.md; data-model.md "State changes").
+import { addRound, badgesEarned, type FinishedRound } from '../../src/game/badges.ts'
 import { nextCombo, pointsFor } from '../../src/game/scoring.ts'
 import { xpFor } from '../../src/game/progress.ts'
 import { buildQuestion, dealRound } from '../../src/game/deal.ts'
@@ -209,30 +210,33 @@ async function previousBest(ctx: Ctx, round: RoundRow): Promise<number | null> {
 async function resultsOf(ctx: Ctx, round: RoundRow): Promise<Results> {
   const answered = await ctx.db.first<{ n: number }>('SELECT COUNT(*) AS n FROM answer WHERE round_id = ?', round.id)
   const progress = await ctx.db.progress(round.device_id)
-  return toResults(round, answered?.n ?? 0, progress?.xp ?? 0, await previousBest(ctx, round), [], ctx.config)
+  const awards = await ctx.db.all<{ badge_id: string }>('SELECT badge_id FROM badge_award WHERE round_id = ?', round.id)
+  const awarded = new Set(awards.map((a) => a.badge_id))
+  const newBadges = ctx.config.badges.map((b) => b.id).filter((id) => awarded.has(id))
+  return toResults(round, answered?.n ?? 0, progress?.xp ?? 0, await previousBest(ctx, round), newBadges, ctx.config)
 }
 
-/** End a round in one batch: the round row, Progress, MovieCorrect and PlayDay. */
+/** End a round in one batch: the round row, Progress, PlayDay, BadgeAward and MovieCorrect. */
 async function endRound(ctx: Ctx, round: RoundRow, status: 'finished' | 'completed'): Promise<Results> {
   const now = ctx.now()
   const day = easternDay(now, ctx.config.dayTimeZone)
   const xp = xpFor(round.score, ctx.config)
-  const before = await ctx.db.progress(round.device_id)
+  const before = await ctx.db.snapshot(round.device_id, day)
   const rows = await ctx.db.all<{ choices_json: string; movie_id: string; choice: number; correct: number }>(
     `SELECT q.choices_json, q.movie_id, a.choice, a.correct FROM answer a
-     JOIN round_question q ON q.round_id = a.round_id AND q.idx = a.idx WHERE a.round_id = ?`,
+     JOIN round_question q ON q.round_id = a.round_id AND q.idx = a.idx WHERE a.round_id = ? ORDER BY a.idx`,
     round.id,
   )
-  let spainRejected = 0
-  let literalPicked = 0
-  for (const r of rows) {
-    const choices = JSON.parse(r.choices_json) as Choice[]
-    const pickedTypes = choices[r.choice].types
-    if (choices.some((c) => c.types.includes('spain')) && !pickedTypes.includes('spain')) spainRejected++
-    if (pickedTypes.includes('literal')) literalPicked++
+  const played: FinishedRound = {
+    mode: round.mode,
+    lang: round.start_lang,
+    score: round.score,
+    day,
+    // From the run itself, so a config change mid-run can't shift which life was the last.
+    livesAtStart: round.lives_left === null ? null : round.lives_left + rows.filter((r) => r.correct === 0).length,
+    answers: rows.map((r) => ({ movieId: r.movie_id, choices: JSON.parse(r.choices_json) as Choice[], choice: r.choice })),
   }
-  const langs = new Set<string>(JSON.parse(before?.langs_finished ?? '[]') as string[])
-  langs.add(round.start_lang)
+  const after = addRound(before, played)
   const bestColumn = round.mode === 'classic' ? 'best_classic' : 'best_survival'
 
   const db = ctx.db
@@ -255,9 +259,9 @@ async function endRound(ctx: Ctx, round: RoundRow, status: 'finished' | 'complet
       xp,
       round.score,
       round.score,
-      spainRejected,
-      literalPicked,
-      JSON.stringify([...langs].sort()),
+      after.spainRejected - before.spainRejected,
+      after.literalPicked - before.literalPicked,
+      JSON.stringify(after.langs),
       day,
       round.device_id,
     ),
@@ -268,6 +272,17 @@ async function endRound(ctx: Ctx, round: RoundRow, status: 'finished' | 'complet
       round.device_id,
       day,
       round.mode,
+    ),
+    // Guarded the same way by the PlayDay row. One statement for every badge, because a badge the
+    // device already has inserts nothing and would break the chain for the next one. Announced,
+    // since the results screen shows them.
+    db.prepare(
+      `INSERT INTO badge_award (device_id, badge_id, round_id, awarded_at, announced)
+       SELECT ?, value, ?, ?, 1 FROM json_each(?) WHERE changes() = 1 ON CONFLICT DO NOTHING`,
+      round.device_id,
+      round.id,
+      now,
+      JSON.stringify(badgesEarned(before, played, after, ctx.config)),
     ),
   ]
   for (const r of rows.filter((r) => r.correct === 1)) {

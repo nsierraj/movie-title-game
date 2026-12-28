@@ -1,0 +1,127 @@
+// Badge rules (specs/002-progression-survival/contracts/config-schema.md "Badges").
+import type { BadgeDef, Choice, GameConfig, StartLanguage } from './types.ts'
+
+type Mode = 'classic' | 'survival'
+
+/** A device's totals before or after a round. */
+export type Snapshot = {
+  roundsFinished: number
+  spainRejected: number
+  literalPicked: number
+  langs: readonly StartLanguage[]
+  /** Day of the last finished round, `YYYY-MM-DD`. */
+  lastDay: string | null
+  best: Record<Mode, number | null>
+  moviesCorrect: ReadonlySet<string>
+  /** Finished Classic rounds per day. Only the round's own day is needed. */
+  classicByDay: Readonly<Record<string, number>>
+}
+
+export type FinishedRound = {
+  mode: Mode
+  lang: StartLanguage
+  score: number
+  day: string
+  /** null in Classic. */
+  livesAtStart: number | null
+  /** In the order played. */
+  answers: readonly { movieId: string; choices: readonly Choice[]; choice: number }[]
+}
+
+type Answer = FinishedRound['answers'][number]
+const picked = (a: Answer) => a.choices[a.choice]
+const isRight = (a: Answer) => picked(a).correct
+
+/** The totals once a finished round is added. */
+export function addRound(before: Snapshot, r: FinishedRound): Snapshot {
+  const rejectedSpain = (a: Answer) => a.choices.some((c) => c.types.includes('spain')) && !picked(a).types.includes('spain')
+  const best = before.best[r.mode]
+  return {
+    roundsFinished: before.roundsFinished + 1,
+    spainRejected: before.spainRejected + r.answers.filter(rejectedSpain).length,
+    literalPicked: before.literalPicked + r.answers.filter((a) => picked(a).types.includes('literal')).length,
+    langs: [...new Set([...before.langs, r.lang])].sort(),
+    lastDay: r.day,
+    best: { ...before.best, [r.mode]: best === null ? r.score : Math.max(best, r.score) },
+    moviesCorrect: new Set([...before.moviesCorrect, ...r.answers.filter(isRight).map((a) => a.movieId)]),
+    classicByDay:
+      r.mode === 'classic' ? { ...before.classicByDay, [r.day]: (before.classicByDay[r.day] ?? 0) + 1 } : before.classicByDay,
+  }
+}
+
+/** Whole calendar days from day `a` to day `b` (both `YYYY-MM-DD`). */
+function daysBetween(a: string, b: string): number {
+  return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000)
+}
+
+/** The longest run of right answers given with one life left. */
+function lastLifeStreak(r: FinishedRound): number {
+  let lives = r.livesAtStart ?? 0
+  let streak = 0
+  let longest = 0
+  for (const a of r.answers) {
+    if (!isRight(a)) {
+      lives--
+      streak = 0
+    } else if (lives === 1) longest = Math.max(longest, ++streak)
+  }
+  return longest
+}
+
+function meets(badge: BadgeDef, before: Snapshot, r: FinishedRound, after: Snapshot): boolean {
+  const n = badge.n ?? 0
+  const survival = r.mode === 'survival'
+  switch (badge.rule) {
+    case 'roundsFinished':
+      return after.roundsFinished >= n
+    case 'perfectClassic':
+      return !survival && r.answers.every(isRight)
+    case 'zeroClassic':
+      return !survival && !r.answers.some(isRight)
+    case 'bothLanguages':
+      return after.langs.includes('en') && after.langs.includes('es')
+    case 'survivalCorrect':
+      return survival && r.answers.filter(isRight).length >= n
+    case 'survivalFlawlessStart':
+      return survival && r.answers.length >= n && r.answers.slice(0, n).every(isRight)
+    case 'lastLifeStreak':
+      return survival && lastLifeStreak(r) >= n
+    case 'spainRejected':
+      return after.spainRejected >= n
+    case 'literalPicked':
+      return after.literalPicked >= n
+    case 'distinctMoviesCorrect':
+      return after.moviesCorrect.size >= n
+    case 'classicRoundsOneDay':
+      return (after.classicByDay[r.day] ?? 0) >= n
+    case 'beatPersonalBest': {
+      const best = before.best[r.mode]
+      return best !== null && r.score > best
+    }
+    case 'returnAfterDays':
+      return before.lastDay !== null && daysBetween(before.lastDay, r.day) >= n
+    case 'reportConfirmed':
+      return false // the owner's confirm script awards it
+  }
+}
+
+/**
+ * The badges whose condition a finished round meets, in config order. Ones the device already has
+ * can be among them: the award's primary key keeps each to one per device.
+ */
+export function badgesEarned(before: Snapshot, round: FinishedRound, after: Snapshot, config: Pick<GameConfig, 'badges'>): string[] {
+  return config.badges.filter((b) => meets(b, before, round, after)).map((b) => b.id)
+}
+
+/** How far a device is toward a badge that counts a running total; undefined for the others. */
+export function badgeProgress(badge: BadgeDef, s: Snapshot): { n: number; of: number } | undefined {
+  const of = badge.n ?? 0
+  if (of <= 1) return undefined
+  const count = {
+    roundsFinished: s.roundsFinished,
+    spainRejected: s.spainRejected,
+    literalPicked: s.literalPicked,
+    distinctMoviesCorrect: s.moviesCorrect.size,
+  }[badge.rule as string]
+  return count === undefined ? undefined : { n: Math.min(count, of), of }
+}

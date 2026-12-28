@@ -10,8 +10,3 @@ export function easternDay(isoUtc: string | Date, timeZone: string): string {
   }
   return f.format(typeof isoUtc === 'string' ? new Date(isoUtc) : isoUtc)
 }
-
-/** Whole calendar days from day `a` to day `b` (both `YYYY-MM-DD`). */
-export function daysBetween(a: string, b: string): number {
-  return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000)
-}

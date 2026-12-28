@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
 import type { LevelView } from '../api/types.ts'
 import type { StartLanguage } from '../game/types.ts'
-import { format, t } from '../i18n/index.ts'
+import { format, t, type MessageKey } from '../i18n/index.ts'
 import type { Mode } from '../storage/device.ts'
 import { levelLabel } from './config.ts'
 
@@ -19,10 +19,29 @@ type Props = {
   level: LevelView | null
   /** True while Play waits for the server. */
   busy: boolean
+  /** Badges earned outside a round since the last visit. */
+  news: string[]
+  /** The note is on screen, so the server can stop listing them. */
+  onNewsShown: () => void
+  onNewsDismiss: () => void
+  onProgress: () => void
 }
 
 /** contracts/ui-screens.md "Start". */
-export function StartScreen({ language, selected, onLanguageChange, mode, onModeChange, onPlay, level, busy }: Props) {
+export function StartScreen({
+  language,
+  selected,
+  onLanguageChange,
+  mode,
+  onModeChange,
+  onPlay,
+  level,
+  busy,
+  news,
+  onNewsShown,
+  onNewsDismiss,
+  onProgress,
+}: Props) {
   const [aboutOpen, setAboutOpen] = useState(false)
   const focusTarget = useRef<HTMLInputElement>(null)
 
@@ -30,6 +49,15 @@ export function StartScreen({ language, selected, onLanguageChange, mode, onMode
     // The preselected option, or the first option when none is preselected.
     focusTarget.current?.focus()
   }, [])
+
+  useEffect(() => {
+    if (news.length > 0) onNewsShown()
+  }, [news])
+
+  function dismiss() {
+    onNewsDismiss()
+    focusTarget.current?.focus() // the button that had focus is gone
+  }
 
   const option = (lang: StartLanguage, labelKey: 'start.english' | 'start.spanish', tag: string) => (
     <label class="language-option">
@@ -73,6 +101,19 @@ export function StartScreen({ language, selected, onLanguageChange, mode, onMode
         {t(language, 'app.title')}
         <span class="tagline">{t(language, 'start.tagline')}</span>
       </h1>
+      <div class={news.length > 0 ? 'news' : 'news-empty'}>
+        {/* Always in the page, so a note that arrives after the session call is announced. */}
+        <div role="status">
+          {news.map((id) => (
+            <p key={id}>{format(language, 'progress.newSinceLastTime', { name: t(language, `badge.${id}.name` as MessageKey) })}</p>
+          ))}
+        </div>
+        {news.length > 0 && (
+          <button class="text-button" type="button" onClick={dismiss}>
+            {t(language, 'progress.dismiss')}
+          </button>
+        )}
+      </div>
       {level && (
         <p class="level-line" data-testid="start-level">
           {format(language, 'start.level', { n: level.level, name: levelLabel(level.level, language) })}
@@ -90,6 +131,9 @@ export function StartScreen({ language, selected, onLanguageChange, mode, onMode
       </fieldset>
       <button class="button" type="button" onClick={onPlay} aria-disabled={busy ? 'true' : 'false'}>
         {busy ? t(language, 'net.loading') : t(language, 'start.play')}
+      </button>
+      <button class="text-button" type="button" onClick={onProgress}>
+        {t(language, 'start.progress')}
       </button>
       <button
         class="text-button"

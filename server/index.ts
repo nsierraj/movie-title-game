@@ -2,6 +2,7 @@
 // Every call but /v1/health is a CORS simple request: POST, text/plain JSON body, no custom headers.
 import { ApiError, makeCtx, type Ctx } from './context.ts'
 import { DailyLimit, type Env } from './db.ts'
+import { announced } from './routes/me.ts'
 import { answerQuestion, nextQuestion, startRound } from './routes/rounds.ts'
 import { session } from './routes/session.ts'
 
@@ -29,13 +30,7 @@ const deviceRoutes: Record<string, Handler> = {
   '/v1/rounds': startRound,
   '/v1/rounds/answer': answerQuestion,
   '/v1/rounds/next': nextQuestion,
-  '/v1/me/announced': async (ctx, deviceId, body) => {
-    const ids = Array.isArray(body.badges) ? body.badges.filter((b): b is string => typeof b === 'string') : []
-    for (const id of ids.slice(0, 20)) {
-      await ctx.db.run('UPDATE badge_award SET announced = 1 WHERE device_id = ? AND badge_id = ?', deviceId, id)
-    }
-    return {}
-  },
+  '/v1/me/announced': announced,
   '/v1/reports': async () => {
     throw new ApiError(404, 'not-found') // US4
   },
