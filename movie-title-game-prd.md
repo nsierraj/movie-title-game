@@ -6,7 +6,7 @@ A bilingual quiz about what American movies are called in Mexico.
 |---|---|
 | Owner | Amado Sierra |
 | Status | v1.3, 2026-12-27 |
-| Next step | Review the first 20 movies (section 13, step 1) |
+| Next step | Build step 2 (section 13); spec in `specs/002-progression-survival/` |
 
 **How to read this.** Items marked **[You]** are your answers. Items marked **[Proposed]** are defaults that stand unless you change them. **[TBD]** means nobody knows yet.
 
@@ -250,7 +250,7 @@ Without a login, progress belongs to one browser. Clearing it wipes XP and badge
 ## 13. Build order
 
 1. **Prove the content.** 20 approved movies, Classic mode, no backend. Five family members play it. Go on only if they ask for another round.
-2. **Prove the loop.** Backend, scoring, XP, badges and Survival.
+2. **Prove the loop.** Backend, scoring, XP, badges and Survival, with the catalog grown to 40 movies. Go on only if at least 3 of 5 family players come back unprompted on 2 different days within 2 weeks. [You]
 3. **Launch.** Daily challenge, leaderboards, sharing, the full catalog and the filters, which need that catalog to be useful.
 
 ## Appendix: starter titles
