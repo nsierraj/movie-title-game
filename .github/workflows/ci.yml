@@ -1,7 +1,7 @@
-# CI per research.md R11. `verify` runs on every pull request and push.
-# `deploy` stays skipped until the owner enables Pages and sets PAGES_ENABLED=true (T055).
-# Step 2 (T001): it also needs API_ENABLED=true, so step 2 code can land on main without
-# replacing the live step 1 game with one that has no backend yet.
+# CI per specs/002-progression-survival/research.md R16. `verify` runs on every pull request and push.
+# On main, `deploy-api` then `deploy-pages` follow it, so the API is always live before the page that
+# needs it. Both stay skipped until the owner finishes the Cloudflare setup and sets the repository
+# variables API_URL and, last, API_ENABLED=true (quickstart.md section 1).
 name: CI
 
 on:
@@ -14,7 +14,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A newer push may stop checks on a pull request, but never a deploy halfway through.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   verify:
@@ -42,6 +43,13 @@ jobs:
       - name: Worker tests, including the no-leak gate (local D1)
         run: npm run test:worker
 
+      - name: Worker builds, and the test-only seed is not in it
+        run: |
+          npx wrangler deploy --dry-run --outdir .wrangler/dry > dry-run.log 2>&1 || { cat dry-run.log; exit 1; }
+          cat dry-run.log
+          grep -q 'env.DB' dry-run.log
+          ! grep -q TEST_SEED_ENABLED dry-run.log
+
       - name: Build on the fixture catalog
         run: npm run build:fixture
 
@@ -57,9 +65,54 @@ jobs:
         if: hashFiles('catalog/movies.yaml') != ''
         run: npm run catalog
 
-  deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true' && vars.API_ENABLED == 'true'
+  deploy-api:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.API_ENABLED == 'true'
     needs: verify
+    runs-on: ubuntu-latest
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+
+      - name: Release check, which writes the real catalog the Worker ships
+        run: npm run catalog
+
+      - name: Database migrations
+        run: npx wrangler d1 migrations apply ntwic --remote
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Deploy the Worker
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: The live API answers with this catalog
+        env:
+          API_URL: ${{ vars.API_URL }}
+        run: |
+          movies=$(jq length src/generated/catalog.json)
+          for attempt in 1 2 3 4 5 6; do
+            health=$(curl -fsS --max-time 10 "$API_URL/v1/health" || true)
+            echo "$health"
+            if echo "$health" | jq -e --argjson n "$movies" '.ok and .catalog == $n' > /dev/null; then exit 0; fi
+            sleep 10
+          done
+          echo "::error::$API_URL/v1/health never reported $movies movies"
+          exit 1
+
+  deploy-pages:
+    if: vars.PAGES_ENABLED == 'true' && vars.API_ENABLED == 'true'
+    needs: deploy-api
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -79,7 +132,11 @@ jobs:
       - run: npm ci
 
       - name: Build (pre-hook runs the release check on catalog/movies.yaml)
-        run: npm run build
+        run: |
+          test -n "$VITE_API_URL" || { echo "::error::Set the repository variable API_URL"; exit 1; }
+          npm run build
+        env:
+          VITE_API_URL: ${{ vars.API_URL }}
 
       - name: Size budget
         run: npm run size

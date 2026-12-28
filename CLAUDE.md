@@ -94,8 +94,8 @@ parameter properties).
 - `.specify/feature.json` is git-ignored. In a fresh clone, recreate it with
   `{"feature_directory": "specs/002-progression-survival"}`.
 - The pre-push hook runs gitleaks and blocks the push if it isn't installed.
-- CI deploys `main` to Pages only when the repository variables `PAGES_ENABLED` and `API_ENABLED` are
-  both `true`. Leave `API_ENABLED` unset until the Worker is deployed and the release build sets
-  `VITE_API_URL` (tasks T080 and T082); otherwise the live site gets a game with no backend.
+- On `main`, CI runs `verify`, then `deploy-api`, then `deploy-pages`. Both deploy jobs need the
+  repository variable `API_ENABLED` to be `true`. Leave it unset until the Cloudflare setup is done
+  (task T082); until then the live site stays on step 1. Once it is set, every push to `main` deploys.
 - The repo is public. Playtesters appear as P1 to P5, never by name.
 - Work from a clone outside Google Drive or other synced folders.

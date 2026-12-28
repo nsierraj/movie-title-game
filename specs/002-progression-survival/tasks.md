@@ -441,7 +441,7 @@ label, and open it from the icon.
 **Purpose**: enough movies for Survival and fresh Classic rounds. **Owner-dependent.** It can start
 any time, in parallel with Phases 1 to 7, and must finish before the family release.
 
-- [ ] T072 Create `specs/002-progression-survival/catalog-review.md` to log the review: start and end time per session, and each movie's decision (approve, edit or drop). Use no personal names.
+- [X] T072 Create `specs/002-progression-survival/catalog-review.md` to log the review: start and end time per session, and each movie's decision (approve, edit or drop). Use no personal names.
 - [ ] T073 Draft and get owner approval for **4 new easy movies**:
   - one at a time through AskUserQuestion;
   - each needs two Mexico sources, wrong choices for both starts, `alsoValid` and notes, in the step 1 format;
@@ -462,7 +462,7 @@ any time, in parallel with Phases 1 to 7, and must finish before the family rele
 **Purpose**: CI for the Worker, owner approvals, the Cloudflare setup, the first deploy, manual
 checks and the exit test.
 
-- [ ] T080 Update `.github/workflows/ci.yml` per research R16:
+- [X] T080 Update `.github/workflows/ci.yml` per research R16:
   - **`verify`**: gitleaks, `npm test`, `npm run test:worker`, the real-catalog `npm run catalog`, `build:fixture`, size, and e2e (Playwright starts `wrangler dev` itself). Add a step that runs `npx wrangler deploy --dry-run --outdir .wrangler/dry` and fails if the output lists `TEST_SEED_ENABLED`.
   - **`deploy-api`**: needs `verify`; runs only on push to `main` with `vars.API_ENABLED == 'true'`. It runs `npm run catalog`, then `npx wrangler d1 migrations apply ntwic --remote`, then `npx wrangler deploy`, with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from secrets, then smoke-tests `GET ${vars.API_URL}/v1/health`.
   - **`deploy-pages`**: needs `deploy-api`; builds with `VITE_API_URL=${{ vars.API_URL }}`, runs size, then uploads and deploys Pages. It requires `vars.PAGES_ENABLED` and `vars.API_ENABLED`.
@@ -481,13 +481,13 @@ checks and the exit test.
   - add the variables `API_URL` and, last, `API_ENABLED=true`.
 
   Claude can do the commit and the `gh` variable and secret commands only with the owner's confirmation.
-- [ ] T083 [P] Update `README.md`: the step 2 architecture (Pages and Worker), `npm run dev:api`, `test:worker`, the `owner` commands, the Cloudflare setup pointer, and the privacy note matching `about.body`.
+- [X] T083 [P] Update `README.md`: the step 2 architecture (Pages and Worker), `npm run dev:api`, `test:worker`, the `owner` commands, the Cloudflare setup pointer, and the privacy note matching `about.body`.
 - [ ] T084 First deploy: confirm with the owner, then push. Watch `verify`, `deploy-api` and `deploy-pages`, then confirm:
   - `/v1/health` reports 40 or more movies and config 2;
   - the live JS contains no catalog title;
   - a Classic round plays on the live site.
 - [ ] T085 Run the manual checks in quickstart.md §4 (rows 3 to 9) with the owner, and record each result in `specs/002-progression-survival/validation.md`. Row 3 is SC-004: a fresh profile on 4G, two API requests, no preflight, first question in under 3 s.
-- [ ] T086 [P] Create `specs/002-progression-survival/playtest-results.md` for the exit test: the steps from quickstart.md §5, a per-player table (P1 to P5, devices matched, days played) and the SC-001 verdict line.
+- [X] T086 [P] Create `specs/002-progression-survival/playtest-results.md` for the exit test: the steps from quickstart.md §5, a per-player table (P1 to P5, devices matched, days played) and the SC-001 verdict line.
 - [ ] T087 **Owner task**: send the link to the 5 family members without prompting them. After 14 days, run `npm run owner -- exit-test --since <date> --exclude <own devices>`, fill in `playtest-results.md`, and decide go or no-go for step 3 against SC-001 and SC-008.
 
 ---

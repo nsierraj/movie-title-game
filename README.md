@@ -3,12 +3,24 @@
 A bilingual quiz about the titles American movies were released under in Mexico. You see a movie's
 original English title and pick its Mexican title from four choices, or start in Spanish and pick
 the original. After each answer a reveal card shows the original, Mexican and Spain titles and
-explains every wrong choice. A round is 10 movies, easy to hard. Nothing is sent anywhere: the game
-remembers only your language and which movies you've seen, on your device.
-
-Step 1 (this version) is Classic mode on a 20-movie starter catalog, a static site with no backend.
+explains every wrong choice. Classic is a round of 10 movies, easy to hard. Survival goes on until
+you miss three. Points, levels and 15 badges carry over between rounds.
 
 Play it: https://nsierraj.github.io/movie-title-game/
+
+**Status**: the live site is still step 1, which is Classic only, with no backend: it sends nothing
+anywhere. This branch holds step 2, described below, which goes live once its API is deployed.
+
+## How it works
+
+- **The page** (`src/`) is a static Preact app on GitHub Pages. It draws what the API sends and holds
+  no movie titles or answers.
+- **The API** (`server/`) is a Cloudflare Worker with a D1 database, on the free plan. It deals the
+  questions, checks the answers and keeps the score. A right answer leaves the server only after the
+  player has locked a choice.
+
+**Privacy**: the server stores a random ID for the device, the player's answers, scores, level and
+badges, and any titles they report. It stores no name, email, login or IP address.
 
 ## Commands
 
@@ -17,14 +29,17 @@ Requires Node 26 or later.
 | Command | What it does |
 |---|---|
 | `npm install` | Installs dependencies and enables the pre-push secret scan (`.githooks/`) |
-| `npm run dev` | Plays the 15-movie test catalog at a local URL |
+| `npm run dev:api` | Runs the API with the 15-movie test catalog and a local database |
+| `npm run dev` | Runs the page at a local URL; start `dev:api` first, in another terminal |
 | `npm test` | Unit tests |
+| `npm run test:worker` | API tests against a local database |
 | `npm run test:e2e` | Browser tests on desktop Chromium and mobile WebKit (run `npx playwright install chromium webkit` once) |
 | `npm run catalog` | Release check on `catalog/movies.yaml`; writes the playable catalog only if it passes |
 | `npm run build` | Release check plus production build of the real catalog into `dist/` |
 | `npm run build:fixture` | Production build of the test catalog (works before the real catalog exists) |
 | `npm run preview` | Serves `dist/` |
-| `npm run size` | Fails if the shipped JavaScript is over 50 KB gzipped |
+| `npm run size` | Fails if the shipped JavaScript is over 50 KB gzipped, or if a movie title is in it |
+| `npm run owner -- <command>` | The owner's tools: title reports, data export and deletion, the exit test. Add `--local` for the local database |
 | `npm run catalog:import` | One-time import of the starter markdown into `catalog/movies.yaml` (done 2026-12-27; the source is in `docs/archive/`, and the import refuses to overwrite) |
 
 ## The catalog
@@ -36,7 +51,7 @@ Requires Node 26 or later.
 3. Run `npm run catalog` until it reports 0 errors, then push. CI runs the same check on every
    pull request and blocks the deploy if it fails.
 
-The checks (RC-01 to RC-11) are listed in
+The checks (RC-01 to RC-12) are listed in
 [contracts/release-check.md](specs/001-classic-mode-prototype/contracts/release-check.md), and
 the record format in [contracts/catalog-schema.md](specs/001-classic-mode-prototype/contracts/catalog-schema.md).
 
@@ -46,12 +61,19 @@ The interface uses only American English (`en-US`) and Mexican Spanish (`es-MX`,
 player as tú). Spain's real titles appear as game content, tagged `es-ES`, and are the only
 Castilian text in the game.
 
+## Deploying
+
+Every push to `main` runs the checks, then deploys the API, then the page. The deploy jobs stay
+skipped until the Cloudflare setup in
+[quickstart.md](specs/002-progression-survival/quickstart.md#1-prerequisites) is done.
+
 ## Design documents
 
-- Spec: [specs/001-classic-mode-prototype/spec.md](specs/001-classic-mode-prototype/spec.md)
-- Plan and tasks: [plan.md](specs/001-classic-mode-prototype/plan.md),
-  [tasks.md](specs/001-classic-mode-prototype/tasks.md)
-- How to validate: [quickstart.md](specs/001-classic-mode-prototype/quickstart.md)
+- Step 2: [spec](specs/002-progression-survival/spec.md), [plan](specs/002-progression-survival/plan.md),
+  [tasks](specs/002-progression-survival/tasks.md), [quickstart](specs/002-progression-survival/quickstart.md),
+  [API contract](specs/002-progression-survival/contracts/api.md)
+- Step 1: [spec](specs/001-classic-mode-prototype/spec.md), [plan](specs/001-classic-mode-prototype/plan.md),
+  [tasks](specs/001-classic-mode-prototype/tasks.md), [quickstart](specs/001-classic-mode-prototype/quickstart.md)
 - Product requirements: [movie-title-game-prd.md](movie-title-game-prd.md)
 
 ## Development note

@@ -1,0 +1,35 @@
+# Playtest results: 002 Progression and Survival (T086)
+
+Exit test for step 2, per [quickstart.md](./quickstart.md) section 5. Link:
+https://nsierraj.github.io/movie-title-game/
+
+## How to run it
+
+1. Send the link to the same 5 family members as in step 1. Don't send reminders or prompts.
+2. Write the date sent here: **____-__-__**. It is day 1 of 14.
+3. After day 14, run `npm run owner -- exit-test --since <date sent> --exclude <start of your device ID>`.
+   Repeat `--exclude` for each of your own devices.
+4. Match devices to players by their first-seen dates. One player can have two devices, for example
+   Safari and the iPhone home-screen icon. Count days played on either one, and a day on both once.
+5. Fill in the tables. Use P1 to P5, never names or device IDs: this repo is public.
+
+## Results
+
+| Player | Devices matched | Days with a finished round | 2 or more days? |
+|---|---|---|---|
+| P1 | | | |
+| P2 | | | |
+| P3 | | | |
+| P4 | | | |
+| P5 | | | |
+
+## Verdict
+
+| Criterion | Target | Result |
+|---|---|---|
+| SC-001 came back | 3 or more of 5 finished a round on 2 or more different days | |
+| SC-008 | see [spec.md](./spec.md) | |
+
+**Go / no-go for step 3:**
+
+**Notes:**
