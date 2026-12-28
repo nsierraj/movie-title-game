@@ -8,8 +8,7 @@ you miss three. Points, levels and 15 badges carry over between rounds.
 
 Play it: https://nsierraj.github.io/movie-title-game/
 
-**Status**: the live site is still step 1, which is Classic only, with no backend: it sends nothing
-anywhere. This branch holds step 2, described below, which goes live once its API is deployed.
+**Status**: step 2, described below, is live.
 
 ## How it works
 
@@ -48,8 +47,8 @@ Requires Node 26 or later.
 
 1. Edit a record. Every title needs two sources before it can be approved.
 2. Set `status` to `approved`, `draft` or `dropped`. Only approved records reach players.
-3. Run `npm run catalog` until it reports 0 errors, then push. CI runs the same check on every
-   pull request and blocks the deploy if it fails.
+3. Run `npm run catalog` until it reports 0 errors, then open a pull request. CI runs the same check
+   and blocks the merge if it fails.
 
 The checks (RC-01 to RC-12) are listed in
 [contracts/release-check.md](specs/001-classic-mode-prototype/contracts/release-check.md), and
@@ -63,7 +62,11 @@ Castilian text in the game.
 
 ## Deploying
 
-Every push to `main` runs the checks, then deploys the API, then the page. The deploy jobs stay
+`main` takes changes only through a pull request, and `verify` and `e2e` must pass before it can merge.
+For a docs-only change, put `[skip ci]` in the merge message so the site doesn't redeploy. Don't put it
+in the pull request's own commits: the required checks would never run, and the merge would stay blocked.
+
+Every merge to `main` runs the checks, then deploys the API, then the page. The deploy jobs stay
 skipped until the Cloudflare setup in
 [quickstart.md](specs/002-progression-survival/quickstart.md#1-prerequisites) is done.
 
