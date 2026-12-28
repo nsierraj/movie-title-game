@@ -30,3 +30,17 @@ Commit `8892d52`; `verify`, `e2e`, `deploy-api` and `deploy-pages` all passed.
 | A Classic round on the live site | Pass: 10 questions, results, XP, a personal best and the first badge. No page errors or failed requests |
 | Reload on an open question | The same question came back |
 | First question, automated preview of SC-004 | 1.0 s in a fresh Chromium profile throttled to 1.6 Mbps and 150 ms, with two API requests. The owner's phone check (T085) still decides SC-004 |
+
+## Manual checks with the owner (T085, started 2026-12-28)
+
+Row numbers are from quickstart.md §4.
+
+| # | Check | Result |
+|---|---|---|
+| 3 | First question speed on a phone (SC-004) | Pass (owner, 2026-12-28): under 3 s on mobile data in a private tab. Request count and no preflight were not checked on the phone; the automated run saw two API requests |
+| 4 | Install on Android and iPhone | Pass (owner, 2026-12-28): installs on both, the icon and full screen work, and progress on Android matches the browser |
+| 5 | Persistence (SC-006) | Pass (owner, 2026-12-28): level, XP, personal bests and badges unchanged after 10 reopens |
+| 6 | Connection lost mid-question (SC-005) | Pass (owner, 2026-12-28): worked on every try, after being asked to bring the total to 10; the exact count was not reported |
+| 7 | Report flow | Pass (owner, 2026-12-28): a report from a phone showed in `reports`, `confirm` awarded *Crítico de cine*, and the badge appeared at the next visit |
+| 8 | Export and delete | Pass (2026-12-28): `delete-device` removed a test device; `export` took 2.4 s, and the dump loads into SQLite with the same row counts as the live database |
+| 9 | Cost (SC-007) | Open: check the Cloudflare dashboard on or after 2027-01-11 |
