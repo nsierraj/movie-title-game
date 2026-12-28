@@ -62,12 +62,27 @@ describe('each rule fires on a minimal bad input', () => {
     expectError(good(), cfg, 'RC-01')
   })
 
-  test('RC-02 reads release.minApproved from config', () => {
+  test('RC-02 checks each difficulty against release.minPerDifficulty (step 2)', () => {
     const cfg = config()
-    cfg.release.minApproved = 16
-    expectError(good(), cfg, 'RC-02')
-    cfg.release.minApproved = 15
+    cfg.release.minPerDifficulty.hard = 9 // the fixture has 4 hard
+    const r = expectError(good(), cfg, 'RC-02')
+    expect(r.errors.map(formatIssue)).toContain('ERROR RC-02 hard: 4 approved, 9 required (short 5)')
+    cfg.release.minPerDifficulty.hard = 4
     expect(runReleaseCheck(good(), cfg, localeKeys).errors).toEqual([])
+  })
+
+  test('the fixture option downgrades only RC-02, labeled fixture only', () => {
+    const cfg = config()
+    cfg.release.minPerDifficulty = { easy: 12, medium: 14, hard: 14 }
+    const r = runReleaseCheck(good(), cfg, localeKeys, { fixture: true })
+    expect(r.errors).toEqual([])
+    expect(r.playable).not.toBeNull()
+    const rc02 = r.warnings.filter((w) => w.code === 'RC-02')
+    expect(rc02.map(formatIssue)).toContain('WARN  RC-02 (fixture only) medium: 5 approved, 14 required (short 9)')
+    // Any other error still fails with the fixture option.
+    const records = good()
+    byId(records, 'die-hard-1988').startEn.invented = 'Duro de matar'
+    expect(runReleaseCheck(records, cfg, localeKeys, { fixture: true }).errors.map((e) => e.code)).toEqual(['RC-04'])
   })
 
   test('RC-03 needs 2 sources only for approved records', () => {
@@ -117,13 +132,26 @@ describe('each rule fires on a minimal bad input', () => {
     expectError(good(), config(), 'RC-09', { en: localeKeys.en, es: localeKeys.es.filter((k) => k !== 'genre.western') })
   })
 
-  test('RC-10 warns when a difficulty cannot fill its share', () => {
+  test('RC-10 no longer exists; RC-02 covers a short difficulty (step 2)', () => {
     const records = good()
     for (const id of ['the-searchers-1956', 'high-noon-1952', 'north-by-northwest-1959']) byId(records, id).status = 'draft'
     const r = runReleaseCheck(records, config(), localeKeys)
-    expect(r.errors).toEqual([])
-    expect(r.warnings.map((w) => w.code)).toContain('RC-10')
-    expect(r.playable).not.toBeNull()
+    expect(codes(r)).not.toContain('RC-10')
+    expect(r.errors.map((e) => e.code)).toContain('RC-02')
+  })
+
+  test('RC-12 fails a config that moves the 2,825 total', () => {
+    const cfg = config()
+    cfg.combo[3].x = 4
+    const r = expectError(good(), cfg, 'RC-12')
+    expect(r.errors.map((e) => e.message).join(' ')).toContain('2825')
+  })
+
+  test('RC-12 fails when a badge has no locale strings', () => {
+    expectError(good(), config(), 'RC-12', {
+      en: localeKeys.en.filter((k) => k !== 'badge.marathon.name'),
+      es: localeKeys.es,
+    })
   })
 
   test('RC-11 warns on a lopsided answer length, and stays silent on a balanced one', () => {
@@ -154,8 +182,8 @@ describe('message format', () => {
   })
 
   test('catalog-wide issues have no id or start', () => {
-    expect(formatIssue({ level: 'error', code: 'RC-02', message: '9 approved; need 10' })).toBe(
-      'ERROR RC-02 9 approved; need 10',
+    expect(formatIssue({ level: 'error', code: 'RC-02', message: 'hard: 9 approved, 14 required (short 5)' })).toBe(
+      'ERROR RC-02 hard: 9 approved, 14 required (short 5)',
     )
   })
 })

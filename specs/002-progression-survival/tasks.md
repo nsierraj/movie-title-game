@@ -53,20 +53,20 @@ because every story uses it and most of the work is the owner's review.
 
 **Purpose**: protect the live site, add the Worker toolchain, and split the test projects.
 
-- [ ] T001 In `.github/workflows/ci.yml`, change the `deploy` job condition to also require `vars.API_ENABLED == 'true'`. Merges then stop redeploying Pages, and the live site stays on step 1 until the API exists (plan, "Sequencing constraints", item 2). This must land before any other step 2 code reaches `main`.
-- [ ] T002 Add the exact versions checked in research.md as dev dependencies in `package.json`: `wrangler@4.177.0`, `@cloudflare/vitest-plugin@1.13.2` and `@cloudflare/workers-types`. Then run `npm install` and commit `package-lock.json`.
-- [ ] T003 [P] Create `wrangler.jsonc` with:
+- [X] T001 In `.github/workflows/ci.yml`, change the `deploy` job condition to also require `vars.API_ENABLED == 'true'`. Merges then stop redeploying Pages, and the live site stays on step 1 until the API exists (plan, "Sequencing constraints", item 2). This must land before any other step 2 code reaches `main`.
+- [X] T002 Add the exact versions checked in research.md as dev dependencies in `package.json`: `wrangler@4.177.0`, `@cloudflare/vitest-plugin@1.13.2` and `@cloudflare/workers-types`. Then run `npm install` and commit `package-lock.json`.
+- [X] T003 [P] Create `wrangler.jsonc` with:
   - `name: "ntwic-api"`, `main: "server/index.ts"`, and `compatibility_date` set to the current date;
   - a D1 binding `DB` for database `ntwic`, with a placeholder `database_id` of all zeros (the owner fills it in at T082) and `migrations_dir: "migrations"`;
   - **no** `vars`.
-- [ ] T004 [P] Create `tsconfig.server.json` for `server/**/*.ts` and `tests/worker/**/*.ts`, with `@cloudflare/workers-types` and the same strict, erasable-only options as `tsconfig.json`. Make `npm run build` type-check it too (`tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json`).
-- [ ] T005 Create `vitest.config.ts` with two projects:
+- [X] T004 [P] Create `tsconfig.server.json` for `server/**/*.ts` and `tests/worker/**/*.ts`, with `@cloudflare/workers-types` and the same strict, erasable-only options as `tsconfig.json`. Make `npm run build` type-check it too (`tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json`).
+- [X] T005 Create `vitest.config.ts` with two projects:
   - **`unit`**: Node environment, `tests/unit/**/*.test.ts`.
   - **`worker`**: `@cloudflare/vitest-plugin`'s `cloudflareTest` with `wrangler: { configPath: './wrangler.jsonc' }`, `tests/worker/**/*.test.ts`, and setup file `tests/worker/apply-migrations.ts`. Its Miniflare bindings set `TEST_MIGRATIONS` (from `readD1Migrations('migrations')`) and `TEST_SEED_ENABLED: "1"`.
 
   Remove the `test` block from `vite.config.ts`. Write the setup file following the research.md probe.
-- [ ] T006 [P] Add `exports/`, `.wrangler/` and `.dev.vars` to `.gitignore`.
-- [ ] T007 Add these scripts to `package.json`:
+- [X] T006 [P] Add `exports/`, `.wrangler/` and `.dev.vars` to `.gitignore`.
+- [X] T007 Add these scripts to `package.json`:
   - `test` runs the unit project only.
   - `test:worker` runs the worker project, with a pre-hook that builds the fixture catalog.
   - `dev:api` builds the fixture catalog, applies migrations locally, then runs `wrangler dev --port 8787 --var TEST_SEED_ENABLED:1`.
@@ -85,33 +85,33 @@ startup call and the browser's API client. No story can start until this phase i
 
 ### Tests (write first, must fail)
 
-- [ ] T008 [P] Write `tests/unit/config.test.ts` covering the rules in contracts/config-schema.md:
+- [X] T008 [P] Write `tests/unit/config.test.ts` covering the rules in contracts/config-schema.md:
   - combo sorted and starting at 1;
   - a perfect `classic.mix` round scores **2,825** and a perfect `daily.mix` round scores **950**, both computed from config and also asserted as fixed numbers;
   - survival sequence shape and lives ≥ 1;
   - unique badge IDs, with `n` present exactly when the rule takes one;
   - every level name non-empty in `en` and `es`;
   - each `release.minPerDifficulty` ≥ the matching `classic.mix` value.
-- [ ] T009 [P] Write `tests/unit/scoring.test.ts` for `pointsFor` (data-model.md "Derived values"):
+- [X] T009 [P] Write `tests/unit/scoring.test.ts` for `pointsFor` (data-model.md "Derived values"):
   - every combo boundary (1, 2, 3, 5, 6, 8, 9 and 12 in a row) at each difficulty;
   - a wrong answer scores 0 and resets the combo;
   - whole-number rounding.
-- [ ] T010 [P] Write `tests/unit/progress.test.ts`:
+- [X] T010 [P] Write `tests/unit/progress.test.ts`:
   - `xpFor` rounds down;
   - `levelFor` at 0, 99, 100, 299, 300 and 4,500 XP, and past level 10, where the name stays level 10's and the number keeps counting;
   - `xpIntoLevel` and `xpForNext` values;
   - the personal-best comparison, where an equal score is not a new best and the first round sets the best.
-- [ ] T011 [P] Write `tests/unit/day.test.ts` for `easternDay(isoUtc)`:
+- [X] T011 [P] Write `tests/unit/day.test.ts` for `easternDay(isoUtc)`:
   - midnight boundaries on both sides;
   - the morning daylight saving starts (2026-03-08) and the morning it ends (2026-11-01);
   - a UTC date that differs from the Eastern date.
-- [ ] T012 [P] Update `tests/unit/release-check.test.ts` per contracts/release-check.md:
+- [X] T012 [P] Update `tests/unit/release-check.test.ts` per contracts/release-check.md:
   - RC-02 is checked per difficulty, and its message names the difficulty and the shortfall;
   - RC-10 no longer exists;
   - RC-12 fails when a combo change alters the 2,825 total;
   - `--fixture` downgrades only RC-02 to a warning labeled "fixture only", and changes nothing else.
-- [ ] T013 [P] Write `tests/unit/imports.test.ts`. It scans `src/ui/`, `src/api/`, `src/storage/` and `src/main.tsx`, and fails on any import of `generated/catalog.json` or `server/`.
-- [ ] T014 [P] Write `tests/worker/session.test.ts` against contracts/api.md:
+- [X] T013 [P] Write `tests/unit/imports.test.ts`. It scans `src/ui/`, `src/api/`, `src/storage/` and `src/main.tsx`, and fails on any import of `generated/catalog.json` or `server/`.
+- [X] T014 [P] Write `tests/worker/session.test.ts` against contracts/api.md:
   - `POST /v1/session` with no `deviceId` creates a device and returns `deviceId`, `me` and `current: {}`;
   - a known `deviceId` returns the same device;
   - an unknown `deviceId` gets a new device;
@@ -120,7 +120,7 @@ startup call and the browser's API client. No story can start until this phase i
   - a body over 2 KB gets 413;
   - every route except `/v1/session` and `/v1/health` returns 401 `unknown-device` without a valid ID;
   - a `text/plain` POST works.
-- [ ] T015 [P] Write `tests/unit/api-client.test.ts` with an injected fake `fetch` and fake timers:
+- [X] T015 [P] Write `tests/unit/api-client.test.ts` with an injected fake `fetch` and fake timers:
   - requests are `POST`s with `Content-Type: text/plain;charset=UTF-8` and no custom headers;
   - an 8 s timeout;
   - backoff of 1, 2, 4 and 8 s, then every 10 s;
@@ -131,19 +131,19 @@ startup call and the browser's API client. No story can start until this phase i
 
 ### Implementation
 
-- [ ] T016 Update `config/game.yaml` to version 2 per contracts/config-schema.md: `scoring`, `combo`, `xp`, `levels` (the [Proposed] names), `survival`, `daily`, `dayTimeZone`, `limits` and `badges`. Replace `release.minApproved` with `release.minPerDifficulty: { easy: 4, medium: 4, hard: 2 }`. These are temporary values that the current 20-movie catalog passes; T079 raises them to 12/14/14.
-- [ ] T017 Extend the zod schema in `src/catalog/schema.ts` and the `GameConfig` type in `src/game/types.ts` for config v2 (contracts/config-schema.md). Add an `RC-12` issue code.
-- [ ] T018 Update `src/catalog/release-check.ts`:
+- [X] T016 Update `config/game.yaml` to version 2 per contracts/config-schema.md: `scoring`, `combo`, `xp`, `levels` (the [Proposed] names), `survival`, `daily`, `dayTimeZone`, `limits` and `badges`. Replace `release.minApproved` with `release.minPerDifficulty: { easy: 4, medium: 4, hard: 2 }`. These are temporary values that the current 20-movie catalog passes; T079 raises them to 12/14/14.
+- [X] T017 Extend the zod schema in `src/catalog/schema.ts` and the `GameConfig` type in `src/game/types.ts` for config v2 (contracts/config-schema.md). Add an `RC-12` issue code.
+- [X] T018 Update `src/catalog/release-check.ts`:
   - RC-02 checked per difficulty against `release.minPerDifficulty`;
   - RC-10 removed;
   - RC-12 runs the config rules from T008, including the 2,825 and 950 checks;
   - a `fixture` option that downgrades only RC-02.
 
   Update `scripts/build-catalog.ts` to accept `--fixture` and to write `src/generated/config.json` as well as `catalog.json`. Change `catalog:fixture` in `package.json` to pass `--fixture`. Depends on T017.
-- [ ] T019 [P] Implement `src/game/scoring.ts` with `pointsFor(difficulty, comboAfter, config)` and `nextCombo(combo, correct)`.
-- [ ] T020 [P] Implement `src/game/progress.ts` with `xpFor`, `levelFor` (returning `LevelView` from contracts/api.md) and `isNewBest(previous, score)`.
-- [ ] T021 [P] Implement `server/day.ts` with `easternDay(isoUtc, timeZone)`, using `Intl.DateTimeFormat('en-CA', { timeZone })` (research R9).
-- [ ] T022 Create `migrations/0001_step2.sql` with every table and constraint in data-model.md:
+- [X] T019 [P] Implement `src/game/scoring.ts` with `pointsFor(difficulty, comboAfter, config)` and `nextCombo(combo, correct)`.
+- [X] T020 [P] Implement `src/game/progress.ts` with `xpFor`, `levelFor` (returning `LevelView` from contracts/api.md) and `isNewBest(previous, score)`.
+- [X] T021 [P] Implement `server/day.ts` with `easternDay(isoUtc, timeZone)`, using `Intl.DateTimeFormat('en-CA', { timeZone })` (research R9).
+- [X] T022 Create `migrations/0001_step2.sql` with every table and constraint in data-model.md:
   - data-model.md Device.id (PK), Device.created_at and Device.last_seen_at;
   - data-model.md Round.id, Round.device_id (indexed FK), Round.mode (`CHECK IN ('classic','survival')`), Round.start_lang (`CHECK IN ('en','es')`), Round.status (`CHECK IN ('active','finished','completed','abandoned')`), Round.config_version, Round.lives_left (NULL for Classic), Round.next_idx, Round.score, Round.combo, Round.correct, Round.xp_awarded (NULL until the round ends), Round.started_at, Round.ended_at and Round.day. Add a partial unique index allowing one `active` round per `device_id`.
   - data-model.md RoundQuestion.round_id and RoundQuestion.idx (composite PK), RoundQuestion.movie_id, RoundQuestion.difficulty, RoundQuestion.choices_json, RoundQuestion.titles_json and RoundQuestion.shown_at (nullable until first sent);
@@ -155,21 +155,23 @@ startup call and the browser's API client. No story can start until this phase i
   - data-model.md Report.id (PK), Report.device_id and Report.movie_id (`UNIQUE` pair), Report.start_lang, Report.created_at, Report.status (`CHECK IN ('open','confirmed','dismissed')`) and Report.resolved_at (nullable).
 
   No column holds an IP address or anything derived from one.
-- [ ] T023 Implement `server/db.ts`: typed helpers over `env.DB` for each table in T022, plus a `batch()` wrapper. When D1 reports that the daily limit was exceeded, it throws a `DailyLimit` error, which T024 maps to 503 `daily-limit`.
-- [ ] T024 Implement `server/index.ts`: the fetch handler with CORS per research R12 (allowed origins only; OPTIONS answered but never needed), the 2 KB body cap (413), JSON parsing of `text/plain` bodies, the 7-route switch from contracts/api.md, the error codes from contracts/api.md "Errors", and `GET /v1/health`. Import `src/generated/catalog.json` and `config.json` here only. Depends on T023.
-- [ ] T025 Implement `server/routes/session.ts`:
+- [X] T023 Implement `server/db.ts`: typed helpers over `env.DB` for each table in T022, plus a `batch()` wrapper. When D1 reports that the daily limit was exceeded, it throws a `DailyLimit` error, which T024 maps to 503 `daily-limit`.
+  - The daily-limit match uses D1's documented messages (`server/limits.ts`, tested in `tests/unit/limits.test.ts`).
+- [X] T024 Implement `server/index.ts`: the fetch handler with CORS per research R12 (allowed origins only; OPTIONS answered but never needed), the 2 KB body cap (413), JSON parsing of `text/plain` bodies, the 7-route switch from contracts/api.md, the error codes from contracts/api.md "Errors", and `GET /v1/health`. Import `src/generated/catalog.json` and `config.json` here only. Depends on T023.
+- [X] T025 Implement `server/routes/session.ts`:
   - create a device when `deviceId` is missing or unknown (data-model.md Device.id from `crypto.randomUUID()`), creating its Progress row in the same batch;
   - update `last_seen_at`;
   - return `{deviceId, me, current}`, with `me.level` from `levelFor` and `me.best` filled. Badges stay empty until US3, and `current` stays `{}` until US1.
 
   Depends on T020 and T024. T014 should now pass.
-- [ ] T026 [P] Implement `src/api/client.ts` (simple-request POSTs, timeout, backoff, error mapping to `net.*` keys, status events) and `src/api/device.ts` (`ntwic.v1.device` in `localStorage` with an in-memory fallback). Read the base URL from `import.meta.env.VITE_API_URL`. T015 should now pass.
-- [ ] T027 [P] Update `src/storage/device.ts` and `tests/unit/device.test.ts`:
+- [X] T026 [P] Implement `src/api/client.ts` (simple-request POSTs, timeout, backoff, error mapping to `net.*` keys, status events) and `src/api/device.ts` (`ntwic.v1.device` in `localStorage` with an in-memory fallback). Read the base URL from `import.meta.env.VITE_API_URL`. T015 should now pass.
+- [X] T027 [P] Update `src/storage/device.ts` and `tests/unit/device.test.ts`:
   - keep `ntwic.v1.language`;
   - add `ntwic.v1.mode` (`classic` | `survival`, default `classic`);
   - remove `loadSeen` and `markShown`;
   - delete the old `ntwic.v1.seen` key on first load.
-- [ ] T028 [P] Add the "Connection" keys and the new `about.body` from contracts/locale-keys.md to `src/i18n/en.ts` and `src/i18n/es.ts`. Then implement `src/ui/ConnectionBanner.tsx`: a single `role="status"` region, driven by the client's status events.
+- [X] T028 [P] Add the "Connection" keys and the new `about.body` from contracts/locale-keys.md to `src/i18n/en.ts` and `src/i18n/es.ts`. Then implement `src/ui/ConnectionBanner.tsx`: a single `role="status"` region, driven by the client's status events.
+  - Done with T040's keys and, early, every `badge.<id>.name`/`.condition`, because RC-12 (T018) needs them to pass.
 
 **Checkpoint**: `npm test` and `npm run test:worker` pass, and `npm run dev:api` serves
 `/v1/health` and `/v1/session` locally.
@@ -186,7 +188,7 @@ and confirm the score, XP, level and best match PRD section 5.
 
 ### Tests for User Story 1 (write first, must fail)
 
-- [ ] T029 [P] [US1] Write `tests/worker/classic.test.ts`:
+- [X] T029 [P] [US1] Write `tests/worker/classic.test.ts`:
   - `POST /v1/rounds` returns a `QuestionView` with `total: 10` and deals 4 easy, 4 medium and 2 hard, easy to hard;
   - answer then next through 10 questions; a seeded all-correct round ends with `score` 2,825 and `xp` 282;
   - a repeated answer returns the same `RevealView` and stores one Answer row;
@@ -199,32 +201,32 @@ and confirm the score, XP, level and best match PRD section 5.
   - freshness: a second round on the same device repeats no movie from the first, on the fixture where that's possible;
   - an abandoned Classic round marks as seen only the questions actually shown (data-model.md RoundQuestion.shown_at stays NULL for the rest);
   - a reveal still works after the movie is removed from the catalog mid-round, because it reads data-model.md RoundQuestion.titles_json.
-- [ ] T030 [P] [US1] Write `tests/worker/no-leak.test.ts`, the constitution gate. Every pre-lock response (`/v1/rounds`, `/v1/rounds/next` and `/v1/session`'s `current.question`) must:
+- [X] T030 [P] [US1] Write `tests/worker/no-leak.test.ts`, the constitution gate. Every pre-lock response (`/v1/rounds`, `/v1/rounds/next` and `/v1/session`'s `current.question`) must:
   - have exactly the `QuestionView` keys;
   - have `choicesLang` equal to the answer language, for both starting languages, including a fixture movie whose Spain choice is shown;
   - contain no `es-ES`, `movieId`, `correct`, `types`, `titles` or `difficulty`, checked by recursive key and value scan.
 
   After the lock, `RevealView` must carry `es-ES` on Spain's title.
-- [ ] T031 [P] [US1] Update `tests/unit/deal.test.ts`: freshness now comes from a `lastShown` map supplied by the caller, built from data-model.md RoundQuestion.shown_at. All existing step 1 deal cases still pass.
-- [ ] T032 [P] [US1] Rewrite `tests/e2e/round.spec.ts` against the local API:
+- [X] T031 [P] [US1] Update `tests/unit/deal.test.ts`: freshness now comes from a `lastShown` map supplied by the caller, built from data-model.md RoundQuestion.shown_at. All existing step 1 deal cases still pass.
+- [X] T032 [P] [US1] Rewrite `tests/e2e/round.spec.ts` against the local API:
   - a keyboard-only Classic round in each language;
   - the status bar shows score and combo;
   - the reveal shows points, and the combo once it is above ×1;
   - results show points, right count, XP, level progress and "new personal best" on the first round;
   - after a reload, the level line on the start screen matches.
-- [ ] T033 [P] [US1] Write `tests/e2e/resume.spec.ts`:
+- [X] T033 [P] [US1] Write `tests/e2e/resume.spec.ts`:
   - a reload mid-question shows the same question and choices;
   - a reload after answering shows the reveal;
   - a reload can't change an answer.
-- [ ] T034 [P] [US1] Write `tests/e2e/offline.spec.ts`. Using Playwright's `context.setOffline(true)` after picking a choice:
+- [X] T034 [P] [US1] Write `tests/e2e/offline.spec.ts`. Using Playwright's `context.setOffline(true)` after picking a choice:
   - the banner shows `net.offline`;
   - the question stays;
   - going back online shows the reveal and `net.back`;
   - the server holds exactly one Answer, checked through `/v1/session`.
-- [ ] T035 [P] [US1] Update `tests/e2e/leak.spec.ts` and `scripts/check-size.ts`:
+- [X] T035 [P] [US1] Update `tests/e2e/leak.spec.ts` and `scripts/check-size.ts`:
   - `dist/` contains no original or Mexican title from `src/generated/catalog.json` (real catalog build);
   - in an end-to-end round, no network response before a lock contains that question's answer text marked correct, or any `es-ES`.
-- [ ] T036 [P] [US1] Update `tests/e2e/accessibility.spec.ts`:
+- [X] T036 [P] [US1] Update `tests/e2e/accessibility.spec.ts`:
   - axe on start, question, reveal and results;
   - `lang` on every prompt and choice;
   - before the lock, all choices carry the same `lang`;
@@ -232,40 +234,44 @@ and confirm the score, XP, level and best match PRD section 5.
 
 ### Implementation for User Story 1
 
-- [ ] T037 [US1] Change `src/game/deal.ts` to take a `lastShown: Record<movieId, iso>` built by the server from data-model.md RoundQuestion.shown_at, so freshness is per device across both modes. Delete `src/game/round.ts` and `tests/unit/round.test.ts`. Round state now lives on the server.
-- [ ] T038 [US1] Implement `server/views.ts`, the no-leak boundary:
+- [X] T037 [US1] Change `src/game/deal.ts` to take a `lastShown: Record<movieId, iso>` built by the server from data-model.md RoundQuestion.shown_at, so freshness is per device across both modes. Delete `src/game/round.ts` and `tests/unit/round.test.ts`. Round state now lives on the server.
+- [X] T038 [US1] Implement `server/views.ts`, the no-leak boundary:
   - `toQuestionView(question, round)` sends only the keys in contracts/api.md, with one `choicesLang`;
   - `toRevealView(question, answer, round)` adds each choice's real tag, the types and the titles, read from data-model.md RoundQuestion.titles_json and RoundQuestion.choices_json, never from the current catalog;
   - `toResults(round, progressBefore, progressAfter)` builds the results.
 
   This is the only file allowed to build responses.
-- [ ] T039 [US1] Implement the Classic flow in `server/routes/rounds.ts`:
+- [X] T039 [US1] Implement the Classic flow in `server/routes/rounds.ts`:
   - **start**: abandon any data-model.md Round.status `active` round; check `limits.roundsPerDevicePerDay`; deal 10 with `dealRound` using the device's `lastShown`; insert Round and 10 RoundQuestion rows in one batch, each with data-model.md RoundQuestion.titles_json; set RoundQuestion.shown_at on question 0 only, and Round.next_idx to 0.
   - **answer**: `INSERT … ON CONFLICT DO NOTHING` into Answer (data-model.md Answer.round_id/Answer.idx); on conflict, return the stored reveal. Use `pointsFor` and `nextCombo` to update Round.score, Round.combo and Round.correct in the same batch.
   - **next**: advance Round.next_idx, set that question's `shown_at`, and return the next `QuestionView`. After question 10, end the round in one batch: Round.status `finished`, Round.xp_awarded, Round.ended_at, Round.day via `easternDay`; Progress.xp, Progress.best_classic and Progress.rounds_finished; PlayDay. Then return `Results`.
   - Honor `seed` only when `env.TEST_SEED_ENABLED === "1"`.
+  - `current` also resumes `results` once, for a round that ended in the last 10 minutes (data-model.md Round.results_seen). The browser skips results it already displayed (`ntwic.v1.resultsShown`). Ending a round is guarded so two `next` calls count it once, including PlayDay.
 
   Fill `current` in `server/routes/session.ts`. Depends on T037 and T038.
-- [ ] T040 [P] [US1] Add the US1 keys from contracts/locale-keys.md to `src/i18n/en.ts` and `src/i18n/es.ts`: `hud.*` (no lives), `reveal.points`, `reveal.noPoints`, `results.*` (no badge or completed keys), `start.level` and `results.change`. Remove `results.changeLanguage`, `reveal.reportText` and `reveal.reportCopied` only in T068. Level names come from `src/generated/config.json`.
-- [ ] T041 [P] [US1] Implement `src/ui/StatusBar.tsx` per contracts/ui-screens.md, "Question screen": progress, score, and a combo shown only above ×1. Lives come in US2.
-- [ ] T042 [P] [US1] Update `src/ui/QuestionScreen.tsx` to render a `QuestionView`:
+- [X] T040 [P] [US1] Add the US1 keys from contracts/locale-keys.md to `src/i18n/en.ts` and `src/i18n/es.ts`: `hud.*` (no lives), `reveal.points`, `reveal.noPoints`, `results.*` (no badge or completed keys), `start.level` and `results.change`. Remove `results.changeLanguage`, `reveal.reportText` and `reveal.reportCopied` only in T068. Level names come from `src/generated/config.json`.
+- [X] T041 [P] [US1] Implement `src/ui/StatusBar.tsx` per contracts/ui-screens.md, "Question screen": progress, score, and a combo shown only above ×1. Lives come in US2.
+- [X] T042 [P] [US1] Update `src/ui/QuestionScreen.tsx` to render a `QuestionView`:
   - every choice button gets `lang={choicesLang}`;
   - all choices disable on the first input;
   - `aria-busy` is set on the group while the answer is sent.
-- [ ] T043 [P] [US1] Update `src/ui/RevealCard.tsx` to render a `RevealView`: the result line, `reveal.points` or `reveal.noPoints`, the combo after this answer (`hud.combo`, shown only above ×1), the per-choice ✓/✗ marks with real tags, and the source labels. Keep the step 1 report button until T068.
-- [ ] T044 [P] [US1] Update `src/ui/ResultsScreen.tsx` to render `Results` per contracts/ui-screens.md, "Results screen": an `h1` with the points, the right count, XP, the level progress bar with `aria-valuetext`, the level-up line and the personal-best line. The buttons are Play again and `results.change`.
-- [ ] T045 [US1] Rewrite `src/ui/App.tsx`:
+- [X] T043 [P] [US1] Update `src/ui/RevealCard.tsx` to render a `RevealView`: the result line, `reveal.points` or `reveal.noPoints`, the combo after this answer (`hud.combo`, shown only above ×1), the per-choice ✓/✗ marks with real tags, and the source labels. Keep the step 1 report button until T068.
+- [X] T044 [P] [US1] Update `src/ui/ResultsScreen.tsx` to render `Results` per contracts/ui-screens.md, "Results screen": an `h1` with the points, the right count, XP, the level progress bar with `aria-valuetext`, the level-up line and the personal-best line. The buttons are Play again and `results.change`.
+- [X] T045 [US1] Rewrite `src/ui/App.tsx`:
   - call `POST /v1/session` on load and resume `current`;
   - drive the screens from server responses;
   - mount `ConnectionBanner`;
   - `StartScreen` shows the level line (contracts/ui-screens.md, "Start screen", without the mode picker yet).
+  - Play waits for the startup call, and a late startup reply never replaces a round already begun (covered by `tests/e2e/resume.spec.ts`).
 
   Remove all imports of `catalog.json` and of the old local round. Depends on T026 and T041 to T044.
-- [ ] T046 [US1] Update `playwright.config.ts`. Its `webServer` becomes an array:
+- [X] T046 [US1] Update `playwright.config.ts`. Its `webServer` becomes an array:
   - `npm run dev:api` on port 8787, with fresh local D1 state per run (`--persist-to .wrangler/e2e`, wiped first);
   - `npm run build:fixture` with `VITE_API_URL=http://localhost:8787`, then `vite preview`.
 
-  Update `tests/e2e/helpers.ts` to seed rounds through the API body instead of `?seed`.
+  Update `tests/e2e/helpers.ts` to seed rounds through the API body instead of `?seed`. Done: `?seed=N` is forwarded in the `/v1/rounds` body, honored only under `TEST_SEED_ENABLED`.
+
+  Notes: added `npm run e2e:api` (fresh `.wrangler/e2e` state) and `npm run build:e2e`. `RevealView` gained `total` and `prompt` (contracts/api.md updated) so a reload on the reveal can redraw the question.
 
 **Checkpoint**: US1 tests pass. A Classic round on `npm run dev` scores, levels up and survives a
 reload.

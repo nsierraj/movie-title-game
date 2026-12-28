@@ -1,5 +1,7 @@
 // Performance budget (research R10): gzipped JS in dist/assets must total 50 KB or less,
 // and build-time-only code (zod, yaml) must never ship.
+// Step 2 no-leak check: no original or Mexican title from src/generated/catalog.json (the catalog
+// this build was made with) may appear in dist/. Answers live only on the server.
 // Usage: npm run size (after a build)
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
@@ -38,6 +40,21 @@ for (const f of all) {
   for (const word of FORBIDDEN) {
     if (text.includes(word)) problems.push(`${relative(root, f)} contains "${word}" (build-time-only code shipped)`)
   }
+}
+
+const catalogPath = resolve(root, 'src/generated/catalog.json')
+if (existsSync(catalogPath)) {
+  const catalog = JSON.parse(readFileSync(catalogPath, 'utf8')) as { id: string; titles: { original: string; mexico: string } }[]
+  const shipped = all
+    .map((f) => readFileSync(f, 'utf8'))
+    .join('\n')
+    .replace(/\\u([0-9a-fA-F]{4})/g, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)))
+  for (const m of catalog) {
+    for (const title of [m.titles.original, m.titles.mexico]) {
+      if (shipped.includes(title)) problems.push(`dist/ contains the title "${title}" (${m.id})`)
+    }
+  }
+  if (!problems.some((p) => p.includes('contains the title'))) console.log(`✔ none of ${catalog.length} movies' titles in dist/`)
 }
 
 for (const p of problems) console.error(`ERROR ${p}`)

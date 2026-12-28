@@ -16,10 +16,20 @@ export default defineConfig({
     { name: 'desktop-chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile-webkit', use: { ...devices['iPhone 13'] } },
   ],
-  webServer: {
-    command: `npm run build:fixture && npx vite preview --port ${port} --strictPort`,
-    url: `http://localhost:${port}/movie-title-game/`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-  },
+  // Step 2: the local API with fresh D1 state each run, then the fixture build pointed at it.
+  webServer: [
+    {
+      command: 'npm run e2e:api',
+      url: 'http://localhost:8787/v1/health',
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+      env: { WRANGLER_SEND_METRICS: 'false' },
+    },
+    {
+      command: `npm run build:e2e && npx vite preview --port ${port} --strictPort`,
+      url: `http://localhost:${port}/movie-title-game/`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+  ],
 })

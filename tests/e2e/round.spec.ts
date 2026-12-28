@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { answerAndContinue, config, expectedRound, label, openStart, startRound } from './helpers.ts'
+import { answerAndContinue, config, correctIndex, expectedRound, label, next, openStart, startRound } from './helpers.ts'
 
 const total = config.classic.questionsPerRound
 
@@ -58,22 +58,48 @@ for (const start of ['en', 'es'] as const) {
         for (const item of await wrong.all()) {
           await expect(item.getByTestId('source-labels')).not.toBeEmpty()
         }
-        await page.getByTestId('next').click()
+        await next(page)
       }
       await expect(page.getByTestId('results')).toBeVisible()
     })
 
-    test('results show N of 10 right with play again and change language (scenario 6)', async ({ page }) => {
+    test('an all-right round: status bar, points, combo, results and level after a reload (step 2 US1)', async ({ page }) => {
+      const seed = 3
+      const round = expectedRound(seed, start)
+      await startRound(page, start, seed)
+      await expect(page.getByTestId('hud-score')).toHaveText(start === 'en' ? 'Score: 0' : 'Puntos: 0')
+      await expect(page.getByTestId('hud-combo')).toHaveCount(0)
+      const expectedPoints = [100, 100, 150, 150, 225, 300, 300, 300, 600, 600]
+      for (let i = 0; i < round.length; i++) {
+        await page.getByTestId('choice').nth(correctIndex(round[i])).click()
+        await expect(page.getByTestId('reveal-points')).toContainText(`+${expectedPoints[i]}`)
+        // The combo shows once the multiplier is above ×1 (from the third right answer).
+        await expect(page.getByTestId('reveal-combo')).toHaveCount(i >= 2 ? 1 : 0)
+        await next(page)
+      }
+      await expect(page.getByTestId('score')).toHaveText(start === 'en' ? '2825 points' : '2825 puntos')
+      await expect(page.getByTestId('results-right')).toHaveText(start === 'en' ? '10 right' : '10 correctas')
+      await expect(page.getByTestId('results-xp')).toHaveText('+282 XP')
+      await expect(page.getByTestId('results-level-up')).toBeVisible()
+      await expect(page.getByTestId('results-best')).toHaveText(start === 'en' ? 'New personal best!' : '¡Nuevo récord personal!')
+      await expect(page.getByRole('progressbar')).toHaveAttribute(
+        'aria-valuetext',
+        start === 'en' ? '182 of 200 XP to level 3' : '182 de 200 XP para el nivel 3',
+      )
+      const levelText = await page.getByTestId('results-level').textContent()
+      await page.reload()
+      await expect(page.getByTestId('start-level')).toHaveText(levelText!)
+    })
+
+    test('results offer play again and change mode or language (scenario 6)', async ({ page }) => {
       await startRound(page, start, 3)
       for (let i = 0; i < total; i++) await answerAndContinue(page, 0)
-      await expect(page.getByTestId('score')).toHaveText(
-        start === 'en' ? new RegExp(`^\\d+ of ${total} right$`) : new RegExp(`^\\d+ de ${total} correctas$`),
-      )
+      await expect(page.getByTestId('results-right')).toHaveText(start === 'en' ? /^\d+ right$/ : /^\d+ correctas$/)
       await page.getByRole('button', { name: /Play again|Jugar otra vez/ }).click()
       await expect(page.getByTestId('question')).toBeVisible()
       await expect(page.getByTestId('progress')).toContainText('1')
       for (let i = 0; i < total; i++) await answerAndContinue(page, 1)
-      await page.getByRole('button', { name: /Change language|Cambiar idioma/ }).click()
+      await page.getByRole('button', { name: /Change mode or language|Cambiar modo o idioma/ }).click()
       await expect(page.getByTestId('start')).toBeVisible()
     })
 
@@ -121,14 +147,6 @@ for (const start of ['en', 'es'] as const) {
   })
 }
 
-test('reloading mid-round returns to Start and discards the round (edge case)', async ({ page }) => {
-  await startRound(page, 'en', 9)
-  await answerAndContinue(page, 0)
-  await expect(page.getByTestId('progress')).toContainText('2')
-  await page.reload()
-  await expect(page.getByTestId('start')).toBeVisible()
-})
-
 test('portrait 360×640: four choices fit without scrolling and long titles wrap', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 })
   const seed = [...Array(200).keys()].find((s) =>
@@ -151,7 +169,7 @@ test('portrait 360×640: four choices fit without scrolling and long titles wrap
       expect(lines).toBeGreaterThan(1)
     }
     await page.getByTestId('choice').first().click()
-    await page.getByTestId('next').click()
+    await next(page)
   }
   await expect(page.getByRole('button', { name: label.play })).toHaveCount(0)
 })

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
-import { _resetMemory, loadLanguage, loadSeen, markShown, saveLanguage } from '../../src/storage/device.ts'
+import { _resetMemory, clearLegacy, loadLanguage, loadMode, saveLanguage, saveMode } from '../../src/storage/device.ts'
 
 class FakeStorage {
   data = new Map<string, string>()
@@ -72,53 +72,35 @@ describe('language (contracts/device-storage.md, ntwic.v1.language)', () => {
   })
 })
 
-describe('seen (contracts/device-storage.md, ntwic.v1.seen)', () => {
-  const ids = ['home-alone-1990', 'die-hard-1988', 'airplane-1980']
-
-  test('empty by default', () => {
-    expect(loadSeen(ids)).toEqual({})
-  })
-
-  test('markShown round-trips an ISO time per movie', () => {
-    markShown('home-alone-1990', new Date('2027-01-03T19:22:05Z'))
-    markShown('die-hard-1988', new Date('2027-01-03T19:23:00Z'))
-    expect(JSON.parse(store.getItem('ntwic.v1.seen')!)).toEqual({
-      'home-alone-1990': '2027-01-03T19:22:05.000Z',
-      'die-hard-1988': '2027-01-03T19:23:00.000Z',
-    })
-    expect(loadSeen(ids)).toEqual({
-      'home-alone-1990': '2027-01-03T19:22:05.000Z',
-      'die-hard-1988': '2027-01-03T19:23:00.000Z',
-    })
-  })
-
-  test('showing a movie again updates its time', () => {
-    markShown('airplane-1980', new Date('2027-01-01T00:00:00Z'))
-    markShown('airplane-1980', new Date('2027-02-01T00:00:00Z'))
-    expect(loadSeen(ids)['airplane-1980']).toBe('2027-02-01T00:00:00.000Z')
-  })
-
-  test('malformed JSON gives an empty map', () => {
-    for (const bad of ['{', '[]', '"x"', '42', 'null']) {
-      store.setItem('ntwic.v1.seen', bad)
-      expect(loadSeen(ids), bad).toEqual({})
+describe('mode (ntwic.v1.mode)', () => {
+  test('Classic by default and for a malformed value', () => {
+    expect(loadMode()).toBe('classic')
+    for (const bad of ['{', '"daily"', 'survival', '42']) {
+      store.setItem('ntwic.v1.mode', bad)
+      expect(loadMode(), bad).toBe('classic')
     }
   })
 
-  test('entries with a bad time are dropped, good ones kept', () => {
-    store.setItem('ntwic.v1.seen', JSON.stringify({ 'home-alone-1990': 'yesterday', 'die-hard-1988': '2027-01-03T19:22:05Z', 'airplane-1980': 7 }))
-    expect(loadSeen(ids)).toEqual({ 'die-hard-1988': '2027-01-03T19:22:05Z' })
+  test('round-trips survival and classic', () => {
+    saveMode('survival')
+    expect(store.getItem('ntwic.v1.mode')).toBe('"survival"')
+    expect(loadMode()).toBe('survival')
+    saveMode('classic')
+    expect(loadMode()).toBe('classic')
+  })
+})
+
+describe('legacy keys (step 1 ntwic.v1.seen)', () => {
+  test('clearLegacy deletes the old seen map and keeps the language', () => {
+    store.setItem('ntwic.v1.seen', JSON.stringify({ 'home-alone-1990': '2027-01-03T19:22:05Z' }))
+    saveLanguage('es')
+    clearLegacy()
+    expect(store.getItem('ntwic.v1.seen')).toBeNull()
+    expect(loadLanguage()).toBe('es')
   })
 
-  test('ids not in the current catalog are pruned on load, and the pruned map is saved', () => {
-    store.setItem('ntwic.v1.seen', JSON.stringify({ 'home-alone-1990': '2027-01-03T19:22:05Z', 'gone-1999': '2027-01-03T19:22:05Z' }))
-    expect(loadSeen(ids)).toEqual({ 'home-alone-1990': '2027-01-03T19:22:05Z' })
-    expect(JSON.parse(store.getItem('ntwic.v1.seen')!)).toEqual({ 'home-alone-1990': '2027-01-03T19:22:05Z' })
-  })
-
-  test('a throwing localStorage keeps seen in memory for the session', () => {
+  test('a throwing localStorage does not break clearLegacy', () => {
     vi.stubGlobal('localStorage', new ThrowingStorage())
-    expect(() => markShown('die-hard-1988', new Date('2027-01-03T00:00:00Z'))).not.toThrow()
-    expect(loadSeen(ids)).toEqual({ 'die-hard-1988': '2027-01-03T00:00:00.000Z' })
+    expect(() => clearLegacy()).not.toThrow()
   })
 })

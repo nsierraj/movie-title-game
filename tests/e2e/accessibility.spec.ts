@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { answerAndContinue, config, expectedRound, openStart, startRound } from './helpers.ts'
+import { answerAndContinue, config, expectedRound, next, openStart, startRound } from './helpers.ts'
 
 const total = config.classic.questionsPerRound
 
@@ -31,6 +31,7 @@ test('a full round can be played with the keyboard alone (FR-017)', async ({ pag
     await page.keyboard.press('Tab')
     await expect(page.getByTestId('next')).toBeFocused()
     await page.keyboard.press('Enter')
+    await expect(page.getByTestId('reveal')).toHaveCount(0)
   }
   await expect(page.getByTestId('results')).toBeVisible()
   await expect(page.getByTestId('score')).toBeFocused()
@@ -43,10 +44,15 @@ for (const start of ['en', 'es'] as const) {
     await startRound(page, start, 21)
     await expect(page.locator('html')).toHaveAttribute('lang', start === 'en' ? 'en-US' : 'es-MX')
     await expect(page.getByTestId('prompt-title')).toHaveAttribute('lang', start === 'en' ? 'en-US' : 'es-MX')
-    const langs = await page.getByTestId('choice-text').evaluateAll((els) => els.map((e) => e.getAttribute('lang')))
-    expect(langs.sort()).toEqual(q.choices.map((c) => c.lang).sort())
-    if (start === 'en') expect(langs).toContain('es-ES')
+    // Before the lock every choice shares the answer language's tag, so es-ES can't give Spain away.
+    const before = await page.getByTestId('choice-text').evaluateAll((els) => els.map((e) => e.getAttribute('lang')))
+    expect(before).toEqual(Array(4).fill(start === 'en' ? 'es-MX' : 'en-US'))
     await page.getByTestId('choice').first().click()
+    await expect(page.getByTestId('reveal')).toBeVisible()
+    // After the lock each choice carries its real tag.
+    const after = await page.getByTestId('choice-text').evaluateAll((els) => els.map((e) => e.getAttribute('lang')))
+    expect(after).toEqual(q.choices.map((c) => c.lang))
+    if (start === 'en') expect(after).toContain('es-ES')
     const reveal = page.getByTestId('reveal')
     await expect(reveal.getByTestId('title-original')).toHaveAttribute('lang', 'en-US')
     await expect(reveal.getByTestId('title-mexico')).toHaveAttribute('lang', 'es-MX')
@@ -75,30 +81,32 @@ test('no accessibility violations on any screen (axe)', async ({ page }) => {
   await expectNoAxeViolations(page, 'question')
   await page.getByTestId('choice').first().click()
   await expectNoAxeViolations(page, 'reveal')
-  await page.getByTestId('next').click()
+  await next(page)
   for (let i = 1; i < total; i++) await answerAndContinue(page, 0)
   await expect(page.getByTestId('results')).toBeVisible()
   await expectNoAxeViolations(page, 'results')
+  const bar = page.getByRole('progressbar')
+  await expect(bar).toHaveAttribute('aria-valuetext', /^\d+ de \d+ XP para el nivel \d+$/)
 })
 
-test('no network requests after the page loads, including a report (FR-020)', async ({ page }) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, 'share', { configurable: true, value: async () => {} })
+test('a first visit reaches the first question with two simple API requests (research R12)', async ({ page }) => {
+  const api: { method: string; path: string; headers: Record<string, string>; body: string | null }[] = []
+  page.on('request', (r) => {
+    const url = new URL(r.url())
+    if (url.port === '8787') api.push({ method: r.method(), path: url.pathname, headers: r.headers(), body: r.postData() })
   })
-  await openStart(page, 6)
-  await page.waitForLoadState('networkidle')
-  const requests: string[] = []
-  page.on('request', (r) => requests.push(r.url()))
-  await startRoundFromStart(page)
-  await page.getByTestId('choice').first().click()
-  await page.getByTestId('report').click()
-  await page.getByTestId('next').click()
-  for (let i = 1; i < total; i++) await answerAndContinue(page, 0)
-  await expect(page.getByTestId('results')).toBeVisible()
-  expect(requests).toEqual([])
-})
-
-async function startRoundFromStart(page: Page) {
+  await openStart(page)
   await page.getByLabel('English', { exact: true }).check()
   await page.getByRole('button', { name: /^(Play|Jugar)$/ }).click()
-}
+  await expect(page.getByTestId('question')).toBeVisible()
+  expect(api.map((a) => `${a.method} ${a.path}`)).toEqual(['POST /v1/session', 'POST /v1/rounds'])
+  for (const a of api) {
+    // A CORS simple request: text/plain body and no custom headers, so no preflight.
+    expect(a.headers['content-type']).toBe('text/plain;charset=UTF-8')
+    expect(Object.keys(a.headers).filter((h) => h.startsWith('x-'))).toEqual([])
+  }
+  // The device ID travels only in the body, never in a URL.
+  const deviceId = await page.evaluate(() => localStorage.getItem('ntwic.v1.device'))
+  expect(deviceId).toBeTruthy()
+  expect(JSON.parse(api[1].body!).deviceId).toBe(deviceId)
+})

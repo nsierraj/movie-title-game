@@ -35,6 +35,8 @@ type QuestionView = {
 type RevealView = {
   roundId: string
   idx: number
+  total: number | null        // as in QuestionView
+  prompt: QuestionView['prompt'] // the same prompt, so a reload on the reveal can redraw it
   picked: number              // 0..3
   correctIdx: number          // 0..3
   choices: { text: string; lang: LangTag; correct: boolean; types: SourceType[] }[]
@@ -71,7 +73,7 @@ type Me = {
 type Current =
   | { question: QuestionView }
   | { reveal: RevealView }
-  | { results: Results }      // a round that ended in the last 10 minutes and wasn't seen
+  | { results: Results }      // no active round, and the latest ended in the last 10 minutes; returned once (Round.results_seen)
   | {}
 ```
 

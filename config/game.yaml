@@ -1,7 +1,7 @@
 # Every value the owner can tune (constitution Principle V).
-# Format: specs/001-classic-mode-prototype/contracts/config-schema.md
-# Step 2 adds scoring, combo, xp, levels and badges.
-version: 1
+# Format: specs/001-classic-mode-prototype/contracts/config-schema.md (step 1 keys) and
+# specs/002-progression-survival/contracts/config-schema.md (step 2 keys).
+version: 2
 classic:
   questionsPerRound: 10
   mix: { easy: 4, medium: 4, hard: 2 }        # must sum to questionsPerRound
@@ -13,4 +13,55 @@ choices:
   perQuestion: 4                               # 1 correct + (perQuestion - 1) wrong
 lengthWarning: { min: 0.6, max: 1.6 }          # ratio of correct length to avg wrong length
 release:
-  minApproved: 10
+  # Temporary: what the 20-movie catalog passes. T079 raises this to 12/14/14 once the
+  # catalog reaches 40 (spec FR-025, plan "Sequencing constraints" item 1).
+  minPerDifficulty: { easy: 4, medium: 4, hard: 2 }
+scoring:
+  points: { easy: 100, medium: 150, hard: 200 }
+combo:                       # multiplier of the highest row whose `from` <= right answers in a row
+  - { from: 1, x: 1 }
+  - { from: 3, x: 1.5 }
+  - { from: 6, x: 2 }
+  - { from: 9, x: 3 }
+xp:
+  scoreDivisor: 10           # XP = floor(score / 10)
+levels:
+  costBase: 100              # leaving level n costs costBase × n XP
+  names:                     # index 0 = level 1; levels past the list reuse the last name
+    - { en: Popcorn Seller, es: Palomero }
+    - { en: Ticket Seller, es: Taquillero }        # [Proposed] 2–9, awaiting owner approval (T081)
+    - { en: Usher, es: Acomodador }
+    - { en: Projectionist, es: Proyeccionista }
+    - { en: Extra, es: Extra }
+    - { en: Stunt Double, es: Doble de acción }
+    - { en: Screenwriter, es: Guionista }
+    - { en: Supporting Actor, es: Actor de reparto }
+    - { en: Movie Star, es: Estrella }
+    - { en: Director, es: Director }
+survival:
+  lives: 3
+  sequence:                  # questions by position; the last entry repeats until the run ends
+    - { difficulty: easy, count: 5 }
+    - { difficulty: medium, count: 10 }
+    - { difficulty: hard, count: null }
+daily:                       # not playable in step 2; used only by the 950 regression check
+  mix: { easy: 2, medium: 2, hard: 1 }
+dayTimeZone: America/New_York
+limits:
+  roundsPerDevicePerDay: 100
+badges:                      # names and conditions live in the locale files: badge.<id>.name / .condition
+  - { id: opening-night, rule: roundsFinished, n: 1 }
+  - { id: full-marquee, rule: perfectClassic }
+  - { id: double-feature, rule: bothLanguages }
+  - { id: hard-to-beat, rule: survivalCorrect, n: 25 }
+  - { id: not-a-scratch, rule: survivalFlawlessStart, n: 15 }
+  - { id: not-from-madrid, rule: spainRejected, n: 25 }
+  - { id: lost-in-translation, rule: literalPicked, n: 10 }
+  - { id: movie-buff, rule: distinctMoviesCorrect, n: 100 }
+  - { id: large-popcorn, rule: classicRoundsOneDay, n: 5 }
+  - { id: the-sequel, rule: beatPersonalBest }
+  - { id: the-return, rule: returnAfterDays, n: 14 }
+  - { id: happy-ending, rule: lastLifeStreak, n: 10 }
+  - { id: marathon, rule: roundsFinished, n: 50 }
+  - { id: lost-both-ways, rule: zeroClassic }
+  - { id: film-critic, rule: reportConfirmed }

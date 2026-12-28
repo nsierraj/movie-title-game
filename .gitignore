@@ -15,3 +15,8 @@ dist/
 src/generated/
 test-results/
 playwright-report/
+
+# Cloudflare Worker (step 2)
+.wrangler/
+.dev.vars
+exports/

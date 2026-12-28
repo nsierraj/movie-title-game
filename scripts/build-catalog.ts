@@ -1,6 +1,7 @@
-// Runs the release check (RC-01 to RC-11) and, only if it passes, writes
+// Runs the release check (RC-01 to RC-12) and, only if it passes, writes
 // src/generated/{catalog,config}.json with approved records only.
-// Usage: node scripts/build-catalog.ts [--catalog <path>]
+// Usage: node scripts/build-catalog.ts [--catalog <path>] [--fixture]
+// --fixture downgrades only RC-02 to a warning; never pass it for a release build.
 // Contract: specs/001-classic-mode-prototype/contracts/release-check.md
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -37,7 +38,7 @@ function readYaml(path: string): unknown {
 const result = runReleaseCheck(readYaml(catalogPath), readYaml(configPath), {
   en: Object.keys(en),
   es: Object.keys(es),
-})
+}, { fixture: process.argv.includes('--fixture') })
 
 for (const w of result.warnings) console.warn(formatIssue(w))
 for (const e of result.errors) console.error(formatIssue(e))

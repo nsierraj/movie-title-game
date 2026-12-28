@@ -1,10 +1,15 @@
-// Everything the game keeps, on this device only (FR-020). Contract: contracts/device-storage.md.
+// What the browser keeps (specs/002-progression-survival/data-model.md "Removed from the browser").
+// Progress lives on the server now; the browser keeps only its language, mode and device ID.
 import type { StartLanguage } from '../game/types.ts'
 
 const LANGUAGE_KEY = 'ntwic.v1.language'
-const SEEN_KEY = 'ntwic.v1.seen'
+const MODE_KEY = 'ntwic.v1.mode'
+/** The last round whose results this browser displayed, so a resume never shows them twice. */
+const RESULTS_SHOWN_KEY = 'ntwic.v1.resultsShown'
+/** Step 1's per-device freshness map. Freshness moved to the server; deleted on first load. */
+const LEGACY_SEEN_KEY = 'ntwic.v1.seen'
 
-export type SeenMap = Record<string, string>
+export type Mode = 'classic' | 'survival'
 
 /** Mirrors every write, so a storage that throws (some private modes) still works for the session. */
 const memory = new Map<string, string>()
@@ -22,7 +27,7 @@ function storage(): Storage | null {
   }
 }
 
-function read(key: string): string | null {
+export function read(key: string): string | null {
   try {
     const value = storage()?.getItem(key)
     if (value !== null && value !== undefined) return value
@@ -32,12 +37,21 @@ function read(key: string): string | null {
   return memory.get(key) ?? null
 }
 
-function write(key: string, value: string): void {
+export function write(key: string, value: string): void {
   memory.set(key, value)
   try {
     storage()?.setItem(key, value)
   } catch {
     // memory already holds it
+  }
+}
+
+export function remove(key: string): void {
+  memory.delete(key)
+  try {
+    storage()?.removeItem(key)
+  } catch {
+    // nothing to remove
   }
 }
 
@@ -60,28 +74,24 @@ export function saveLanguage(lang: StartLanguage): void {
   write(LANGUAGE_KEY, JSON.stringify(lang))
 }
 
-function readSeen(): SeenMap {
-  const value = parseJson(read(SEEN_KEY))
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
-  const seen: SeenMap = {}
-  for (const [id, time] of Object.entries(value)) {
-    if (typeof time === 'string' && !Number.isNaN(Date.parse(time))) seen[id] = time
-  }
-  return seen
+/** The last mode played; Classic when none is saved or the value is malformed. */
+export function loadMode(): Mode {
+  return parseJson(read(MODE_KEY)) === 'survival' ? 'survival' : 'classic'
 }
 
-/** Movie ID → ISO time last shown, keeping only IDs in the current catalog (pruned copy is saved). */
-export function loadSeen(validIds: Iterable<string>): SeenMap {
-  const valid = new Set(validIds)
-  const all = readSeen()
-  const kept = Object.fromEntries(Object.entries(all).filter(([id]) => valid.has(id)))
-  if (Object.keys(kept).length !== Object.keys(all).length) write(SEEN_KEY, JSON.stringify(kept))
-  return kept
+export function saveMode(mode: Mode): void {
+  write(MODE_KEY, JSON.stringify(mode))
 }
 
-/** Record that a movie's question was shown (research R6: on display, not at round end). */
-export function markShown(id: string, now: Date = new Date()): void {
-  const seen = readSeen()
-  seen[id] = now.toISOString()
-  write(SEEN_KEY, JSON.stringify(seen))
+export function loadResultsShown(): string | null {
+  return read(RESULTS_SHOWN_KEY)
+}
+
+export function saveResultsShown(roundId: string): void {
+  write(RESULTS_SHOWN_KEY, roundId)
+}
+
+/** Delete step 1 keys the game no longer uses. Safe to call on every load. */
+export function clearLegacy(): void {
+  remove(LEGACY_SEEN_KEY)
 }

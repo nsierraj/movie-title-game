@@ -1,0 +1,94 @@
+// The game API (specs/002-progression-survival/contracts/api.md).
+// Every call but /v1/health is a CORS simple request: POST, text/plain JSON body, no custom headers.
+import { ApiError, makeCtx, type Ctx } from './context.ts'
+import { DailyLimit, type Env } from './db.ts'
+import { answerQuestion, nextQuestion, startRound } from './routes/rounds.ts'
+import { session } from './routes/session.ts'
+
+const MAX_BODY = 2048
+const PROD_ORIGIN = 'https://nsierraj.github.io'
+
+function allowedOrigin(origin: string | null): string | null {
+  if (!origin) return null
+  if (origin === PROD_ORIGIN) return origin
+  return /^http:\/\/localhost(:\d+)?$/.test(origin) ? origin : null
+}
+
+function json(status: number, body: unknown, origin: string | null): Response {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
+  if (origin) {
+    headers['Access-Control-Allow-Origin'] = origin
+    headers['Vary'] = 'Origin'
+  }
+  return new Response(JSON.stringify(body), { status, headers })
+}
+
+type Handler = (ctx: Ctx, deviceId: string, body: Record<string, unknown>) => Promise<unknown>
+
+const deviceRoutes: Record<string, Handler> = {
+  '/v1/rounds': startRound,
+  '/v1/rounds/answer': answerQuestion,
+  '/v1/rounds/next': nextQuestion,
+  '/v1/me/announced': async (ctx, deviceId, body) => {
+    const ids = Array.isArray(body.badges) ? body.badges.filter((b): b is string => typeof b === 'string') : []
+    for (const id of ids.slice(0, 20)) {
+      await ctx.db.run('UPDATE badge_award SET announced = 1 WHERE device_id = ? AND badge_id = ?', deviceId, id)
+    }
+    return {}
+  },
+  '/v1/reports': async () => {
+    throw new ApiError(404, 'not-found') // US4
+  },
+}
+
+async function handle(request: Request, env: Env, origin: string | null): Promise<Response> {
+  const url = new URL(request.url)
+  const ctx = makeCtx(env)
+
+  if (request.method === 'OPTIONS') {
+    // Never needed by the game's own requests, but harmless to answer.
+    const headers: Record<string, string> = { 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Max-Age': '86400' }
+    if (origin) headers['Access-Control-Allow-Origin'] = origin
+    return new Response(null, { status: 204, headers })
+  }
+
+  if (request.method === 'GET' && url.pathname === '/v1/health') {
+    return json(200, { ok: true, catalog: ctx.catalog.length, config: ctx.config.version }, origin)
+  }
+
+  const isSession = url.pathname === '/v1/session'
+  if (request.method !== 'POST' || (!isSession && !(url.pathname in deviceRoutes))) {
+    return json(404, { error: 'not-found' }, origin)
+  }
+
+  const text = await request.text()
+  if (new TextEncoder().encode(text).length > MAX_BODY) return json(413, { error: 'too-large' }, origin)
+  let body: Record<string, unknown>
+  try {
+    const parsed: unknown = JSON.parse(text || '{}')
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('not an object')
+    body = parsed as Record<string, unknown>
+  } catch {
+    return json(400, { error: 'bad-request' }, origin)
+  }
+
+  if (isSession) return json(200, await session(ctx, body), origin)
+
+  const deviceId = typeof body.deviceId === 'string' ? body.deviceId : null
+  if (!deviceId || !(await ctx.db.device(deviceId))) return json(401, { error: 'unknown-device' }, origin)
+  return json(200, await deviceRoutes[url.pathname](ctx, deviceId, body), origin)
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const origin = allowedOrigin(request.headers.get('Origin'))
+    try {
+      return await handle(request, env, origin)
+    } catch (err) {
+      if (err instanceof ApiError) return json(err.status, { error: err.code }, origin)
+      if (err instanceof DailyLimit) return json(503, { error: 'daily-limit' }, origin)
+      console.error(err instanceof Error ? err.message : err)
+      return json(500, { error: 'server' }, origin)
+    }
+  },
+} satisfies ExportedHandler<Env>

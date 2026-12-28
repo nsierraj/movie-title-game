@@ -386,3 +386,70 @@ dd {
     }
   }
 }
+
+/* Step 2: status bar, connection banner, points and level progress. */
+.status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.status-bar .progress {
+  margin: 0;
+}
+
+.net-banner {
+  margin: 0;
+  min-height: 0;
+}
+
+.net-banner.is-shown {
+  padding: 0.6rem 1rem;
+  background: var(--board);
+  color: var(--bulb);
+  text-align: center;
+}
+
+.points-line {
+  margin: 0;
+  font-weight: 600;
+}
+
+.level-line {
+  margin: 0;
+  font-weight: 600;
+}
+
+.level-bar {
+  height: 0.75rem;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.level-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--rosa);
+}
+
+.highlight {
+  color: var(--rosa);
+  font-weight: 700;
+}
+
+.choice.is-pending {
+  outline: 2px dashed var(--muted);
+}
+
+.results {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.results p {
+  margin: 0;
+}

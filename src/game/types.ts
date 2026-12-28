@@ -71,6 +71,28 @@ export type Question = {
   movie: PlayableMovie
 }
 
+/** Combo table row: the multiplier applies from `from` right answers in a row. */
+export type ComboRow = { from: number; x: number }
+
+/** Badge rules (specs/002-progression-survival/contracts/config-schema.md "Badges"). */
+export const BADGE_RULES_WITH_N = [
+  'roundsFinished',
+  'survivalCorrect',
+  'survivalFlawlessStart',
+  'spainRejected',
+  'literalPicked',
+  'distinctMoviesCorrect',
+  'classicRoundsOneDay',
+  'returnAfterDays',
+  'lastLifeStreak',
+] as const
+export const BADGE_RULES_WITHOUT_N = ['perfectClassic', 'bothLanguages', 'beatPersonalBest', 'zeroClassic', 'reportConfirmed'] as const
+export type BadgeRule = (typeof BADGE_RULES_WITH_N)[number] | (typeof BADGE_RULES_WITHOUT_N)[number]
+export type BadgeDef = { id: string; rule: BadgeRule; n?: number }
+
+export type LevelName = { en: string; es: string }
+export type SurvivalStep = { difficulty: Difficulty; count: number | null }
+
 /** Tunable values (data-model.md GameConfig, contracts/config-schema.md). */
 export type GameConfig = {
   version: number
@@ -81,7 +103,16 @@ export type GameConfig = {
   }
   choices: { perQuestion: number }
   lengthWarning: { min: number; max: number }
-  release: { minApproved: number }
+  release: { minPerDifficulty: Record<Difficulty, number> }
+  scoring: { points: Record<Difficulty, number> }
+  combo: ComboRow[]
+  xp: { scoreDivisor: number }
+  levels: { costBase: number; names: LevelName[] }
+  survival: { lives: number; sequence: SurvivalStep[] }
+  daily: { mix: Record<Difficulty, number> }
+  dayTimeZone: string
+  limits: { roundsPerDevicePerDay: number }
+  badges: BadgeDef[]
 }
 
 export type IssueCode =
@@ -94,8 +125,8 @@ export type IssueCode =
   | 'RC-07'
   | 'RC-08'
   | 'RC-09'
-  | 'RC-10'
   | 'RC-11'
+  | 'RC-12'
 
 export type Issue = {
   level: 'error' | 'warning'

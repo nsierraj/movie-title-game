@@ -1,0 +1,19 @@
+// Cloudflare Worker for the step 2 API (specs/002-progression-survival/plan.md).
+// No `vars` here: top-level vars deploy to production. TEST_SEED_ENABLED is set only by
+// `wrangler dev --var` in local scripts and by the Vitest bindings (research R15).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ntwic-api",
+  "main": "server/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": false },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ntwic",
+      // Placeholder until the owner runs `npx wrangler d1 create ntwic` (T082).
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

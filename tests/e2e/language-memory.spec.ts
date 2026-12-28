@@ -47,10 +47,10 @@ test('switching language on Start changes every string at once (US2 scenario 2)'
   }
 })
 
-test('Change language on Results returns to Start with the current language preselected (US2 scenario 3)', async ({ page }) => {
+test('Change mode or language on Results returns to Start with the current language preselected (US2 scenario 3)', async ({ page }) => {
   await startRound(page, 'es', 4)
   await playToResults(page)
-  await page.getByRole('button', { name: 'Cambiar idioma' }).click()
+  await page.getByRole('button', { name: 'Cambiar modo o idioma' }).click()
   await expect(page.getByTestId('start')).toBeVisible()
   await expect(page.getByLabel('Español', { exact: true })).toBeChecked()
 })

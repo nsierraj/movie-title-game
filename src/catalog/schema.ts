@@ -2,7 +2,7 @@
 // Formats: contracts/catalog-schema.md and contracts/config-schema.md.
 import { z } from 'zod'
 import { normalize } from '../game/normalize.ts'
-import type { GameConfig, MovieRecord } from '../game/types.ts'
+import { BADGE_RULES_WITH_N, BADGE_RULES_WITHOUT_N, type GameConfig, type MovieRecord } from '../game/types.ts'
 
 const nonEmpty = z.string().trim().min(1)
 const difficulty = z.enum(['easy', 'medium', 'hard'])
@@ -74,17 +74,15 @@ export const CatalogSchema = z.array(MovieRecordSchema).superRefine((records, ct
 })
 
 const DIFFS = ['easy', 'medium', 'hard'] as const
+const perDifficulty = (n: z.ZodNumber) => z.strictObject({ easy: n, medium: n, hard: n })
+const count = z.number().int().min(0)
 
 export const GameConfigSchema = z
   .strictObject({
     version: z.number().int().positive(),
     classic: z.strictObject({
       questionsPerRound: z.number().int().positive(),
-      mix: z.strictObject({
-        easy: z.number().int().min(0),
-        medium: z.number().int().min(0),
-        hard: z.number().int().min(0),
-      }),
+      mix: perDifficulty(count),
       borrowOrder: z.strictObject({
         easy: z.array(difficulty),
         medium: z.array(difficulty),
@@ -95,7 +93,30 @@ export const GameConfigSchema = z
       perQuestion: z.number().int().refine((n): boolean => n === 4, 'perQuestion is 4 in step 1'),
     }),
     lengthWarning: z.strictObject({ min: z.number(), max: z.number() }),
-    release: z.strictObject({ minApproved: z.number().int().positive() }),
+    release: z.strictObject({ minPerDifficulty: perDifficulty(count) }),
+    // Step 2 keys (specs/002-progression-survival/contracts/config-schema.md). Cross-field
+    // rules such as the 2,825 total live in config-rules.ts and run as RC-12.
+    scoring: z.strictObject({ points: perDifficulty(z.number()) }),
+    combo: z.array(z.strictObject({ from: z.number().int(), x: z.number().positive() })).min(1),
+    xp: z.strictObject({ scoreDivisor: z.number().int().positive() }),
+    levels: z.strictObject({
+      costBase: z.number().int().positive(),
+      names: z.array(z.strictObject({ en: z.string(), es: z.string() })).min(1),
+    }),
+    survival: z.strictObject({
+      lives: z.number().int(),
+      sequence: z.array(z.strictObject({ difficulty, count: z.number().int().nullable() })).min(1),
+    }),
+    daily: z.strictObject({ mix: perDifficulty(count) }),
+    dayTimeZone: nonEmpty,
+    limits: z.strictObject({ roundsPerDevicePerDay: z.number().int().positive() }),
+    badges: z.array(
+      z.strictObject({
+        id: z.string().regex(/^[a-z]+(-[a-z]+)*$/, 'badge id must be kebab-case'),
+        rule: z.enum([...BADGE_RULES_WITH_N, ...BADGE_RULES_WITHOUT_N]),
+        n: z.number().int().positive().optional(),
+      }),
+    ),
   })
   .superRefine((c, ctx) => {
     const sum = c.classic.mix.easy + c.classic.mix.medium + c.classic.mix.hard

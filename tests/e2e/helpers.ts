@@ -10,9 +10,19 @@ export const fixture = parse(readFileSync(new URL('tests/fixtures/catalog.yaml',
 export const config = parse(readFileSync(new URL('config/game.yaml', root), 'utf8')) as GameConfig
 export const approved = fixture.filter((m) => m.status === 'approved')
 
-/** The round the app deals for a seed on a fresh device (same code path as App). */
+/**
+ * The round the local API deals for a seed on a fresh device: the Worker runs the same dealRound
+ * over the same fixture catalog. Every test gets a new browser context, so a new device.
+ * The seed reaches the API in the round's request body (`?seed=N` → App → POST /v1/rounds), and
+ * the API honors it only because e2e:api sets TEST_SEED_ENABLED.
+ */
 export function expectedRound(seed: number, start: StartLanguage) {
   return dealRound(approved, config, {}, start, createRng(seed))
+}
+
+/** Display position of the right answer. The API shows choices in dealt order. */
+export function correctIndex(q: { choices: { correct: boolean }[] }): number {
+  return q.choices.findIndex((c) => c.correct)
 }
 
 export const label = {
@@ -36,9 +46,15 @@ export async function startRound(page: Page, lang: StartLanguage, seed?: number)
   await expect(page.getByTestId('question')).toBeVisible()
 }
 
+/** Go on from a reveal and wait until the server's next question or results replace it. */
+export async function next(page: Page) {
+  await page.getByTestId('next').click()
+  await expect(page.getByTestId('reveal')).toHaveCount(0)
+}
+
 /** Answer the current question with choice `index`, then go on. */
 export async function answerAndContinue(page: Page, index = 0) {
   await page.getByTestId('choice').nth(index).click()
   await expect(page.getByTestId('reveal')).toBeVisible()
-  await page.getByTestId('next').click()
+  await next(page)
 }

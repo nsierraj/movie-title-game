@@ -8,6 +8,8 @@ const config = loadConfig()
 const approved: PlayableMovie[] = loadFixtureCatalog().filter((m) => m.status === 'approved')
 const rank = (d: string) => DIFFICULTIES.indexOf(d as (typeof DIFFICULTIES)[number])
 
+// Freshness: the caller passes `lastShown` (movie ID → last shown time). In step 2 the Worker builds
+// it per device from data-model.md RoundQuestion.shown_at (server/db.ts lastShown).
 describe('dealRound (research R6, FR-001/FR-002)', () => {
   test('deals questionsPerRound questions in the configured mix', () => {
     const round = dealRound(approved, config, {}, 'en', createRng(1))

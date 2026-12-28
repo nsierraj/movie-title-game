@@ -1,0 +1,179 @@
+// Typed helpers over D1 (specs/002-progression-survival/data-model.md). Every write that must land
+// together goes through batch(), which D1 runs as one transaction.
+import type { Choice, Difficulty, StartLanguage, Titles } from '../src/game/types.ts'
+import { isDailyLimit } from './limits.ts'
+
+export type Env = { DB: D1Database; TEST_SEED_ENABLED?: string }
+
+/** D1's free plan refuses queries once a daily limit is passed (plan "Risks"; server/limits.ts). */
+export class DailyLimit extends Error {}
+
+function wrap(err: unknown): never {
+  const msg = err instanceof Error ? err.message : String(err)
+  if (isDailyLimit(msg)) throw new DailyLimit(msg)
+  throw err
+}
+
+export type RoundRow = {
+  id: string
+  device_id: string
+  mode: 'classic' | 'survival'
+  start_lang: StartLanguage
+  status: 'active' | 'finished' | 'completed' | 'abandoned'
+  config_version: number
+  lives_left: number | null
+  next_idx: number
+  score: number
+  combo: number
+  correct: number
+  xp_awarded: number | null
+  results_seen: 0 | 1
+  started_at: string
+  ended_at: string | null
+  day: string | null
+}
+
+export type QuestionRow = {
+  round_id: string
+  idx: number
+  movie_id: string
+  difficulty: Difficulty
+  choices_json: string
+  titles_json: string
+  shown_at: string | null
+}
+
+export type AnswerRow = {
+  round_id: string
+  idx: number
+  choice: number
+  correct: 0 | 1
+  picked_types: string
+  points: number
+  combo_after: number
+  answered_at: string
+  ms: number | null
+}
+
+export type ProgressRow = {
+  device_id: string
+  xp: number
+  best_classic: number | null
+  best_survival: number | null
+  rounds_finished: number
+  spain_rejected: number
+  literal_picked: number
+  langs_finished: string
+  last_day: string | null
+}
+
+/** titles_json: the titles as dealt, plus the year and genre the prompt shows. */
+export type StoredTitles = Titles & { year: number; genre: string }
+
+/** A dealt question as stored: what's needed to score and reveal it without the catalog. */
+export type StoredQuestion = {
+  idx: number
+  movieId: string
+  difficulty: Difficulty
+  choices: Choice[]
+  titles: StoredTitles
+  shownAt: string | null
+}
+
+export class Db {
+  readonly d1: D1Database
+  constructor(d1: D1Database) {
+    this.d1 = d1
+  }
+
+  prepare(sql: string, ...args: unknown[]): D1PreparedStatement {
+    return this.d1.prepare(sql).bind(...args)
+  }
+
+  async first<T>(sql: string, ...args: unknown[]): Promise<T | null> {
+    try {
+      return await this.prepare(sql, ...args).first<T>()
+    } catch (err) {
+      return wrap(err)
+    }
+  }
+
+  async all<T>(sql: string, ...args: unknown[]): Promise<T[]> {
+    try {
+      return (await this.prepare(sql, ...args).all<T>()).results
+    } catch (err) {
+      return wrap(err)
+    }
+  }
+
+  async run(sql: string, ...args: unknown[]): Promise<D1Result> {
+    try {
+      return await this.prepare(sql, ...args).run()
+    } catch (err) {
+      return wrap(err)
+    }
+  }
+
+  async batch(statements: D1PreparedStatement[]): Promise<D1Result[]> {
+    try {
+      return await this.d1.batch(statements)
+    } catch (err) {
+      return wrap(err)
+    }
+  }
+
+  device(id: string) {
+    return this.first<{ id: string }>('SELECT id FROM device WHERE id = ?', id)
+  }
+
+  progress(deviceId: string) {
+    return this.first<ProgressRow>('SELECT * FROM progress WHERE device_id = ?', deviceId)
+  }
+
+  round(id: string) {
+    return this.first<RoundRow>('SELECT * FROM round WHERE id = ?', id)
+  }
+
+  activeRound(deviceId: string) {
+    return this.first<RoundRow>("SELECT * FROM round WHERE device_id = ? AND status = 'active'", deviceId)
+  }
+
+  question(roundId: string, idx: number) {
+    return this.first<QuestionRow>('SELECT * FROM round_question WHERE round_id = ? AND idx = ?', roundId, idx)
+  }
+
+  answer(roundId: string, idx: number) {
+    return this.first<AnswerRow>('SELECT * FROM answer WHERE round_id = ? AND idx = ?', roundId, idx)
+  }
+
+  /** Movie ID → last time it was shown on this device, across both modes (step 1 FR-003). */
+  async lastShown(deviceId: string): Promise<Record<string, string>> {
+    const rows = await this.all<{ movie_id: string; at: string }>(
+      `SELECT q.movie_id, MAX(q.shown_at) AS at FROM round_question q JOIN round r ON r.id = q.round_id
+       WHERE r.device_id = ? AND q.shown_at IS NOT NULL GROUP BY q.movie_id`,
+      deviceId,
+    )
+    return Object.fromEntries(rows.map((r) => [r.movie_id, r.at]))
+  }
+
+  /** Start times of this device's rounds since `sinceIso`, for limits.roundsPerDevicePerDay. */
+  async roundStartsSince(deviceId: string, sinceIso: string): Promise<string[]> {
+    const rows = await this.all<{ started_at: string }>(
+      'SELECT started_at FROM round WHERE device_id = ? AND started_at >= ?',
+      deviceId,
+      sinceIso,
+    )
+    return rows.map((r) => r.started_at)
+  }
+}
+
+export function parseQuestion(row: QuestionRow): StoredQuestion {
+  return {
+    idx: row.idx,
+    movieId: row.movie_id,
+    difficulty: row.difficulty,
+    choices: JSON.parse(row.choices_json) as Choice[],
+    titles: JSON.parse(row.titles_json) as StoredTitles,
+    shownAt: row.shown_at,
+  }
+}

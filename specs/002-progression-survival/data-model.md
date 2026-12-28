@@ -37,6 +37,7 @@ One Classic round or Survival run (spec Key Entities).
 | `combo` | INTEGER | current run of right answers |
 | `correct` | INTEGER | count of right answers |
 | `xp_awarded` | INTEGER NULL | set when the round ends |
+| `results_seen` | INTEGER | 0 or 1. Set to 1 the first time `POST /v1/session` returns this round's results to resume, so a reload shows them once |
 | `started_at`, `ended_at` | TEXT | `ended_at` NULL while active |
 | `day` | TEXT NULL | US Eastern day of `ended_at` |
 
@@ -163,3 +164,5 @@ BadgeAward: announced 0 --round results shown, or POST /me/announced--> 1
 - `ntwic.v1.seen` is no longer written. Freshness moves to the server, per device. On first load
   the browser deletes the old key.
 - `ntwic.v1.language` stays, and `ntwic.v1.device` is added (contracts/api.md).
+- `ntwic.v1.resultsShown` holds the last round ID whose results the browser displayed, so a
+  resumed `current.results` is shown only when the reply to `next` never arrived.

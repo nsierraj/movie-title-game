@@ -1,31 +1,33 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
-import type { Question, StartLanguage } from '../game/types.ts'
+import type { RevealView } from '../api/types.ts'
+import type { StartLanguage } from '../game/types.ts'
 import { format, t } from '../i18n/index.ts'
+import { comboX } from './config.ts'
 
 type Props = {
-  question: Question
-  picked: number
+  reveal: RevealView
   language: StartLanguage
-  isLast: boolean
   onNext: () => void
 }
 
-/** contracts/ui-screens.md "Reveal card", plus Report this title (FR-021). */
-export function RevealCard({ question, picked, language, isLast, onNext }: Props) {
+/** contracts/ui-screens.md "Reveal card". The step 1 share-based report stays until T068. */
+export function RevealCard({ reveal, language, onNext }: Props) {
   const resultLine = useRef<HTMLParagraphElement>(null)
   const [status, setStatus] = useState('')
-  const right = question.choices[picked]?.correct === true
-  const { titles } = question.movie
-  const start = question.startLanguage
+  const right = reveal.picked === reveal.correctIdx
+  const { titles } = reveal
+  const start: StartLanguage = reveal.prompt.lang === 'en-US' ? 'en' : 'es'
+  const isLast = reveal.roundOver || (reveal.total !== null && reveal.idx === reveal.total - 1)
+  const x = comboX(reveal.hud.combo)
 
   useEffect(() => {
     resultLine.current?.focus()
-  }, [question.movieId])
+  }, [reveal.roundId, reveal.idx])
 
   async function report() {
     const text = format(language, 'reveal.reportText', {
       title: titles.mexico,
-      id: question.movieId,
+      id: reveal.movieId,
       start: t(language, `language.${start}`),
     })
     if (typeof navigator.share === 'function') {
@@ -55,6 +57,15 @@ export function RevealCard({ question, picked, language, isLast, onNext }: Props
         data-testid="result-line"
       >
         {t(language, right ? 'reveal.correct' : 'reveal.wrong')}
+      </p>
+      <p class="points-line" data-testid="reveal-points">
+        {reveal.points > 0 ? format(language, 'reveal.points', { n: reveal.points }) : t(language, 'reveal.noPoints')}
+        {x > 1 && (
+          <span class="combo" data-testid="reveal-combo">
+            {' '}
+            {format(language, 'hud.combo', { x })}
+          </span>
+        )}
       </p>
 
       <dl class="marquee">

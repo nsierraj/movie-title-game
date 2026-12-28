@@ -1,9 +1,16 @@
-// Build-time only. The release check, RC-01 to RC-11: contracts/release-check.md.
+// Build-time only. The release check: specs/001-classic-mode-prototype/contracts/release-check.md,
+// with the step 2 changes in specs/002-progression-survival/contracts/release-check.md.
 import { buildChoiceOptions } from '../game/choices.ts'
 import { DIFFICULTIES, type GameConfig, type Issue, type MovieRecord, type PlayableMovie } from '../game/types.ts'
+import { checkConfigRules } from './config-rules.ts'
 import { CatalogSchema, GameConfigSchema } from './schema.ts'
 
 export type LocaleKeys = { en: readonly string[]; es: readonly string[] }
+
+export type ReleaseCheckOptions = {
+  /** Fixture builds only: RC-02 becomes a warning labeled "(fixture only)". Nothing else changes. */
+  fixture?: boolean
+}
 
 export type ReleaseCheckResult = {
   errors: Issue[]
@@ -45,7 +52,12 @@ function summarize(approved: MovieRecord[], errors: number, warnings: number): s
   return `${mark} ${approved.length} approved (${mix}) · ${errors} errors · ${warnings} warnings`
 }
 
-export function runReleaseCheck(rawRecords: unknown, rawConfig: unknown, localeKeys: LocaleKeys): ReleaseCheckResult {
+export function runReleaseCheck(
+  rawRecords: unknown,
+  rawConfig: unknown,
+  localeKeys: LocaleKeys,
+  options: ReleaseCheckOptions = {},
+): ReleaseCheckResult {
   const errors: Issue[] = []
   const warnings: Issue[] = []
   const error = (code: Issue['code'], message: string, id?: string) =>
@@ -67,10 +79,18 @@ export function runReleaseCheck(rawRecords: unknown, rawConfig: unknown, localeK
   const cfg = config.data
   const approved = catalog.data.filter((r) => r.status === 'approved')
 
-  // RC-02: enough approved records.
-  if (approved.length < cfg.release.minApproved) {
-    error('RC-02', `${approved.length} approved; need ${cfg.release.minApproved}`)
+  // RC-02: enough approved records in each difficulty.
+  for (const d of DIFFICULTIES) {
+    const have = approved.filter((r) => r.difficulty === d).length
+    const need = cfg.release.minPerDifficulty[d]
+    if (have >= need) continue
+    const message = `${d}: ${have} approved, ${need} required (short ${need - have})`
+    if (options.fixture) warnings.push({ level: 'warning', code: 'RC-02', message: `(fixture only) ${message}` })
+    else error('RC-02', message)
   }
+
+  // RC-12: the step 2 config rules, including the published 2,825 and 950 totals.
+  for (const message of checkConfigRules(cfg, localeKeys)) error('RC-12', message)
 
   for (const r of approved) {
     // RC-03: two sources for every approved record.
@@ -87,15 +107,6 @@ export function runReleaseCheck(rawRecords: unknown, rawConfig: unknown, localeK
       const built = buildChoiceOptions(r, start, cfg)
       errors.push(...built.errors)
       warnings.push(...built.warnings)
-    }
-  }
-
-  // RC-10: each difficulty can fill its share of the mix on its own.
-  for (const d of DIFFICULTIES) {
-    const have = approved.filter((r) => r.difficulty === d).length
-    const want = cfg.classic.mix[d]
-    if (have < want) {
-      warnings.push({ level: 'warning', code: 'RC-10', message: `${have} approved ${d}; the mix asks for ${want}, so rounds will borrow` })
     }
   }
 

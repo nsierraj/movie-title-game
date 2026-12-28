@@ -1,5 +1,7 @@
 # CI per research.md R11. `verify` runs on every pull request and push.
 # `deploy` stays skipped until the owner enables Pages and sets PAGES_ENABLED=true (T055).
+# Step 2 (T001): it also needs API_ENABLED=true, so step 2 code can land on main without
+# replacing the live step 1 game with one that has no backend yet.
 name: CI
 
 on:
@@ -37,6 +39,9 @@ jobs:
       - name: Unit tests (pre-hook builds the fixture catalog)
         run: npm test
 
+      - name: Worker tests, including the no-leak gate (local D1)
+        run: npm run test:worker
+
       - name: Build on the fixture catalog
         run: npm run build:fixture
 
@@ -53,7 +58,7 @@ jobs:
         run: npm run catalog
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true' && vars.API_ENABLED == 'true'
     needs: verify
     runs-on: ubuntu-latest
     permissions:
