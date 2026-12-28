@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'preact/hooks'
 import type { Me } from '../api/types.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { format, t, type MessageKey } from '../i18n/index.ts'
+import { streakText } from './daily.tsx'
 import { LevelProgress } from './LevelProgress.tsx'
 
 type Props = {
@@ -33,6 +34,7 @@ export function ProgressScreen({ language, me, onBack }: Props) {
             <LevelProgress level={me.level} language={language} />
             <p data-testid="best-classic">{best('progress.bestClassic', me.best.classic)}</p>
             <p data-testid="best-survival">{best('progress.bestSurvival', me.best.survival)}</p>
+            <p data-testid="progress-streak">{streakText(language, me.daily.streak.days)}</p>
           </section>
           <section aria-labelledby="badges-heading">
             <h2 id="badges-heading" class="badges-heading">

@@ -22,6 +22,8 @@ export type ClientOptions = {
   sleep?: (ms: number) => Promise<void>
   onStatus?: (status: ApiStatus) => void
   timeoutMs?: number
+  /** Added to every request body: the test clock (App.tsx). */
+  extra?: Record<string, unknown>
 }
 
 const BACKOFF = [1000, 2000, 4000, 8000]
@@ -40,7 +42,7 @@ export function createClient(options: ClientOptions) {
   /** POST until the server answers. Network errors, timeouts and 5xx retry forever with backoff. */
   async function post<T>(path: string, body: Record<string, unknown>): Promise<T> {
     const deviceId = loadDeviceId()
-    const payload = JSON.stringify(deviceId ? { deviceId, ...body } : body)
+    const payload = JSON.stringify({ ...options.extra, ...(deviceId && { deviceId }), ...body })
     for (let attempt = 0; ; attempt++) {
       let res: Response | null = null
       try {

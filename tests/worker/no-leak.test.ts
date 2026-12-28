@@ -20,7 +20,7 @@ function scan(value: unknown, path = '$'): string[] {
 }
 
 function checkQuestionView(q: any, lang: 'en' | 'es') {
-  expect(Object.keys(q).sort()).toEqual(['choices', 'choicesLang', 'hud', 'idx', 'prompt', 'roundId', 'total'])
+  expect(Object.keys(q).sort()).toEqual(['choices', 'choicesLang', 'hud', 'idx', 'mode', 'prompt', 'roundId', 'total'])
   expect(Object.keys(q.prompt).sort()).toEqual(['genre', 'lang', 'title', 'year'])
   expect(Object.keys(q.hud).sort()).toEqual(['combo', 'lives', 'score'])
   expect(q.choices).toHaveLength(4)

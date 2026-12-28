@@ -94,13 +94,12 @@ server/
 src/
 ├── game/
 │   ├── daily.ts                # new: choose movies, streak
-│   ├── share.ts                # new: shared text
 │   ├── badges.ts, types.ts     # daily mode, dailyStreak rule
 ├── catalog/schema.ts, config-rules.ts
 ├── api/types.ts
 ├── i18n/en.ts, es.ts
 └── ui/
-    ├── DailyCard.tsx, ShareButton.tsx   # new
+    ├── DailyCard.tsx, ShareButton.tsx, daily.tsx, share.ts   # new
     ├── App.tsx, StartScreen.tsx, QuestionScreen.tsx, ResultsScreen.tsx, ProgressScreen.tsx
 scripts/owner.ts, owner-sql.ts
 tests/unit/{daily,share}.test.ts, tests/worker/{daily,migration}.test.ts, tests/e2e/daily.spec.ts

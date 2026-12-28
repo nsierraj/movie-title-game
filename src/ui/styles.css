@@ -547,3 +547,56 @@ dd {
 .news-empty {
   margin-top: -16px;
 }
+
+/* Daily challenge: the start screen's card, marks and sharing. */
+.daily {
+  display: grid;
+  gap: 10px;
+  /* Room for the usual state, so Play doesn't move when the card fills in. */
+  min-height: 11rem;
+  align-content: start;
+  padding: 14px 16px 16px;
+  border: 2px solid var(--rosa);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.daily h2 {
+  font-size: 1.15rem;
+}
+
+.daily-unfinished {
+  display: grid;
+  gap: 8px;
+  padding-left: 12px;
+  border-left: 4px solid var(--line);
+}
+
+.marks {
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+}
+
+.share {
+  display: grid;
+}
+
+/* Kept in the page while empty, so screen readers hear it fill in. */
+.share-status:not(:empty),
+.share-manual {
+  margin-top: 8px;
+}
+
+.share-manual {
+  display: grid;
+  gap: 6px;
+}
+
+.share-manual textarea {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  resize: none;
+}

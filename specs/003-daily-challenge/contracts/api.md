@@ -43,7 +43,8 @@ type Me = {
 }
 ```
 
-`QuestionView` and `RevealView` don't change: a daily has `total: 5` and `hud.lives: null`.
+`QuestionView` and `RevealView` gain `mode: 'classic' | 'survival' | 'daily'`, so the page can offer Pause. A
+daily has `total: 5` and `hud.lives: null`.
 
 ## Changed behavior
 

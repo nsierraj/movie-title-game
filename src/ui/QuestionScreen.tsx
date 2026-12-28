@@ -13,6 +13,8 @@ type Props = {
   /** The choice sent and not yet confirmed, while waiting for the reveal. */
   pending: number | null
   onAnswer: (choiceIndex: number) => void
+  /** Leave the daily for later. */
+  onPause: () => void
   children?: ComponentChildren
 }
 
@@ -34,7 +36,7 @@ function choiceLabels(choice: RevealChoice, isPick: boolean, language: StartLang
  * contracts/ui-screens.md "Question screen". Before the lock the choices are bare texts sharing one
  * language tag. Once locked, each gains its real tag, its ✓/✗ mark and its labels in place.
  */
-export function QuestionScreen({ language, question, reveal, pending, onAnswer, children }: Props) {
+export function QuestionScreen({ language, question, reveal, pending, onAnswer, onPause, children }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   const locked = reveal !== null
   const disabled = locked || pending !== null
@@ -101,6 +103,11 @@ export function QuestionScreen({ language, question, reveal, pending, onAnswer, 
         </ul>
       </div>
       {children}
+      {question.mode === 'daily' && (
+        <button class="text-button" type="button" onClick={onPause}>
+          {t(language, 'daily.pause')}
+        </button>
+      )}
     </main>
   )
 }

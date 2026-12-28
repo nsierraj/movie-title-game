@@ -44,7 +44,7 @@
 **Independent test**: share a finished daily; the text has every part and no title.
 
 - [ ] T019 [P] [US2] Write `tests/unit/share.test.ts`: every part present, both languages, and no title or choice from any catalog movie (SC-005)
-- [ ] T020 [US2] Implement the shared text in `src/game/share.ts` (FR-018 to FR-020)
+- [ ] T020 [US2] Implement the shared text in `src/ui/share.ts` (FR-018 to FR-020)
 - [ ] T021 [US2] Build `src/ui/ShareButton.tsx` with share sheet, copy and manual fallback; use it on the results screen and daily card (FR-017, FR-021)
 - [ ] T022 [US2] Cover share sheet, cancel, copy and manual fallback in `tests/e2e/daily.spec.ts`
 

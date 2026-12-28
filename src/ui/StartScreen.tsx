@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
-import type { LevelView } from '../api/types.ts'
+import type { DailyStatus, LevelView } from '../api/types.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { format, t, type MessageKey } from '../i18n/index.ts'
 import type { Mode } from '../storage/device.ts'
 import { levelLabel } from './config.ts'
+import { DailyCard } from './DailyCard.tsx'
 
 type Props = {
   /** Interface language and preselected option: the saved one, else Spanish. */
@@ -15,6 +16,9 @@ type Props = {
   onPlay: () => void
   /** Shown only after the first finished round; null until the session call returns. */
   level: LevelView | null
+  /** Today's challenge; null until the session call returns. */
+  daily: DailyStatus | null
+  onDaily: (date: string) => void
   /** True while Play waits for the server. */
   busy: boolean
   /** Badges earned outside a round since the last visit. */
@@ -33,6 +37,8 @@ export function StartScreen({
   onModeChange,
   onPlay,
   level,
+  daily,
+  onDaily,
   busy,
   news,
   onNewsShown,
@@ -121,6 +127,7 @@ export function StartScreen({
         {option('en', 'start.english', 'en-US')}
         {option('es', 'start.spanish', 'es-MX')}
       </fieldset>
+      <DailyCard language={language} daily={daily} busy={busy} onPlay={onDaily} />
       <fieldset class="mode-picker">
         <legend>{t(language, 'start.chooseMode')}</legend>
         {modeOption('classic')}

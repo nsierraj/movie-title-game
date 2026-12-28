@@ -29,9 +29,21 @@ function seedFromUrl(): number | undefined {
   return Number.isInteger(n) && n >= 0 ? n : undefined
 }
 
+/** `?now=<time>` sets the server's clock, also only in local test runs (003 research R7). */
+function clockFromUrl(): Record<string, string> {
+  const now = new URLSearchParams(location.search).get('now')
+  return now === null ? {} : { now }
+}
+
+/** The language a round was started in, which the interface follows (constitution Principle III). */
+function startedIn(current: Current): StartLanguage | null {
+  const round = 'question' in current ? current.question : 'reveal' in current ? current.reveal : null
+  return round && (round.prompt.lang === 'en-US' ? 'en' : 'es')
+}
+
 /** The question a reveal belongs to, for redrawing the screen after a reload. */
 function questionOf(r: RevealView, choicesLang: QuestionView['choicesLang']): QuestionView {
-  return { roundId: r.roundId, idx: r.idx, total: r.total, prompt: r.prompt, choicesLang, choices: r.choices.map((c) => c.text), hud: r.hud }
+  return { roundId: r.roundId, mode: r.mode, idx: r.idx, total: r.total, prompt: r.prompt, choicesLang, choices: r.choices.map((c) => c.text), hud: r.hud }
 }
 
 function screenFor(current: Current): Screen {
@@ -70,11 +82,15 @@ export function App() {
   const ready = useRef<Promise<void> | null>(null)
   /** One `next` at a time: a double tap on "See results" sends one request. */
   const nextBusy = useRef(false)
+  /** The screen showing now, for replies that arrive after it changed. */
+  const screenKind = useRef<Screen['kind']>('start')
+  screenKind.current = screen.kind
 
   const client = useMemo(
     () =>
       createClient({
         baseUrl: import.meta.env.VITE_API_URL ?? '',
+        extra: clockFromUrl(),
         onStatus: (s: ApiStatus) => {
           clearTimeout(backTimer.current)
           if (s === 'offline') setNetMessage('net.offline')
@@ -96,9 +112,23 @@ export function App() {
     const s = await client.session<Session>()
     setMe(s.me)
     setNews(s.me.unannounced)
-    setLevel(s.me.best.classic !== null || s.me.best.survival !== null ? s.me.level : null)
+    // Every finished round leaves a best or, for the daily, some XP.
+    setLevel(s.me.best.classic !== null || s.me.best.survival !== null || s.me.level.xp > 0 ? s.me.level : null)
     // Resume only from the start screen: a late reply must not undo a round already begun.
-    if (resume) setScreen((prev) => (prev.kind === 'start' ? screenFor(s.current) : prev))
+    if (resume && screenKind.current === 'start') show(s.current)
+  }
+
+  /** Open the round the server says is current, in the language it was started in. */
+  function show(current: Current) {
+    const lang = startedIn(current)
+    if (lang) chooseLanguage(lang)
+    setScreen(screenFor(current))
+  }
+
+  /** The start screen, with the daily and the badges as they stand now. */
+  function goToStart() {
+    setScreen({ kind: 'start' })
+    if (!me) void startSession(false).catch(handleError)
   }
 
   /** Map a refused request to what the player sees (contracts/api.md "Errors"). */
@@ -112,6 +142,10 @@ export function App() {
       return
     }
     if (err.code === 'stale') {
+      // Leave the refused question first, or the session's answer couldn't replace it.
+      setMe(null)
+      setScreen({ kind: 'start' })
+      screenKind.current = 'start'
       await startSession(true).catch(() => setNetMessage('net.error'))
       return
     }
@@ -127,6 +161,24 @@ export function App() {
     clearLegacy()
     ready.current = startSession(true).catch(handleError)
   }, [])
+
+  // A page left open past midnight gets the new daily.
+  const nextAt = me?.daily.nextAt
+  useEffect(() => {
+    if (!nextAt || screen.kind !== 'start') return
+    const wait = Date.parse(nextAt) - Date.now()
+    const refresh = () => void startSession(false).catch(handleError)
+    const onVisible = () => {
+      if (document.visibilityState === 'visible' && Date.now() >= Date.parse(nextAt)) refresh()
+    }
+    // Only a wait that makes sense: a wrong device clock must not refresh in a loop.
+    const timer = wait > 0 && wait < 27 * 3_600_000 ? setTimeout(refresh, wait + 1000) : undefined
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      clearTimeout(timer)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
+  }, [nextAt, screen.kind])
 
   function chooseLanguage(lang: StartLanguage) {
     setLanguage(lang)
@@ -146,6 +198,26 @@ export function App() {
       setNetMessage(null)
       leaveStart()
       setScreen({ kind: 'question', question, pending: null, reveal: null })
+    } catch (err) {
+      await handleError(err)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  /** Start the daily on offer, or go on with one left unfinished. */
+  async function playDaily(date: string) {
+    if (busy) return
+    setBusy(true)
+    try {
+      await ready.current
+      const current = await client.post<Current>('/v1/daily', { date, lang: language, seed: seedFromUrl() })
+      setNetMessage(null)
+      leaveStart()
+      setMe(null) // its daily status is out of date now
+      if ('results' in current) saveResultsShown(current.results.roundId)
+      if ('results' in current) setScreen({ kind: 'results', results: current.results })
+      else show(current)
     } catch (err) {
       await handleError(err)
     } finally {
@@ -220,6 +292,8 @@ export function App() {
         onModeChange={setMode}
         onPlay={() => play(mode)}
         level={level}
+        daily={me?.daily ?? null}
+        onDaily={playDaily}
         busy={busy}
         news={news}
         onNewsShown={() => void client.post('/v1/me/announced', { badges: news }).catch(() => {})}
@@ -232,8 +306,10 @@ export function App() {
       <ResultsScreen
         language={language}
         results={screen.results}
-        onPlayAgain={() => play(screen.results.mode)}
-        onChange={() => setScreen({ kind: 'start' })}
+        onPlayAgain={() => {
+          if (screen.results.mode !== 'daily') void play(screen.results.mode)
+        }}
+        onChange={goToStart}
         onProgress={openProgress}
       />
     )
@@ -248,6 +324,7 @@ export function App() {
         reveal={screen.reveal}
         pending={screen.pending}
         onAnswer={answer}
+        onPause={goToStart}
       >
         {screen.reveal && <RevealCard reveal={screen.reveal} language={language} onNext={next} onReport={report} />}
       </QuestionScreen>

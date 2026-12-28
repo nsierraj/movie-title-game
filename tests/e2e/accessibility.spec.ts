@@ -15,7 +15,8 @@ test('a full round can be played with the keyboard alone (FR-017)', async ({ pag
   // Focus starts on the preselected language option; Space selects, Tab reaches Play.
   await expect(page.getByLabel('Español', { exact: true })).toBeFocused()
   await page.keyboard.press('Space')
-  for (let i = 0; i < 4; i++) {
+  await expect(page.getByRole('button', { name: /reto de hoy/ })).toBeVisible()
+  for (let i = 0; i < 5; i++) {
     const name = await page.evaluate(() => document.activeElement?.textContent ?? '')
     if (/^(Play|Jugar)$/.test(name.trim())) break
     await page.keyboard.press('Tab')

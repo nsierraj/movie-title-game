@@ -10,6 +10,7 @@ export type Hud = { score: number; combo: number; lives: number | null }
 
 export type QuestionView = {
   roundId: string
+  mode: RoundMode
   idx: number
   total: number | null
   prompt: { title: string; lang: LangTag; year: number; genre: string }
@@ -20,6 +21,7 @@ export type QuestionView = {
 
 export type RevealView = {
   roundId: string
+  mode: RoundMode
   idx: number
   total: number | null
   /** The same prompt the question showed, so a reload on the reveal can redraw the screen. */
@@ -71,6 +73,7 @@ export function hudOf(round: RoundRow): Hud {
 export function toQuestionView(q: StoredQuestion, round: RoundRow, config: GameConfig): QuestionView {
   return {
     roundId: round.id,
+    mode: round.mode,
     idx: q.idx,
     total: totalFor(round, config),
     prompt: promptOf(q, round),
@@ -100,6 +103,7 @@ export function toRevealView(
 ): RevealView {
   return {
     roundId: round.id,
+    mode: round.mode,
     idx: q.idx,
     total: totalFor(round, config),
     prompt: promptOf(q, round),

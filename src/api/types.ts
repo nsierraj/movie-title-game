@@ -7,6 +7,7 @@ export type Prompt = { title: string; lang: LangTag; year: number; genre: string
 
 export type QuestionView = {
   roundId: string
+  mode: RoundMode
   idx: number
   total: number | null
   prompt: Prompt
@@ -19,6 +20,7 @@ export type RevealChoice = { text: string; lang: LangTag; correct: boolean; type
 
 export type RevealView = {
   roundId: string
+  mode: RoundMode
   idx: number
   total: number | null
   prompt: Prompt
