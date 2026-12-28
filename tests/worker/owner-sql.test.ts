@@ -1,0 +1,146 @@
+// The owner's SQL (contracts/owner-tools.md), run as the exact text the script hands to wrangler.
+import { env } from 'cloudflare:workers'
+import { describe, expect, test } from 'vitest'
+import { config } from '../../server/context.ts'
+import {
+  confirmSql,
+  deleteDeviceSql,
+  deviceSql,
+  dismissSql,
+  exitTestSql,
+  FILM_CRITIC,
+  openReportsSql,
+  reportSql,
+} from '../../scripts/owner-sql.ts'
+import { newDevice, playClassic, post } from './helpers.ts'
+
+const db = env.DB
+/** Run each statement in order; return the last one's rows. */
+async function run(sql: string | string[]): Promise<any[]> {
+  let rows: any[] = []
+  for (const s of [sql].flat()) rows = (await db.prepare(s).all<any>()).results
+  return rows
+}
+const awards = async (deviceId: string) =>
+  (await db.prepare('SELECT * FROM badge_award WHERE device_id = ? AND badge_id = ?').bind(deviceId, FILM_CRITIC).all<any>()).results
+const addReport = (id: string, deviceId: string, movie = 'die-hard-1988') =>
+  db.prepare("INSERT INTO report (id, device_id, movie_id, start_lang, created_at) VALUES (?, ?, ?, 'en', '2026-12-28T12:00:00Z')").bind(id, deviceId, movie).run()
+
+test('the badge confirm awards is the one config gives for a confirmed report', () => {
+  expect(config.badges.find((b) => b.rule === 'reportConfirmed')?.id).toBe(FILM_CRITIC)
+})
+
+describe('reports', () => {
+  test('lists open reports with how many devices reported the movie, and no device ID', async () => {
+    const [a, b] = [await newDevice(), await newDevice()]
+    await addReport('listed01', a, 'jaws-1975')
+    await addReport('listed02', b, 'jaws-1975')
+    await run(dismissSql('listed02'))
+    const rows = await run(openReportsSql())
+    expect(rows.find((r) => r.id === 'listed01')).toEqual({
+      id: 'listed01',
+      movie_id: 'jaws-1975',
+      start_lang: 'en',
+      created_at: '2026-12-28T12:00:00Z',
+      devices: 2,
+    })
+    expect(rows.some((r) => r.id === 'listed02')).toBe(false)
+  })
+})
+
+describe('confirm and dismiss', () => {
+  test('confirm resolves the report and awards Film Critic once, for the next visit', async () => {
+    const id = await newDevice()
+    await addReport('confirm1', id)
+    await addReport('confirm2', id, 'jaws-1975')
+    await run(confirmSql('confirm1'))
+    const [report] = await run(reportSql('confirm1'))
+    expect(report.status).toBe('confirmed')
+    expect(Math.abs(Date.now() - Date.parse(report.resolved_at))).toBeLessThan(60_000)
+    expect(await awards(id)).toMatchObject([{ announced: 0, round_id: null }])
+    const { me } = (await post('/v1/session', { deviceId: id })).json
+    expect(me.unannounced).toEqual([FILM_CRITIC])
+
+    await post('/v1/me/announced', { deviceId: id, badges: [FILM_CRITIC] })
+    await run(confirmSql('confirm2'))
+    await run(confirmSql('confirm1')) // a repeat
+    expect(await awards(id)).toMatchObject([{ announced: 1 }])
+    expect(await run(reportSql('confirm1'))).toEqual([report])
+  })
+
+  test('dismiss awards nothing, and a resolved report stays as it is', async () => {
+    const id = await newDevice()
+    await addReport('dismiss1', id)
+    await run(dismissSql('dismiss1'))
+    const [report] = await run(reportSql('dismiss1'))
+    expect(report.status).toBe('dismissed')
+    expect(report.resolved_at).not.toBeNull()
+    await run(confirmSql('dismiss1'))
+    expect(await run(reportSql('dismiss1'))).toEqual([report])
+    expect(await awards(id)).toEqual([])
+  })
+})
+
+test('delete-device leaves nothing of that device in any table, and other devices alone', async () => {
+  const [gone, kept] = [await newDevice(), await newDevice()]
+  for (const id of [gone, kept]) {
+    await playClassic(id, 'en', { seed: 1 })
+    await addReport(`del-${id.slice(0, 8)}`, id)
+  }
+  const tables = (await run("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'd1_%' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '\\_cf%' ESCAPE '\\'")).map((t) => t.name)
+  expect(tables.length).toBe(9)
+  const count = async (id: string) => {
+    const counts: Record<string, number> = {}
+    for (const t of tables) {
+      const where =
+        t === 'device' ? 'id = ?' : t === 'answer' || t === 'round_question' ? 'round_id IN (SELECT value FROM json_each(?))' : 'device_id = ?'
+      const arg = where.includes('json_each') ? JSON.stringify(rounds[id]) : id
+      counts[t] = (await db.prepare(`SELECT COUNT(*) AS n FROM ${t} WHERE ${where}`).bind(arg).first<{ n: number }>())!.n
+    }
+    return counts
+  }
+  const rounds: Record<string, string[]> = {}
+  for (const id of [gone, kept]) {
+    rounds[id] = (await db.prepare('SELECT id FROM round WHERE device_id = ?').bind(id).all<any>()).results.map((r) => r.id)
+  }
+  const before = await count(kept)
+  expect(Object.values(await count(gone)).every((n) => n > 0)).toBe(true)
+  expect(await run(deviceSql(gone))).toMatchObject([{ rounds: 1, reports: 1 }])
+
+  await run(deleteDeviceSql(gone))
+  expect(Object.values(await count(gone)).every((n) => n === 0)).toBe(true)
+  expect(await count(kept)).toEqual(before)
+  expect(await run(deviceSql(gone))).toEqual([])
+})
+
+describe('exit-test', () => {
+  const play = (id: string, day: string, mode = 'classic') =>
+    db.prepare('INSERT INTO play_day (device_id, day, mode, rounds) VALUES (?, ?, ?, 1)').bind(id, day, mode).run()
+
+  test('counts distinct days per device in the 14 days from --since', async () => {
+    const [two, one, outside, own] = await Promise.all([newDevice(), newDevice(), newDevice(), newDevice()])
+    await play(two, '2030-03-01')
+    await play(two, '2030-03-14') // day 14, the last one that counts
+    await play(one, '2030-03-05')
+    await play(one, '2030-03-05', 'survival') // same day, other mode
+    await play(outside, '2030-02-28')
+    await play(outside, '2030-03-15')
+    await play(own, '2030-03-02')
+    await play(own, '2030-03-03')
+    const days = async (exclude: string[]) =>
+      Object.fromEntries((await run(exitTestSql('2030-03-01', exclude))).map((r) => [r.device_id, r.days]))
+    expect(await days([])).toEqual({ [two]: 2, [one]: 1, [own]: 2 })
+    expect(await days([own.slice(0, 8)])).toEqual({ [two]: 2, [one]: 1 })
+  })
+})
+
+describe('bad input never reaches SQL', () => {
+  const bad = ['', 'short', "x' OR '1'='1", 'abcdef;DROP TABLE report', 'abc%def', 'a'.repeat(41), 'abcdef\n']
+  test.each(bad)('%j is refused', (id) => {
+    for (const build of [reportSql, confirmSql, dismissSql, deviceSql, deleteDeviceSql]) expect(() => build(id)).toThrow(/ID/)
+    expect(() => exitTestSql('2030-03-01', [id])).toThrow(/ID/)
+  })
+  test.each(['', '2030-3-1', '2030-02-31', "2030-03-01'", 'yesterday'])('date %j is refused', (since) => {
+    expect(() => exitTestSql(since, [])).toThrow(/date/)
+  })
+})

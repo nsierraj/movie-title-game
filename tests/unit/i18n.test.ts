@@ -15,11 +15,15 @@ describe('locale completeness (constitution Principle III)', () => {
     }
   })
 
-  test('every key in contracts/locale-keys.md exists', () => {
+  test('every key in the step 1 contract exists, except the ones step 2 removed', () => {
     const contract = readRepoFile('specs/001-classic-mode-prototype/contracts/locale-keys.md')
+    const removed = ['reveal.reportText', 'reveal.reportCopied', 'language.en', 'language.es', 'results.changeLanguage']
     const keys = [...contract.matchAll(/^\| `([a-zA-Z.]+)` \|/gm)].map((m) => m[1])
     expect(keys.length).toBeGreaterThan(30)
-    for (const key of keys) expect(Object.keys(en), key).toContain(key)
+    for (const key of keys) {
+      if (removed.includes(key)) expect(Object.keys(en), key).not.toContain(key)
+      else expect(Object.keys(en), key).toContain(key)
+    }
   })
 
   test('every badge has a name and a condition, and every level a name, in both languages', () => {

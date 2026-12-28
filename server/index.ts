@@ -3,6 +3,7 @@
 import { ApiError, makeCtx, type Ctx } from './context.ts'
 import { DailyLimit, type Env } from './db.ts'
 import { announced } from './routes/me.ts'
+import { report } from './routes/reports.ts'
 import { answerQuestion, nextQuestion, startRound } from './routes/rounds.ts'
 import { session } from './routes/session.ts'
 
@@ -31,9 +32,7 @@ const deviceRoutes: Record<string, Handler> = {
   '/v1/rounds/answer': answerQuestion,
   '/v1/rounds/next': nextQuestion,
   '/v1/me/announced': announced,
-  '/v1/reports': async () => {
-    throw new ApiError(404, 'not-found') // US4
-  },
+  '/v1/reports': report,
 }
 
 async function handle(request: Request, env: Env, origin: string | null): Promise<Response> {

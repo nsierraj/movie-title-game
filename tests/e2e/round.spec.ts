@@ -103,46 +103,40 @@ for (const start of ['en', 'es'] as const) {
       await expect(page.getByTestId('start')).toBeVisible()
     })
 
-    test('report this title uses the share sheet with the movie details (FR-021)', async ({ page }) => {
-      await page.addInitScript(() => {
-        ;(window as unknown as { __shared: unknown[] }).__shared = []
-        Object.defineProperty(navigator, 'share', {
-          configurable: true,
-          value: async (data: unknown) => {
-            ;(window as unknown as { __shared: unknown[] }).__shared.push(data)
-          },
-        })
-      })
+    test('one tap reports the title, and a later round on the same movie says so (step 2 US4)', async ({ page }) => {
       const seed = 21
-      const q = expectedRound(seed, start)[0]
+      const { movie } = expectedRound(seed, start)[0]
       await startRound(page, start, seed)
       await page.getByTestId('choice').first().click()
-      await page.getByTestId('report').click()
-      const shared = (await page.evaluate(() => (window as unknown as { __shared: { text: string }[] }).__shared)) as {
-        text: string
-      }[]
-      expect(shared).toHaveLength(1)
-      expect(shared[0].text).toContain(q.movieId)
-      expect(shared[0].text).toContain(q.movie.titles.mexico)
-      expect(shared[0].text).toContain(start === 'en' ? 'starting in English' : 'empezando en español')
-      await expect(page.getByTestId('reveal')).toBeVisible()
-      await expect(page.getByTestId('progress')).toContainText('1')
-    })
+      const button = page.getByTestId('report')
+      const status = page.getByTestId('report-status')
+      const sent = page.waitForRequest('**/v1/reports')
+      await expect(page.getByTestId('result-line')).toBeFocused() // the card takes focus first
+      await button.focus()
+      await page.keyboard.press('Enter')
+      expect(Object.keys((await sent).postDataJSON()).sort()).toEqual(['deviceId', 'idx', 'roundId'])
+      await expect(status).toHaveText(start === 'en' ? "Thanks. We'll check this title." : 'Gracias. Vamos a revisar este título.')
+      await expect(button).toHaveAttribute('aria-disabled', 'true')
+      await expect(button).toBeFocused() // so a keyboard player keeps their place
 
-    test('report falls back to the clipboard when sharing is unavailable (FR-021)', async ({ page, browserName }) => {
-      test.skip(browserName !== 'chromium', 'clipboard permissions are Chromium-only in Playwright')
-      await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
-      await page.addInitScript(() => {
-        Object.defineProperty(navigator, 'share', { configurable: true, value: undefined })
-      })
-      const seed = 21
-      const q = expectedRound(seed, start)[0]
-      await startRound(page, start, seed)
-      await page.getByTestId('choice').first().click()
-      await page.getByTestId('report').click()
-      await expect(page.getByTestId('report-status')).toHaveText(/Copied|Copiado/)
-      const clip = await page.evaluate(() => navigator.clipboard.readText())
-      expect(clip).toContain(q.movieId)
+      // Play on until the movie comes back. The catalog holds under two rounds, so by round 3 it has.
+      const original = page.getByTestId('title-original')
+      await next(page)
+      for (let i = 1; i < total * 3; i++) {
+        if (await page.getByTestId('results').isVisible()) {
+          await page.getByRole('button', { name: /Play again|Jugar otra vez/ }).click()
+          await expect(page.getByTestId('question')).toBeVisible()
+        }
+        await page.getByTestId('choice').first().click()
+        await expect(page.getByTestId('reveal')).toBeVisible()
+        if ((await original.textContent())?.trim() === movie.titles.original) break
+        await next(page)
+      }
+      await expect(original).toHaveText(movie.titles.original)
+      await expect(button).toHaveAttribute('aria-disabled', 'false')
+      await button.click()
+      await expect(status).toHaveText(start === 'en' ? 'You already reported this title.' : 'Ya reportaste este título.')
+      await expect(button).toHaveAttribute('aria-disabled', 'true')
     })
   })
 }

@@ -32,7 +32,10 @@ npx vitest run --project worker tests/worker/classic.test.ts
 npx playwright test survival --project=desktop-chromium --retries=0
 ```
 
-There is no linter. `npm run owner` points at a script that isn't written yet.
+There is no linter.
+
+`npm run owner -- <command>` holds the owner's tools (reports, export, delete a device, exit test).
+Without `--local` they act on the live database, so run them that way only when the owner asks.
 
 `src/generated/` (git-ignored) holds the catalog and config JSON that the Worker and browser import.
 `dev`, `dev:api`, `test`, `test:worker`, `build:fixture` and the e2e scripts fill it with the

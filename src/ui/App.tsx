@@ -2,7 +2,7 @@
 // scores and remembers everything; this component only shows what the API returns.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { ApiError, createClient, type ApiStatus } from '../api/client.ts'
-import type { Current, LevelView, Me, QuestionView, Results, RevealView, Session } from '../api/types.ts'
+import type { Current, LevelView, Me, QuestionView, ReportStatus, Results, RevealView, Session } from '../api/types.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { langTag, t, type MessageKey } from '../i18n/index.ts'
 import { clearLegacy, loadLanguage, loadMode, loadResultsShown, saveLanguage, saveMode, saveResultsShown, type Mode } from '../storage/device.ts'
@@ -191,6 +191,17 @@ export function App() {
     }
   }
 
+  async function report(): Promise<ReportStatus['status'] | null> {
+    if (screen.kind !== 'question' || !screen.reveal) return null
+    const { roundId, idx } = screen.reveal
+    try {
+      return (await client.post<ReportStatus>('/v1/reports', { roundId, idx })).status
+    } catch (err) {
+      await handleError(err)
+      return null
+    }
+  }
+
   /** The start screen's note has been seen once the player moves on from it. */
   function leaveStart() {
     if (screen.kind === 'start') setNews([])
@@ -244,7 +255,7 @@ export function App() {
         pending={screen.pending}
         onAnswer={answer}
       >
-        {screen.reveal && <RevealCard reveal={screen.reveal} language={language} onNext={next} />}
+        {screen.reveal && <RevealCard reveal={screen.reveal} language={language} onNext={next} onReport={report} />}
       </QuestionScreen>
     )
   }

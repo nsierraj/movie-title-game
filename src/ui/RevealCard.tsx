@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
-import type { RevealView } from '../api/types.ts'
+import type { ReportStatus, RevealView } from '../api/types.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { format, t } from '../i18n/index.ts'
 import { comboX } from './config.ts'
@@ -8,15 +8,16 @@ type Props = {
   reveal: RevealView
   language: StartLanguage
   onNext: () => void
+  /** Send the report. Null means it was refused, so the button works again. */
+  onReport: () => Promise<ReportStatus['status'] | null>
 }
 
-/** contracts/ui-screens.md "Reveal card". The step 1 share-based report stays until T068. */
-export function RevealCard({ reveal, language, onNext }: Props) {
+/** contracts/ui-screens.md "Reveal card". */
+export function RevealCard({ reveal, language, onNext, onReport }: Props) {
   const resultLine = useRef<HTMLParagraphElement>(null)
-  const [status, setStatus] = useState('')
+  const [reported, setReported] = useState<'no' | 'sending' | ReportStatus['status']>('no')
   const right = reveal.picked === reveal.correctIdx
   const { titles } = reveal
-  const start: StartLanguage = reveal.prompt.lang === 'en-US' ? 'en' : 'es'
   const isLast = reveal.roundOver || (reveal.total !== null && reveal.idx === reveal.total - 1)
   const x = comboX(reveal.hud.combo)
 
@@ -25,25 +26,10 @@ export function RevealCard({ reveal, language, onNext }: Props) {
   }, [reveal.roundId, reveal.idx])
 
   async function report() {
-    const text = format(language, 'reveal.reportText', {
-      title: titles.mexico,
-      id: reveal.movieId,
-      start: t(language, `language.${start}`),
-    })
-    if (typeof navigator.share === 'function') {
-      try {
-        await navigator.share({ text })
-        return
-      } catch (err) {
-        if (err instanceof DOMException && err.name === 'AbortError') return
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(text)
-      setStatus(t(language, 'reveal.reportCopied'))
-    } catch {
-      setStatus(text)
-    }
+    if (reported !== 'no') return
+    setReported('sending')
+    const status = await onReport()
+    setReported(status ?? 'no')
   }
 
   return (
@@ -104,11 +90,12 @@ export function RevealCard({ reveal, language, onNext }: Props) {
         <button class="button" type="button" onClick={onNext} data-testid="next">
           {t(language, isLast ? 'reveal.seeResults' : 'reveal.next')}
         </button>
-        <button class="text-button" type="button" onClick={report} data-testid="report">
+        <button class="text-button" type="button" onClick={report} aria-disabled={reported === 'no' ? 'false' : 'true'} data-testid="report">
           {t(language, 'reveal.report')}
         </button>
         <p class="status" role="status" data-testid="report-status">
-          {status}
+          {reported === 'recorded' && t(language, 'reveal.reportSent')}
+          {reported === 'already-reported' && t(language, 'reveal.reportAlready')}
         </p>
       </div>
     </section>

@@ -58,3 +58,5 @@ export type Me = {
 export type Current = { question: QuestionView } | { reveal: RevealView } | { results: Results } | Record<string, never>
 
 export type Session = { deviceId: string; me: Me; current: Current }
+
+export type ReportStatus = { status: 'recorded' | 'already-reported' }

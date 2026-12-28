@@ -15,11 +15,11 @@ export type Current = { question: QuestionView } | { reveal: RevealView } | { re
 
 const HOURS_26 = 26 * 3_600_000
 
-function int(v: unknown): number | null {
+export function int(v: unknown): number | null {
   return typeof v === 'number' && Number.isInteger(v) ? v : null
 }
 
-async function ownRound(ctx: Ctx, deviceId: string, roundId: unknown): Promise<RoundRow> {
+export async function ownRound(ctx: Ctx, deviceId: string, roundId: unknown): Promise<RoundRow> {
   const round = typeof roundId === 'string' ? await ctx.db.round(roundId) : null
   if (!round || round.device_id !== deviceId) throw new ApiError(404, 'not-found')
   return round

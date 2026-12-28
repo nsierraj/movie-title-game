@@ -385,23 +385,23 @@ confirmed or dismissed.
 
 ### Tests for User Story 4 (write first, must fail)
 
-- [ ] T065 [P] [US4] Write `tests/worker/reports.test.ts`:
+- [X] T065 [P] [US4] Write `tests/worker/reports.test.ts`:
   - only an answered question in the device's own round can be reported;
   - the movie and language are taken from the server (data-model.md Report.movie_id, Report.start_lang);
   - a second report of the same movie by the same device returns `already-reported` (data-model.md Report UNIQUE pair);
   - data-model.md Report.status starts `open`.
-- [ ] T066 [P] [US4] Write `tests/worker/owner-sql.test.ts` against local D1, using the SQL builders from `scripts/owner-sql.ts`:
+- [X] T066 [P] [US4] Write `tests/worker/owner-sql.test.ts` against local D1, using the SQL builders from `scripts/owner-sql.ts`:
   - `confirm` sets data-model.md Report.status `confirmed` and Report.resolved_at, and awards `film-critic` once with BadgeAward.announced = 0 and BadgeAward.round_id NULL;
   - `dismiss` awards nothing;
   - `delete-device` leaves zero rows for that device in every table from T022;
   - `exit-test` counts distinct US Eastern days per device in the 14 days from `--since`, and honors `--exclude`;
   - IDs failing `^[A-Za-z0-9-]{6,40}$` are rejected before any SQL is built.
-- [ ] T067 [P] [US4] Update `tests/e2e/round.spec.ts`: the report button records a report, shows `reveal.reportSent`, and disables; a second round on the same movie shows `reveal.reportAlready`.
+- [X] T067 [P] [US4] Update `tests/e2e/round.spec.ts`: the report button records a report, shows `reveal.reportSent`, and disables; a second round on the same movie shows `reveal.reportAlready`.
 
 ### Implementation for User Story 4
 
-- [ ] T068 [US4] Implement `server/routes/reports.ts` (`POST /v1/reports`). In `src/ui/RevealCard.tsx`, replace the share sheet and clipboard with the API call and the `report-status` messages. Add `reveal.reportSent` and `reveal.reportAlready`, and remove `reveal.reportText` and `reveal.reportCopied`, in both locale files.
-- [ ] T069 [US4] Implement `scripts/owner-sql.ts` (pure SQL and parameter builders, shared with T066) and `scripts/owner.ts` per contracts/owner-tools.md:
+- [X] T068 [US4] Implement `server/routes/reports.ts` (`POST /v1/reports`). In `src/ui/RevealCard.tsx`, replace the share sheet and clipboard with the API call and the `report-status` messages. Add `reveal.reportSent` and `reveal.reportAlready`, and remove `reveal.reportText` and `reveal.reportCopied`, in both locale files.
+- [X] T069 [US4] Implement `scripts/owner-sql.ts` (pure SQL and parameter builders, shared with T066) and `scripts/owner.ts` per contracts/owner-tools.md:
   - commands `reports`, `confirm`, `dismiss`, `delete-device`, `export` and `exit-test`;
   - runs `npx wrangler d1 execute ntwic --remote --json` (or `--local` with `--local`) and `wrangler d1 export ntwic --remote --output`;
   - asks for confirmation on writes unless `--yes`;

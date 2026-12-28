@@ -137,6 +137,12 @@ dd {
   cursor: pointer;
 }
 
+.text-button[aria-disabled='true'] {
+  color: var(--muted);
+  text-decoration: none;
+  cursor: default;
+}
+
 /* Start: language picker */
 .language-picker,
 .mode-picker {

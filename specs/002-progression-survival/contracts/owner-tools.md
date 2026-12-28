@@ -17,8 +17,11 @@ tests and the end-to-end setup use.
 
 ## Rules
 
-- **Inputs**: report and device IDs are checked against `^[A-Za-z0-9-]{6,40}$` before they reach
-  SQL, and are passed as bound parameters where wrangler allows, never pasted into SQL.
+- **Inputs**: report and device IDs are checked against `^[A-Za-z0-9-]{6,40}$`, and `--since` must
+  be a real `YYYY-MM-DD` date, before any SQL is built. `wrangler d1 execute` has no bound
+  parameters, so checked values go into the SQL text; neither pattern allows a quote, a space or a
+  semicolon.
+- **Only open reports change**: `confirm` and `dismiss` refuse a report that is already resolved.
 - **Output**: lists real titles from the catalog but never prints a device ID in full. Device IDs
   show as the first 8 characters, except in `delete-device`, which takes the full ID.
 - **Fixing a confirmed report**: editing `catalog/movies.yaml` stays a manual step, as in step 1.

@@ -11,12 +11,13 @@ release (spec Dependencies), as in step 1. `{x}` marks a placeholder.
 
 | Key | en | es |
 |---|---|---|
-| `about.body` | What the game stores: a random ID for this device, your answers, scores, level and badges, on the game's server. No name, email or login. Your progress belongs to this browser on this device; clearing the browser's data erases it. | Qué guarda el juego: un identificador al azar para este dispositivo, tus respuestas, puntos, nivel e insignias, en el servidor del juego. Sin nombre, correo ni cuenta. Tu progreso es de este navegador en este dispositivo; si borras los datos del navegador, se pierde. |
+| `about.body` | What the game stores: a random ID for this device, your answers, scores, level, badges and any titles you report, on the game's server. No name, email or login. Your progress belongs to this browser on this device; clearing the browser's data erases it. | Qué guarda el juego: un identificador al azar para este dispositivo, tus respuestas, puntos, nivel, insignias y los títulos que reportes, en el servidor del juego. Sin nombre, correo ni cuenta. Tu progreso es de este navegador en este dispositivo; si borras los datos del navegador, se pierde. |
 | `reveal.report` | Report this title | Reportar este título |
 | `results.change` | Change mode or language | Cambiar modo o idioma |
 
-`results.change` replaces `results.changeLanguage`. `reveal.reportText` and `reveal.reportCopied`
-are removed, because the report now goes to the server.
+`results.change` replaces `results.changeLanguage`. `reveal.reportText`,
+`reveal.reportCopied`, `language.en` and `language.es` are removed, because the report now goes to
+the server.
 
 ## Start screen
 
