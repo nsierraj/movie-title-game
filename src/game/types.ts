@@ -36,6 +36,8 @@ export type PlayableMovie = {
   year: number
   genre: GenreKey
   difficulty: Difficulty
+  /** US age rating, for the filters. */
+  rating: Rating
   titles: Titles
   alsoValid: { en: string[]; es: string[] }
   startEn: WrongOptions
@@ -48,7 +50,6 @@ export type Source = { label: string; url: string }
 /** One movie as the owner maintains it (data-model.md MovieRecord). */
 export type MovieRecord = PlayableMovie & {
   status: Status
-  rating: Rating
   sources: Source[]
   notes?: string
   tmdbId?: number | null
@@ -115,6 +116,7 @@ export type GameConfig = {
   levels: { costBase: number; names: LevelName[] }
   survival: { lives: number; sequence: SurvivalStep[] }
   daily: { mix: Record<Difficulty, number> }
+  filters: { minMovies: number; decades: { id: string; from?: number; to?: number }[] }
   dayTimeZone: string
   limits: { roundsPerDevicePerDay: number }
   nickname: { minLength: number; maxLength: number; changesPerDay: number }
@@ -133,6 +135,7 @@ export type IssueCode =
   | 'RC-09'
   | 'RC-11'
   | 'RC-12'
+  | 'RC-13'
 
 export type Issue = {
   level: 'error' | 'warning'

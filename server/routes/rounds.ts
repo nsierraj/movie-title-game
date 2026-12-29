@@ -6,7 +6,8 @@ import { dailyOpen, streakEnding } from '../../src/game/daily.ts'
 import { buildQuestion, dealRound } from '../../src/game/deal.ts'
 import { createRng } from '../../src/game/random.ts'
 import { nextMovie } from '../../src/game/survival.ts'
-import type { Choice, Question } from '../../src/game/types.ts'
+import { matches, parseChoice, toRoundFilter, type RoundFilter } from '../../src/game/filter.ts'
+import type { Choice, PlayableMovie, Question } from '../../src/game/types.ts'
 import { ApiError, type Ctx } from '../context.ts'
 import { asRound, parseQuestion, type AnswerRow, type RoundRow, type StoredQuestion, type StoredTitles } from '../db.ts'
 import { easternDay } from '../day.ts'
@@ -36,6 +37,25 @@ async function storedQuestion(ctx: Ctx, roundId: string, idx: number): Promise<S
 export function toStored(q: Question, idx: number, shownAt: string | null): StoredQuestion {
   const titles: StoredTitles = { ...q.movie.titles, year: q.movie.year, genre: q.movie.genre }
   return { idx, movieId: q.movieId, difficulty: q.movie.difficulty, choices: q.choices, titles, shownAt }
+}
+
+/** The movies a round may use: all of them, or those its filter matches. */
+function poolOf(ctx: Ctx, round: Pick<RoundRow, 'filter_json'>): PlayableMovie[] {
+  if (round.filter_json === null) return ctx.catalog
+  const filter = JSON.parse(round.filter_json) as RoundFilter
+  return ctx.catalog.filter((m) => matches(m, filter))
+}
+
+/** The filter to store for a new round, or null if the choice leaves nothing out (005 research R3). */
+function filterFor(ctx: Ctx, raw: unknown): string | null {
+  if (raw === undefined || raw === null) return null
+  const choice = parseChoice(raw, ctx.config)
+  if (!choice) throw new ApiError(400, 'bad-request')
+  const filter_json = JSON.stringify(toRoundFilter(choice, ctx.config))
+  const size = poolOf(ctx, { filter_json }).length
+  if (size === ctx.catalog.length) return null
+  if (size < ctx.config.filters.minMovies) throw new ApiError(400, 'too-few-movies')
+  return filter_json
 }
 
 /** The movies dealt in this round up to question `idx`. */
@@ -70,13 +90,13 @@ async function hudAfter(ctx: Ctx, round: RoundRow, idx: number): Promise<Hud> {
 
 /**
  * How the round ends once question `idx` is answered, or null if it goes on. Classic and the daily
- * end after their last question; Survival when no life is left, or as completed when every movie has been dealt.
+ * end after their last question; Survival when no life is left, or as completed when every movie it may use has been dealt.
  */
 async function endingAt(ctx: Ctx, round: RoundRow, idx: number, lives: number | null): Promise<'finished' | 'completed' | null> {
   if (round.mode !== 'survival') return idx === (totalFor(round, ctx.config) ?? 0) - 1 ? 'finished' : null
   if (lives === 0) return 'finished'
   const used = await dealtMovies(ctx, round.id, idx)
-  return ctx.catalog.every((m) => used.has(m.id)) ? 'completed' : null
+  return poolOf(ctx, round).every((m) => used.has(m.id)) ? 'completed' : null
 }
 
 /** A daily can't be played once the day after its date is over (003 research R5). */
@@ -101,6 +121,8 @@ export async function startRound(ctx: Ctx, deviceId: string, body: Record<string
   const { mode, lang } = body
   if (mode !== 'classic' && mode !== 'survival') throw new ApiError(400, 'bad-request')
   if (lang !== 'en' && lang !== 'es') throw new ApiError(400, 'bad-request')
+  const filterJson = filterFor(ctx, body.filter)
+  const pool = poolOf(ctx, { filter_json: filterJson })
 
   const now = ctx.now()
   const today = easternDay(now, ctx.config.dayTimeZone)
@@ -114,10 +136,10 @@ export async function startRound(ctx: Ctx, deviceId: string, body: Record<string
   const rng = seed === null ? createRng() : createRng(seed)
   const lastShown = await ctx.db.lastShown(deviceId)
   let dealt: Question[]
-  if (mode === 'classic') dealt = dealRound(ctx.catalog, ctx.config, lastShown, lang, rng)
+  if (mode === 'classic') dealt = dealRound(pool, ctx.config, lastShown, lang, rng)
   else {
     // Survival deals one question at a time: the next one depends on how the run goes.
-    const movie = nextMovie(ctx.catalog, new Set(), 0, ctx.config, lastShown, rng)
+    const movie = nextMovie(pool, new Set(), 0, ctx.config, lastShown, rng)
     if (!movie) throw new Error('the catalog has no movies')
     dealt = [buildQuestion(movie, lang, ctx.config, rng)]
   }
@@ -127,8 +149,8 @@ export async function startRound(ctx: Ctx, deviceId: string, body: Record<string
   const statements = [
     db.prepare("UPDATE round SET status = 'abandoned', ended_at = ? WHERE device_id = ? AND status = 'active' AND daily_date IS NULL", now, deviceId),
     db.prepare(
-      `INSERT INTO round (id, device_id, mode, start_lang, status, config_version, lives_left, next_idx, started_at)
-       VALUES (?, ?, ?, ?, 'active', ?, ?, 0, ?)`,
+      `INSERT INTO round (id, device_id, mode, start_lang, status, config_version, lives_left, next_idx, started_at, filter_json)
+       VALUES (?, ?, ?, ?, 'active', ?, ?, 0, ?, ?)`,
       id,
       deviceId,
       mode,
@@ -136,6 +158,7 @@ export async function startRound(ctx: Ctx, deviceId: string, body: Record<string
       ctx.config.version,
       mode === 'survival' ? ctx.config.survival.lives : null,
       now,
+      filterJson,
     ),
     db.prepare('UPDATE device SET last_seen_at = ? WHERE id = ?', now, deviceId),
   ]
@@ -218,7 +241,7 @@ export async function answerQuestion(ctx: Ctx, deviceId: string, body: Record<st
 async function previousBest(ctx: Ctx, round: RoundRow): Promise<number | null> {
   const row = await ctx.db.first<{ best: number | null }>(
     `SELECT MAX(score) AS best FROM round WHERE device_id = ? AND mode = ? AND status IN ('finished', 'completed')
-     AND daily_date IS NULL AND id != ? AND ended_at <= ?`,
+     AND daily_date IS NULL AND filter_json IS NULL AND id != ? AND ended_at <= ?`,
     round.device_id,
     round.mode,
     round.id,
@@ -241,7 +264,7 @@ export async function resultsOf(ctx: Ctx, round: RoundRow): Promise<Results> {
   const awarded = new Set(awards.map((a) => a.badge_id))
   const newBadges = ctx.config.badges.map((b) => b.id).filter((id) => awarded.has(id))
   const daily = await dailyResult(ctx, round)
-  const best = daily ? null : await previousBest(ctx, round)
+  const best = daily || round.filter_json !== null ? null : await previousBest(ctx, round)
   return toResults(round, answered?.n ?? 0, progress?.xp ?? 0, best, newBadges, daily, await boardResult(ctx, round), ctx.config)
 }
 
@@ -261,6 +284,7 @@ async function endRound(ctx: Ctx, round: RoundRow, status: 'finished' | 'complet
     mode: round.mode,
     lang: round.start_lang,
     score: round.score,
+    filtered: round.filter_json !== null,
     day,
     // From the run itself, so a config change mid-run can't shift which life was the last.
     livesAtStart: round.lives_left === null ? null : round.lives_left + rows.filter((r) => r.correct === 0).length,
@@ -268,8 +292,8 @@ async function endRound(ctx: Ctx, round: RoundRow, status: 'finished' | 'complet
     ...(daily !== null && { dailyStreak: streakEnding((await ctx.db.dailyDates(round.device_id)).add(daily), daily) }),
   }
   const after = addRound(before, played)
-  // The daily has no personal best, and PlayDay counts only the other modes' rounds.
-  const bestColumn = { classic: 'best_classic', survival: 'best_survival', daily: null }[round.mode]
+  // The daily and filtered rounds have no personal best. PlayDay counts every round but the daily.
+  const bestColumn = round.filter_json !== null ? null : { classic: 'best_classic', survival: 'best_survival', daily: null }[round.mode]
 
   const db = ctx.db
   const statements = [
@@ -297,7 +321,7 @@ async function endRound(ctx: Ctx, round: RoundRow, status: 'finished' | 'complet
       round.device_id,
     ),
     // Also guarded: runs only if the Progress update above changed its row.
-    ...(bestColumn === null
+    ...(daily !== null
       ? []
       : [
           db.prepare(
@@ -377,7 +401,7 @@ async function survivalDeal(ctx: Ctx, round: RoundRow, idx: number, now: string)
   const rng = createRng()
   // Only the questions before this one: if another request already dealt it, that row is the one read.
   const used = await dealtMovies(ctx, round.id, idx - 1)
-  const movie = nextMovie(ctx.catalog, used, idx, ctx.config, await ctx.db.lastShown(round.device_id), rng)
+  const movie = nextMovie(poolOf(ctx, round), used, idx, ctx.config, await ctx.db.lastShown(round.device_id), rng)
   if (!movie) throw new Error('no movie left, but endingAt said the run goes on')
   const q = toStored(buildQuestion(movie, round.start_lang, ctx.config, rng), idx, now)
   return ctx.db.prepare(

@@ -1,7 +1,7 @@
-// Runs the release check (RC-01 to RC-12) and, only if it passes, writes
+// Runs the release check (RC-01 to RC-13) and, only if it passes, writes
 // src/generated/{catalog,config}.json with approved records only.
 // Usage: node scripts/build-catalog.ts [--catalog <path>] [--fixture]
-// --fixture downgrades only RC-02 to a warning; never pass it for a release build.
+// --fixture downgrades only RC-02 and RC-13's minimum to a warning; never pass it for a release build.
 // Contract: specs/001-classic-mode-prototype/contracts/release-check.md
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'

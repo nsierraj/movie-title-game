@@ -24,6 +24,8 @@ export type FinishedRound = {
   mode: RoundMode
   lang: StartLanguage
   score: number
+  /** Played with filters: never a personal best (005 FR-015). */
+  filtered?: boolean
   day: string
   /** null outside Survival. */
   livesAtStart: number | null
@@ -41,7 +43,7 @@ const isRight = (a: Answer) => picked(a).correct
 export function addRound(before: Snapshot, r: FinishedRound): Snapshot {
   const rejectedSpain = (a: Answer) => a.choices.some((c) => c.types.includes('spain')) && !picked(a).types.includes('spain')
   const best = { ...before.best }
-  if (r.mode !== 'daily') best[r.mode] = Math.max(best[r.mode] ?? r.score, r.score)
+  if (r.mode !== 'daily' && !r.filtered) best[r.mode] = Math.max(best[r.mode] ?? r.score, r.score)
   return {
     roundsFinished: before.roundsFinished + 1,
     spainRejected: before.spainRejected + r.answers.filter(rejectedSpain).length,
@@ -103,7 +105,7 @@ function meets(badge: BadgeDef, before: Snapshot, r: FinishedRound, after: Snaps
     case 'classicRoundsOneDay':
       return classic && (after.classicByDay[r.day] ?? 0) >= n
     case 'beatPersonalBest': {
-      const best = r.mode === 'daily' ? null : before.best[r.mode]
+      const best = r.mode === 'daily' || r.filtered ? null : before.best[r.mode]
       return best !== null && r.score > best
     }
     case 'returnAfterDays':

@@ -35,7 +35,7 @@ export async function correctIdx(roundId: string, idx: number): Promise<number> 
 
 export type Played = { responses: unknown[]; questions: any[]; reveals: any[]; results: any }
 
-type PlayOptions = { now?: string; seed?: number; pick?: (idx: number, correct: number) => number }
+type PlayOptions = { filter?: unknown; now?: string; seed?: number; pick?: (idx: number, correct: number) => number }
 
 export const playClassic = (deviceId: string, lang: 'en' | 'es', opts: PlayOptions = {}) => playRound('classic', deviceId, lang, opts)
 export const playSurvival = (deviceId: string, lang: 'en' | 'es', opts: PlayOptions = {}) => playRound('survival', deviceId, lang, opts)
@@ -43,7 +43,7 @@ export const playSurvival = (deviceId: string, lang: 'en' | 'es', opts: PlayOpti
 /** Play a whole round. `pick` chooses per question: right, wrong, or a fixed index. */
 async function playRound(mode: 'classic' | 'survival', deviceId: string, lang: 'en' | 'es', opts: PlayOptions): Promise<Played> {
   const pick = opts.pick ?? ((_i, c) => c)
-  const start = await post('/v1/rounds', { deviceId, mode, lang, seed: opts.seed, now: opts.now })
+  const start = await post('/v1/rounds', { deviceId, mode, lang, seed: opts.seed, now: opts.now, filter: opts.filter })
   if (start.status !== 200) throw new Error(`start failed: ${start.status} ${JSON.stringify(start.json)}`)
   const out: Played = { responses: [start.json], questions: [start.json], reveals: [], results: null }
   let q = start.json

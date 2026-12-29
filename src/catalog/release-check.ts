@@ -1,6 +1,7 @@
 // Build-time only. The release check: specs/001-classic-mode-prototype/contracts/release-check.md,
 // with the step 2 changes in specs/002-progression-survival/contracts/release-check.md.
 import { buildChoiceOptions } from '../game/choices.ts'
+import { decadesOf } from '../game/filter.ts'
 import { DIFFICULTIES, type GameConfig, type Issue, type MovieRecord, type PlayableMovie } from '../game/types.ts'
 import { checkConfigRules } from './config-rules.ts'
 import { CatalogSchema, GameConfigSchema } from './schema.ts'
@@ -37,6 +38,7 @@ export function toPlayable(r: MovieRecord): PlayableMovie {
     year: r.year,
     genre: r.genre,
     difficulty: r.difficulty,
+    rating: r.rating,
     titles: r.titles,
     alsoValid: r.alsoValid,
     startEn: r.startEn,
@@ -92,7 +94,19 @@ export function runReleaseCheck(
   // RC-12: the step 2 config rules, including the published 2,825 and 950 totals.
   for (const message of checkConfigRules(cfg, localeKeys)) error('RC-12', message)
 
+  // RC-13: the decade filters cover the catalog, and each has enough movies to play (005 FR-008).
+  for (const d of cfg.filters.decades) {
+    const have = approved.filter((r) => decadesOf(r.year, cfg).includes(d.id)).length
+    if (have >= cfg.filters.minMovies) continue
+    const message = `decade ${d.id}: ${have} approved, ${cfg.filters.minMovies} required`
+    if (options.fixture) warnings.push({ level: 'warning', code: 'RC-13', message: `(fixture only) ${message}` })
+    else error('RC-13', message)
+  }
+
   for (const r of approved) {
+    const groups = decadesOf(r.year, cfg).length
+    if (groups !== 1) error('RC-13', `${r.year} is in ${groups} filters.decades groups, not 1`, r.id)
+
     // RC-03: two sources for every approved record.
     if (r.sources.length < 2) error('RC-03', `${r.sources.length} source(s); approved records need 2`, r.id)
 

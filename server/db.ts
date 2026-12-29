@@ -35,6 +35,8 @@ export type RoundRow = {
   day: string | null
   /** The challenge's date, or null for Classic and Survival. */
   daily_date: string | null
+  /** A RoundFilter, or null for an unfiltered round. */
+  filter_json: string | null
 }
 
 /** Every round row must load through here (003 research R1). */
