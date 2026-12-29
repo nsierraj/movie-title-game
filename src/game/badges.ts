@@ -110,6 +110,8 @@ function meets(badge: BadgeDef, before: Snapshot, r: FinishedRound, after: Snaps
       return before.lastDay !== null && daysBetween(before.lastDay, r.day) >= n
     case 'dailyStreak':
       return r.mode === 'daily' && after.dailyStreak >= n
+    case 'boardFirst':
+      return false // awarded when a leaderboard closes (server/routes/board.ts)
     case 'reportConfirmed':
       return false // the owner's confirm script awards it
   }

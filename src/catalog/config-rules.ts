@@ -47,6 +47,8 @@ export function checkConfigRules(c: GameConfig, localeKeys?: { en: readonly stri
   })
   if (c.survival.lives < 1) out.push('survival.lives must be at least 1')
 
+  if (c.nickname.minLength > c.nickname.maxLength) out.push('nickname.minLength is above nickname.maxLength')
+
   const ids = new Set<string>()
   for (const b of c.badges) {
     if (ids.has(b.id)) out.push(`badge id ${b.id} repeats`)

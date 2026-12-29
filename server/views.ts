@@ -4,6 +4,7 @@
 import { levelFor, type LevelView } from '../src/game/progress.ts'
 import { dailyTotal } from '../src/game/daily.ts'
 import type { GameConfig, LangTag, RoundMode, SourceType, StartLanguage } from '../src/game/types.ts'
+import type { BoardResult } from './routes/board.ts'
 import type { AnswerRow, RoundRow, StoredQuestion } from './db.ts'
 
 export type Hud = { score: number; combo: number; lives: number | null }
@@ -51,6 +52,8 @@ export type Results = {
   newBadges: string[]
   /** null for the other modes. */
   daily: DailyResult | null
+  /** null for Classic, and once the round's board has closed. */
+  board: BoardResult | null
 }
 
 /** `marks` is right or wrong per question, in order. `streak` counts this date. */
@@ -125,6 +128,7 @@ export function toResults(
   previousBest: number | null,
   newBadges: string[],
   daily: DailyResult | null,
+  board: BoardResult | null,
   config: GameConfig,
 ): Results {
   const xp = round.xp_awarded ?? 0
@@ -143,5 +147,6 @@ export function toResults(
     personalBest: daily ? null : { previous: previousBest, isNew: previousBest === null || round.score > previousBest },
     newBadges,
     daily,
+    board,
   }
 }

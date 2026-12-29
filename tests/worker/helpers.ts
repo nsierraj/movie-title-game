@@ -35,7 +35,7 @@ export async function correctIdx(roundId: string, idx: number): Promise<number> 
 
 export type Played = { responses: unknown[]; questions: any[]; reveals: any[]; results: any }
 
-type PlayOptions = { seed?: number; pick?: (idx: number, correct: number) => number }
+type PlayOptions = { now?: string; seed?: number; pick?: (idx: number, correct: number) => number }
 
 export const playClassic = (deviceId: string, lang: 'en' | 'es', opts: PlayOptions = {}) => playRound('classic', deviceId, lang, opts)
 export const playSurvival = (deviceId: string, lang: 'en' | 'es', opts: PlayOptions = {}) => playRound('survival', deviceId, lang, opts)
@@ -43,15 +43,15 @@ export const playSurvival = (deviceId: string, lang: 'en' | 'es', opts: PlayOpti
 /** Play a whole round. `pick` chooses per question: right, wrong, or a fixed index. */
 async function playRound(mode: 'classic' | 'survival', deviceId: string, lang: 'en' | 'es', opts: PlayOptions): Promise<Played> {
   const pick = opts.pick ?? ((_i, c) => c)
-  const start = await post('/v1/rounds', { deviceId, mode, lang, seed: opts.seed })
+  const start = await post('/v1/rounds', { deviceId, mode, lang, seed: opts.seed, now: opts.now })
   if (start.status !== 200) throw new Error(`start failed: ${start.status} ${JSON.stringify(start.json)}`)
   const out: Played = { responses: [start.json], questions: [start.json], reveals: [], results: null }
   let q = start.json
   for (;;) {
     const c = await correctIdx(q.roundId, q.idx)
-    const a = await post('/v1/rounds/answer', { deviceId, roundId: q.roundId, idx: q.idx, choice: pick(q.idx, c) })
+    const a = await post('/v1/rounds/answer', { deviceId, roundId: q.roundId, idx: q.idx, choice: pick(q.idx, c), now: opts.now })
     out.reveals.push(a.json)
-    const n = await post('/v1/rounds/next', { deviceId, roundId: q.roundId, idx: q.idx })
+    const n = await post('/v1/rounds/next', { deviceId, roundId: q.roundId, idx: q.idx, now: opts.now })
     out.responses.push(n.json)
     if (n.json.results) {
       out.results = n.json.results
