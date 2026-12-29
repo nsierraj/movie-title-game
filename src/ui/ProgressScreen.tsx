@@ -5,6 +5,7 @@ import { format, t, type MessageKey } from '../i18n/index.ts'
 import { streakText } from './daily.tsx'
 import { LevelProgress } from './LevelProgress.tsx'
 import { MissedTitles } from './MissedTitles.tsx'
+import { RecoveryPanel, type Recovery } from './RecoveryPanel.tsx'
 
 type Props = {
   language: StartLanguage
@@ -12,11 +13,17 @@ type Props = {
   me: Me | null
   /** The titles this player still misses, or null if they can't be shown. */
   loadMissed: () => Promise<MissedMovie[] | null>
+  hasProgress: boolean
+  recovery: Recovery
+  /** Opened from the start screen's "I have a code". */
+  entering: boolean
+  /** A code was just used. */
+  recovered: boolean
   onBack: () => void
 }
 
 /** contracts/ui-screens.md "Progress screen". */
-export function ProgressScreen({ language, me, loadMissed, onBack }: Props) {
+export function ProgressScreen({ language, me, loadMissed, hasProgress, recovery, entering, recovered, onBack }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   const [missed, setMissed] = useState<MissedMovie[] | 'loading' | 'failed'>('loading')
 
@@ -26,7 +33,7 @@ export function ProgressScreen({ language, me, loadMissed, onBack }: Props) {
   }
 
   useEffect(() => {
-    heading.current?.focus()
+    if (!entering) heading.current?.focus() // the code form takes it
     void refreshMissed()
   }, [])
 
@@ -38,6 +45,11 @@ export function ProgressScreen({ language, me, loadMissed, onBack }: Props) {
       <h1 class="score" tabIndex={-1} ref={heading}>
         {t(language, 'progress.title')}
       </h1>
+      {recovered && (
+        <p class="highlight" role="status" data-testid="recovered">
+          {t(language, 'recovery.done')}
+        </p>
+      )}
       {me ? (
         <>
           <section class="results">
@@ -76,6 +88,7 @@ export function ProgressScreen({ language, me, loadMissed, onBack }: Props) {
             )}
             {typeof missed !== 'string' && <MissedTitles language={language} movies={missed} of="all" />}
           </section>
+          <RecoveryPanel language={language} hasProgress={hasProgress} entering={entering} {...recovery} />
         </>
       ) : (
         <p>{t(language, 'net.loading')}</p>

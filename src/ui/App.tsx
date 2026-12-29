@@ -2,7 +2,7 @@
 // scores and remembers everything; this component only shows what the API returns.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { ApiError, createClient, type ApiStatus } from '../api/client.ts'
-import type { BoardView, Current, LevelView, Me, MissedMovie, Player, QuestionView, ReportStatus, Results, RevealView, Session } from '../api/types.ts'
+import type { BoardView, Current, LevelView, Me, MissedMovie, Player, QuestionView, Replaces, ReportStatus, Results, RevealView, Session } from '../api/types.ts'
 import type { BoardKind } from '../game/board.ts'
 import type { FilterChoice, MovieCounts } from '../game/filter.ts'
 import type { StartLanguage } from '../game/types.ts'
@@ -13,6 +13,7 @@ import { config } from './config.ts'
 import { ConnectionBanner } from './ConnectionBanner.tsx'
 import { ProgressScreen } from './ProgressScreen.tsx'
 import { QuestionScreen } from './QuestionScreen.tsx'
+import type { Recovery } from './RecoveryPanel.tsx'
 import { ResultsScreen } from './ResultsScreen.tsx'
 import { RevealCard } from './RevealCard.tsx'
 import { StartScreen } from './StartScreen.tsx'
@@ -21,7 +22,7 @@ type Screen =
   | { kind: 'start' }
   | { kind: 'question'; question: QuestionView; pending: number | null; reveal: RevealView | null }
   | { kind: 'results'; results: Results }
-  | { kind: 'progress'; from: Screen }
+  | { kind: 'progress'; from: Screen; entering?: boolean; /** The player a code just brought here. */ recovered?: string }
   | { kind: 'board'; board: BoardKind; from: Screen }
 
 /** First visit, whatever the browser's language. index.html is written in it too. */
@@ -44,6 +45,11 @@ function clockFromUrl(): Record<string, string> {
 function startedIn(current: Current): StartLanguage | null {
   const round = 'question' in current ? current.question : 'reveal' in current ? current.reveal : null
   return round && (round.prompt.lang === 'en-US' ? 'en' : 'es')
+}
+
+/** Every finished round leaves a best, some XP or, on a filtered zero, a badge. */
+function hasPlayed(me: Me): boolean {
+  return me.best.classic !== null || me.best.survival !== null || me.level.xp > 0 || me.badges.some((b) => b.earned)
 }
 
 /** The question a reveal belongs to, for redrawing the screen after a reload. */
@@ -81,6 +87,14 @@ const NAME_ERRORS: Record<string, MessageKey> = {
   'daily-limit': 'net.dailyLimit',
 }
 
+/** What the recovery form shows for a refused code (007 contracts/api.md). */
+const CODE_ERRORS: Record<string, MessageKey> = {
+  'code-wrong': 'recovery.wrong',
+  'code-same': 'recovery.same',
+  'code-tries': 'recovery.tries',
+  'daily-limit': 'net.dailyLimit',
+}
+
 export function App() {
   const [language, setLanguage] = useState<StartLanguage>(() => loadLanguage() ?? DEFAULT_LANGUAGE)
   const [mode, setMode] = useState<Mode>(loadMode)
@@ -98,7 +112,7 @@ export function App() {
   const [netMessage, setNetMessage] = useState<MessageKey | null>(null)
   const backTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   /** The startup call. Play waits for it, so a round never starts without a device ID. */
-  const ready = useRef<Promise<void> | null>(null)
+  const ready = useRef<Promise<unknown> | null>(null)
   /** One `next` at a time: a double tap on "See results" sends one request. */
   const nextBusy = useRef(false)
   /** The screen showing now, for replies that arrive after it changed. */
@@ -127,16 +141,16 @@ export function App() {
     document.title = t(language, 'app.title')
   }, [language])
 
-  async function startSession(resume: boolean) {
+  async function startSession(resume: boolean): Promise<Session> {
     const s = await client.session<Session>()
     setMe(s.me)
     setPlayer(s.me.player)
     setCounts(s.movieCounts)
     setNews(s.me.unannounced)
-    // Every finished round leaves a best or, for the daily, some XP.
-    setLevel(s.me.best.classic !== null || s.me.best.survival !== null || s.me.level.xp > 0 ? s.me.level : null)
+    setLevel(hasPlayed(s.me) ? s.me.level : null)
     // Resume only from the start screen: a late reply must not undo a round already begun.
     if (resume && screenKind.current === 'start') show(s.current)
+    return s
   }
 
   /** Open the round the server says is current, in the language it was started in. */
@@ -301,11 +315,11 @@ export function App() {
     if (screen.kind === 'start') setNews([])
   }
 
-  async function openProgress() {
+  async function openProgress(entering = false) {
     // Wait for the startup call: it may resume a round, or be the one creating this device.
     await ready.current
     leaveStart()
-    setScreen((prev) => (prev.kind === 'start' || prev.kind === 'results' ? { kind: 'progress', from: prev } : prev))
+    setScreen((prev) => (prev.kind === 'start' || prev.kind === 'results' ? { kind: 'progress', from: prev, entering } : prev))
     if (!me) await startSession(false).catch(handleError)
   }
 
@@ -329,6 +343,36 @@ export function App() {
     } catch {
       return null // the screen says so and offers to try again
     }
+  }
+
+  const recovery: Recovery = {
+    async getCode(replace) {
+      try {
+        return (await client.post<{ code: string }>('/v1/recovery', { replace })).code
+      } catch {
+        return null
+      }
+    },
+    async enterCode(code, confirm) {
+      try {
+        const res = await client.post<{ deviceId: string } | { replaces: Replaces }>('/v1/recovery/use', { code, ...(confirm && { confirm }) })
+        if ('replaces' in res) return res
+        client.adopt(res.deviceId)
+        const s = await startSession(false)
+        setNetMessage(null)
+        // Back opens what the recovered player left open.
+        setScreen({ kind: 'progress', from: screenFor(s.current), recovered: res.deviceId })
+        return null
+      } catch (err) {
+        return { error: (err instanceof ApiError && CODE_ERRORS[err.code]) || 'net.error' }
+      }
+    },
+  }
+
+  /** Leave the progress screen. A recovered round may be in the other language. */
+  function leaveProgress(from: Screen) {
+    if (from.kind === 'question') chooseLanguage(from.question.prompt.lang === 'en-US' ? 'en' : 'es')
+    setScreen(from)
   }
 
   /** Join or rename. On the results screen, also fetch the place the score just got. */
@@ -386,8 +430,9 @@ export function App() {
         news={news}
         onNewsShown={() => void client.post('/v1/me/announced', { badges: news }).catch(() => {})}
         onNewsDismiss={() => setNews([])}
-        onProgress={openProgress}
+        onProgress={() => void openProgress()}
         onBoard={() => void openBoard('daily')}
+        onRecover={me && !hasPlayed(me) ? () => void openProgress(true) : null}
       />
     )
   } else if (screen.kind === 'results') {
@@ -399,7 +444,7 @@ export function App() {
           if (screen.results.mode !== 'daily') void play(screen.results.mode)
         }}
         onChange={goToStart}
-        onProgress={openProgress}
+        onProgress={() => void openProgress()}
         player={player}
         onJoin={saveNickname}
         onBoard={() => void openBoard(screen.results.mode === 'survival' ? 'survival' : 'daily')}
@@ -418,7 +463,19 @@ export function App() {
       />
     )
   } else if (screen.kind === 'progress') {
-    body = <ProgressScreen language={language} me={me} loadMissed={loadMissed} onBack={() => setScreen(screen.from)} />
+    body = (
+      <ProgressScreen
+        key={screen.recovered ?? 'own'} // starts over after a recovery
+        language={language}
+        me={me}
+        loadMissed={loadMissed}
+        hasProgress={me !== null && hasPlayed(me)}
+        recovery={recovery}
+        entering={screen.entering ?? false}
+        recovered={screen.recovered !== undefined}
+        onBack={() => leaveProgress(screen.from)}
+      />
+    )
   } else {
     body = (
       <QuestionScreen

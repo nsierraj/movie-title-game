@@ -56,6 +56,9 @@ export type Results = {
   missed: MissedMovie[]
 }
 
+/** What a device loses when it takes another player's code (007 contracts/api.md). */
+export type Replaces = { level: number; badges: number; nickname: string | null; hasCode: boolean }
+
 export type MissedMovie = { movieId: string; titles: RevealView['titles'] }
 
 export type DailyResult = { date: string; marks: boolean[]; streak: number }

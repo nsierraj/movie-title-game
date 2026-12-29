@@ -82,6 +82,8 @@ export function createClient(options: ClientOptions) {
 
   return {
     post,
+    /** Go on as the player a recovery code belongs to. The next session call loads them. */
+    adopt: saveDeviceId,
     /** The one startup call. Stores whatever device ID the server returns. */
     async session<T extends { deviceId: string }>(): Promise<T> {
       const result = await post<T>('/v1/session', {})

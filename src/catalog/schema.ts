@@ -113,7 +113,7 @@ export const GameConfigSchema = z
       decades: z.array(z.strictObject({ id: nonEmpty, from: z.number().int().optional(), to: z.number().int().optional() })).min(1),
     }),
     dayTimeZone: nonEmpty,
-    limits: z.strictObject({ roundsPerDevicePerDay: z.number().int().positive() }),
+    limits: z.strictObject({ roundsPerDevicePerDay: z.number().int().positive(), codeTriesPerDay: z.number().int().positive() }),
     nickname: z.strictObject({
       minLength: z.number().int().positive(),
       maxLength: z.number().int().positive(),
