@@ -97,11 +97,13 @@ test('delete-device leaves nothing of that device in any table, and other device
     await addReport(`del-${id.slice(0, 8)}`, id)
     await post('/v1/nickname', { deviceId: id, name: id.slice(0, 8) })
     await db.prepare("INSERT INTO board_winner VALUES ('daily', '2020-01-01', ?, 1, 1)").bind(id).run()
+    await post('/v1/recovery', { deviceId: id })
+    await post('/v1/recovery/use', { deviceId: id, code: 'CCCC-CCCC-CCCC' })
   }
   const tables = (await run("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'd1_%' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '\\_cf%' ESCAPE '\\'")).map((t) => t.name)
     // The day's shared challenge and the list of closed boards hold nothing about a device.
     .filter((t) => !t.startsWith('daily_') && t !== 'board')
-  expect(tables.length).toBe(11)
+  expect(tables.length).toBe(13)
   const count = async (id: string) => {
     const counts: Record<string, number> = {}
     for (const t of tables) {

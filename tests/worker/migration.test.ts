@@ -1,5 +1,5 @@
 // Migrations run on live data: 0002 must keep every step 2 row (003 FR-025), 0003 every daily (004 FR-030)
-// and 0004 every round (005 FR-019).
+// 0004 every round (005 FR-019) and 0005 everything (007 SC-003).
 import { applyD1Migrations } from 'cloudflare:test'
 import { env } from 'cloudflare:workers'
 import { expect, test } from 'vitest'
@@ -9,7 +9,7 @@ const all = async (sql: string) => (await db.prepare(sql).all<any>()).results
 
 test('step 2 data survives, and the new indexes allow exactly one daily per date', async () => {
   // Back to an empty database, then only the step 2 migration.
-  for (const t of ['answer', 'round_question', 'round', 'progress', 'movie_correct', 'play_day', 'badge_award', 'report', 'daily_movie', 'daily_challenge', 'player', 'board', 'board_winner', 'device', 'd1_migrations']) {
+  for (const t of ['answer', 'round_question', 'round', 'progress', 'movie_correct', 'play_day', 'badge_award', 'report', 'daily_movie', 'daily_challenge', 'player', 'board', 'board_winner', 'recovery', 'recovery_try', 'device', 'd1_migrations']) {
     await db.prepare(`DROP TABLE IF EXISTS ${t}`).run()
   }
   await applyD1Migrations(db, env.TEST_MIGRATIONS.slice(0, 1))
@@ -48,7 +48,14 @@ test('step 2 data survives, and the new indexes allow exactly one daily per date
   for (const t of ['player', 'board', 'board_winner']) expect(await all(`SELECT * FROM ${t}`)).toEqual([])
 
   // Filters: every earlier round counts as unfiltered.
-  await applyD1Migrations(db, env.TEST_MIGRATIONS)
+  await applyD1Migrations(db, env.TEST_MIGRATIONS.slice(0, 4))
   expect(await Promise.all(tables.map((t) => all(`SELECT * FROM ${t}`)))).toEqual(rows.slice(0, -1))
   expect(await all('SELECT * FROM round')).toEqual(rows.at(-1)!.map((r) => ({ ...r, filter_json: null })))
+
+  // Recovery codes: nothing changes, and nobody has a code without asking.
+  const four = [...kept, 'player', 'board', 'board_winner']
+  const beforeCodes = await Promise.all(four.map((t) => all(`SELECT * FROM ${t}`)))
+  await applyD1Migrations(db, env.TEST_MIGRATIONS)
+  expect(await Promise.all(four.map((t) => all(`SELECT * FROM ${t}`)))).toEqual(beforeCodes)
+  for (const t of ['recovery', 'recovery_try']) expect(await all(`SELECT * FROM ${t}`)).toEqual([])
 })

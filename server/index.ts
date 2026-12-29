@@ -7,6 +7,7 @@ import { startDaily } from './routes/daily.ts'
 import { announced } from './routes/me.ts'
 import { missedList } from './routes/missed.ts'
 import { leaveBoards, setNickname } from './routes/nickname.ts'
+import { applyCode, recoveryCode } from './routes/recovery.ts'
 import { report } from './routes/reports.ts'
 import { answerQuestion, nextQuestion, startRound } from './routes/rounds.ts'
 import { session } from './routes/session.ts'
@@ -41,6 +42,8 @@ const deviceRoutes: Record<string, Handler> = {
   '/v1/missed': missedList,
   '/v1/nickname': setNickname,
   '/v1/nickname/leave': leaveBoards,
+  '/v1/recovery': recoveryCode,
+  '/v1/recovery/use': applyCode,
   '/v1/reports': report,
 }
 

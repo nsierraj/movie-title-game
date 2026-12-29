@@ -118,7 +118,7 @@ export type GameConfig = {
   daily: { mix: Record<Difficulty, number> }
   filters: { minMovies: number; decades: { id: string; from?: number; to?: number }[] }
   dayTimeZone: string
-  limits: { roundsPerDevicePerDay: number }
+  limits: { roundsPerDevicePerDay: number; codeTriesPerDay: number }
   nickname: { minLength: number; maxLength: number; changesPerDay: number }
   badges: BadgeDef[]
 }

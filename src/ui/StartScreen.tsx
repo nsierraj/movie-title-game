@@ -34,6 +34,8 @@ type Props = {
   onNewsDismiss: () => void
   onProgress: () => void
   onBoard: () => void
+  /** Enter a recovery code; null once this device has progress. */
+  onRecover: (() => void) | null
 }
 
 /** contracts/ui-screens.md "Start". */
@@ -55,6 +57,7 @@ export function StartScreen({
   onNewsDismiss,
   onProgress,
   onBoard,
+  onRecover,
 }: Props) {
   const [aboutOpen, setAboutOpen] = useState(false)
   const [filtersOpen, setFiltersOpen] = useState(false)
@@ -178,6 +181,11 @@ export function StartScreen({
       <button class="text-button" type="button" onClick={onProgress}>
         {t(language, 'start.progress')}
       </button>
+      {onRecover && (
+        <button class="text-button" type="button" onClick={onRecover}>
+          {t(language, 'recovery.enter')}
+        </button>
+      )}
       <button
         class="text-button"
         type="button"

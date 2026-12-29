@@ -436,6 +436,14 @@ dd {
   font-size: 1rem;
 }
 
+/* Recovery code */
+.recovery-code {
+  display: block;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1.35rem;
+  user-select: all;
+}
+
 /* Results */
 .score {
   font-family: var(--marquee);
