@@ -13,7 +13,7 @@ and US age rating; filtered rounds don't count for leaderboards or personal best
 
 Play it: https://nsierraj.github.io/movie-title-game/
 
-**Status**: live. Next in step 3: more movies.
+**Status**: live. The catalog has 150 movies, the launch target.
 
 ## How it works
 

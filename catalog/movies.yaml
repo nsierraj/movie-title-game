@@ -3621,7 +3621,7 @@
     - label: "FilmAffinity México"
       url: https://www.filmaffinity.com/mx/film479598.html
 - id: just-go-with-it-2011
-  status: draft
+  status: approved
   year: 2011
   genre: comedy
   rating: PG-13
@@ -3651,7 +3651,7 @@
       url: https://cinepremiere.com.mx/trailer-trailer-una-esposa-de-mentira.html
   notes: "Spain's title means nearly the same as the original, so it's left out in Spanish."
 - id: big-daddy-1999
-  status: draft
+  status: approved
   year: 1999
   genre: comedy
   rating: PG-13
@@ -3681,7 +3681,7 @@
       url: https://www.filmaffinity.com/mx/film816914.html
   notes: "Spain has the same title."
 - id: rush-hour-1998
-  status: draft
+  status: approved
   year: 1998
   genre: action
   rating: PG-13
@@ -3711,7 +3711,7 @@
       url: https://cinepremiere.com.mx/rotten-tomatoes-historia-como-funciona.html
   notes: "Spain's title is the literal translation, so it's left out in Spanish."
 - id: insidious-2010
-  status: draft
+  status: approved
   year: 2010
   genre: thriller
   rating: PG-13
@@ -3741,7 +3741,7 @@
       url: https://cinepremiere.com.mx/la-noche-del-demonio-insidious-cronologia-peliculas-donde-verlas.html
   notes: "Spain kept the original."
 - id: inception-2010
-  status: draft
+  status: approved
   year: 2010
   genre: action
   rating: PG-13
@@ -3772,7 +3772,7 @@
       url: https://cinepremiere.com.mx/el-origen-inception-pelicula-christopher-nolan-datos-curiosos.html
   notes: "Spain's title is almost the same as Mexico's, so it's never a wrong answer."
 - id: cloudy-with-a-chance-of-meatballs-2009
-  status: draft
+  status: approved
   year: 2009
   genre: comedy
   rating: PG
@@ -3801,7 +3801,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/titulo-oficial-para-lluvia-de-hamburguesas-2.html
 - id: the-boss-baby-2017
-  status: draft
+  status: approved
   year: 2017
   genre: comedy
   rating: PG
@@ -3831,7 +3831,7 @@
       url: https://cinepremiere.com.mx/un-jefe-en-panales-critica-blu-ray-dvd.html
   notes: "Spain's title is left out in Spanish because it's too close to the right answer."
 - id: hocus-pocus-1993
-  status: draft
+  status: approved
   year: 1993
   genre: comedy
   rating: PG
@@ -3861,7 +3861,7 @@
       url: https://cinepremiere.com.mx/abracadabra-2-estreno-trailer-pelicula.html
   notes: "Mexico's title is another magic word, so there's no literal translation."
 - id: shark-tale-2004
-  status: draft
+  status: approved
   year: 2004
   genre: comedy
   rating: PG
@@ -3891,7 +3891,7 @@
       url: https://cinepremiere.com.mx/peliculas-musicales-proximos-estrenos.html
   notes: "Spain has the same title."
 - id: spy-kids-2001
-  status: draft
+  status: approved
   year: 2001
   genre: action
   rating: PG
@@ -3922,7 +3922,7 @@
       url: https://cinepremiere.com.mx/miniespias-armagedon-reboot-trailer-estreno.html
   notes: "Spain kept the original."
 - id: cheaper-by-the-dozen-2003
-  status: draft
+  status: approved
   year: 2003
   genre: comedy
   rating: PG
@@ -3952,7 +3952,7 @@
       url: https://cinepremiere.com.mx/reunion-elenco-mas-barato-por-docena.html
   notes: "Mexico's title is the literal translation."
 - id: horrible-bosses-2011
-  status: draft
+  status: approved
   year: 2011
   genre: comedy
   rating: R
@@ -3981,7 +3981,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/10765-trailer-quiero-matar-a-mi-jefe.html
 - id: the-blind-side-2009
-  status: draft
+  status: approved
   year: 2009
   genre: drama
   rating: PG-13
@@ -4011,7 +4011,7 @@
       url: https://cinepremiere.com.mx/un-sueno-posible-productores-demanda-michael-oher.html
   notes: "Spain's title contains Mexico's, so it can't be a wrong answer."
 - id: man-on-fire-2004
-  status: draft
+  status: approved
   year: 2004
   genre: action
   rating: R
@@ -4041,7 +4041,7 @@
       url: https://www.filmaffinity.com/mx/film882031.html
   notes: "Mexico's title is the literal translation."
 - id: a-cinderella-story-2004
-  status: draft
+  status: approved
   year: 2004
   genre: romance
   rating: PG
@@ -4070,7 +4070,7 @@
     - label: "FilmAffinity México"
       url: https://www.filmaffinity.com/mx/film273477.html
 - id: 27-dresses-2008
-  status: draft
+  status: approved
   year: 2008
   genre: romance
   rating: PG-13
@@ -4100,7 +4100,7 @@
       url: https://cinepremiere.com.mx/barbenheimer-casos-estrenos-peliculas-iconicas.html
   notes: "The literal translation is also Spain's title, so it counts once."
 - id: bring-it-on-2000
-  status: draft
+  status: approved
   year: 2000
   genre: comedy
   rating: PG-13
@@ -4129,7 +4129,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/eliza-dushku-prepara-filme-sobre-mapplethorpe.html
 - id: the-wedding-singer-1998
-  status: draft
+  status: approved
   year: 1998
   genre: comedy
   rating: PG-13
@@ -4158,7 +4158,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/beso-cine-historia.html
 - id: yes-man-2008
-  status: draft
+  status: approved
   year: 2008
   genre: comedy
   rating: PG-13
@@ -4187,7 +4187,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/trailer-si-senor.html
 - id: date-night-2010
-  status: draft
+  status: approved
   year: 2010
   genre: comedy
   rating: PG-13
@@ -4216,7 +4216,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/trailer-una-noche-fuera-de-serie.html
 - id: dodgeball-2004
-  status: draft
+  status: approved
   year: 2004
   genre: comedy
   rating: PG-13
@@ -4246,7 +4246,7 @@
       url: https://cinepremiere.com.mx/las-mejores-peliculas-de-ben-stiller.html
   notes: "The full original title is Dodgeball: A True Underdog Story."
 - id: what-women-want-2000
-  status: draft
+  status: approved
   year: 2000
   genre: romance
   rating: PG-13
@@ -4276,7 +4276,7 @@
       url: https://cinepremiere.com.mx/cuando-ellas-quieren-book-club-critica.html
   notes: "Mexico's title is nearly literal."
 - id: good-will-hunting-1997
-  status: draft
+  status: approved
   year: 1997
   genre: drama
   rating: R
@@ -4306,7 +4306,7 @@
       url: https://cinepremiere.com.mx/ben-affleck-robin-williams-mente-indomable.html
   notes: "Spain's title contains the character's name, so it's left out in Spanish."
 - id: maid-in-manhattan-2002
-  status: draft
+  status: approved
   year: 2002
   genre: romance
   rating: PG-13
@@ -4335,7 +4335,7 @@
     - label: "FilmAffinity México"
       url: https://www.filmaffinity.com/mx/film810347.html
 - id: oceans-eleven-2001
-  status: draft
+  status: approved
   year: 2001
   genre: crime
   rating: PG-13
@@ -4365,7 +4365,7 @@
       url: https://www.filmaffinity.com/mx/film467040.html
   notes: "Spain kept the original."
 - id: hacksaw-ridge-2016
-  status: draft
+  status: approved
   year: 2016
   genre: drama
   rating: R
@@ -4395,7 +4395,7 @@
       url: https://cinepremiere.com.mx/hasta-el-ultimo-hombre-critica-61855.html
   notes: "Spain has the same title."
 - id: moneyball-2011
-  status: draft
+  status: approved
   year: 2011
   genre: drama
   rating: PG-13
@@ -4424,7 +4424,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/trailer-el-juego-de-la-fortuna.html
 - id: the-town-2010
-  status: draft
+  status: approved
   year: 2010
   genre: crime
   rating: R
@@ -4453,7 +4453,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/featurette-de-atraccion-peligrosa.html
 - id: gone-baby-gone-2007
-  status: draft
+  status: approved
   year: 2007
   genre: crime
   rating: R
@@ -4482,7 +4482,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/alfonso-cuaron-casey-affleck-television.html
 - id: up-in-the-air-2009
-  status: draft
+  status: approved
   year: 2009
   genre: drama
   rating: R
