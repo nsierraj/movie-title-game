@@ -19,6 +19,7 @@ const fresh: Snapshot = {
   best: { classic: null, survival: null },
   moviesCorrect: new Set(),
   classicByDay: {},
+  dailyStreak: 0,
 }
 
 const right: Choice = { text: 'right', lang: 'es-MX', correct: true, types: [] }
@@ -159,17 +160,38 @@ test('the-sequel: beats an earlier best in the same mode; a first round or an eq
   expect(earned(round({ score: 500 }), best(null, 100))).not.toContain('the-sequel')
 })
 
+describe('the daily', () => {
+  const daily = (dailyStreak: number, over: Partial<FinishedRound> = {}) => round({ mode: 'daily', dailyStreak, answers: run([true, 5]), ...over })
+
+  test.each(['all-day-ticket', 'cult-classic'])('%s: n days in a row, not n − 1', (id) => {
+    expect(earned(daily(n(id)))).toContain(id)
+    expect(earned(daily(n(id) - 1))).not.toContain(id)
+    // Another mode never awards it, whatever the streak stands at.
+    expect(earned(round(), { dailyStreak: n(id) })).not.toContain(id)
+  })
+
+  test('counts for badges not tied to a mode, and for none that name one (003 FR-011, FR-012)', () => {
+    const before = { best: { classic: 1, survival: 1 }, classicByDay: { '2026-12-28': n('large-popcorn') }, langs: ['en' as const] }
+    const got = earned(daily(1, { lang: 'es', score: 950 }), before)
+    expect(got).toEqual(expect.arrayContaining(['opening-night', 'double-feature']))
+    for (const id of ['full-marquee', 'the-sequel', 'large-popcorn']) expect(got).not.toContain(id)
+    expect(earned(daily(1, { answers: run([false, 5]) }))).not.toContain('lost-both-ways')
+    expect(addRound({ ...fresh, ...before }, daily(1, { score: 950 })).best).toEqual(before.best)
+  })
+})
+
 test('film-critic never comes from a round', () => {
   expect(earned(round({ answers: run([true, 10]) }))).not.toContain('film-critic')
 })
 
 test('badgeProgress counts toward the running totals only, capped at the goal', () => {
-  const s = { ...fresh, roundsFinished: 7, spainRejected: 999, literalPicked: 2, moviesCorrect: new Set(['a', 'b']) }
+  const s = { ...fresh, roundsFinished: 7, spainRejected: 999, literalPicked: 2, moviesCorrect: new Set(['a', 'b']), dailyStreak: 3 }
   expect(badgeProgress(badge('marathon'), s)).toEqual({ n: 7, of: n('marathon') })
   expect(badgeProgress(badge('not-from-madrid'), s)).toEqual({ n: n('not-from-madrid'), of: n('not-from-madrid') })
   expect(badgeProgress(badge('lost-in-translation'), s)).toEqual({ n: 2, of: n('lost-in-translation') })
   expect(badgeProgress(badge('movie-buff'), s)).toEqual({ n: 2, of: n('movie-buff') })
-  const counted: BadgeRule[] = ['roundsFinished', 'spainRejected', 'literalPicked', 'distinctMoviesCorrect']
+  expect(badgeProgress(badge('all-day-ticket'), s)).toEqual({ n: 3, of: n('all-day-ticket') })
+  const counted: BadgeRule[] = ['dailyStreak', 'roundsFinished', 'spainRejected', 'literalPicked', 'distinctMoviesCorrect']
   for (const b of config.badges) {
     if (!counted.includes(b.rule) || b.n === 1) expect(badgeProgress(b, s), b.id).toBeUndefined()
   }

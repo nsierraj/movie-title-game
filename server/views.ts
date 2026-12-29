@@ -2,13 +2,15 @@
 // Only this file builds what the API sends about a question. Before the lock a question goes out
 // as a QuestionView: four texts and one language tag, nothing that marks the right answer.
 import { levelFor, type LevelView } from '../src/game/progress.ts'
-import type { GameConfig, LangTag, SourceType, StartLanguage } from '../src/game/types.ts'
+import { dailyTotal } from '../src/game/daily.ts'
+import type { GameConfig, LangTag, RoundMode, SourceType, StartLanguage } from '../src/game/types.ts'
 import type { AnswerRow, RoundRow, StoredQuestion } from './db.ts'
 
 export type Hud = { score: number; combo: number; lives: number | null }
 
 export type QuestionView = {
   roundId: string
+  mode: RoundMode
   idx: number
   total: number | null
   prompt: { title: string; lang: LangTag; year: number; genre: string }
@@ -19,6 +21,7 @@ export type QuestionView = {
 
 export type RevealView = {
   roundId: string
+  mode: RoundMode
   idx: number
   total: number | null
   /** The same prompt the question showed, so a reload on the reveal can redraw the screen. */
@@ -35,7 +38,7 @@ export type RevealView = {
 
 export type Results = {
   roundId: string
-  mode: 'classic' | 'survival'
+  mode: RoundMode
   status: 'finished' | 'completed'
   correct: number
   answered: number
@@ -43,9 +46,15 @@ export type Results = {
   xp: number
   level: LevelView
   levelUp: boolean
-  personalBest: { previous: number | null; isNew: boolean }
+  /** null for the daily, which has no personal best. */
+  personalBest: { previous: number | null; isNew: boolean } | null
   newBadges: string[]
+  /** null for the other modes. */
+  daily: DailyResult | null
 }
+
+/** `marks` is right or wrong per question, in order. `streak` counts this date. */
+export type DailyResult = { date: string; marks: boolean[]; streak: number }
 
 /** The answer language's tag: Mexican Spanish for an English start, American English otherwise. */
 export function answerLang(start: StartLanguage): LangTag {
@@ -53,6 +62,7 @@ export function answerLang(start: StartLanguage): LangTag {
 }
 
 export function totalFor(round: RoundRow, config: GameConfig): number | null {
+  if (round.mode === 'daily') return dailyTotal(config)
   return round.mode === 'classic' ? config.classic.questionsPerRound : null
 }
 
@@ -63,6 +73,7 @@ export function hudOf(round: RoundRow): Hud {
 export function toQuestionView(q: StoredQuestion, round: RoundRow, config: GameConfig): QuestionView {
   return {
     roundId: round.id,
+    mode: round.mode,
     idx: q.idx,
     total: totalFor(round, config),
     prompt: promptOf(q, round),
@@ -92,6 +103,7 @@ export function toRevealView(
 ): RevealView {
   return {
     roundId: round.id,
+    mode: round.mode,
     idx: q.idx,
     total: totalFor(round, config),
     prompt: promptOf(q, round),
@@ -112,6 +124,7 @@ export function toResults(
   xpAfter: number,
   previousBest: number | null,
   newBadges: string[],
+  daily: DailyResult | null,
   config: GameConfig,
 ): Results {
   const xp = round.xp_awarded ?? 0
@@ -127,7 +140,8 @@ export function toResults(
     xp,
     level,
     levelUp: level.level > before.level,
-    personalBest: { previous: previousBest, isNew: previousBest === null || round.score > previousBest },
+    personalBest: daily ? null : { previous: previousBest, isNew: previousBest === null || round.score > previousBest },
     newBadges,
+    daily,
   }
 }

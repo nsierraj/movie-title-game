@@ -10,3 +10,16 @@ export function easternDay(isoUtc: string | Date, timeZone: string): string {
   }
   return f.format(typeof isoUtc === 'string' ? new Date(isoUtc) : isoUtc)
 }
+
+/** The UTC instant the day after `isoUtc`'s day begins. A search, so 23- and 25-hour days are right. */
+export function nextMidnight(isoUtc: string, timeZone: string): string {
+  const today = easternDay(isoUtc, timeZone)
+  let low = Date.parse(isoUtc) // still today
+  let high = low + 26 * 3_600_000 // always a later day
+  while (high - low > 1) {
+    const mid = Math.floor((low + high) / 2)
+    if (easternDay(new Date(mid), timeZone) === today) low = mid
+    else high = mid
+  }
+  return new Date(high).toISOString()
+}

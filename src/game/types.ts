@@ -85,10 +85,14 @@ export const BADGE_RULES_WITH_N = [
   'classicRoundsOneDay',
   'returnAfterDays',
   'lastLifeStreak',
+  'dailyStreak',
 ] as const
 export const BADGE_RULES_WITHOUT_N = ['perfectClassic', 'bothLanguages', 'beatPersonalBest', 'zeroClassic', 'reportConfirmed'] as const
 export type BadgeRule = (typeof BADGE_RULES_WITH_N)[number] | (typeof BADGE_RULES_WITHOUT_N)[number]
 export type BadgeDef = { id: string; rule: BadgeRule; n?: number }
+
+/** What the API calls a round. The daily is stored as a Classic row with a date (server/db.ts). */
+export type RoundMode = 'classic' | 'survival' | 'daily'
 
 export type LevelName = { en: string; es: string }
 export type SurvivalStep = { difficulty: Difficulty; count: number | null }
@@ -106,7 +110,7 @@ export type GameConfig = {
   release: { minPerDifficulty: Record<Difficulty, number> }
   scoring: { points: Record<Difficulty, number> }
   combo: ComboRow[]
-  xp: { scoreDivisor: number }
+  xp: { scoreDivisor: number; dailyBonus: number }
   levels: { costBase: number; names: LevelName[] }
   survival: { lives: number; sequence: SurvivalStep[] }
   daily: { mix: Record<Difficulty, number> }

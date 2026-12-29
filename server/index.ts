@@ -1,7 +1,8 @@
 // The game API (specs/002-progression-survival/contracts/api.md).
 // Every call but /v1/health is a CORS simple request: POST, text/plain JSON body, no custom headers.
-import { ApiError, makeCtx, type Ctx } from './context.ts'
+import { ApiError, makeCtx, testClock, type Ctx } from './context.ts'
 import { DailyLimit, type Env } from './db.ts'
+import { startDaily } from './routes/daily.ts'
 import { announced } from './routes/me.ts'
 import { report } from './routes/reports.ts'
 import { answerQuestion, nextQuestion, startRound } from './routes/rounds.ts'
@@ -28,6 +29,7 @@ function json(status: number, body: unknown, origin: string | null): Response {
 type Handler = (ctx: Ctx, deviceId: string, body: Record<string, unknown>) => Promise<unknown>
 
 const deviceRoutes: Record<string, Handler> = {
+  '/v1/daily': startDaily,
   '/v1/rounds': startRound,
   '/v1/rounds/answer': answerQuestion,
   '/v1/rounds/next': nextQuestion,
@@ -65,6 +67,9 @@ async function handle(request: Request, env: Env, origin: string | null): Promis
   } catch {
     return json(400, { error: 'bad-request' }, origin)
   }
+
+  const clock = testClock(env, body)
+  if (clock) ctx.now = () => clock
 
   if (isSession) return json(200, await session(ctx, body), origin)
 

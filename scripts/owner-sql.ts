@@ -83,9 +83,31 @@ export type ExitTestRow = { device_id: string; created_at: string; days: number 
 /** Distinct days with a finished round, per device. `exclude` holds the starts of device IDs. */
 export function exitTestSql(since: string, exclude: string[]): string {
   const from = day(since)
-  const skip = exclude.map((prefix) => ` AND substr(p.device_id, 1, ${prefix.length}) <> ${id(prefix)}`).join('')
-  return `SELECT p.device_id, d.created_at, COUNT(DISTINCT p.day) AS days
-    FROM play_day p JOIN device d ON d.id = p.device_id
-    WHERE p.day >= ${from} AND p.day < date(${from}, '+${EXIT_TEST_DAYS} days')${skip}
-    GROUP BY p.device_id ORDER BY days DESC, d.created_at`
+  return `SELECT r.device_id, d.created_at, COUNT(DISTINCT r.day) AS days
+    FROM round r JOIN device d ON d.id = r.device_id
+    WHERE r.status IN ('finished', 'completed')
+      AND r.day >= ${from} AND r.day < date(${from}, '+${EXIT_TEST_DAYS} days')${skip(exclude)}
+    GROUP BY r.device_id ORDER BY days DESC, d.created_at`
+}
+
+/** Leaves out devices whose ID starts with any of these. The query must call the round table `r`. */
+function skip(exclude: string[]): string {
+  return exclude.map((prefix) => ` AND substr(r.device_id, 1, ${prefix.length}) <> ${id(prefix)}`).join('')
+}
+
+export type DailyDateRow = { date: string; started: number; finished: number; average: number | null }
+
+/** Per challenge date from --since: devices that started and finished it, and their average right. */
+export function dailyDatesSql(since: string, exclude: string[]): string {
+  return `SELECT r.daily_date AS date, COUNT(*) AS started, SUM(r.status = 'finished') AS finished,
+    ROUND(AVG(CASE WHEN r.status = 'finished' THEN r.correct END), 1) AS average
+    FROM round r WHERE r.daily_date >= ${day(since)}${skip(exclude)} GROUP BY r.daily_date ORDER BY r.daily_date`
+}
+
+/** Devices that finished 3 or more dailies in the 7 dates from --since (003 SC-010). */
+export function dailyRegularsSql(since: string, exclude: string[]): string {
+  const from = day(since)
+  return `SELECT COUNT(*) AS devices FROM (SELECT r.device_id FROM round r
+    WHERE r.status = 'finished' AND r.daily_date >= ${from} AND r.daily_date < date(${from}, '+7 days')${skip(exclude)}
+    GROUP BY r.device_id HAVING COUNT(*) >= 3)`
 }

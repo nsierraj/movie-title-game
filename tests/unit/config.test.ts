@@ -64,6 +64,11 @@ describe('each rule catches a broken config', () => {
     expect(broken((c) => (c.levels.names[1].es = ' '))).not.toEqual([])
   })
 
+  test('the daily mix totals 5, and the release minimums cover it', () => {
+    expect(broken((c) => (c.daily.mix.easy = 3)).join(' ')).toContain('daily.mix totals 6')
+    expect(broken((c) => (c.release.minPerDifficulty.medium = 1)).join(' ')).toContain('daily.mix.medium')
+  })
+
   test('release minimums cover the Classic mix', () => {
     expect(broken((c) => (c.release.minPerDifficulty.hard = 1))).not.toEqual([])
   })

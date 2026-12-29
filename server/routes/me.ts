@@ -2,19 +2,22 @@
 import { badgeProgress } from '../../src/game/badges.ts'
 import { levelFor, type LevelView } from '../../src/game/progress.ts'
 import type { Ctx } from '../context.ts'
+import { dailyStatus, type DailyStatus } from './daily.ts'
 
 export type Me = {
   level: LevelView
   best: { classic: number | null; survival: number | null }
   badges: { id: string; earned: boolean; awardedAt: string | null; progress?: { n: number; of: number } }[]
   unannounced: string[]
+  daily: DailyStatus
 }
 
 export async function me(ctx: Ctx, deviceId: string): Promise<Me> {
-  const [p, totals, awards] = await Promise.all([
+  const [p, totals, awards, daily] = await Promise.all([
     ctx.db.progress(deviceId),
     ctx.db.snapshot(deviceId),
     ctx.db.all<{ badge_id: string; awarded_at: string; announced: 0 | 1 }>('SELECT badge_id, awarded_at, announced FROM badge_award WHERE device_id = ?', deviceId),
+    dailyStatus(ctx, deviceId),
   ])
   const awardOf = new Map(awards.map((a) => [a.badge_id, a]))
   return {
@@ -22,11 +25,12 @@ export async function me(ctx: Ctx, deviceId: string): Promise<Me> {
     best: totals.best,
     badges: ctx.config.badges.map((b) => {
       const award = awardOf.get(b.id)
-      const progress = badgeProgress(b, totals)
+      const progress = badgeProgress(b, { ...totals, dailyStreak: daily.streak.days })
       return { id: b.id, earned: award !== undefined, awardedAt: award?.awarded_at ?? null, ...(progress && { progress }) }
     }),
     // From config, so a badge that was since removed from it is never announced.
     unannounced: ctx.config.badges.filter((b) => awardOf.get(b.id)?.announced === 0).map((b) => b.id),
+    daily,
   }
 }
 

@@ -3,7 +3,9 @@ import type { Results } from '../api/types.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { format, t, type MessageKey } from '../i18n/index.ts'
 import { levelLabel } from './config.ts'
+import { Marks, streakText } from './daily.tsx'
 import { LevelProgress } from './LevelProgress.tsx'
+import { ShareButton } from './ShareButton.tsx'
 
 type Props = {
   language: StartLanguage
@@ -16,7 +18,7 @@ type Props = {
 /** contracts/ui-screens.md "Results screen". */
 export function ResultsScreen({ language, results, onPlayAgain, onChange, onProgress }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
-  const { level, personalBest } = results
+  const { level, personalBest, daily } = results
 
   useEffect(() => {
     heading.current?.focus()
@@ -33,7 +35,16 @@ export function ResultsScreen({ language, results, onPlayAgain, onChange, onProg
             {t(language, 'results.completed')}
           </p>
         )}
-        <p data-testid="results-right">{format(language, 'results.right', { n: results.correct })}</p>
+        {daily ? (
+          <>
+            <p data-testid="results-right">
+              {format(language, 'daily.right', { n: results.correct, total: daily.marks.length })}
+            </p>
+            <Marks language={language} marks={daily.marks} />
+          </>
+        ) : (
+          <p data-testid="results-right">{format(language, 'results.right', { n: results.correct })}</p>
+        )}
         <p data-testid="results-xp">{format(language, 'results.xp', { n: results.xp })}</p>
         <LevelProgress level={level} language={language} />
         {results.levelUp && (
@@ -41,11 +52,14 @@ export function ResultsScreen({ language, results, onPlayAgain, onChange, onProg
             {format(language, 'results.levelUp', { name: levelLabel(level.level, language) })}
           </p>
         )}
-        <p data-testid="results-best" class={personalBest.isNew ? 'highlight' : undefined}>
-          {personalBest.isNew
-            ? t(language, 'results.newBest')
-            : format(language, 'results.best', { n: personalBest.previous ?? 0 })}
-        </p>
+        {personalBest && (
+          <p data-testid="results-best" class={personalBest.isNew ? 'highlight' : undefined}>
+            {personalBest.isNew
+              ? t(language, 'results.newBest')
+              : format(language, 'results.best', { n: personalBest.previous ?? 0 })}
+          </p>
+        )}
+        {daily && <p data-testid="results-streak">{streakText(language, daily.streak)}</p>}
         {results.newBadges.map((id) => (
           <div key={id} data-testid="results-new-badge">
             <p class="highlight">{format(language, 'results.newBadge', { name: t(language, `badge.${id}.name` as MessageKey) })}</p>
@@ -54,9 +68,13 @@ export function ResultsScreen({ language, results, onPlayAgain, onChange, onProg
         ))}
       </section>
 
-      <button class="button" type="button" onClick={onPlayAgain}>
-        {t(language, 'results.playAgain')}
-      </button>
+      {daily ? (
+        <ShareButton language={language} result={{ ...daily, score: results.score }} />
+      ) : (
+        <button class="button" type="button" onClick={onPlayAgain}>
+          {t(language, 'results.playAgain')}
+        </button>
+      )}
       <button class="button quiet" type="button" onClick={onChange}>
         {t(language, 'results.change')}
       </button>

@@ -1,7 +1,7 @@
 // Typed helpers over D1 (specs/002-progression-survival/data-model.md). Every write that must land
 // together goes through batch(), which D1 runs as one transaction.
 import type { Snapshot } from '../src/game/badges.ts'
-import type { Choice, Difficulty, StartLanguage, Titles } from '../src/game/types.ts'
+import type { Choice, Difficulty, RoundMode, StartLanguage, Titles } from '../src/game/types.ts'
 import { isDailyLimit } from './limits.ts'
 
 export type Env = { DB: D1Database; TEST_SEED_ENABLED?: string }
@@ -18,7 +18,8 @@ function wrap(err: unknown): never {
 export type RoundRow = {
   id: string
   device_id: string
-  mode: 'classic' | 'survival'
+  /** `daily` for any row with a daily_date; the column itself then says 'classic'. */
+  mode: RoundMode
   start_lang: StartLanguage
   status: 'active' | 'finished' | 'completed' | 'abandoned'
   config_version: number
@@ -32,6 +33,13 @@ export type RoundRow = {
   started_at: string
   ended_at: string | null
   day: string | null
+  /** The challenge's date, or null for Classic and Survival. */
+  daily_date: string | null
+}
+
+/** Every round row must load through here (003 research R1). */
+export function asRound(row: RoundRow | null): RoundRow | null {
+  return row && row.daily_date !== null ? { ...row, mode: 'daily' } : row
 }
 
 export type QuestionRow = {
@@ -149,15 +157,47 @@ export class Db {
       best: { classic: p?.best_classic ?? null, survival: p?.best_survival ?? null },
       moviesCorrect: new Set(movies.map((m) => m.movie_id)),
       classicByDay: day && played ? { [day]: played.rounds } : {},
+      dailyStreak: 0, // from the attempts themselves; only the daily code and `me` need it
     }
   }
 
-  round(id: string) {
-    return this.first<RoundRow>('SELECT * FROM round WHERE id = ?', id)
+  async round(id: string) {
+    return asRound(await this.first<RoundRow>('SELECT * FROM round WHERE id = ?', id))
   }
 
-  activeRound(deviceId: string) {
-    return this.first<RoundRow>("SELECT * FROM round WHERE device_id = ? AND status = 'active'", deviceId)
+  /**
+   * The round to resume: the active one with the latest activity. Of the dailies only `today`'s
+   * counts; an older one is offered on the start screen instead (003 research R5).
+   */
+  async activeRound(deviceId: string, today: string) {
+    return asRound(
+      await this.first<RoundRow>(
+        `SELECT * FROM round WHERE device_id = ? AND status = 'active' AND (daily_date IS NULL OR daily_date = ?)
+         ORDER BY (SELECT MAX(MAX(COALESCE(q.shown_at, ''), COALESCE(a.answered_at, ''))) FROM round_question q
+           LEFT JOIN answer a ON a.round_id = q.round_id AND a.idx = q.idx WHERE q.round_id = round.id) DESC LIMIT 1`,
+        deviceId,
+        today,
+      ),
+    )
+  }
+
+  async dailyRound(deviceId: string, date: string) {
+    return asRound(await this.first<RoundRow>('SELECT * FROM round WHERE device_id = ? AND daily_date = ?', deviceId, date))
+  }
+
+  /** Dates of the dailies this device completed. */
+  async dailyDates(deviceId: string): Promise<Set<string>> {
+    const rows = await this.all<{ daily_date: string }>(
+      "SELECT daily_date FROM round WHERE device_id = ? AND daily_date IS NOT NULL AND status = 'finished'",
+      deviceId,
+    )
+    return new Set(rows.map((r) => r.daily_date))
+  }
+
+  /** Right or wrong for each answer, in question order. */
+  async marks(roundId: string): Promise<boolean[]> {
+    const rows = await this.all<{ correct: 0 | 1 }>('SELECT correct FROM answer WHERE round_id = ? ORDER BY idx', roundId)
+    return rows.map((r) => r.correct === 1)
   }
 
   question(roundId: string, idx: number) {
@@ -178,10 +218,10 @@ export class Db {
     return Object.fromEntries(rows.map((r) => [r.movie_id, r.at]))
   }
 
-  /** Start times of this device's rounds since `sinceIso`, for limits.roundsPerDevicePerDay. */
+  /** Start times of this device's Classic and Survival rounds since `sinceIso`, for limits.roundsPerDevicePerDay. */
   async roundStartsSince(deviceId: string, sinceIso: string): Promise<string[]> {
     const rows = await this.all<{ started_at: string }>(
-      'SELECT started_at FROM round WHERE device_id = ? AND started_at >= ?',
+      'SELECT started_at FROM round WHERE device_id = ? AND started_at >= ? AND daily_date IS NULL',
       deviceId,
       sinceIso,
     )

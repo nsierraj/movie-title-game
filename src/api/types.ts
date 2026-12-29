@@ -1,12 +1,13 @@
 // Response shapes from contracts/api.md, as the browser sees them. The browser never imports
 // server code (tests/unit/imports.test.ts); server/views.ts holds the same shapes.
-import type { LangTag, SourceType } from '../game/types.ts'
+import type { LangTag, RoundMode, SourceType, StartLanguage } from '../game/types.ts'
 
 export type Hud = { score: number; combo: number; lives: number | null }
 export type Prompt = { title: string; lang: LangTag; year: number; genre: string }
 
 export type QuestionView = {
   roundId: string
+  mode: RoundMode
   idx: number
   total: number | null
   prompt: Prompt
@@ -19,6 +20,7 @@ export type RevealChoice = { text: string; lang: LangTag; correct: boolean; type
 
 export type RevealView = {
   roundId: string
+  mode: RoundMode
   idx: number
   total: number | null
   prompt: Prompt
@@ -36,7 +38,7 @@ export type LevelView = { level: number; xp: number; xpIntoLevel: number; xpForN
 
 export type Results = {
   roundId: string
-  mode: 'classic' | 'survival'
+  mode: RoundMode
   status: 'finished' | 'completed'
   correct: number
   answered: number
@@ -44,8 +46,21 @@ export type Results = {
   xp: number
   level: LevelView
   levelUp: boolean
-  personalBest: { previous: number | null; isNew: boolean }
+  personalBest: { previous: number | null; isNew: boolean } | null
   newBadges: string[]
+  daily: DailyResult | null
+}
+
+export type DailyResult = { date: string; marks: boolean[]; streak: number }
+
+export type DailyStatus = {
+  date: string
+  status: 'available' | 'in-progress' | 'completed'
+  lang: StartLanguage | null
+  nextAt: string
+  result: { score: number; correct: number; marks: boolean[] } | null
+  unfinished: string | null
+  streak: { days: number; doneToday: boolean }
 }
 
 export type Me = {
@@ -53,6 +68,7 @@ export type Me = {
   best: { classic: number | null; survival: number | null }
   badges: { id: string; earned: boolean; awardedAt: string | null; progress?: { n: number; of: number } }[]
   unannounced: string[]
+  daily: DailyStatus
 }
 
 export type Current = { question: QuestionView } | { reveal: RevealView } | { results: Results } | Record<string, never>

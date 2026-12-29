@@ -102,6 +102,7 @@ cannot carry running costs.
 - Work follows the PRD build order: prove the content (20 movies, Classic, no backend), then the
   loop (backend, scoring, progression, Survival), then launch (daily, leaderboards, sharing, full
   catalog, filters). A later step MUST NOT start until the earlier step's exit test passes.
+  The owner MAY start a later step early by recording the decision in the PRD.
 - Items listed as out of scope or "later" in the PRD MUST NOT be built without first moving them
   into scope in the PRD.
 - Prefer the simplest design that satisfies the current step. Added complexity, such as a new
@@ -160,4 +161,4 @@ matters until that is answered.
 - Compliance review: at the start of each build step and before launch, review open specs and
   plans against this document and record any drift.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27
+**Version**: 1.2.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-28
