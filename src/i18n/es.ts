@@ -142,7 +142,7 @@ export const es = {
   'badge.all-day-ticket.condition': "Termina el reto del día 7 días seguidos",
   'badge.cult-classic.name': "Clásico de culto",
   'badge.cult-classic.condition': "Termina el reto del día 30 días seguidos",
-  // Leaderboards (specs/004-leaderboards/contracts/locale-keys.md). Waiting for the owner's approval (T021).
+  // Leaderboards (specs/004-leaderboards/contracts/locale-keys.md). Confirmed by the owner on 2026-12-29 (T021).
   'board.title': "Tabla de posiciones",
   'board.daily': "Reto de hoy",
   'board.survival': "Supervivencia de la semana",

@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-29
 
-**Status**: Built, waiting for the owner's approval of the strings
+**Status**: Built; strings approved by the owner on 2026-12-29
 
 **Input**: User description: "Leaderboards and nicknames, the next slice of PRD step 3: a daily
 challenge board that resets each day and a Survival board that resets each week, with optional

@@ -139,7 +139,7 @@ export const en = {
   'badge.all-day-ticket.condition': "Finish the daily challenge 7 days in a row",
   'badge.cult-classic.name': "Cult Classic",
   'badge.cult-classic.condition': "Finish the daily challenge 30 days in a row",
-  // Leaderboards (specs/004-leaderboards/contracts/locale-keys.md). Waiting for the owner's approval (T021).
+  // Leaderboards (specs/004-leaderboards/contracts/locale-keys.md). Confirmed by the owner on 2026-12-29 (T021).
   'board.title': "Leaderboard",
   'board.daily': "Today's challenge",
   'board.survival': "This week's Survival",
