@@ -2,10 +2,12 @@
 // scores and remembers everything; this component only shows what the API returns.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { ApiError, createClient, type ApiStatus } from '../api/client.ts'
-import type { Current, LevelView, Me, QuestionView, ReportStatus, Results, RevealView, Session } from '../api/types.ts'
+import type { BoardView, Current, LevelView, Me, Player, QuestionView, ReportStatus, Results, RevealView, Session } from '../api/types.ts'
+import type { BoardKind } from '../game/board.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { langTag, t, type MessageKey } from '../i18n/index.ts'
 import { clearLegacy, loadLanguage, loadMode, loadResultsShown, saveLanguage, saveMode, saveResultsShown, type Mode } from '../storage/device.ts'
+import { BoardScreen } from './BoardScreen.tsx'
 import { ConnectionBanner } from './ConnectionBanner.tsx'
 import { ProgressScreen } from './ProgressScreen.tsx'
 import { QuestionScreen } from './QuestionScreen.tsx'
@@ -18,6 +20,7 @@ type Screen =
   | { kind: 'question'; question: QuestionView; pending: number | null; reveal: RevealView | null }
   | { kind: 'results'; results: Results }
   | { kind: 'progress'; from: Screen }
+  | { kind: 'board'; board: BoardKind; from: Screen }
 
 /** First visit, whatever the browser's language. index.html is written in it too. */
 const DEFAULT_LANGUAGE: StartLanguage = 'es'
@@ -66,6 +69,16 @@ const ERROR_MESSAGES: Record<string, MessageKey> = {
   'too-many-rounds': 'net.tooMany',
 }
 
+/** What the nickname form shows for a refused name (004 contracts/api.md). */
+const NAME_ERRORS: Record<string, MessageKey> = {
+  'name-invalid': 'nickname.invalid',
+  'name-not-allowed': 'nickname.notAllowed',
+  'name-taken': 'nickname.taken',
+  'name-blocked': 'nickname.blocked',
+  'name-changes': 'nickname.changes',
+  'daily-limit': 'net.dailyLimit',
+}
+
 export function App() {
   const [language, setLanguage] = useState<StartLanguage>(() => loadLanguage() ?? DEFAULT_LANGUAGE)
   const [mode, setMode] = useState<Mode>(loadMode)
@@ -73,6 +86,8 @@ export function App() {
   const [level, setLevel] = useState<LevelView | null>(null)
   /** Badges and bests; null until loaded, and again once a round has changed them. */
   const [me, setMe] = useState<Me | null>(null)
+  /** The leaderboard nickname. Kept apart from `me`, which each finished round clears. */
+  const [player, setPlayer] = useState<Player | null>(null)
   /** Badges earned outside a round, for the start screen's note. */
   const [news, setNews] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
@@ -111,6 +126,7 @@ export function App() {
   async function startSession(resume: boolean) {
     const s = await client.session<Session>()
     setMe(s.me)
+    setPlayer(s.me.player)
     setNews(s.me.unannounced)
     // Every finished round leaves a best or, for the daily, some XP.
     setLevel(s.me.best.classic !== null || s.me.best.survival !== null || s.me.level.xp > 0 ? s.me.level : null)
@@ -282,6 +298,53 @@ export function App() {
     if (!me) await startSession(false).catch(handleError)
   }
 
+  async function openBoard(board: BoardKind) {
+    await ready.current // as for progress
+    leaveStart()
+    setScreen((prev) => (prev.kind === 'start' || prev.kind === 'results' ? { kind: 'board', board, from: prev } : prev))
+  }
+
+  async function loadBoard(kind: BoardKind, from: number): Promise<BoardView | null> {
+    try {
+      return await client.post<BoardView>('/v1/board', { kind, from })
+    } catch {
+      return null // the screen says so and offers to try again
+    }
+  }
+
+  /** Join or rename. On the results screen, also fetch the place the score just got. */
+  async function saveNickname(name: string): Promise<MessageKey | null> {
+    let nickname: string
+    try {
+      nickname = (await client.post<{ nickname: string }>('/v1/nickname', { name })).nickname
+    } catch (err) {
+      return (err instanceof ApiError && NAME_ERRORS[err.code]) || 'net.error'
+    }
+    const shown = screen.kind === 'results' ? screen : screen.kind === 'board' && screen.from.kind === 'results' ? screen.from : null
+    const board = shown?.results.board
+    // The place comes first, so the name and place appear, and focus moves, in one step.
+    const rank = board?.counts ? ((await loadBoard(board.kind, 0))?.you?.rank ?? null) : null
+    setPlayer({ nickname, canJoin: true })
+    if (shown && board) {
+      const results = { ...shown.results, board: { ...board, rank } }
+      const update = (s: Screen): Screen =>
+        s.kind === 'results' && s.results.roundId === results.roundId ? { ...s, results } : s.kind === 'board' ? { ...s, from: update(s.from) } : s
+      setScreen(update)
+    }
+    return null
+  }
+
+  async function leaveBoards(): Promise<boolean> {
+    try {
+      await client.post('/v1/nickname/leave', {})
+      setPlayer({ nickname: null, canJoin: true })
+      return true
+    } catch (err) {
+      await handleError(err)
+      return false
+    }
+  }
+
   let body
   if (screen.kind === 'start') {
     body = (
@@ -299,6 +362,7 @@ export function App() {
         onNewsShown={() => void client.post('/v1/me/announced', { badges: news }).catch(() => {})}
         onNewsDismiss={() => setNews([])}
         onProgress={openProgress}
+        onBoard={() => void openBoard('daily')}
       />
     )
   } else if (screen.kind === 'results') {
@@ -311,6 +375,21 @@ export function App() {
         }}
         onChange={goToStart}
         onProgress={openProgress}
+        player={player}
+        onJoin={saveNickname}
+        onBoard={() => void openBoard(screen.results.mode === 'survival' ? 'survival' : 'daily')}
+      />
+    )
+  } else if (screen.kind === 'board') {
+    body = (
+      <BoardScreen
+        language={language}
+        initial={screen.board}
+        player={player}
+        load={loadBoard}
+        onSave={saveNickname}
+        onLeave={leaveBoards}
+        onBack={() => (screen.from.kind === 'start' ? goToStart() : setScreen(screen.from))}
       />
     )
   } else if (screen.kind === 'progress') {

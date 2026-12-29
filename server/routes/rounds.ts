@@ -11,6 +11,7 @@ import { ApiError, type Ctx } from '../context.ts'
 import { asRound, parseQuestion, type AnswerRow, type RoundRow, type StoredQuestion, type StoredTitles } from '../db.ts'
 import { easternDay } from '../day.ts'
 import { toQuestionView, toResults, toRevealView, totalFor, type DailyResult, type Hud, type QuestionView, type Results, type RevealView } from '../views.ts'
+import { boardResult } from './board.ts'
 
 export type Current = { question: QuestionView } | { reveal: RevealView } | { results: Results } | Record<string, never>
 
@@ -241,7 +242,7 @@ export async function resultsOf(ctx: Ctx, round: RoundRow): Promise<Results> {
   const newBadges = ctx.config.badges.map((b) => b.id).filter((id) => awarded.has(id))
   const daily = await dailyResult(ctx, round)
   const best = daily ? null : await previousBest(ctx, round)
-  return toResults(round, answered?.n ?? 0, progress?.xp ?? 0, best, newBadges, daily, ctx.config)
+  return toResults(round, answered?.n ?? 0, progress?.xp ?? 0, best, newBadges, daily, await boardResult(ctx, round), ctx.config)
 }
 
 /** End a round in one batch: the round row, Progress, PlayDay, BadgeAward and MovieCorrect. */

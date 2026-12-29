@@ -110,6 +110,11 @@ export const GameConfigSchema = z
     daily: z.strictObject({ mix: perDifficulty(count) }),
     dayTimeZone: nonEmpty,
     limits: z.strictObject({ roundsPerDevicePerDay: z.number().int().positive() }),
+    nickname: z.strictObject({
+      minLength: z.number().int().positive(),
+      maxLength: z.number().int().positive(),
+      changesPerDay: count,
+    }),
     badges: z.array(
       z.strictObject({
         id: z.string().regex(/^[a-z]+(-[a-z]+)*$/, 'badge id must be kebab-case'),

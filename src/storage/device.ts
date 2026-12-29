@@ -6,6 +6,8 @@ const LANGUAGE_KEY = 'ntwic.v1.language'
 const MODE_KEY = 'ntwic.v1.mode'
 /** The last round whose results this browser displayed, so a resume never shows them twice. */
 const RESULTS_SHOWN_KEY = 'ntwic.v1.resultsShown'
+/** Set once the player has said no to the leaderboard offer, which then shrinks to a link. */
+const BOARD_DECLINED_KEY = 'ntwic.v1.boardDeclined'
 /** Step 1's per-device freshness map. Freshness moved to the server; deleted on first load. */
 const LEGACY_SEEN_KEY = 'ntwic.v1.seen'
 
@@ -89,6 +91,14 @@ export function loadResultsShown(): string | null {
 
 export function saveResultsShown(roundId: string): void {
   write(RESULTS_SHOWN_KEY, roundId)
+}
+
+export function loadBoardDeclined(): boolean {
+  return read(BOARD_DECLINED_KEY) === '1'
+}
+
+export function saveBoardDeclined(): void {
+  write(BOARD_DECLINED_KEY, '1')
 }
 
 /** Delete step 1 keys the game no longer uses. Safe to call on every load. */

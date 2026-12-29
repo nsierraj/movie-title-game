@@ -27,6 +27,7 @@ type Props = {
   onNewsShown: () => void
   onNewsDismiss: () => void
   onProgress: () => void
+  onBoard: () => void
 }
 
 /** contracts/ui-screens.md "Start". */
@@ -44,6 +45,7 @@ export function StartScreen({
   onNewsShown,
   onNewsDismiss,
   onProgress,
+  onBoard,
 }: Props) {
   const [aboutOpen, setAboutOpen] = useState(false)
   const focusTarget = useRef<HTMLInputElement>(null)
@@ -135,6 +137,9 @@ export function StartScreen({
       </fieldset>
       <button class="button" type="button" onClick={onPlay} aria-disabled={busy ? 'true' : 'false'}>
         {busy ? t(language, 'net.loading') : t(language, 'start.play')}
+      </button>
+      <button class="text-button" type="button" onClick={onBoard}>
+        {t(language, 'board.title')}
       </button>
       <button class="text-button" type="button" onClick={onProgress}>
         {t(language, 'start.progress')}

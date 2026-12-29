@@ -1,8 +1,9 @@
 # Every value the owner can tune (constitution Principle V).
 # Format: specs/001-classic-mode-prototype/contracts/config-schema.md (step 1 keys) and
 # specs/002-progression-survival/contracts/config-schema.md (step 2 keys) and
-# specs/003-daily-challenge/contracts/config-schema.md (daily keys).
-version: 3
+# specs/003-daily-challenge/contracts/config-schema.md (daily keys) and
+# specs/004-leaderboards/contracts/config-schema.md (nickname keys).
+version: 4
 classic:
   questionsPerRound: 10
   mix: { easy: 4, medium: 4, hard: 2 }        # must sum to questionsPerRound
@@ -50,6 +51,7 @@ daily:                       # easy to hard; must total 5
 dayTimeZone: America/New_York
 limits:
   roundsPerDevicePerDay: 100
+nickname: { minLength: 2, maxLength: 15, changesPerDay: 5 }
 badges:                      # names and conditions live in the locale files: badge.<id>.name / .condition
   - { id: opening-night, rule: roundsFinished, n: 1 }
   - { id: full-marquee, rule: perfectClassic }
@@ -67,4 +69,5 @@ badges:                      # names and conditions live in the locale files: ba
   - { id: lost-both-ways, rule: zeroClassic }
   - { id: all-day-ticket, rule: dailyStreak, n: 7 }
   - { id: cult-classic, rule: dailyStreak, n: 30 }
+  - { id: blockbuster, rule: boardFirst, n: 2 }   # n = fewest players a leaderboard needs
   - { id: film-critic, rule: reportConfirmed }

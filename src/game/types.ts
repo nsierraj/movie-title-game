@@ -86,6 +86,7 @@ export const BADGE_RULES_WITH_N = [
   'returnAfterDays',
   'lastLifeStreak',
   'dailyStreak',
+  'boardFirst',
 ] as const
 export const BADGE_RULES_WITHOUT_N = ['perfectClassic', 'bothLanguages', 'beatPersonalBest', 'zeroClassic', 'reportConfirmed'] as const
 export type BadgeRule = (typeof BADGE_RULES_WITH_N)[number] | (typeof BADGE_RULES_WITHOUT_N)[number]
@@ -116,6 +117,7 @@ export type GameConfig = {
   daily: { mix: Record<Difficulty, number> }
   dayTimeZone: string
   limits: { roundsPerDevicePerDay: number }
+  nickname: { minLength: number; maxLength: number; changesPerDay: number }
   badges: BadgeDef[]
 }
 

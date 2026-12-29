@@ -5,11 +5,12 @@ original English title and pick its Mexican title from four choices, or start in
 the original. After each answer a reveal card shows the original, Mexican and Spain titles and
 explains every wrong choice. Classic is a round of 10 movies, easy to hard. Survival goes on until
 you miss three. The daily challenge gives everyone the same 5 movies, once a day, with a result to
-share that gives nothing away. Points, levels and 17 badges carry over between rounds.
+share that gives nothing away. Points, levels and 18 badges carry over between rounds. Players who choose a nickname appear on
+two leaderboards: today's challenge and the week's Survival.
 
 Play it: https://nsierraj.github.io/movie-title-game/
 
-**Status**: live. Next in step 3: more movies, leaderboards and filters.
+**Status**: live. Next in step 3: more movies and filters.
 
 ## How it works
 
@@ -20,7 +21,8 @@ Play it: https://nsierraj.github.io/movie-title-game/
   player has locked a choice.
 
 **Privacy**: the server stores a random ID for the device, the player's answers, scores, level,
-badges, daily results and streak, and any titles they report. It stores no name, email, login or IP address.
+badges, daily results and streak, any titles they report, and the nickname of anyone who joins the
+leaderboards, which is public, optional and removable. It stores no real name, email, login or IP address.
 
 ## Commands
 
@@ -39,7 +41,7 @@ Requires Node 26 or later.
 | `npm run build:fixture` | Production build of the test catalog (works before the real catalog exists) |
 | `npm run preview` | Serves `dist/` |
 | `npm run size` | Fails if the shipped JavaScript is over 50 KB gzipped, or if a movie title is in it |
-| `npm run owner -- <command>` | The owner's tools: title reports, data export and deletion, the exit test, daily challenge stats. Add `--local` for the local database |
+| `npm run owner -- <command>` | The owner's tools: title reports, data export and deletion, the exit test, daily challenge stats, removing nicknames. Add `--local` for the local database |
 | `npm run catalog:import` | One-time import of the starter markdown into `catalog/movies.yaml` (done 2026-12-27; the source is in `docs/archive/`, and the import refuses to overwrite) |
 
 ## The catalog
@@ -73,6 +75,8 @@ skipped until the Cloudflare setup in
 
 ## Design documents
 
+- Step 3, leaderboards: [spec](specs/004-leaderboards/spec.md), [plan](specs/004-leaderboards/plan.md),
+  [tasks](specs/004-leaderboards/tasks.md), [quickstart](specs/004-leaderboards/quickstart.md)
 - Step 3, daily challenge: [spec](specs/003-daily-challenge/spec.md), [plan](specs/003-daily-challenge/plan.md),
   [tasks](specs/003-daily-challenge/tasks.md), [quickstart](specs/003-daily-challenge/quickstart.md)
 - Step 2: [spec](specs/002-progression-survival/spec.md), [plan](specs/002-progression-survival/plan.md),

@@ -54,6 +54,10 @@ describe('each rule catches a broken config', () => {
     expect(broken((c) => (c.survival.lives = 0))).not.toEqual([])
   })
 
+  test('nickname lengths are in order', () => {
+    expect(broken((c) => (c.nickname.minLength = 16))).not.toEqual([])
+  })
+
   test('badge ids are unique, and n is present exactly when the rule takes one', () => {
     expect(broken((c) => c.badges.push({ ...c.badges[0] }))).not.toEqual([])
     expect(broken((c) => delete c.badges.find((b) => b.rule === 'spainRejected')!.n)).not.toEqual([])

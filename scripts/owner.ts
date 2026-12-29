@@ -18,11 +18,18 @@ import {
   dismissSql,
   EXIT_TEST_DAYS,
   exitTestSql,
+  joinedSql,
+  nicknameSql,
+  nicknamesSql,
   openReportsSql,
+  playerSql,
+  removeNicknameSql,
   reportSql,
+  unblockSql,
   type DailyDateRow,
   type DeviceRow,
   type ExitTestRow,
+  type NicknameRow,
   type OpenReport,
   type ReportRow,
 } from './owner-sql.ts'
@@ -35,6 +42,10 @@ const USAGE = `Usage: npm run owner -- <command> [--local] [--yes]
   dismiss <reportId>              Mark a report dismissed
   delete-device <deviceId>        Delete everything stored for a device (full ID; the browser
                                   keeps it in localStorage as ntwic.v1.device)
+  nicknames                       List leaderboard nicknames and blocked devices
+  remove-nickname <nickname>      Take a nickname off the leaderboards; progress stays
+            [--block]             Also stop that device from joining again
+  unblock-device <deviceId>       Let a blocked device join again
   export [--out file]             Save a full copy of the database
   exit-test --since YYYY-MM-DD    Count the days each device played in the ${EXIT_TEST_DAYS} days from that date
             [--exclude <id start>]  Leave out a device; can be repeated
@@ -56,6 +67,7 @@ function readArgs() {
       options: {
         local: { type: 'boolean', default: false },
         yes: { type: 'boolean', default: false },
+        block: { type: 'boolean', default: false },
         out: { type: 'string' },
         since: { type: 'string' },
         exclude: { type: 'string', multiple: true, default: [] },
@@ -148,6 +160,36 @@ async function main() {
       const left = query<DeviceRow>([deleteDeviceSql(deviceId), deviceSql(deviceId)])
       if (left.length > 0) throw new Stop('The device was not deleted.')
       console.log('Deleted.')
+      return
+    }
+    case 'nicknames': {
+      const rows = query<NicknameRow>(nicknamesSql())
+      if (rows.length === 0) console.log('No nicknames yet.')
+      for (const r of rows) {
+        // A blocked device shows its full ID, which unblock-device needs.
+        if (r.name !== null) console.log(`  ${r.name}  ${r.device_id.slice(0, 8)}  joined ${dayOf(r.joined_at!)}`)
+        else console.log(`  (blocked)  ${r.device_id}`)
+      }
+      const [week] = query<{ devices: number; joined: number }>(joinedSql())
+      console.log(`Active in the last 7 days: ${week.devices} devices, ${week.joined} with a nickname.`)
+      return
+    }
+    case 'remove-nickname': {
+      const name = needTarget('<nickname>')
+      const [player] = query<NicknameRow>(nicknameSql(name))
+      if (!player) throw new Stop(`No nickname like ${name}.`)
+      console.log(`${player.name}: device ${player.device_id.slice(0, 8)}, joined ${dayOf(player.joined_at!)}`)
+      if (!(await confirmed(`Take ${player.name} off the leaderboards${opts.block ? ' and block the device' : ''}?`))) return
+      const left = query<NicknameRow>([removeNicknameSql(name, opts.block), nicknameSql(name)])
+      if (left.length > 0) throw new Stop('The nickname was not removed.')
+      console.log(opts.block ? `Removed and blocked. To undo the block: unblock-device ${player.device_id}` : 'Removed. The player can choose another.')
+      return
+    }
+    case 'unblock-device': {
+      const deviceId = needTarget('<deviceId>')
+      const [player] = query<NicknameRow>([unblockSql(deviceId), playerSql(deviceId)])
+      if (!player) throw new Stop(`Device ${deviceId} never joined the leaderboards.`)
+      console.log('That device can join the leaderboards.')
       return
     }
     case 'export': {

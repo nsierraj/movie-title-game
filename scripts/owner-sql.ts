@@ -3,6 +3,8 @@
 // `wrangler d1 execute` has no bound parameters, so each value is checked against a strict pattern
 // that allows no quote, space or semicolon before it goes into the SQL.
 
+import { nicknameKey } from '../src/game/nickname.ts'
+
 /** The badge for a confirmed report (rule `reportConfirmed` in config/game.yaml). */
 export const FILM_CRITIC = 'film-critic'
 
@@ -110,4 +112,42 @@ export function dailyRegularsSql(since: string, exclude: string[]): string {
   return `SELECT COUNT(*) AS devices FROM (SELECT r.device_id FROM round r
     WHERE r.status = 'finished' AND r.daily_date >= ${from} AND r.daily_date < date(${from}, '+7 days')${skip(exclude)}
     GROUP BY r.device_id HAVING COUNT(*) >= 3)`
+}
+
+export type NicknameRow = { device_id: string; name: string | null; joined_at: string | null; blocked: 0 | 1 }
+
+/** Nicknames on the boards, then blocked devices. */
+export function nicknamesSql(): string {
+  return `SELECT device_id, name, joined_at, blocked FROM player WHERE name IS NOT NULL OR blocked = 1
+    ORDER BY blocked, name`
+}
+
+/** Devices seen in the last 7 days, and how many of them have a nickname (004 SC-010). */
+export function joinedSql(): string {
+  return `SELECT COUNT(*) AS devices, COUNT(p.name) AS joined FROM device d LEFT JOIN player p ON p.device_id = d.id
+    WHERE d.last_seen_at >= strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-7 days')`
+}
+
+/** The key holds only a-z and 0-9, so it is safe inside the SQL. */
+function nickname(name: string): string {
+  const key = nicknameKey(name)
+  if (key === '') throw new Error(`Not a valid nickname: ${JSON.stringify(name)}`)
+  return `'${key}'`
+}
+
+export function nicknameSql(name: string): string {
+  return `SELECT device_id, name, joined_at, blocked FROM player WHERE key = ${nickname(name)}`
+}
+
+/** Off every board, with progress untouched. `block` also stops the device from joining again. */
+export function removeNicknameSql(name: string, block: boolean): string {
+  return `UPDATE player SET name = NULL, key = NULL, joined_at = NULL${block ? ', blocked = 1' : ''} WHERE key = ${nickname(name)}`
+}
+
+export function unblockSql(deviceId: string): string {
+  return `UPDATE player SET blocked = 0 WHERE device_id = ${id(deviceId)}`
+}
+
+export function playerSql(deviceId: string): string {
+  return `SELECT device_id, name, joined_at, blocked FROM player WHERE device_id = ${id(deviceId)}`
 }

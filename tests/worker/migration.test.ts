@@ -1,4 +1,4 @@
-// 0002_daily.sql runs on live data: it must keep every step 2 row (003 FR-025).
+// Migrations run on live data: 0002 must keep every step 2 row (003 FR-025), and 0003 every daily (004 FR-030).
 import { applyD1Migrations } from 'cloudflare:test'
 import { env } from 'cloudflare:workers'
 import { expect, test } from 'vitest'
@@ -8,7 +8,7 @@ const all = async (sql: string) => (await db.prepare(sql).all<any>()).results
 
 test('step 2 data survives, and the new indexes allow exactly one daily per date', async () => {
   // Back to an empty database, then only the step 2 migration.
-  for (const t of ['answer', 'round_question', 'round', 'progress', 'movie_correct', 'play_day', 'badge_award', 'report', 'daily_movie', 'daily_challenge', 'device', 'd1_migrations']) {
+  for (const t of ['answer', 'round_question', 'round', 'progress', 'movie_correct', 'play_day', 'badge_award', 'report', 'daily_movie', 'daily_challenge', 'player', 'board', 'board_winner', 'device', 'd1_migrations']) {
     await db.prepare(`DROP TABLE IF EXISTS ${t}`).run()
   }
   await applyD1Migrations(db, env.TEST_MIGRATIONS.slice(0, 1))
@@ -26,7 +26,7 @@ test('step 2 data survives, and the new indexes allow exactly one daily per date
   const before = await Promise.all(tables.map((t) => all(`SELECT * FROM ${t}`)))
   const [round] = await all('SELECT * FROM round')
 
-  await applyD1Migrations(db, env.TEST_MIGRATIONS)
+  await applyD1Migrations(db, env.TEST_MIGRATIONS.slice(0, 2))
   expect(await Promise.all(tables.map((t) => all(`SELECT * FROM ${t}`)))).toEqual(before)
   expect(await all('SELECT * FROM round')).toEqual([{ ...round, daily_date: null }])
 
@@ -38,4 +38,11 @@ test('step 2 data survives, and the new indexes allow exactly one daily per date
   await add('daily', '2026-12-29') // beside the active Classic round
   await expect(add('again', '2026-12-29')).rejects.toThrow(/UNIQUE/)
   await expect(add('second-classic', null)).rejects.toThrow(/UNIQUE/)
+
+  // Leaderboards: nothing changes, and nobody is on a board without joining.
+  const kept = [...tables, 'round']
+  const rows = await Promise.all(kept.map((t) => all(`SELECT * FROM ${t}`)))
+  await applyD1Migrations(db, env.TEST_MIGRATIONS)
+  expect(await Promise.all(kept.map((t) => all(`SELECT * FROM ${t}`)))).toEqual(rows)
+  for (const t of ['player', 'board', 'board_winner']) expect(await all(`SELECT * FROM ${t}`)).toEqual([])
 })
