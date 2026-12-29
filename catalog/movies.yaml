@@ -1235,3 +1235,599 @@
       url: https://www.jornada.com.mx/2026/12/27/espectaculos/a07a1esp
     - label: "FilmAffinity México"
       url: https://www.filmaffinity.com/mx/reviews/1/972736.html
+- id: despicable-me-2010
+  status: approved
+  year: 2010
+  genre: comedy
+  rating: PG
+  difficulty: easy
+  titles:
+    original: "Despicable Me"
+    mexico: "Mi villano favorito"
+    spain: "Gru, mi villano favorito"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Megamente"
+    literal: "Mi despreciable yo"
+    spain: null
+    invented: "El ladrón de la luna"
+  startEs:
+    similar: "Megamind"
+    literal: "My Favorite Villain"
+    spain: null
+    invented: "The Man Who Stole the Moon"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-140623/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/trailer-mi-villano-favorito.html
+  notes: "Spain's title contains the right answer, so there is no Spain choice in either language."
+- id: edward-scissorhands-1990
+  status: approved
+  year: 1990
+  genre: romance
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: "Edward Scissorhands"
+    mexico: "El joven manos de tijera"
+    spain: "Eduardo Manostijeras"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "El gran pez"
+    literal: null
+    spain: "Eduardo Manostijeras"
+    invented: "El jardinero del castillo"
+  startEs:
+    similar: "Big Fish"
+    literal: "The Young Man with Scissor Hands"
+    spain: null
+    invented: "The Castle Gardener"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-27624/
+    - label: "Milenio"
+      url: https://www.milenio.com/espectaculos/cine/joven-manos-tijera-ponen-venta-casa-filmo-pelicula
+  notes: "The literal translation is almost Spain's title, so there is no separate literal choice. Spain's title translated back is the original."
+- id: the-notebook-2004
+  status: approved
+  year: 2004
+  genre: romance
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: "The Notebook"
+    mexico: "Diario de una pasión"
+    spain: "El diario de Noa"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Querido John"
+    literal: "El cuaderno"
+    spain: "El diario de Noa"
+    invented: "Las cartas de Allie"
+  startEs:
+    similar: "Dear John"
+    literal: "Diary of a Passion"
+    spain: "Noah's Diary"
+    invented: "Letters to Allie"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-47422/
+    - label: "Excélsior"
+      url: https://www.excelsior.com.mx/funcion/video-britney-spears-audiciono-para-diario-de-una-pasion-asi-fue-su-casting/1615619
+- id: legally-blonde-2001
+  status: approved
+  year: 2001
+  genre: comedy
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: "Legally Blonde"
+    mexico: "Legalmente rubia"
+    spain: "Una rubia muy legal"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Triunfos robados"
+    literal: null
+    spain: "Una rubia muy legal"
+    invented: "La rubia de Harvard"
+  startEs:
+    similar: "Bring It On"
+    literal: null
+    spain: "A Very Legal Blonde"
+    invented: "The Harvard Blonde"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-29006/
+    - label: "El Universal"
+      url: https://www.eluniversal.com.mx/espectaculos/reese-witherspoon-hara-serie-de-legalmente-rubia/
+  notes: "Mexico's title is the literal translation, so there is no literal choice."
+- id: meet-the-parents-2000
+  status: approved
+  year: 2000
+  genre: comedy
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: "Meet the Parents"
+    mexico: "La familia de mi novia"
+    spain: "Los padres de ella"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "El padre de la novia"
+    literal: "Conoce a los padres"
+    spain: "Los padres de ella"
+    invented: "Mi suegro, el espía"
+  startEs:
+    similar: "Father of the Bride"
+    literal: "My Girlfriend's Family"
+    spain: "Her Parents"
+    invented: "My Father-in-Law the Spy"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-27777/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/se-prepara-secuela-de-la-familia-de-mi-novia.html
+- id: theres-something-about-mary-1998
+  status: approved
+  year: 1998
+  genre: comedy
+  rating: R
+  difficulty: easy
+  titles:
+    original: "There's Something About Mary"
+    mexico: "Loco por Mary"
+    spain: "Algo pasa con Mary"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "La boda de mi mejor amigo"
+    literal: "Hay algo en Mary"
+    spain: "Algo pasa con Mary"
+    invented: "Todos quieren a Mary"
+  startEs:
+    similar: "My Best Friend's Wedding"
+    literal: "Crazy About Mary"
+    spain: null
+    invented: "Everybody Wants Mary"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-18478/
+    - label: "El Universal"
+      url: https://www.eluniversal.com.mx/espectaculos/que-ver-loco-por-mary-la-comedia-que-no-pasa-de-moda/
+  notes: "Spain's title translated back is too close to the original, so there is no Spain choice when starting in Spanish."
+- id: the-conjuring-2013
+  status: approved
+  year: 2013
+  genre: thriller
+  rating: R
+  difficulty: easy
+  titles:
+    original: "The Conjuring"
+    mexico: "El conjuro"
+    spain: "Expediente Warren: The Conjuring"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "La noche del demonio"
+    literal: null
+    spain: "Expediente Warren"
+    invented: "Nadie aplauda"
+  startEs:
+    similar: "Insidious"
+    literal: "The Spell"
+    spain: "The Warren File"
+    invented: "Don't Clap"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-203607/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/31622-trailer-el-conjuro.html
+  notes: "The Spain choice is shortened to Expediente Warren so it doesn't repeat the original title. Mexico's title is the literal translation."
+- id: jaws-1975
+  status: approved
+  year: 1975
+  genre: thriller
+  rating: PG
+  difficulty: easy
+  titles:
+    original: "Jaws"
+    mexico: "Tiburón"
+    spain: "Tiburón"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Piraña"
+    literal: "Mandíbulas"
+    spain: null
+    invented: "Playa cerrada"
+  startEs:
+    similar: "Piranha"
+    literal: "Shark"
+    spain: null
+    invented: "Beach Closed"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-12789/
+    - label: "El Universal"
+      url: https://www.eluniversal.com.mx/espectaculos/tiburon-de-steven-spielberg-cumple-50-anos-de-provocar-terror-al-mar/
+  notes: "Spain and Mexico share the title, so there is no Spain choice."
+- id: speed-1994
+  status: approved
+  year: 1994
+  genre: action
+  rating: R
+  difficulty: easy
+  titles:
+    original: "Speed"
+    mexico: "Máxima velocidad"
+    spain: "Speed: Máxima potencia"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Riesgo total"
+    literal: "Velocidad"
+    spain: "Speed: Máxima potencia"
+    invented: "Bomba a bordo"
+  startEs:
+    similar: "Cliffhanger"
+    literal: "Maximum Speed"
+    spain: "Maximum Power"
+    invented: "Bomb on Board"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-10498/
+    - label: "El Universal"
+      url: https://www.eluniversal.com.mx/espectaculos/keanu-reeves-revelo-que-le-gustaba-sandra-bullock/
+  notes: "The Mexican title of Cliffhanger (1993) is inferred from SensaCine México's listing for the new Cliffhanger, Riesgo Total."
+- id: grown-ups-2010
+  status: approved
+  year: 2010
+  genre: comedy
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: "Grown Ups"
+    mexico: "Son como niños"
+    spain: "Niños grandes"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Una esposa de mentira"
+    literal: "Adultos"
+    spain: "Niños grandes"
+    invented: "Verano entre amigos"
+  startEs:
+    similar: "Just Go with It"
+    literal: "They're Like Children"
+    spain: "Big Kids"
+    invented: "Summer with the Guys"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-103306/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/trailer-son-como-ninos.html
+- id: jingle-all-the-way-1996
+  status: approved
+  year: 1996
+  genre: comedy
+  rating: PG
+  difficulty: easy
+  titles:
+    original: "Jingle All the Way"
+    mexico: "El regalo prometido"
+    spain: "Un padre en apuros"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Santa Cláusula"
+    literal: "Cascabeles todo el camino"
+    spain: "Un padre en apuros"
+    invented: "El último muñeco"
+  startEs:
+    similar: "The Santa Clause"
+    literal: "The Promised Gift"
+    spain: "A Dad in Trouble"
+    invented: "The Last Toy in Town"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-16135/
+    - label: "El Universal"
+      url: https://www.eluniversal.com.mx/espectaculos/asi-luce-hoy-el-nino-de-la-cinta-el-regalo-prometido-a-sus-34-anos/
+- id: the-ring-2002
+  status: approved
+  year: 2002
+  genre: thriller
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: "The Ring"
+    mexico: "El aro"
+    spain: "The Ring (La señal)"
+  alsoValid:
+    es: ["La llamada"]
+    en: []
+  startEn:
+    similar: "La maldición"
+    literal: "El anillo"
+    spain: "La señal"
+    invented: "Siete días"
+  startEs:
+    similar: "The Grudge"
+    literal: "The Hoop"
+    spain: "The Signal"
+    invented: "Seven Days"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-42552/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/el-aro-3-critica-62393.html
+  notes: "The Spain choice is shortened to La señal so it doesn't repeat the original title. La llamada (Argentina, from memory, not sourced) is accepted as correct so it never shows as a wrong choice."
+- id: superbad-2007
+  status: approved
+  year: 2007
+  genre: comedy
+  rating: R
+  difficulty: medium
+  titles:
+    original: "Superbad"
+    mexico: "Súper cool"
+    spain: "Supersalidos"
+  alsoValid:
+    es: ["Supercool"]
+    en: []
+  startEn:
+    similar: "Proyecto X"
+    literal: "Súper malo"
+    spain: "Supersalidos"
+    invented: "La última fiesta"
+  startEs:
+    similar: "Project X"
+    literal: "Super Cool"
+    spain: null
+    invented: "The Last Party"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/noticias/noticia-1000070387/
+    - label: "Milenio"
+      url: https://www.milenio.com/espectaculos/cine/mclovin-esta-de-fiesta-cumple-40-anos
+  notes: "SensaCine México's own listing has a typo (Suberbad), so its article is cited instead. Spain's title is a crude pun that doesn't translate, so there is no Spain choice when starting in Spanish."
+- id: knocked-up-2007
+  status: approved
+  year: 2007
+  genre: comedy
+  rating: R
+  difficulty: medium
+  titles:
+    original: "Knocked Up"
+    mexico: "Ligeramente embarazada"
+    spain: "Lío embarazoso"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Virgen a los 40"
+    literal: null
+    spain: "Lío embarazoso"
+    invented: "Nueve meses de pánico"
+  startEs:
+    similar: "The 40-Year-Old Virgin"
+    literal: "Slightly Pregnant"
+    spain: "An Embarrassing Mess"
+    invented: "Nine Months of Panic"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-111285/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/28974-review-cine-bienvenido-a-los-40.html
+  notes: "The literal translation (Embarazada) is too close to the right answer, so there is no literal choice when starting in English."
+- id: bridesmaids-2011
+  status: approved
+  year: 2011
+  genre: comedy
+  rating: R
+  difficulty: medium
+  titles:
+    original: "Bridesmaids"
+    mexico: "Damas en guerra"
+    spain: "La boda de mi mejor amiga"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Guerra de novias"
+    literal: "Damas de honor"
+    spain: "La boda de mi mejor amiga"
+    invented: "Vestidas para pelear"
+  startEs:
+    similar: "Bride Wars"
+    literal: "Ladies at War"
+    spain: null
+    invented: "Dressed to Fight"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-180286/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/trailer-damas-en-guerra.html
+  notes: "Spain's title translated back is My Best Friend's Wedding, a different real movie, so there is no Spain choice when starting in Spanish."
+- id: memento-2000
+  status: approved
+  year: 2000
+  genre: thriller
+  rating: R
+  difficulty: medium
+  titles:
+    original: "Memento"
+    mexico: "Amnesia"
+    spain: null
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "El maquinista"
+    literal: "Recuerdo"
+    spain: null
+    invented: "La última foto"
+  startEs:
+    similar: "The Machinist"
+    literal: "Memory Loss"
+    spain: null
+    invented: "The Last Photo"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-25744/
+    - label: "El Universal"
+      url: https://www.eluniversal.com.mx/blogs/alonso-diaz-de-la-vega/2017/08/2/las-mangas-de-christopher-nolan/
+  notes: "Spain kept the original title. Mexican press often calls it Memento too."
+- id: shutter-island-2010
+  status: approved
+  year: 2010
+  genre: thriller
+  rating: R
+  difficulty: medium
+  titles:
+    original: "Shutter Island"
+    mexico: "La isla siniestra"
+    spain: null
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "El origen"
+    literal: "La isla del obturador"
+    spain: null
+    invented: "La última tormenta"
+  startEs:
+    similar: "Inception"
+    literal: "The Sinister Island"
+    spain: null
+    invented: "The Last Storm"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-132039/
+    - label: "Informador"
+      url: https://www.informador.mx/Entretenimiento/Estrenan-Leonardo-DiCaprio-y-Martin-Scorsese-La-isla-siniestra-20100222-0011.html
+  notes: "Spain kept the original title, so there is no Spain choice."
+- id: face-off-1997
+  status: approved
+  year: 1997
+  genre: action
+  rating: R
+  difficulty: medium
+  titles:
+    original: "Face/Off"
+    mexico: "Contracara"
+    spain: "Cara a cara"
+  alsoValid:
+    es: ["Contra/Cara"]
+    en: []
+  startEn:
+    similar: "La roca"
+    literal: "Enfrentamiento"
+    spain: "Cara a cara"
+    invented: "El rostro del enemigo"
+  startEs:
+    similar: "The Rock"
+    literal: "Counterface"
+    spain: "Face to Face"
+    invented: "The Enemy's Face"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-99410/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/modelos-espeluznantes-john-travolta-nicolas-cage-contracara.html
+  notes: "SensaCine México writes it Contra/Cara; the press writes Contracara."
+- id: a-walk-to-remember-2002
+  status: approved
+  year: 2002
+  genre: romance
+  rating: PG
+  difficulty: medium
+  titles:
+    original: "A Walk to Remember"
+    mexico: "Un amor para recordar"
+    spain: "Un paseo para recordar"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Otoño en Nueva York"
+    literal: "Un paseo para recordar"
+    spain: null
+    invented: "La hija del reverendo"
+  startEs:
+    similar: "Autumn in New York"
+    literal: "A Love to Remember"
+    spain: null
+    invented: "The Preacher's Daughter"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-40910/
+    - label: "El Universal"
+      url: https://www.eluniversal.com.mx/espectaculos/cine/asi-lucen-los-protagonistas-de-un-amor-para-recordar-17-anos-despues/
+  notes: "The literal translation is also Spain's title, so it counts once."
+- id: the-departed-2006
+  status: approved
+  year: 2006
+  genre: crime
+  rating: R
+  difficulty: medium
+  titles:
+    original: "The Departed"
+    mexico: "Los infiltrados"
+    spain: "Infiltrados"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Río místico"
+    literal: "Los difuntos"
+    spain: null
+    invented: "El topo de Boston"
+  startEs:
+    similar: "Mystic River"
+    literal: "The Infiltrators"
+    spain: null
+    invented: "The Boston Mole"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-55983/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/martin-scorsese-mejores-peliculas.html
+  notes: "Spain's title is almost the right answer, so there is no Spain choice."
