@@ -6,7 +6,7 @@ import { matches, toRoundFilter, type FilterChoice } from '../../src/game/filter
 import { newDevice, playClassic, playSurvival, post, wrongOf } from './helpers.ts'
 
 // In the 15-movie fixture: 12 movies up to 1999, and 10 rated R or not rated.
-const OLD: FilterChoice = { decades: ['before-1990', '1990s'], ratings: [] }
+const OLD: FilterChoice = { decades: ['before-1980', '1980s', '1990s'], ratings: [] }
 const GROWN: FilterChoice = { decades: [], ratings: ['R', 'NR'] }
 const idsFor = (f: FilterChoice) => catalog.filter((m) => matches(m, toRoundFilter(f, config))).map((m) => m.id)
 const me = async (deviceId: string, now?: string) => (await post('/v1/session', { deviceId, now })).json.me

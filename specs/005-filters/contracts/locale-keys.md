@@ -10,7 +10,8 @@
 | `filter.scope` | For Classic and Survival. The daily challenge is the same for everyone. | Para Clásico y Supervivencia. El reto del día es el mismo para todos. |
 | `filter.decades` | Decade | Década |
 | `filter.ratings` | US age rating | Clasificación de Estados Unidos |
-| `filter.decade.before-1990` | 1980s and earlier | 80s y antes |
+| `filter.decade.before-1980` | 1970s and earlier | 70s y antes |
+| `filter.decade.1980s` | 1980s | 80s |
 | `filter.decade.1990s` | 1990s | 90s |
 | `filter.decade.2000s` | 2000s | 2000s |
 | `filter.decade.2010s` | 2010s | 2010s |

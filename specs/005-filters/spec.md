@@ -15,7 +15,7 @@ built on the 90-movie catalog.
 
 - Q: Build the filters before the catalog reaches 150 movies? → A: Yes.
 - Q: Only 3 of the PRD's 8 decades have 10 movies. How should the decade filter look? → A: Group the old
-  ones: 1980s and earlier, 1990s, 2000s, 2010s. Older decades split out, and the 2020s appear, once they
+  ones: 1970s and earlier, 1980s, 1990s, 2000s, 2010s. Older decades split out, and the 2020s appear, once they
   reach 10 movies.
 - Q: How should the rating filter look? → A: All five US ratings, each with its number of movies.
 
@@ -116,7 +116,7 @@ all movies.
 
 - **FR-001**: Before a Classic or Survival round the player MUST be able to choose any number of decades and any
   number of ratings. By default there MUST be no filter.
-- **FR-002**: The decades MUST be 1980s and earlier, 1990s, 2000s and 2010s. The groups MUST be read from the config
+- **FR-002**: The decades MUST be 1970s and earlier, 1980s, 1990s, 2000s and 2010s. The groups MUST be read from the config
   file, so one can be split or added as the catalog grows (constitution Principle V).
 - **FR-003**: The ratings MUST be the US ratings G, PG, PG-13, R and Not rated.
 - **FR-004**: Each option MUST show how many movies it has, and the screen MUST show how many match the whole
@@ -184,7 +184,7 @@ on the question; new movies; any change to scoring.
 Defaults the owner can still change:
 
 - The filters sit on the start screen, below the mode, closed until opened.
-- With today's catalog, "1980s and earlier" has 13 movies, 7 of them hard, so its rounds are harder than usual.
+- The 1980s got their own option on 2026-12-29, once the catalog had 16 movies from that decade. "1970s and earlier" has 23.
 - Small sets repeat movies often: a group of 13 fills one round and little more. More movies fix this.
 - Badges can be earned in filtered rounds even where a filter makes them easier (PRD section 4).
 - A child-friendly choice (G and PG) doesn't change the daily, which can include an R-rated movie, as the PRD accepts.

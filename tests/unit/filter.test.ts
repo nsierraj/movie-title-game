@@ -15,9 +15,9 @@ const subsets = <T>(items: readonly T[]): T[][] => items.reduce<T[][]>((all, x) 
 const every: FilterChoice[] = subsets(ids).flatMap((decades) => subsets(RATINGS).map((ratings) => ({ decades, ratings })))
 const poolOf = (c: FilterChoice) => movies.filter((m) => matches(m, toRoundFilter(c, config)))
 
-test('the count shown equals the matching movies, for all 512 combinations', () => {
+test('the count shown equals the matching movies, for all 1,024 combinations', () => {
   const counts = countMovies(movies, config)
-  expect(every).toHaveLength(512)
+  expect(every).toHaveLength(1024)
   for (const c of every) expect(countMatching(counts, c), JSON.stringify(c)).toBe(poolOf(c).length)
   expect(countMatching(counts, NO_FILTER)).toBe(movies.length)
 })
@@ -37,7 +37,7 @@ test('1,000 filtered rounds: only matching movies, full length, easy to hard, no
 })
 
 test('Survival uses every matching movie once, then stops', () => {
-  const pool = poolOf({ decades: ['before-1990'], ratings: [] })
+  const pool = poolOf({ decades: ['before-1980'], ratings: [] })
   const used = new Set<string>()
   for (let i = 0; i < pool.length; i++) used.add(nextMovie(pool, used, i, config, {}, createRng(i))!.id)
   expect(used.size).toBe(pool.length)

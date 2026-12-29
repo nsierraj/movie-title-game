@@ -84,7 +84,7 @@ Before a Classic or Survival round, the player can narrow the movies by decade a
 
 | Filter | Options |
 |---|---|
-| Decade | 1980s and earlier, 1990s, 2000s, 2010s. Older decades split out, and the 2020s appear, once they reach 10 movies [You, 2026-12-29] |
+| Decade | 1970s and earlier, 1980s, 1990s, 2000s, 2010s. Older decades split out, and the 2020s appear, once they reach 10 movies [You, 2026-12-29] |
 | Classification | G, PG, PG-13, R, Not rated, each with its number of movies [You, 2026-12-29] |
 
 Rules [Proposed]:
@@ -147,7 +147,7 @@ With questions ordered easy to hard, a perfect Classic round scores 2,825 and a 
 
 **Source [You]:** import from TMDB (The Movie Database), then you approve each title.
 
-**Launch size [Proposed]:** 150 movies, split 60 easy, 60 medium and 30 hard. That is the exact minimum for 30 days of daily challenges without a repeat. The catalog reached this target on 2026-12-29. Filters add a second target: at least 10 movies in every decade and every classification, so each option works on its own. Every classification now has at least 10. Decades before 1990 are still grouped; the 1980s (16) could now stand alone.
+**Launch size [Proposed]:** 150 movies, split 60 easy, 60 medium and 30 hard. That is the exact minimum for 30 days of daily challenges without a repeat. The catalog reached this target on 2026-12-29. Filters add a second target: at least 10 movies in every decade and every classification, so each option works on its own. Every classification now has at least 10. Decades before 1980 are still grouped.
 
 **What qualifies:** a US movie released in Mexico under a title that differs from the original. Movies that kept their English name are excluded, since there is nothing to guess.
 

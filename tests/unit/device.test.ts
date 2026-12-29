@@ -108,7 +108,7 @@ describe('legacy keys (step 1 ntwic.v1.seen)', () => {
 })
 
 describe('filters (005 FR-006)', () => {
-  const decades = ['before-1990', '1990s', '2000s']
+  const decades = ['before-1980', '1980s', '1990s', '2000s']
   test('none by default, or when the saved value is malformed', () => {
     for (const bad of [null, '{', 'null', '[]', '{"decades":"1990s","ratings":[]}']) {
       if (bad !== null) store.setItem('ntwic.v1.filters', bad)
