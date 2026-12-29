@@ -11,7 +11,7 @@ const result = { date: '2026-12-28', score: 650, marks: [true, true, true, true,
 
 test('has the name, date, right out of 5, score, marks and link, in the interface language', () => {
   expect(shareText('en', result, url)).toBe(`That's Not What It's Called · Dec 28, 2026\n4/5 · 650 points\n✅✅✅✅❌\n${url}`)
-  expect(shareText('es', result, url)).toBe(`That's Not What It's Called · 28 dic 2026\n4/5 · 650 puntos\n✅✅✅✅❌\n${url}`)
+  expect(shareText('es', result, url)).toBe(`¿Así le pusieron? · 28 dic 2026\n4/5 · 650 puntos\n✅✅✅✅❌\n${url}`)
 })
 
 test('the date never shifts with the time zone', () => {

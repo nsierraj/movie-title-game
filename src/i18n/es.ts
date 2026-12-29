@@ -3,7 +3,7 @@
 import type { MessageKey } from './en.ts'
 
 export const es = {
-  'app.title': "That's Not What It's Called",
+  'app.title': '¿Así le pusieron?',
   'start.tagline': 'Películas de Hollywood, títulos de México.',
   'start.chooseLanguage': '¿En qué idioma quieres empezar?',
   'start.english': 'English',

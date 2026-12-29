@@ -57,6 +57,15 @@ test('Change mode or language on Results returns to Start with the current langu
   await expect(page.getByLabel('Español', { exact: true })).toBeChecked()
 })
 
+test('Spanish comes first, and each language has its own game title', async ({ page }) => {
+  await page.goto('./')
+  await expect(page.locator('.language-option')).toHaveText(['Español', 'English'])
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('¿Así le pusieron?')
+  await expect(page).toHaveTitle('¿Así le pusieron?')
+  await page.getByLabel('English', { exact: true }).check()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText("That's Not What It's Called")
+})
+
 test('a first visit is in Spanish, with Spanish preselected, even in an English browser', async ({ page }) => {
   await page.goto('./')
   expect(await page.evaluate(() => navigator.language)).toMatch(/^en/)

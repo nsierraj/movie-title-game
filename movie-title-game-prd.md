@@ -227,7 +227,7 @@ Without a login, progress belongs to one browser. Clearing it wipes XP and badge
 
 | Decision | Answer |
 |---|---|
-| Name | That's Not What It's Called, in both interface languages |
+| Name | That's Not What It's Called in English, ¿Así le pusieron? in Spanish [You, 2026-12-29]. The installed app keeps the English name, because it can't follow the player's language |
 | Content | Anything goes, with filters for decade and classification |
 | Classification | US age rating in both languages |
 | Daily challenge | R-rated movies allowed |

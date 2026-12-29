@@ -35,7 +35,7 @@ del día y racha".
 ## Shared text
 
 ```text
-That's Not What It's Called · Dec 28, 2026        That's Not What It's Called · 28 dic 2026
+That's Not What It's Called · Dec 28, 2026        ¿Así le pusieron? · 28 dic 2026
 4/5 · 650 points                                  4/5 · 650 puntos
 ✅✅✅✅❌                                           ✅✅✅✅❌
 https://nsierraj.github.io/movie-title-game/      https://nsierraj.github.io/movie-title-game/

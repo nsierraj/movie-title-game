@@ -1,5 +1,7 @@
 # That's Not What It's Called
 
+*¿Así le pusieron?* in Spanish.
+
 A bilingual quiz about the titles American movies were released under in Mexico. You see a movie's
 original English title and pick its Mexican title from four choices, or start in Spanish and pick
 the original. After each answer a reveal card shows the original, Mexican and Spain titles and

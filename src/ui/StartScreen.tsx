@@ -150,8 +150,8 @@ export function StartScreen({
       )}
       <fieldset class="language-picker">
         <legend>{t(language, 'start.chooseLanguage')}</legend>
-        {option('en', 'start.english', 'en-US')}
         {option('es', 'start.spanish', 'es-MX')}
+        {option('en', 'start.english', 'en-US')}
       </fieldset>
       <DailyCard language={language} daily={daily} busy={busy} onPlay={onDaily} />
       <fieldset class="mode-picker">
