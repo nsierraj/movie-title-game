@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
-import { _resetMemory, clearLegacy, loadLanguage, loadMode, saveLanguage, saveMode } from '../../src/storage/device.ts'
+import { _resetMemory, clearLegacy, loadFilters,
+  loadLanguage, loadMode, saveFilters,
+  saveLanguage, saveMode } from '../../src/storage/device.ts'
 
 class FakeStorage {
   data = new Map<string, string>()
@@ -102,5 +104,20 @@ describe('legacy keys (step 1 ntwic.v1.seen)', () => {
   test('a throwing localStorage does not break clearLegacy', () => {
     vi.stubGlobal('localStorage', new ThrowingStorage())
     expect(() => clearLegacy()).not.toThrow()
+  })
+})
+
+describe('filters (005 FR-006)', () => {
+  const decades = ['before-1990', '1990s', '2000s']
+  test('none by default, or when the saved value is malformed', () => {
+    for (const bad of [null, '{', 'null', '[]', '{"decades":"1990s","ratings":[]}']) {
+      if (bad !== null) store.setItem('ntwic.v1.filters', bad)
+      expect(loadFilters(decades), String(bad)).toEqual({ decades: [], ratings: [] })
+    }
+  })
+  test('round-trips, and drops options that no longer exist', () => {
+    saveFilters({ decades: ['1990s'], ratings: ['G', 'PG'] })
+    expect(loadFilters(decades)).toEqual({ decades: ['1990s'], ratings: ['G', 'PG'] })
+    expect(loadFilters(['2000s'])).toEqual({ decades: [], ratings: ['G', 'PG'] })
   })
 })

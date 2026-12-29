@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
 import type { DailyStatus, LevelView } from '../api/types.ts'
+import type { FilterChoice, MovieCounts } from '../game/filter.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { format, t, type MessageKey } from '../i18n/index.ts'
 import type { Mode } from '../storage/device.ts'
 import { levelLabel } from './config.ts'
 import { DailyCard } from './DailyCard.tsx'
+import { FilterPicker, filterState } from './FilterPicker.tsx'
 
 type Props = {
   /** Interface language and preselected option: the saved one, else Spanish. */
@@ -13,6 +15,10 @@ type Props = {
   /** The mode last played, Classic on a first visit. Saved on Play. */
   mode: Mode
   onModeChange: (mode: Mode) => void
+  filters: FilterChoice
+  onFiltersChange: (choice: FilterChoice) => void
+  /** Movies per decade and rating; null until the session call returns. */
+  counts: MovieCounts | null
   onPlay: () => void
   /** Shown only after the first finished round; null until the session call returns. */
   level: LevelView | null
@@ -36,6 +42,9 @@ export function StartScreen({
   onLanguageChange,
   mode,
   onModeChange,
+  filters,
+  onFiltersChange,
+  counts,
   onPlay,
   level,
   daily,
@@ -48,7 +57,10 @@ export function StartScreen({
   onBoard,
 }: Props) {
   const [aboutOpen, setAboutOpen] = useState(false)
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const focusTarget = useRef<HTMLInputElement>(null)
+  const filterToggle = useRef<HTMLButtonElement>(null)
+  const filterStatus = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     // The preselected language option.
@@ -62,6 +74,18 @@ export function StartScreen({
   function dismiss() {
     onNewsDismiss()
     focusTarget.current?.focus() // the button that had focus is gone
+  }
+
+  function changeFilters(choice: FilterChoice) {
+    onFiltersChange(choice)
+    // "Clear" goes away with the filters.
+    if (choice.decades.length + choice.ratings.length === 0 && document.activeElement?.tagName === 'BUTTON') filterToggle.current?.focus()
+  }
+
+  function play() {
+    if (!filterState(filters, counts).tooFew) return onPlay()
+    setFiltersOpen(true)
+    filterStatus.current?.focus()
   }
 
   const option = (lang: StartLanguage, labelKey: 'start.english' | 'start.spanish', tag: string) => (
@@ -126,8 +150,8 @@ export function StartScreen({
       )}
       <fieldset class="language-picker">
         <legend>{t(language, 'start.chooseLanguage')}</legend>
-        {option('en', 'start.english', 'en-US')}
         {option('es', 'start.spanish', 'es-MX')}
+        {option('en', 'start.english', 'en-US')}
       </fieldset>
       <DailyCard language={language} daily={daily} busy={busy} onPlay={onDaily} />
       <fieldset class="mode-picker">
@@ -135,7 +159,17 @@ export function StartScreen({
         {modeOption('classic')}
         {modeOption('survival')}
       </fieldset>
-      <button class="button" type="button" onClick={onPlay} aria-disabled={busy ? 'true' : 'false'}>
+      <FilterPicker
+        language={language}
+        choice={filters}
+        counts={counts}
+        onChange={changeFilters}
+        open={filtersOpen}
+        onToggle={() => setFiltersOpen(!filtersOpen)}
+        toggleRef={filterToggle}
+        statusRef={filterStatus}
+      />
+      <button class="button" type="button" onClick={play} aria-disabled={busy ? 'true' : 'false'}>
         {busy ? t(language, 'net.loading') : t(language, 'start.play')}
       </button>
       <button class="text-button" type="button" onClick={onBoard}>

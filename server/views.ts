@@ -47,7 +47,9 @@ export type Results = {
   xp: number
   level: LevelView
   levelUp: boolean
-  /** null for the daily, which has no personal best. */
+  /** Played with filters, so it counts for no personal best or board. */
+  filtered: boolean
+  /** null for the daily and for filtered rounds, which have no personal best. */
   personalBest: { previous: number | null; isNew: boolean } | null
   newBadges: string[]
   /** null for the other modes. */
@@ -144,7 +146,8 @@ export function toResults(
     xp,
     level,
     levelUp: level.level > before.level,
-    personalBest: daily ? null : { previous: previousBest, isNew: previousBest === null || round.score > previousBest },
+    filtered: round.filter_json !== null,
+    personalBest: daily || round.filter_json !== null ? null : { previous: previousBest, isNew: previousBest === null || round.score > previousBest },
     newBadges,
     daily,
     board,

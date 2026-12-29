@@ -1,6 +1,7 @@
 // Response shapes from contracts/api.md, as the browser sees them. The browser never imports
 // server code (tests/unit/imports.test.ts); server/views.ts holds the same shapes.
 import type { BoardKind } from '../game/board.ts'
+import type { MovieCounts } from '../game/filter.ts'
 import type { LangTag, RoundMode, SourceType, StartLanguage } from '../game/types.ts'
 
 export type Hud = { score: number; combo: number; lives: number | null }
@@ -47,6 +48,7 @@ export type Results = {
   xp: number
   level: LevelView
   levelUp: boolean
+  filtered: boolean
   personalBest: { previous: number | null; isNew: boolean } | null
   newBadges: string[]
   daily: DailyResult | null
@@ -91,6 +93,6 @@ export type BoardView = {
 
 export type Current = { question: QuestionView } | { reveal: RevealView } | { results: Results } | Record<string, never>
 
-export type Session = { deviceId: string; me: Me; current: Current }
+export type Session = { deviceId: string; me: Me; current: Current; movieCounts: MovieCounts }
 
 export type ReportStatus = { status: 'recorded' | 'already-reported' }

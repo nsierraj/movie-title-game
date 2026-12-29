@@ -54,6 +54,11 @@ describe('each rule catches a broken config', () => {
     expect(broken((c) => (c.survival.lives = 0))).not.toEqual([])
   })
 
+  test('filters: enough movies for a round, and no repeated decade', () => {
+    expect(broken((c) => (c.filters.minMovies = 9))).not.toEqual([])
+    expect(broken((c) => c.filters.decades.push(c.filters.decades[0]))).not.toEqual([])
+  })
+
   test('nickname lengths are in order', () => {
     expect(broken((c) => (c.nickname.minLength = 16))).not.toEqual([])
   })

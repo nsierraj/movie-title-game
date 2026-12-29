@@ -1,4 +1,5 @@
-// Migrations run on live data: 0002 must keep every step 2 row (003 FR-025), and 0003 every daily (004 FR-030).
+// Migrations run on live data: 0002 must keep every step 2 row (003 FR-025), 0003 every daily (004 FR-030)
+// and 0004 every round (005 FR-019).
 import { applyD1Migrations } from 'cloudflare:test'
 import { env } from 'cloudflare:workers'
 import { expect, test } from 'vitest'
@@ -42,7 +43,12 @@ test('step 2 data survives, and the new indexes allow exactly one daily per date
   // Leaderboards: nothing changes, and nobody is on a board without joining.
   const kept = [...tables, 'round']
   const rows = await Promise.all(kept.map((t) => all(`SELECT * FROM ${t}`)))
-  await applyD1Migrations(db, env.TEST_MIGRATIONS)
+  await applyD1Migrations(db, env.TEST_MIGRATIONS.slice(0, 3))
   expect(await Promise.all(kept.map((t) => all(`SELECT * FROM ${t}`)))).toEqual(rows)
   for (const t of ['player', 'board', 'board_winner']) expect(await all(`SELECT * FROM ${t}`)).toEqual([])
+
+  // Filters: every earlier round counts as unfiltered.
+  await applyD1Migrations(db, env.TEST_MIGRATIONS)
+  expect(await Promise.all(tables.map((t) => all(`SELECT * FROM ${t}`)))).toEqual(rows.slice(0, -1))
+  expect(await all('SELECT * FROM round')).toEqual(rows.at(-1)!.map((r) => ({ ...r, filter_json: null })))
 })

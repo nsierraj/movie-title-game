@@ -3,7 +3,7 @@
 import type { MessageKey } from './en.ts'
 
 export const es = {
-  'app.title': "That's Not What It's Called",
+  'app.title': '¿Así le pusieron?',
   'start.tagline': 'Películas de Hollywood, títulos de México.',
   'start.chooseLanguage': '¿En qué idioma quieres empezar?',
   'start.english': 'English',
@@ -185,4 +185,22 @@ export const es = {
   'nickname.changes': "Cambiaste de apodo demasiadas veces hoy. Vuelve a intentar mañana.",
   'badge.blockbuster.name': "Taquillazo",
   'badge.blockbuster.condition': "Queda en primer lugar al cerrar una tabla, con al menos un rival",
+  // Filters (specs/005-filters/contracts/locale-keys.md). Confirmed by the owner on 2026-12-29 (T016).
+  'filter.all': "Con todas las películas",
+  'filter.active': "Solo: {choices}",
+  'filter.open': "Filtrar películas",
+  'filter.scope': "Para Clásico y Supervivencia. El reto del día es el mismo para todos.",
+  'filter.decades': "Década",
+  'filter.ratings': "Clasificación de Estados Unidos",
+  'filter.decade.before-1990': "80s y antes",
+  'filter.decade.1990s': "90s",
+  'filter.decade.2000s': "2000s",
+  'filter.decade.2010s': "2010s",
+  'filter.notRated': "Sin clasificación",
+  'filter.match': "Películas disponibles: {n}",
+  'filter.tooFewRating': "Se necesitan mínimo {min}. Agrega otra clasificación.",
+  'filter.tooFew': "Se necesitan mínimo {min}. Agrega otra década o clasificación.",
+  'filter.note': "Con filtros ganas XP e insignias, pero tus puntos no cuentan para la tabla ni para tu récord.",
+  'filter.clear': "Quitar filtros",
+  'results.filtered': "Jugaste con filtros, así que estos puntos no cuentan para la tabla ni para tu récord.",
 } as const satisfies Record<MessageKey, string>

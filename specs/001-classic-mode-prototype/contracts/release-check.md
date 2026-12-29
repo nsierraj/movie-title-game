@@ -32,6 +32,7 @@ Each approved record is checked in both starting languages.
 | RC-09 | error | Genre key exists in both locale files |
 | RC-10 | warning | The approved set cannot fill the difficulty mix (for example fewer than 4 hard) |
 | RC-11 | warning | The correct answer's length is outside 0.6× to 1.6× the average wrong-choice length |
+| RC-13 | error | A movie is in no decade filter or in two, or a decade has too few movies (added by `specs/005-filters`; the minimum is a warning in fixture builds) |
 
 ## Message format
 

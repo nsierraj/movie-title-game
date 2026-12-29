@@ -182,6 +182,24 @@ export const en = {
   'nickname.changes': "You've changed your nickname too many times today. Try again tomorrow.",
   'badge.blockbuster.name': "Blockbuster",
   'badge.blockbuster.condition': "Be first when a leaderboard closes, with at least one rival",
+  // Filters (specs/005-filters/contracts/locale-keys.md). Confirmed by the owner on 2026-12-29 (T016).
+  'filter.all': "Playing with all movies",
+  'filter.active': "Only: {choices}",
+  'filter.open': "Filter movies",
+  'filter.scope': "For Classic and Survival. The daily challenge is the same for everyone.",
+  'filter.decades': "Decade",
+  'filter.ratings': "US age rating",
+  'filter.decade.before-1990': "1980s and earlier",
+  'filter.decade.1990s': "1990s",
+  'filter.decade.2000s': "2000s",
+  'filter.decade.2010s': "2010s",
+  'filter.notRated': "Not rated",
+  'filter.match': "Matching movies: {n}",
+  'filter.tooFewRating': "You need at least {min}. Add another rating.",
+  'filter.tooFew': "You need at least {min}. Add another decade or rating.",
+  'filter.note': "With filters you earn XP and badges, but the score doesn't count for the leaderboard or your personal best.",
+  'filter.clear': "Clear filters",
+  'results.filtered': "You played with filters, so this score doesn't count for the leaderboard or your personal best.",
 } as const
 
 export type MessageKey = keyof typeof en

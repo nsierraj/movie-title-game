@@ -108,6 +108,10 @@ export const GameConfigSchema = z
       sequence: z.array(z.strictObject({ difficulty, count: z.number().int().nullable() })).min(1),
     }),
     daily: z.strictObject({ mix: perDifficulty(count) }),
+    filters: z.strictObject({
+      minMovies: z.number().int().positive(),
+      decades: z.array(z.strictObject({ id: nonEmpty, from: z.number().int().optional(), to: z.number().int().optional() })).min(1),
+    }),
     dayTimeZone: nonEmpty,
     limits: z.strictObject({ roundsPerDevicePerDay: z.number().int().positive() }),
     nickname: z.strictObject({

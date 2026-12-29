@@ -11,6 +11,7 @@ const good = () => structuredClone(loadFixtureCatalog())
 const config = () => {
   const cfg = structuredClone(loadConfig())
   cfg.release.minPerDifficulty = { easy: 4, medium: 4, hard: 2 }
+  cfg.filters.decades = [{ id: '1990s' }] // any year
   return cfg
 }
 const byId = (records: MovieRecord[], id: string) => records.find((r) => r.id === id)!
@@ -26,10 +27,10 @@ describe('runReleaseCheck on the good fixture', () => {
     expect(result.playable!.map((m) => m.id).sort()).toEqual([...approved].sort())
   })
 
-  test('projects to PlayableMovie: no status, rating, sources or notes', () => {
+  test('projects to PlayableMovie: no status, sources or notes', () => {
     for (const m of result.playable!) {
       expect(Object.keys(m).sort()).toEqual(
-        ['alsoValid', 'difficulty', 'genre', 'id', 'pinned', 'startEn', 'startEs', 'titles', 'year'].sort(),
+        ['alsoValid', 'difficulty', 'genre', 'id', 'pinned', 'rating', 'startEn', 'startEs', 'titles', 'year'].sort(),
       )
     }
   })
@@ -46,6 +47,23 @@ describe('runReleaseCheck on the good fixture', () => {
     const generated = JSON.parse(readRepoFile('src/generated/catalog.json')) as { id: string }[]
     const approved = new Set(good().filter((r) => r.status === 'approved').map((r) => r.id))
     for (const { id } of generated) expect(approved.has(id), id).toBe(true)
+  })
+})
+
+describe('RC-13, the decade filters', () => {
+  const run = (decades: { id: string; from?: number; to?: number }[], fixture = false) => {
+    const cfg = config()
+    cfg.filters.decades = decades
+    return runReleaseCheck(good(), cfg, localeKeys, { fixture })
+  }
+  test('a movie in no group, or in two, fails', () => {
+    expect(run([{ id: '1990s', to: 2010 }]).errors.map((e) => e.code)).toEqual(['RC-13'])
+    expect(run([{ id: '1990s' }, { id: '2000s', from: 2012 }], true).errors.map((e) => e.code)).toEqual(['RC-13'])
+  })
+  test('a group with too few movies fails, except in a fixture build', () => {
+    const groups = [{ id: '1990s', to: 2011 }, { id: '2010s', from: 2012 }]
+    expect(run(groups).errors.map((e) => e.message)).toEqual(['decade 2010s: 1 approved, 10 required'])
+    expect(run(groups, true).errors).toEqual([])
   })
 })
 

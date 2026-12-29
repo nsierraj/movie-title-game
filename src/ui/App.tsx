@@ -4,10 +4,12 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { ApiError, createClient, type ApiStatus } from '../api/client.ts'
 import type { BoardView, Current, LevelView, Me, Player, QuestionView, ReportStatus, Results, RevealView, Session } from '../api/types.ts'
 import type { BoardKind } from '../game/board.ts'
+import type { FilterChoice, MovieCounts } from '../game/filter.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { langTag, t, type MessageKey } from '../i18n/index.ts'
-import { clearLegacy, loadLanguage, loadMode, loadResultsShown, saveLanguage, saveMode, saveResultsShown, type Mode } from '../storage/device.ts'
+import { clearLegacy, loadFilters, loadLanguage, loadMode, loadResultsShown, saveFilters, saveLanguage, saveMode, saveResultsShown, type Mode } from '../storage/device.ts'
 import { BoardScreen } from './BoardScreen.tsx'
+import { config } from './config.ts'
 import { ConnectionBanner } from './ConnectionBanner.tsx'
 import { ProgressScreen } from './ProgressScreen.tsx'
 import { QuestionScreen } from './QuestionScreen.tsx'
@@ -82,6 +84,8 @@ const NAME_ERRORS: Record<string, MessageKey> = {
 export function App() {
   const [language, setLanguage] = useState<StartLanguage>(() => loadLanguage() ?? DEFAULT_LANGUAGE)
   const [mode, setMode] = useState<Mode>(loadMode)
+  const [filters, setFilters] = useState<FilterChoice>(() => loadFilters(config.filters.decades.map((d) => d.id)))
+  const [counts, setCounts] = useState<MovieCounts | null>(null)
   const [screen, setScreen] = useState<Screen>({ kind: 'start' })
   const [level, setLevel] = useState<LevelView | null>(null)
   /** Badges and bests; null until loaded, and again once a round has changed them. */
@@ -127,6 +131,7 @@ export function App() {
     const s = await client.session<Session>()
     setMe(s.me)
     setPlayer(s.me.player)
+    setCounts(s.movieCounts)
     setNews(s.me.unannounced)
     // Every finished round leaves a best or, for the daily, some XP.
     setLevel(s.me.best.classic !== null || s.me.best.survival !== null || s.me.level.xp > 0 ? s.me.level : null)
@@ -163,6 +168,12 @@ export function App() {
       setScreen({ kind: 'start' })
       screenKind.current = 'start'
       await startSession(true).catch(() => setNetMessage('net.error'))
+      return
+    }
+    if (err.code === 'too-few-movies') {
+      // The catalog changed since the counts loaded. New ones make the start screen explain it.
+      setScreen({ kind: 'start' })
+      await startSession(false).catch(() => setNetMessage('net.error'))
       return
     }
     if (err.code === 'unknown-device' || err.code === 'not-found') {
@@ -210,7 +221,7 @@ export function App() {
     try {
       await ready.current
       if (ready.current === null) await startSession(false)
-      const question = await client.post<QuestionView>('/v1/rounds', { mode: chosen, lang: language, seed: seedFromUrl() })
+      const question = await client.post<QuestionView>('/v1/rounds', { mode: chosen, lang: language, filter: filters, seed: seedFromUrl() })
       setNetMessage(null)
       leaveStart()
       setScreen({ kind: 'question', question, pending: null, reveal: null })
@@ -353,6 +364,12 @@ export function App() {
         onLanguageChange={chooseLanguage}
         mode={mode}
         onModeChange={setMode}
+        filters={filters}
+        onFiltersChange={(choice) => {
+          setFilters(choice)
+          saveFilters(choice)
+        }}
+        counts={counts}
         onPlay={() => play(mode)}
         level={level}
         daily={me?.daily ?? null}

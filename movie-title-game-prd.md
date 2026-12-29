@@ -5,8 +5,8 @@ A bilingual quiz about what American movies are called in Mexico.
 | | |
 |---|---|
 | Owner | Amado Sierra |
-| Status | v1.5, 2026-12-29 |
-| Next step | Finish step 3 (section 13): leaderboards (`specs/004-leaderboards/`), then the rest of the catalog and the filters |
+| Status | v1.6, 2026-12-29 |
+| Next step | Finish step 3 (section 13): filters (`specs/005-filters/`), then the rest of the catalog |
 
 **How to read this.** Items marked **[You]** are your answers. Items marked **[Proposed]** are defaults that stand unless you change them. **[TBD]** means nobody knows yet.
 
@@ -84,8 +84,8 @@ Before a Classic or Survival round, the player can narrow the movies by decade a
 
 | Filter | Options |
 |---|---|
-| Decade | 1950s and earlier, 1960s, 1970s, 1980s, 1990s, 2000s, 2010s, 2020s |
-| Classification | G, PG, PG-13, R, Not rated |
+| Decade | 1980s and earlier, 1990s, 2000s, 2010s. Older decades split out, and the 2020s appear, once they reach 10 movies [You, 2026-12-29] |
+| Classification | G, PG, PG-13, R, Not rated, each with its number of movies [You, 2026-12-29] |
 
 Rules [Proposed]:
 
@@ -95,7 +95,7 @@ Rules [Proposed]:
 - If the set is too small to avoid repeats across 5 rounds, the oldest-seen movies come back first.
 - Filtered rounds earn XP, badges and combos. They don't count for the Survival leaderboard or personal bests, because a player could pick the decade they know by heart. [You]
 - The daily challenge has no filters. Everyone gets the same 5 movies, and R-rated ones are allowed. [You]
-- The game remembers the last filters on that device.
+- The game remembers the last filters on that device, and always shows the active ones and what they don't count for.
 
 ## 5. Gamification [You]
 
@@ -147,7 +147,7 @@ With questions ordered easy to hard, a perfect Classic round scores 2,825 and a 
 
 **Source [You]:** import from TMDB (The Movie Database), then you approve each title.
 
-**Launch size [Proposed]:** 150 movies, split 60 easy, 60 medium and 30 hard. That is the exact minimum for 30 days of daily challenges without a repeat. The catalog reached 90 on 2026-12-29 (36 easy, 32 medium, 22 hard), enough for 16 days. Filters add a second target: at least 10 movies in every decade and every classification, so each option works on its own.
+**Launch size [Proposed]:** 150 movies, split 60 easy, 60 medium and 30 hard. That is the exact minimum for 30 days of daily challenges without a repeat. The catalog reached 90 on 2026-12-29 (36 easy, 32 medium, 22 hard), enough for 16 days. Filters add a second target: at least 10 movies in every decade and every classification, so each option works on its own. Decades are grouped until they get there; G (5) and Not rated (4) still need more.
 
 **What qualifies:** a US movie released in Mexico under a title that differs from the original. Movies that kept their English name are excluded, since there is nothing to guess.
 
@@ -227,7 +227,7 @@ Without a login, progress belongs to one browser. Clearing it wipes XP and badge
 
 | Decision | Answer |
 |---|---|
-| Name | That's Not What It's Called, in both interface languages |
+| Name | That's Not What It's Called in English, ¿Así le pusieron? in Spanish [You, 2026-12-29]. The installed app keeps the English name, because it can't follow the player's language |
 | Content | Anything goes, with filters for decade and classification |
 | Classification | US age rating in both languages |
 | Daily challenge | R-rated movies allowed |
@@ -251,7 +251,7 @@ Without a login, progress belongs to one browser. Clearing it wipes XP and badge
 
 1. **Prove the content.** 20 approved movies, Classic mode, no backend. Five family members play it. Go on only if they ask for another round.
 2. **Prove the loop.** Backend, scoring, XP, badges and Survival, with the catalog grown to 40 movies. Go on only if at least 3 of 5 family players come back unprompted on 2 different days within 2 weeks. [You] *Changed 2026-12-28:* step 2 is live and its playtest runs to 2027-01-10, but the owner chose to start step 3 without waiting. The playtest result is now information, not a gate. [You]
-3. **Launch.** Daily challenge, leaderboards, sharing, the full catalog and the filters, which need that catalog to be useful. Built in slices, each released when ready; the daily challenge and sharing came first, then leaderboards. [You]
+3. **Launch.** Daily challenge, leaderboards, sharing, the full catalog and the filters, which need that catalog to be useful. Built in slices, each released when ready; the daily challenge and sharing came first, then leaderboards, then the filters, ahead of the full catalog. [You]
 
 ## Appendix: starter titles
 

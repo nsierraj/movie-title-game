@@ -49,6 +49,16 @@ export function checkConfigRules(c: GameConfig, localeKeys?: { en: readonly stri
 
   if (c.nickname.minLength > c.nickname.maxLength) out.push('nickname.minLength is above nickname.maxLength')
 
+  if (c.filters.minMovies < c.classic.questionsPerRound) out.push('filters.minMovies is below classic.questionsPerRound')
+  const decades = c.filters.decades.map((d) => d.id)
+  if (new Set(decades).size < decades.length) out.push('a filters.decades id repeats')
+  for (const lang of ['en', 'es'] as const) {
+    for (const id of decades) {
+      const key = `filter.decade.${id}`
+      if (localeKeys && !localeKeys[lang].includes(key)) out.push(`"${key}" missing from ${lang} locale`)
+    }
+  }
+
   const ids = new Set<string>()
   for (const b of c.badges) {
     if (ids.has(b.id)) out.push(`badge id ${b.id} repeats`)

@@ -1,16 +1,19 @@
 # That's Not What It's Called
 
+*¿Así le pusieron?* in Spanish.
+
 A bilingual quiz about the titles American movies were released under in Mexico. You see a movie's
 original English title and pick its Mexican title from four choices, or start in Spanish and pick
 the original. After each answer a reveal card shows the original, Mexican and Spain titles and
 explains every wrong choice. Classic is a round of 10 movies, easy to hard. Survival goes on until
 you miss three. The daily challenge gives everyone the same 5 movies, once a day, with a result to
 share that gives nothing away. Points, levels and 18 badges carry over between rounds. Players who choose a nickname appear on
-two leaderboards: today's challenge and the week's Survival.
+two leaderboards: today's challenge and the week's Survival. Classic and Survival can be filtered by decade
+and US age rating; filtered rounds don't count for leaderboards or personal bests.
 
 Play it: https://nsierraj.github.io/movie-title-game/
 
-**Status**: live. Next in step 3: more movies and filters.
+**Status**: live. Next in step 3: more movies.
 
 ## How it works
 
@@ -53,7 +56,7 @@ Requires Node 26 or later.
 3. Run `npm run catalog` until it reports 0 errors, then open a pull request. CI runs the same check
    and blocks the merge if it fails.
 
-The checks (RC-01 to RC-12) are listed in
+The checks (RC-01 to RC-13) are listed in
 [contracts/release-check.md](specs/001-classic-mode-prototype/contracts/release-check.md), and
 the record format in [contracts/catalog-schema.md](specs/001-classic-mode-prototype/contracts/catalog-schema.md).
 
@@ -75,6 +78,8 @@ skipped until the Cloudflare setup in
 
 ## Design documents
 
+- Step 3, filters: [spec](specs/005-filters/spec.md), [plan](specs/005-filters/plan.md),
+  [tasks](specs/005-filters/tasks.md), [quickstart](specs/005-filters/quickstart.md)
 - Step 3, leaderboards: [spec](specs/004-leaderboards/spec.md), [plan](specs/004-leaderboards/plan.md),
   [tasks](specs/004-leaderboards/tasks.md), [quickstart](specs/004-leaderboards/quickstart.md)
 - Step 3, daily challenge: [spec](specs/003-daily-challenge/spec.md), [plan](specs/003-daily-challenge/plan.md),

@@ -37,7 +37,7 @@ function entriesBetween(ctx: Ctx, kind: BoardKind, from: string, to: string): Pr
   const counted =
     kind === 'daily'
       ? "r.daily_date BETWEEN ? AND ? AND r.day = r.daily_date AND r.status = 'finished'"
-      : "r.mode = 'survival' AND r.day BETWEEN ? AND ? AND r.daily_date IS NULL AND r.status IN ('finished', 'completed')"
+      : "r.mode = 'survival' AND r.day BETWEEN ? AND ? AND r.daily_date IS NULL AND r.filter_json IS NULL AND r.status IN ('finished', 'completed')"
   return ctx.db.all<BoardEntry>(
     `SELECT r.device_id AS deviceId, p.name, p.joined_at AS joinedAt, r.day, r.score,
        COALESCE((SELECT SUM(a.ms) FROM answer a WHERE a.round_id = r.id), 0) AS ms
@@ -167,9 +167,9 @@ export async function viewBoard(ctx: Ctx, deviceId: string, body: Record<string,
  */
 export type BoardResult = { kind: BoardKind; counts: boolean; rank: number | null }
 
-/** What a round's results say about its board: null for Classic, and once that board has closed. */
+/** What a round's results say about its board: null for Classic, for a filtered run, and once that board has closed. */
 export async function boardResult(ctx: Ctx, round: RoundRow): Promise<BoardResult | null> {
-  if (round.mode === 'classic' || round.day === null) return null
+  if (round.mode === 'classic' || round.filter_json !== null || round.day === null) return null
   const kind = round.mode
   if (kind === 'daily' && round.day !== round.daily_date) return { kind, counts: false, rank: null }
   if (periodOf(kind, round.day) !== periodOf(kind, todayOf(ctx))) return null

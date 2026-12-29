@@ -8,7 +8,7 @@ the owner on 2026-12-27 (T040).
 
 | Key | English | Spanish |
 |---|---|---|
-| `app.title` | That's Not What It's Called | That's Not What It's Called |
+| `app.title` | That's Not What It's Called | ¿Así le pusieron? |
 | `start.tagline` | Hollywood movies, Mexican titles. | Películas de Hollywood, títulos de México. |
 | `start.chooseLanguage` | Which language do you want to start in? | ¿En qué idioma quieres empezar? |
 | `start.english` | English | English |
@@ -53,7 +53,7 @@ the owner on 2026-12-27 (T040).
 
 Notes:
 
-- `app.title` is the same in both languages, as PRD section 12 settles.
+- `app.title` has its own Spanish name since 2026-12-29 (PRD section 12).
 - `start.english` and `start.spanish` stay in their own language whatever the interface
   language is, so a player can always find their language.
 - `question.prompt` differs by language on purpose. An English-start player is asked for the

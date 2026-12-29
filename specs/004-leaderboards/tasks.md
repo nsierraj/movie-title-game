@@ -46,7 +46,7 @@
 ## Owner tasks
 
 - [X] T021 **Owner task**: approve the strings in contracts/locale-keys.md
-- [ ] T022 **Owner task**: back up the live database before the merge
+- [X] T022 **Owner task**: back up the live database before the merge
 - [ ] T023 **Owner task**: quickstart.md step 4 on real phones after the deploy
 
 ## Dependencies
