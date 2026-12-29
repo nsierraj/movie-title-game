@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-29
 
-**Status**: Built; strings waiting for the owner's approval
+**Status**: Built; strings approved by the owner on 2026-12-29
 
 **Input**: The "titles I missed" list, a should-have in PRD section 7.
 
