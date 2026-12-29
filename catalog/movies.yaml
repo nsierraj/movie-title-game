@@ -1831,3 +1831,894 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/martin-scorsese-mejores-peliculas.html
   notes: "Spain's title is almost the right answer, so there is no Spain choice."
+- id: the-green-mile-1999
+  status: draft
+  year: 1999
+  genre: drama
+  rating: R
+  difficulty: easy
+  titles:
+    original: "The Green Mile"
+    mexico: "Milagros inesperados"
+    spain: "La milla verde"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Sueño de fuga"
+    literal: "La milla verde"
+    spain: null
+    invented: "El ratón del pabellón"
+  startEs:
+    similar: "The Shawshank Redemption"
+    literal: "Unexpected Miracles"
+    spain: null
+    invented: "The Mouse on Death Row"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-22779/
+    - label: "Milenio"
+      url: https://www.milenio.com/espectaculos/cine/peliculas-de-1999-que-fueron-un-exito-en-taquilla
+  notes: "The literal translation is also Spain's title, so it counts once."
+- id: the-emperors-new-groove-2000
+  status: draft
+  year: 2000
+  genre: comedy
+  rating: G
+  difficulty: easy
+  titles:
+    original: "The Emperor's New Groove"
+    mexico: "Las locuras del emperador"
+    spain: "El emperador y sus locuras"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "El planeta del tesoro"
+    literal: "El nuevo ritmo del emperador"
+    spain: null
+    invented: "La llama que quería reinar"
+  startEs:
+    similar: "Treasure Planet"
+    literal: "The Emperor's Follies"
+    spain: null
+    invented: "The Llama King"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-29362/
+    - label: "El Universal"
+      url: https://www.eluniversal.com.mx/espectaculos/que-ver-las-locuras-del-emperador-lecciones-divertidas-de-empatia/
+  notes: "Spain's title is the right answer reordered, so there is no Spain choice."
+- id: brother-bear-2003
+  status: draft
+  year: 2003
+  genre: comedy
+  rating: G
+  difficulty: easy
+  titles:
+    original: "Brother Bear"
+    mexico: "Tierra de osos"
+    spain: "Hermano oso"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Spirit: El corcel indomable"
+    literal: "Hermano oso"
+    spain: null
+    invented: "Huellas en la nieve"
+  startEs:
+    similar: "Spirit: Stallion of the Cimarron"
+    literal: "Land of Bears"
+    spain: null
+    invented: "Paw Prints in the Snow"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-51506/
+    - label: "El Universal"
+      url: https://archivo.eluniversal.com.mx/notas/190997.html
+  notes: "The literal translation is also Spain's title, so it counts once."
+- id: freaky-friday-2003
+  status: draft
+  year: 2003
+  genre: comedy
+  rating: PG
+  difficulty: easy
+  titles:
+    original: "Freaky Friday"
+    mexico: "Un viernes de locos"
+    spain: "Ponte en mi lugar"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Juego de gemelas"
+    literal: "Viernes raro"
+    spain: "Ponte en mi lugar"
+    invented: "Mi mamá tiene quince años"
+  startEs:
+    similar: "The Parent Trap"
+    literal: "A Madhouse Friday"
+    spain: "Put Yourself in My Place"
+    invented: "My Mom Is Fifteen"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-45664/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/un-viernes-de-locos-2-jamie-lee-curtis.html
+- id: the-princess-diaries-2001
+  status: draft
+  year: 2001
+  genre: comedy
+  rating: G
+  difficulty: easy
+  titles:
+    original: "The Princess Diaries"
+    mexico: "El diario de la princesa"
+    spain: "Princesa por sorpresa"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "La nueva cenicienta"
+    literal: null
+    spain: "Princesa por sorpresa"
+    invented: "Una corona en la mochila"
+  startEs:
+    similar: "A Cinderella Story"
+    literal: null
+    spain: "Surprise Princess"
+    invented: "A Crown in My Backpack"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-29208/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/diario-de-la-princesa-3-anne-hathaway.html
+  notes: "Mexico's title is almost the literal translation, so there is no literal choice."
+- id: the-pacifier-2005
+  status: draft
+  year: 2005
+  genre: comedy
+  rating: PG
+  difficulty: easy
+  titles:
+    original: "The Pacifier"
+    mexico: "Una niñera a prueba de balas"
+    spain: "Un canguro superduro"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "La guardería de papá"
+    literal: "El chupón"
+    spain: "Un canguro superduro"
+    invented: "Pañales en la mira"
+  startEs:
+    similar: "Daddy Day Care"
+    literal: "The Bulletproof Nanny"
+    spain: "A Super Tough Babysitter"
+    invented: "Operation Diapers"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-55106/
+    - label: "Excélsior"
+      url: https://www.excelsior.com.mx/trending/a-todo-gas-estos-son-los-nombres-espanoles-de-peliculas-mas-extranos/1551261
+- id: bruce-almighty-2003
+  status: draft
+  year: 2003
+  genre: comedy
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: "Bruce Almighty"
+    mexico: "Todopoderoso"
+    spain: "Como Dios"
+  alsoValid:
+    es: ["Todo Poderoso", "Bruce todopoderoso"]
+    en: []
+  startEn:
+    similar: "¡Sí señor!"
+    literal: null
+    spain: "Como Dios"
+    invented: "Dios por una semana"
+  startEs:
+    similar: "Yes Man"
+    literal: "All-Powerful"
+    spain: "Like God"
+    invented: "God for a Week"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-43219/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/jim-carrey-en-secuela-de-todopoderoso.html
+  notes: "SensaCine México writes it as two words. The literal translation (Bruce todopoderoso) is too close to the right answer."
+- id: taken-2008
+  status: draft
+  year: 2008
+  genre: action
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: "Taken"
+    mexico: "Búsqueda implacable"
+    spain: "Venganza"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Hombre en llamas"
+    literal: "Arrebatada"
+    spain: "Venganza"
+    invented: "Rescate en París"
+  startEs:
+    similar: "Man on Fire"
+    literal: "Relentless Search"
+    spain: "Vengeance"
+    invented: "Rescue in Paris"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-126169/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/40588-review-cine-busqueda-implacable-3.html
+- id: the-day-after-tomorrow-2004
+  status: draft
+  year: 2004
+  genre: action
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: "The Day After Tomorrow"
+    mexico: "El día después de mañana"
+    spain: "El día de mañana"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Impacto profundo"
+    literal: null
+    spain: "El día de mañana"
+    invented: "Nueva York bajo cero"
+  startEs:
+    similar: "Deep Impact"
+    literal: null
+    spain: "Tomorrow's Day"
+    invented: "New York Below Zero"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-45361/
+    - label: "El Universal"
+      url: https://archivo.eluniversal.com.mx/espectaculos/53106.html
+  notes: "Mexico's title is the literal translation, so there is no literal choice."
+- id: cast-away-2000
+  status: draft
+  year: 2000
+  genre: drama
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: "Cast Away"
+    mexico: "Náufrago"
+    spain: "Náufrago"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "La terminal"
+    literal: "Abandonado"
+    spain: null
+    invented: "La isla de Wilson"
+  startEs:
+    similar: "The Terminal"
+    literal: "The Shipwrecked Man"
+    spain: null
+    invented: "Wilson's Island"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-27770/
+    - label: "Informador"
+      url: https://www.informador.mx/Entretenimiento/Tom-Hanks-se-reune-con-Wilson-de-Naufrago-20150206-0065.html
+  notes: "Spain and Mexico share the title, so there is no Spain choice."
+- id: miss-congeniality-2000
+  status: draft
+  year: 2000
+  genre: comedy
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: "Miss Congeniality"
+    mexico: "Miss Simpatía"
+    spain: "Miss Agente Especial"
+  alsoValid:
+    es: ["Señorita Simpatía"]
+    en: []
+  startEn:
+    similar: "Legalmente rubia"
+    literal: null
+    spain: "Miss Agente Especial"
+    invented: "La reina encubierta"
+  startEs:
+    similar: "Legally Blonde"
+    literal: "Miss Sympathy"
+    spain: "Miss Special Agent"
+    invented: "The Undercover Queen"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-26861/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/miss-simpatia-cosas-que-no-sabias.html
+  notes: "Mexico's title is close to the literal translation, so there is no literal choice when starting in English."
+- id: wreck-it-ralph-2012
+  status: draft
+  year: 2012
+  genre: comedy
+  rating: PG
+  difficulty: easy
+  titles:
+    original: "Wreck-It Ralph"
+    mexico: "Ralph el demoledor"
+    spain: "¡Rompe Ralph!"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Megamente"
+    literal: null
+    spain: "¡Rompe Ralph!"
+    invented: "El villano del videojuego"
+  startEs:
+    similar: "Megamind"
+    literal: "Ralph the Demolisher"
+    spain: null
+    invented: "The Video Game Villain"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-190157/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/ralph-el-demoledor-chilindrina-fuera.html
+  notes: "The literal translation is almost Spain's title. Spain's title translated back is almost the original."
+- id: flushed-away-2006
+  status: draft
+  year: 2006
+  genre: comedy
+  rating: PG
+  difficulty: medium
+  titles:
+    original: "Flushed Away"
+    mexico: "Lo que el agua se llevó"
+    spain: "Ratónpolis"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Pollitos en fuga"
+    literal: "Por el inodoro"
+    spain: "Ratónpolis"
+    invented: "Una rata de mundo"
+  startEs:
+    similar: "Chicken Run"
+    literal: "Gone with the Water"
+    spain: "Mouseopolis"
+    invented: "A Rat About Town"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-57967/
+    - label: "El Universal"
+      url: https://www.eluniversal.com.mx/espectaculos/aardman-animations-50-anos-de-animar-lo-inanimado/
+  notes: "Mexico's title is a pun on Lo que el viento se llevó (Gone with the Wind), and the literal choice keeps it."
+- id: the-break-up-2006
+  status: draft
+  year: 2006
+  genre: comedy
+  rating: PG-13
+  difficulty: medium
+  titles:
+    original: "The Break-Up"
+    mexico: "Viviendo con mi ex"
+    spain: "Separados"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Amor a segunda vista"
+    literal: "La ruptura"
+    spain: "Separados"
+    invented: "El departamento es mío"
+  startEs:
+    similar: "Two Weeks Notice"
+    literal: "Living with My Ex"
+    spain: "Separated"
+    invented: "The Apartment Is Mine"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-60803/
+    - label: "Excélsior"
+      url: https://www.excelsior.com.mx/funcion/2014/07/03/968733
+- id: the-purge-2013
+  status: draft
+  year: 2013
+  genre: thriller
+  rating: R
+  difficulty: medium
+  titles:
+    original: "The Purge"
+    mexico: "La noche de la expiación"
+    spain: "The Purge: La noche de las bestias"
+  alsoValid:
+    es: ["12 horas para sobrevivir"]
+    en: []
+  startEn:
+    similar: "Un lugar en silencio"
+    literal: "La purga"
+    spain: "La noche de las bestias"
+    invented: "Doce horas sin ley"
+  startEs:
+    similar: "A Quiet Place"
+    literal: "The Night of Atonement"
+    spain: "The Night of the Beasts"
+    invented: "Twelve Hours Without Law"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-201653/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/37320-review-br-la-noche-de-la-expiacion.html
+  notes: "The Spain choice is shortened so it doesn't repeat the original title. 12 horas para sobrevivir (a series title, from memory, not sourced) is accepted as correct so it never shows as a wrong choice."
+- id: get-out-2017
+  status: draft
+  year: 2017
+  genre: thriller
+  rating: R
+  difficulty: medium
+  titles:
+    original: "Get Out"
+    mexico: "¡Huye!"
+    spain: "Déjame salir"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Nosotros"
+    literal: "Fuera de aquí"
+    spain: "Déjame salir"
+    invented: "La taza de té"
+  startEs:
+    similar: "Us"
+    literal: "Flee!"
+    spain: "Let Me Out"
+    invented: "The Teacup"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-241160/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/huye-get-out-critica-63951.html
+- id: central-intelligence-2016
+  status: draft
+  year: 2016
+  genre: comedy
+  rating: PG-13
+  difficulty: medium
+  titles:
+    original: "Central Intelligence"
+    mexico: "Un espía y medio"
+    spain: "Un espía y medio"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Chicas armadas y peligrosas"
+    literal: "Inteligencia central"
+    spain: null
+    invented: "Mi amigo el agente"
+  startEs:
+    similar: "The Heat"
+    literal: "A Spy and a Half"
+    spain: null
+    invented: "My Buddy the Agent"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-171204/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/un-espia-y-medio-review-59436.html
+  notes: "Spain and Mexico share the title, so there is no Spain choice."
+- id: the-italian-job-2003
+  status: draft
+  year: 2003
+  genre: action
+  rating: PG-13
+  difficulty: medium
+  titles:
+    original: "The Italian Job"
+    mexico: "La estafa maestra"
+    spain: null
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "La gran estafa"
+    literal: "El trabajo italiano"
+    spain: null
+    invented: "Oro en Venecia"
+  startEs:
+    similar: "Ocean's Eleven"
+    literal: "The Master Con"
+    spain: null
+    invented: "Gold in Venice"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-45049/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/23937-los-errores-de-la-estafa-maestra.html
+  notes: "Spain kept the original title. The 1969 original had another title in Spain; the year on screen settles it."
+- id: daddys-home-2015
+  status: draft
+  year: 2015
+  genre: comedy
+  rating: PG-13
+  difficulty: medium
+  titles:
+    original: "Daddy's Home"
+    mexico: "Guerra de papás"
+    spain: "Padres por desigual"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Son como niños"
+    literal: "Papá está en casa"
+    spain: "Padres por desigual"
+    invented: "El padrastro perfecto"
+  startEs:
+    similar: "Grown Ups"
+    literal: "War of the Dads"
+    spain: "Unequal Fathers"
+    invented: "The Perfect Stepdad"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-180723/
+    - label: "Excélsior"
+      url: https://www.excelsior.com.mx/opinion/la-critica/2016/01/31/1072114
+- id: chicken-run-2000
+  status: draft
+  year: 2000
+  genre: comedy
+  rating: G
+  difficulty: medium
+  titles:
+    original: "Chicken Run"
+    mexico: "Pollitos en fuga"
+    spain: "Chicken Run: Evasión en la granja"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Vecinos invasores"
+    literal: "Corral de gallinas"
+    spain: "Evasión en la granja"
+    invented: "Alas de libertad"
+  startEs:
+    similar: "Over the Hedge"
+    literal: "Runaway Chicks"
+    spain: "Escape from the Farm"
+    invented: "Wings of Freedom"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-27791/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/secuela-pollitos-en-fuga-streaming.html
+  notes: "The Spain choice is shortened so it doesn't repeat the original title."
+- id: over-the-hedge-2006
+  status: draft
+  year: 2006
+  genre: comedy
+  rating: PG
+  difficulty: medium
+  titles:
+    original: "Over the Hedge"
+    mexico: "Vecinos invasores"
+    spain: "Vecinos invasores"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "El espantatiburones"
+    literal: "Sobre la cerca"
+    spain: null
+    invented: "Asalto a la despensa"
+  startEs:
+    similar: "Shark Tale"
+    literal: "Invading Neighbors"
+    spain: null
+    invented: "Raiding the Pantry"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-47019/
+    - label: "El Universal"
+      url: https://archivo.eluniversal.com.mx/columnas/59068.html
+  notes: "Spain and Mexico share the title, so there is no Spain choice."
+- id: the-fault-in-our-stars-2014
+  status: draft
+  year: 2014
+  genre: romance
+  rating: PG-13
+  difficulty: medium
+  titles:
+    original: "The Fault in Our Stars"
+    mexico: "Bajo la misma estrella"
+    spain: "Bajo la misma estrella"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Yo antes de ti"
+    literal: "La culpa es de las estrellas"
+    spain: null
+    invented: "Un viaje a Ámsterdam"
+  startEs:
+    similar: "Me Before You"
+    literal: "Under the Same Star"
+    spain: null
+    invented: "A Trip to Amsterdam"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-218926/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/37182-trailer-bajo-la-misma-estrella.html
+  notes: "Spain and Mexico share the title, so there is no Spain choice."
+- id: knives-out-2019
+  status: draft
+  year: 2019
+  genre: crime
+  rating: PG-13
+  difficulty: hard
+  titles:
+    original: "Knives Out"
+    mexico: "Entre navajas y secretos"
+    spain: "Puñales por la espalda"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Asesinato en el Expreso de Oriente"
+    literal: "Cuchillos fuera"
+    spain: "Puñales por la espalda"
+    invented: "La herencia Thrombey"
+  startEs:
+    similar: "Murder on the Orient Express"
+    literal: "Between Razors and Secrets"
+    spain: "Daggers in the Back"
+    invented: "The Thrombey Inheritance"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-267546/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/entre-navajas-y-secretos-knives-out-critica.html
+- id: the-heat-2013
+  status: draft
+  year: 2013
+  genre: comedy
+  rating: R
+  difficulty: hard
+  titles:
+    original: "The Heat"
+    mexico: "Chicas armadas y peligrosas"
+    spain: "Cuerpos especiales"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Damas en guerra"
+    literal: "El calor"
+    spain: "Cuerpos especiales"
+    invented: "Malas compañeras"
+  startEs:
+    similar: "Bridesmaids"
+    literal: "Armed and Dangerous Girls"
+    spain: "Special Forces"
+    invented: "Bad Partners"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-207813/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/31715-review-cine-chicas-armadas-y-peligrosas.html
+- id: nightcrawler-2014
+  status: draft
+  year: 2014
+  genre: thriller
+  rating: R
+  difficulty: hard
+  titles:
+    original: "Nightcrawler"
+    mexico: "Primicia mortal"
+    spain: null
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Zodiaco"
+    literal: "El reptador nocturno"
+    spain: null
+    invented: "El cazador de noticias"
+  startEs:
+    similar: "Zodiac"
+    literal: "Deadly Scoop"
+    spain: null
+    invented: "The News Hunter"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-222858/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/39507-review-cine-primicia-mortal.html
+  notes: "Spain kept the original title, so there is no Spain choice."
+- id: what-lies-beneath-2000
+  status: draft
+  year: 2000
+  genre: thriller
+  rating: PG-13
+  difficulty: hard
+  titles:
+    original: "What Lies Beneath"
+    mexico: "Revelaciones"
+    spain: "Lo que la verdad esconde"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "El sexto sentido"
+    literal: "Lo que yace debajo"
+    spain: "Lo que la verdad esconde"
+    invented: "La mujer del lago"
+  startEs:
+    similar: "The Sixth Sense"
+    literal: "Revelations"
+    spain: "What the Truth Hides"
+    invented: "The Girl in the Lake"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-23834/
+    - label: "Excélsior"
+      url: https://www.excelsior.com.mx/funcion/2017/09/13/1188096
+- id: two-weeks-notice-2002
+  status: draft
+  year: 2002
+  genre: romance
+  rating: PG-13
+  difficulty: hard
+  titles:
+    original: "Two Weeks Notice"
+    mexico: "Amor a segunda vista"
+    spain: "Amor con preaviso"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Lo que ellas quieren"
+    literal: "Dos semanas de aviso"
+    spain: "Amor con preaviso"
+    invented: "Renuncio a ti"
+  startEs:
+    similar: "What Women Want"
+    literal: "Love at Second Sight"
+    spain: "Love with Advance Notice"
+    invented: "I Quit You"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-45854/
+    - label: "Milenio"
+      url: https://www.milenio.com/espectaculos/trump-como-trump-en-el-cine
+  notes: "A 2019 French movie is called Un amor a segunda vista. The year on screen settles it."
+- id: tropic-thunder-2008
+  status: draft
+  year: 2008
+  genre: comedy
+  rating: R
+  difficulty: hard
+  titles:
+    original: "Tropic Thunder"
+    mexico: "Una guerra de película"
+    spain: "Tropic Thunder: ¡Una guerra muy perra!"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Escuela de rock"
+    literal: "Trueno tropical"
+    spain: "¡Una guerra muy perra!"
+    invented: "Soldados de mentira"
+  startEs:
+    similar: "School of Rock"
+    literal: "A Movie War"
+    spain: null
+    invented: "Make-Believe Soldiers"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-59011/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/trailer-una-guerra-de-pelicula.html
+  notes: "The Spain choice is shortened so it doesn't repeat the original title. It is a crude pun, so it isn't translated back into English."
+- id: coach-carter-2005
+  status: draft
+  year: 2005
+  genre: drama
+  rating: PG-13
+  difficulty: hard
+  titles:
+    original: "Coach Carter"
+    mexico: "Juego de honor"
+    spain: "Entrenador Carter"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Un sueño posible"
+    literal: "Entrenador Carter"
+    spain: null
+    invented: "Primero la escuela"
+  startEs:
+    similar: "The Blind Side"
+    literal: "Game of Honor"
+    spain: null
+    invented: "School Comes First"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-53829/
+    - label: "El Universal"
+      url: https://archivo.eluniversal.com.mx/columnas/47096.html
+  notes: "The literal translation is also Spain's title, so it counts once."
+- id: hidden-figures-2016
+  status: draft
+  year: 2016
+  genre: drama
+  rating: PG
+  difficulty: hard
+  titles:
+    original: "Hidden Figures"
+    mexico: "Talentos ocultos"
+    spain: "Figuras ocultas"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Una mente brillante"
+    literal: "Figuras ocultas"
+    spain: null
+    invented: "Rumbo a las estrellas"
+  startEs:
+    similar: "A Beautiful Mind"
+    literal: "Hidden Talents"
+    spain: null
+    invented: "Reaching for the Stars"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-219070/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/talentos-ocultos-hidden-figures-critica-pelicula.html
+  notes: "The literal translation is also Spain's title, so it counts once."
