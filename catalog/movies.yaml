@@ -2723,7 +2723,7 @@
       url: https://cinepremiere.com.mx/talentos-ocultos-hidden-figures-critica-pelicula.html
   notes: "The literal translation is also Spain's title, so it counts once."
 - id: childs-play-1988
-  status: draft
+  status: approved
   year: 1988
   genre: thriller
   rating: R
@@ -2755,7 +2755,7 @@
       url: https://cinepremiere.com.mx/chucky-donde-ver-cronologia.html
   notes: "Spain's title is part of Mexico's, so it can't be a wrong answer."
 - id: a-nightmare-on-elm-street-1984
-  status: draft
+  status: approved
   year: 1984
   genre: thriller
   rating: R
@@ -2785,7 +2785,7 @@
       url: https://cinepremiere.com.mx/robert-englund-quiere-nueva-pesadilla-en-la-calle-del-infierno-60912.html
   notes: "The literal translation is also Spain's title, so it counts once."
 - id: coming-to-america-1988
-  status: draft
+  status: approved
   year: 1988
   genre: comedy
   rating: R
@@ -2814,7 +2814,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/secuela-un-principe-en-nueva-york-streaming.html
 - id: beverly-hills-cop-1984
-  status: draft
+  status: approved
   year: 1984
   genre: comedy
   rating: R
@@ -2843,7 +2843,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/un-detective-suelto-en-hollywood-4-trailer-estreno-eddie-murphy.html
 - id: raiders-of-the-lost-ark-1981
-  status: draft
+  status: approved
   year: 1981
   genre: action
   rating: PG
@@ -2872,7 +2872,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/review-br-23001-los-cazadores-del-arca-perdida.html
 - id: the-naked-gun-1988
-  status: draft
+  status: approved
   year: 1988
   genre: comedy
   rating: PG-13
@@ -2902,7 +2902,7 @@
       url: https://cinepremiere.com.mx/the-naked-gun-y-donde-esta-el-policia-cronologia-donde-ver.html
   notes: "The 2025 movie has the same title in both languages."
 - id: honey-i-shrunk-the-kids-1989
-  status: draft
+  status: approved
   year: 1989
   genre: comedy
   rating: PG
@@ -2932,7 +2932,7 @@
       url: https://cinepremiere.com.mx/rick-moranis-secuela-querida-encogi-ninos.html
   notes: "Mexico's title is the literal translation."
 - id: a-bugs-life-1998
-  status: draft
+  status: approved
   year: 1998
   genre: comedy
   rating: G
@@ -2963,7 +2963,7 @@
       url: https://cinepremiere.com.mx/las-ovejas-detectives-pelicula-estreno-donde-ver-reparto.html
   notes: "Spain has the same title."
 - id: scarface-1983
-  status: draft
+  status: approved
   year: 1983
   genre: crime
   rating: R
@@ -2994,7 +2994,7 @@
       url: https://cinepremiere.com.mx/scarface-caracortada-reestreno.html
   notes: "Mexico's title is the literal translation."
 - id: one-flew-over-the-cuckoos-nest-1975
-  status: draft
+  status: approved
   year: 1975
   genre: drama
   rating: R
@@ -3024,7 +3024,7 @@
       url: https://cinepremiere.com.mx/netflix-precuela-atrapado-sin-salida.html
   notes: "The literal translation is also Spain's title, so it counts once."
 - id: west-side-story-1961
-  status: draft
+  status: approved
   year: 1961
   genre: musical
   rating: NR
@@ -3054,7 +3054,7 @@
       url: https://cinepremiere.com.mx/pelicula-amor-sin-barreras-2021-critica.html
   notes: "The 2021 movie has the same title in both languages. Spain kept the original."
 - id: the-princess-and-the-frog-2009
-  status: draft
+  status: approved
   year: 2009
   genre: musical
   rating: G
@@ -3084,7 +3084,7 @@
       url: https://cinepremiere.com.mx/la-princesa-y-el-sapo-live-action-lupita-nyongo.html
   notes: "Mexico's title is nearly literal, but \"sapo\" means toad."
 - id: meet-the-robinsons-2007
-  status: draft
+  status: approved
   year: 2007
   genre: comedy
   rating: G
@@ -3114,7 +3114,7 @@
       url: https://www.filmaffinity.com/mx/film857762.html
   notes: "Spain's title is left out in Spanish because it's too close to the right answer."
 - id: the-great-mouse-detective-1986
-  status: draft
+  status: approved
   year: 1986
   genre: comedy
   rating: G
@@ -3144,7 +3144,7 @@
       url: https://cinepremiere.com.mx/john-musker-director.html
   notes: "Spain's title is left out in Spanish because it's too close to the right answer."
 - id: the-love-bug-1968
-  status: draft
+  status: approved
   year: 1968
   genre: comedy
   rating: G
@@ -3173,7 +3173,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/peliculas-de-automovilismo.html
 - id: the-rescuers-1977
-  status: draft
+  status: approved
   year: 1977
   genre: comedy
   rating: G
@@ -3203,7 +3203,7 @@
       url: https://cinepremiere.com.mx/walt-disney-animation-studios.html
   notes: "SensaCine México has the same title with a typo. The literal translation is also Spain's title, so it counts once."
 - id: the-fox-and-the-hound-1981
-  status: draft
+  status: approved
   year: 1981
   genre: comedy
   rating: G
@@ -3233,7 +3233,7 @@
       url: https://cinepremiere.com.mx/peliculas-olvidadas-de-disney.html
   notes: "Mexico's title is the literal translation."
 - id: my-fair-lady-1964
-  status: draft
+  status: approved
   year: 1964
   genre: musical
   rating: G
@@ -3263,7 +3263,7 @@
       url: https://cinepremiere.com.mx/oscar-peliculas-con-mas-nominaciones-y-premios.html
   notes: "Spain kept the original."
 - id: the-seven-year-itch-1955
-  status: draft
+  status: approved
   year: 1955
   genre: comedy
   rating: NR
@@ -3294,7 +3294,7 @@
       url: https://cinepremiere.com.mx/marilyn-monroe-peliculas.html
   notes: "Mexico's title is the literal translation."
 - id: spaceballs-1987
-  status: draft
+  status: approved
   year: 1987
   genre: comedy
   rating: PG
@@ -3324,7 +3324,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/comedia-cine-origen-tipos-caracteristicas.html
 - id: trading-places-1983
-  status: draft
+  status: approved
   year: 1983
   genre: comedy
   rating: R
@@ -3354,7 +3354,7 @@
       url: https://cinepremiere.com.mx/peliculas-lado-despiadado-tragicomico-wall-street.html
   notes: "Spain's title is a saying with no clean translation, so it's left out in Spanish."
 - id: death-wish-1974
-  status: draft
+  status: approved
   year: 1974
   genre: action
   rating: R
@@ -3385,7 +3385,7 @@
       url: https://cinepremiere.com.mx/death-wish-bruce-willis-trailer-2.html
   notes: "The 2018 remake is Deseo de matar in Mexico, so that title is never a wrong answer."
 - id: the-great-escape-1963
-  status: draft
+  status: approved
   year: 1963
   genre: action
   rating: NR
@@ -3415,7 +3415,7 @@
       url: https://archivo.eluniversal.com.mx/notas/838235.html
   notes: "Mexico's title is the literal translation."
 - id: the-santa-clause-1994
-  status: draft
+  status: approved
   year: 1994
   genre: comedy
   rating: PG
@@ -3445,7 +3445,7 @@
       url: https://cinepremiere.com.mx/walt-disney-pictures-fundacion-historia-proximas-peliculas.html
   notes: "Mexico's title keeps the pun on \"clause\"."
 - id: the-towering-inferno-1974
-  status: draft
+  status: approved
   year: 1974
   genre: action
   rating: PG
@@ -3474,7 +3474,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/fox-legado-historia-cine.html
 - id: rear-window-1954
-  status: draft
+  status: approved
   year: 1954
   genre: thriller
   rating: PG
@@ -3504,7 +3504,7 @@
       url: https://cinepremiere.com.mx/mujer-en-la-ventana-critica-pelicula-netflix.html
   notes: "Spain has the same title."
 - id: notorious-1946
-  status: draft
+  status: approved
   year: 1946
   genre: thriller
   rating: NR
@@ -3533,7 +3533,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/beso-cine-historia.html
 - id: spellbound-1945
-  status: draft
+  status: approved
   year: 1945
   genre: thriller
   rating: NR
@@ -3562,7 +3562,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/ingrid-bergman-mejores-peliculas.html
 - id: the-hustler-1961
-  status: draft
+  status: approved
   year: 1961
   genre: drama
   rating: NR
@@ -3592,7 +3592,7 @@
       url: https://cinepremiere.com.mx/piper-laurie-muere-actriz-carrie-y-twin-peaks.html
   notes: "Spain's title means the same as the original, so it's left out in Spanish."
 - id: on-the-waterfront-1954
-  status: draft
+  status: approved
   year: 1954
   genre: drama
   rating: NR
