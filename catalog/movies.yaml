@@ -1832,7 +1832,7 @@
       url: https://cinepremiere.com.mx/martin-scorsese-mejores-peliculas.html
   notes: "Spain's title is almost the right answer, so there is no Spain choice."
 - id: the-green-mile-1999
-  status: draft
+  status: approved
   year: 1999
   genre: drama
   rating: R
@@ -1862,7 +1862,7 @@
       url: https://www.milenio.com/espectaculos/cine/peliculas-de-1999-que-fueron-un-exito-en-taquilla
   notes: "The literal translation is also Spain's title, so it counts once."
 - id: the-emperors-new-groove-2000
-  status: draft
+  status: approved
   year: 2000
   genre: comedy
   rating: G
@@ -1892,7 +1892,7 @@
       url: https://www.eluniversal.com.mx/espectaculos/que-ver-las-locuras-del-emperador-lecciones-divertidas-de-empatia/
   notes: "Spain's title is the right answer reordered, so there is no Spain choice."
 - id: brother-bear-2003
-  status: draft
+  status: approved
   year: 2003
   genre: comedy
   rating: G
@@ -1922,7 +1922,7 @@
       url: https://archivo.eluniversal.com.mx/notas/190997.html
   notes: "The literal translation is also Spain's title, so it counts once."
 - id: freaky-friday-2003
-  status: draft
+  status: approved
   year: 2003
   genre: comedy
   rating: PG
@@ -1951,7 +1951,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/un-viernes-de-locos-2-jamie-lee-curtis.html
 - id: the-princess-diaries-2001
-  status: draft
+  status: approved
   year: 2001
   genre: comedy
   rating: G
@@ -1981,7 +1981,7 @@
       url: https://cinepremiere.com.mx/diario-de-la-princesa-3-anne-hathaway.html
   notes: "Mexico's title is almost the literal translation, so there is no literal choice."
 - id: the-pacifier-2005
-  status: draft
+  status: approved
   year: 2005
   genre: comedy
   rating: PG
@@ -2010,7 +2010,7 @@
     - label: "Excélsior"
       url: https://www.excelsior.com.mx/trending/a-todo-gas-estos-son-los-nombres-espanoles-de-peliculas-mas-extranos/1551261
 - id: bruce-almighty-2003
-  status: draft
+  status: approved
   year: 2003
   genre: comedy
   rating: PG-13
@@ -2040,7 +2040,7 @@
       url: https://cinepremiere.com.mx/jim-carrey-en-secuela-de-todopoderoso.html
   notes: "SensaCine México writes it as two words. The literal translation (Bruce todopoderoso) is too close to the right answer."
 - id: taken-2008
-  status: draft
+  status: approved
   year: 2008
   genre: action
   rating: PG-13
@@ -2069,7 +2069,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/40588-review-cine-busqueda-implacable-3.html
 - id: the-day-after-tomorrow-2004
-  status: draft
+  status: approved
   year: 2004
   genre: action
   rating: PG-13
@@ -2099,7 +2099,7 @@
       url: https://archivo.eluniversal.com.mx/espectaculos/53106.html
   notes: "Mexico's title is the literal translation, so there is no literal choice."
 - id: cast-away-2000
-  status: draft
+  status: approved
   year: 2000
   genre: drama
   rating: PG-13
@@ -2129,7 +2129,7 @@
       url: https://www.informador.mx/Entretenimiento/Tom-Hanks-se-reune-con-Wilson-de-Naufrago-20150206-0065.html
   notes: "Spain and Mexico share the title, so there is no Spain choice."
 - id: miss-congeniality-2000
-  status: draft
+  status: approved
   year: 2000
   genre: comedy
   rating: PG-13
@@ -2159,7 +2159,7 @@
       url: https://cinepremiere.com.mx/miss-simpatia-cosas-que-no-sabias.html
   notes: "Mexico's title is close to the literal translation, so there is no literal choice when starting in English."
 - id: wreck-it-ralph-2012
-  status: draft
+  status: approved
   year: 2012
   genre: comedy
   rating: PG
@@ -2189,7 +2189,7 @@
       url: https://cinepremiere.com.mx/ralph-el-demoledor-chilindrina-fuera.html
   notes: "The literal translation is almost Spain's title. Spain's title translated back is almost the original."
 - id: flushed-away-2006
-  status: draft
+  status: approved
   year: 2006
   genre: comedy
   rating: PG
@@ -2219,7 +2219,7 @@
       url: https://www.eluniversal.com.mx/espectaculos/aardman-animations-50-anos-de-animar-lo-inanimado/
   notes: "Mexico's title is a pun on Lo que el viento se llevó (Gone with the Wind), and the literal choice keeps it."
 - id: the-break-up-2006
-  status: draft
+  status: approved
   year: 2006
   genre: comedy
   rating: PG-13
@@ -2248,7 +2248,7 @@
     - label: "Excélsior"
       url: https://www.excelsior.com.mx/funcion/2014/07/03/968733
 - id: the-purge-2013
-  status: draft
+  status: approved
   year: 2013
   genre: thriller
   rating: R
@@ -2278,7 +2278,7 @@
       url: https://cinepremiere.com.mx/37320-review-br-la-noche-de-la-expiacion.html
   notes: "The Spain choice is shortened so it doesn't repeat the original title. 12 horas para sobrevivir (a series title, from memory, not sourced) is accepted as correct so it never shows as a wrong choice."
 - id: get-out-2017
-  status: draft
+  status: approved
   year: 2017
   genre: thriller
   rating: R
@@ -2307,7 +2307,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/huye-get-out-critica-63951.html
 - id: central-intelligence-2016
-  status: draft
+  status: approved
   year: 2016
   genre: comedy
   rating: PG-13
@@ -2337,7 +2337,7 @@
       url: https://cinepremiere.com.mx/un-espia-y-medio-review-59436.html
   notes: "Spain and Mexico share the title, so there is no Spain choice."
 - id: the-italian-job-2003
-  status: draft
+  status: approved
   year: 2003
   genre: action
   rating: PG-13
@@ -2367,7 +2367,7 @@
       url: https://cinepremiere.com.mx/23937-los-errores-de-la-estafa-maestra.html
   notes: "Spain kept the original title. The 1969 original had another title in Spain; the year on screen settles it."
 - id: daddys-home-2015
-  status: draft
+  status: approved
   year: 2015
   genre: comedy
   rating: PG-13
@@ -2396,7 +2396,7 @@
     - label: "Excélsior"
       url: https://www.excelsior.com.mx/opinion/la-critica/2016/01/31/1072114
 - id: chicken-run-2000
-  status: draft
+  status: approved
   year: 2000
   genre: comedy
   rating: G
@@ -2426,7 +2426,7 @@
       url: https://cinepremiere.com.mx/secuela-pollitos-en-fuga-streaming.html
   notes: "The Spain choice is shortened so it doesn't repeat the original title."
 - id: over-the-hedge-2006
-  status: draft
+  status: approved
   year: 2006
   genre: comedy
   rating: PG
@@ -2456,7 +2456,7 @@
       url: https://archivo.eluniversal.com.mx/columnas/59068.html
   notes: "Spain and Mexico share the title, so there is no Spain choice."
 - id: the-fault-in-our-stars-2014
-  status: draft
+  status: approved
   year: 2014
   genre: romance
   rating: PG-13
@@ -2486,7 +2486,7 @@
       url: https://cinepremiere.com.mx/37182-trailer-bajo-la-misma-estrella.html
   notes: "Spain and Mexico share the title, so there is no Spain choice."
 - id: knives-out-2019
-  status: draft
+  status: approved
   year: 2019
   genre: crime
   rating: PG-13
@@ -2515,7 +2515,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/entre-navajas-y-secretos-knives-out-critica.html
 - id: the-heat-2013
-  status: draft
+  status: approved
   year: 2013
   genre: comedy
   rating: R
@@ -2544,7 +2544,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/31715-review-cine-chicas-armadas-y-peligrosas.html
 - id: nightcrawler-2014
-  status: draft
+  status: approved
   year: 2014
   genre: thriller
   rating: R
@@ -2574,7 +2574,7 @@
       url: https://cinepremiere.com.mx/39507-review-cine-primicia-mortal.html
   notes: "Spain kept the original title, so there is no Spain choice."
 - id: what-lies-beneath-2000
-  status: draft
+  status: approved
   year: 2000
   genre: thriller
   rating: PG-13
@@ -2603,7 +2603,7 @@
     - label: "Excélsior"
       url: https://www.excelsior.com.mx/funcion/2017/09/13/1188096
 - id: two-weeks-notice-2002
-  status: draft
+  status: approved
   year: 2002
   genre: romance
   rating: PG-13
@@ -2633,7 +2633,7 @@
       url: https://www.milenio.com/espectaculos/trump-como-trump-en-el-cine
   notes: "A 2019 French movie is called Un amor a segunda vista. The year on screen settles it."
 - id: tropic-thunder-2008
-  status: draft
+  status: approved
   year: 2008
   genre: comedy
   rating: R
@@ -2663,7 +2663,7 @@
       url: https://cinepremiere.com.mx/trailer-una-guerra-de-pelicula.html
   notes: "The Spain choice is shortened so it doesn't repeat the original title. It is a crude pun, so it isn't translated back into English."
 - id: coach-carter-2005
-  status: draft
+  status: approved
   year: 2005
   genre: drama
   rating: PG-13
@@ -2693,7 +2693,7 @@
       url: https://archivo.eluniversal.com.mx/columnas/47096.html
   notes: "The literal translation is also Spain's title, so it counts once."
 - id: hidden-figures-2016
-  status: draft
+  status: approved
   year: 2016
   genre: drama
   rating: PG
