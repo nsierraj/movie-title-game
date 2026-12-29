@@ -4,7 +4,7 @@
 filters:
   minMovies: 10
   decades:                          # in display order; `from` or `to` may be left out
-    - { id: before-1990, to: 1989 }
+    - { id: before-1980, to: 1979 }
     - { id: 1990s, from: 1990, to: 1999 }
 ```
 

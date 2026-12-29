@@ -4,7 +4,7 @@
 # specs/003-daily-challenge/contracts/config-schema.md (daily keys) and
 # specs/004-leaderboards/contracts/config-schema.md (nickname keys) and
 # specs/005-filters/contracts/config-schema.md (filter keys).
-version: 5
+version: 6
 classic:
   questionsPerRound: 10
   mix: { easy: 4, medium: 4, hard: 2 }        # must sum to questionsPerRound
@@ -52,7 +52,8 @@ daily:                       # easy to hard; must total 5
 filters:
   minMovies: 10              # fewest matching movies a filtered round needs
   decades:                   # each needs minMovies movies, and every movie must be in exactly one (RC-13)
-    - { id: before-1990, to: 1989 }
+    - { id: before-1980, to: 1979 }
+    - { id: 1980s, from: 1980, to: 1989 }
     - { id: 1990s, from: 1990, to: 1999 }
     - { id: 2000s, from: 2000, to: 2009 }
     - { id: 2010s, from: 2010, to: 2019 }
