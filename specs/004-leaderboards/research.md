@@ -11,8 +11,7 @@
 ## R2. A board closes on the first request after its closing time
 
 - **Decision**: `/v1/session`, `/v1/board`, `/v1/nickname` and `/v1/nickname/leave` first record any closed
-  board that has no row in `board`. It looks back 35 days for dailies (5 at a time, newest first) and 4 weeks
-  for Survival. The insert is `ON CONFLICT DO NOTHING`, so racing requests record it once.
+  board that has no row in `board`. It looks back 35 days for dailies and 4 weeks for Survival. The insert is `ON CONFLICT DO NOTHING`, so racing requests record it once.
 - **Rationale**: a player can only see the badge by opening the game, and names change only through these
   routes, so the result equals one computed at midnight.
 - **Consequence**: if nobody opens the game for 4 weeks, older boards award nothing. An owner removal between

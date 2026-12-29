@@ -35,6 +35,8 @@ Request `{ name: string }`. Join, or change the name. Safe to repeat. Returns `{
 
 Request `{}`. Returns `{}`. Safe to repeat.
 
+A repeat of the same name changes nothing. A first join isn't a change; joining again after leaving is.
+
 ## Changed responses
 
 - `me.player: { nickname: string | null; canJoin: boolean }`.

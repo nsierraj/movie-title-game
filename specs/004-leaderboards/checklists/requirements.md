@@ -32,4 +32,5 @@
 ## Notes
 
 - "Backend" and "config file" follow the wording of the constitution and earlier specs.
-- The defaults listed under Assumptions await the owner's review.
+- The owner decided the closing rules and the 2-player minimum on 2026-12-29. The remaining defaults are under
+  Assumptions.

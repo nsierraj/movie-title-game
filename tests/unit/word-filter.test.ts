@@ -29,3 +29,9 @@ test('the lists are long enough', () => {
 })
 test('blocks every offensive name', () => expect([...SPANISH, ...ENGLISH].filter((n) => !isOffensive(n))).toEqual([]))
 test('allows every ordinary name', () => expect(FINE.filter(isOffensive)).toEqual([]))
+test('allows ordinary names followed by a digit or an initial', () => {
+  const extra = [...'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ']
+  const more = list('Ana, Eva, Luz, Paz, Mar, Tom, Tim, Sam, Al, Ed, Pam, Kim, Leo, Teo, Nico, Coco, Lola, Lalo, Cuca, Mari, Pablo, Diego, Carlos, Luis')
+  const tried = [...more, ...FINE].flatMap((n) => extra.flatMap((x) => [`${n} ${x}`, ...(/\d/.test(x) ? [`${n}${x}`] : [])]))
+  expect(tried.filter(isOffensive)).toEqual([])
+})

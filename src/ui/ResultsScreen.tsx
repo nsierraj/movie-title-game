@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'preact/hooks'
-import type { Results } from '../api/types.ts'
+import type { Player, Results } from '../api/types.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { format, t, type MessageKey } from '../i18n/index.ts'
+import { BoardNote } from './BoardNote.tsx'
 import { levelLabel } from './config.ts'
 import { Marks, streakText } from './daily.tsx'
 import { LevelProgress } from './LevelProgress.tsx'
@@ -13,10 +14,14 @@ type Props = {
   onPlayAgain: () => void
   onChange: () => void
   onProgress: () => void
+  /** null until the session call returns. */
+  player: Player | null
+  onJoin: (name: string) => Promise<MessageKey | null>
+  onBoard: () => void
 }
 
 /** contracts/ui-screens.md "Results screen". */
-export function ResultsScreen({ language, results, onPlayAgain, onChange, onProgress }: Props) {
+export function ResultsScreen({ language, results, onPlayAgain, onChange, onProgress, player, onJoin, onBoard }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   const { level, personalBest, daily } = results
 
@@ -74,6 +79,9 @@ export function ResultsScreen({ language, results, onPlayAgain, onChange, onProg
         <button class="button" type="button" onClick={onPlayAgain}>
           {t(language, 'results.playAgain')}
         </button>
+      )}
+      {results.mode !== 'classic' && (
+        <BoardNote language={language} board={results.board} player={player} onJoin={onJoin} onOpen={onBoard} />
       )}
       <button class="button quiet" type="button" onClick={onChange}>
         {t(language, 'results.change')}

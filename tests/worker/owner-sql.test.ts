@@ -10,9 +10,15 @@ import {
   deviceSql,
   dismissSql,
   exitTestSql,
+  joinedSql,
+  nicknameSql,
+  nicknamesSql,
   FILM_CRITIC,
   openReportsSql,
+  playerSql,
+  removeNicknameSql,
   reportSql,
+  unblockSql,
 } from '../../scripts/owner-sql.ts'
 import { newDevice, playClassic, playDaily, post } from './helpers.ts'
 
@@ -89,11 +95,13 @@ test('delete-device leaves nothing of that device in any table, and other device
     await playClassic(id, 'en', { seed: 1 })
     await playDaily(id, 'en')
     await addReport(`del-${id.slice(0, 8)}`, id)
+    await post('/v1/nickname', { deviceId: id, name: id.slice(0, 8) })
+    await db.prepare("INSERT INTO board_winner VALUES ('daily', '2020-01-01', ?, 1, 1)").bind(id).run()
   }
   const tables = (await run("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'd1_%' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '\\_cf%' ESCAPE '\\'")).map((t) => t.name)
-    // The day's shared challenge holds nothing about a device.
-    .filter((t) => !t.startsWith('daily_'))
-  expect(tables.length).toBe(9)
+    // The day's shared challenge and the list of closed boards hold nothing about a device.
+    .filter((t) => !t.startsWith('daily_') && t !== 'board')
+  expect(tables.length).toBe(11)
   const count = async (id: string) => {
     const counts: Record<string, number> = {}
     for (const t of tables) {
@@ -167,5 +175,46 @@ describe('bad input never reaches SQL', () => {
   })
   test.each(['', '2030-3-1', '2030-02-31', "2030-03-01'", 'yesterday'])('date %j is refused', (since) => {
     for (const build of [exitTestSql, dailyDatesSql, dailyRegularsSql]) expect(() => build(since, [])).toThrow(/date/)
+  })
+})
+
+describe('nicknames', () => {
+  const join = (deviceId: string, name: string) => post('/v1/nickname', { deviceId, name })
+
+  test('lists them and counts the week’s players, with and without one', async () => {
+    const [joined] = [await newDevice(), await newDevice()]
+    const [before] = await run(joinedSql())
+    await join(joined, 'Lista')
+    expect((await run(nicknamesSql())).find((r) => r.name === 'Lista')).toMatchObject({ device_id: joined, blocked: 0 })
+    expect((await run(joinedSql()))[0]).toEqual({ devices: before.devices, joined: before.joined + 1 })
+  })
+
+  test('removing one keeps the progress and lets the player choose again', async () => {
+    const id = await newDevice()
+    await playDaily(id, 'en')
+    await join(id, 'Señor Malo')
+    const { player: _p, ...before } = (await post('/v1/session', { deviceId: id })).json.me
+    await run(removeNicknameSql('senor malo', false))
+    expect(await run(nicknameSql('Señor Malo'))).toEqual([])
+    const { player, ...after } = (await post('/v1/session', { deviceId: id })).json.me
+    expect(player).toEqual({ nickname: null, canJoin: true })
+    expect(after).toEqual(before)
+    expect((await join(id, 'Bueno')).status).toBe(200)
+  })
+
+  test('blocking lasts until it is undone', async () => {
+    const id = await newDevice()
+    await join(id, 'Fuera')
+    await run(removeNicknameSql('Fuera', true))
+    expect((await join(id, 'Otra vez')).status).toBe(403)
+    expect(await run(playerSql(id))).toMatchObject([{ blocked: 1 }])
+    await run(unblockSql(id))
+    expect((await join(id, 'Otra vez')).status).toBe(200)
+  })
+
+  test('nothing typed can break out of the SQL', () => {
+    expect(removeNicknameSql("x'; DROP TABLE player; --", false)).toContain("key = 'xdroptableplayer'")
+    expect(() => nicknameSql("';--")).toThrow(/Not a valid nickname/)
+    expect(() => unblockSql("x' OR 1=1")).toThrow(/Not a valid ID/)
   })
 })

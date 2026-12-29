@@ -6,7 +6,8 @@ A bilingual quiz about the titles American movies were released under in Mexico:
 on GitHub Pages, and a Cloudflare Worker with a D1 database that deals and scores every round.
 
 `main` is what the live site serves: Classic, Survival, XP, levels and badges
-(`specs/002-progression-survival/`), and the daily challenge (`specs/003-daily-challenge/`).
+(`specs/002-progression-survival/`), the daily challenge (`specs/003-daily-challenge/`), and leaderboards
+with nicknames (`specs/004-leaderboards/`).
 
 ## Commands
 
@@ -33,7 +34,7 @@ npx playwright test survival --project=desktop-chromium --retries=0
 
 There is no linter.
 
-`npm run owner -- <command>` holds the owner's tools (reports, export, delete a device, exit test).
+`npm run owner -- <command>` holds the owner's tools (reports, export, delete a device, nicknames, exit test).
 Without `--local` they act on the live database, so run them that way only when the owner asks.
 
 `src/generated/` (git-ignored) holds the catalog and config JSON that the Worker and browser import.
@@ -68,6 +69,10 @@ Rules that span files:
   can't change without rebuilding a table live answers cascade from. Load rounds through `asRound` in
   `server/db.ts`, which turns them into mode `daily`, and add `daily_date IS NULL` to any SQL that
   filters rounds by mode. It ends when its last answer locks, not on `next`.
+- **Leaderboards are queries over finished rounds** (`server/routes/board.ts`), never stored scores. A board
+  closes on the first request after midnight: `settleBoards` records the winner and awards the badge. Call it
+  before anything that shows a result or changes a nickname. Only that file builds data about other
+  players: nickname, rank, score and time, never a device ID. The word list is in `server/word-filter.ts`.
 - **API calls are CORS simple requests**: POST, `text/plain`, device ID in the body, no custom
   headers. Anything else adds a preflight.
 - **`src/api/types.ts` is a hand-kept copy** of the response types in `server/views.ts`. Change both,
@@ -96,7 +101,7 @@ parameter properties).
   `movie-title-game-prd.md` defines product behavior. Each feature's spec, plan, contracts and
   `tasks.md` are in `specs/`; tick tasks off there and keep the contracts in step with the code.
 - `.specify/feature.json` is git-ignored. In a fresh clone, recreate it with
-  `{"feature_directory": "specs/003-daily-challenge"}`.
+  `{"feature_directory": "specs/004-leaderboards"}`.
 - The pre-push hook runs gitleaks and blocks the push if it isn't installed.
 - `main` takes changes only through a pull request with `verify` and `e2e` passing. **Merging deploys**:
   migrations and the API first, then the page. Put `[skip ci]` in the merge message of a docs-only

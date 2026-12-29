@@ -15,14 +15,14 @@ const ANYWHERE = [
   'jizz', 'porn', 'orgasm', 'tranny', 'wetback', 'beaner', 'pedophil', 'paedo', 'incest', 'hitler', 'neonazi',
 ]
 
-/** Blocked only as a word of its own, because real names or ordinary words contain them. */
+/** Blocked only as a word of its own, because real names or ordinary words contain them. "anal" is out: Ana 1, Ana L. */
 const WHOLE = [
   // Spanish
   'verga', 'culo', 'culito', 'culote', 'pito', 'polla', 'joto', 'jotito', 'pene', 'teta', 'mamon', 'mamona', 'marica',
   'maricon', 'maricona', 'mariquita', 'cono', 'zorra', 'perra', 'panocha', 'chichis', 'huevon', 'huevona', 'pajero',
-  'mayate', 'semen', 'sexo', 'folla', 'follar', 'pedo', 'ano', 'cagada', 'cagon', 'caca', 'ojete', 'furcia', 'guarra',
+  'mayate', 'semen', 'sexo', 'folla', 'follar', 'pedo', 'cagada', 'cagon', 'caca', 'ojete', 'furcia', 'guarra',
   // English
-  'shit', 'cunt', 'dick', 'cock', 'tit', 'cum', 'anus', 'anal', 'ass', 'fag', 'rape', 'twat', 'prick', 'spic', 'chink',
+  'shit', 'cunt', 'dick', 'cock', 'tit', 'cum', 'anus', 'ass', 'fag', 'rape', 'twat', 'prick', 'spic', 'chink',
   'gook', 'coon', 'nazi', 'kkk', 'kys', 'fuk', 'fck', 'slag', 'skank', 'sex',
 ]
 

@@ -600,3 +600,121 @@ dd {
   font: inherit;
   resize: none;
 }
+
+/* Leaderboards: the results screen's note, the board and the nickname form. */
+.board-note,
+.board,
+.nickname-form {
+  display: grid;
+  gap: 8px;
+}
+
+.board-note {
+  padding: 14px 16px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.board-note h2 {
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.board-note .text-button {
+  justify-self: start;
+}
+
+.board-tabs,
+.form-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 8px;
+}
+
+.board-tab {
+  min-height: 50px;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.board-tab[aria-pressed='true'] {
+  border-color: var(--rosa);
+  background: var(--rosa);
+  color: var(--rosa-ink);
+}
+
+.board-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.board-table th,
+.board-table td {
+  padding: 9px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+.board-table thead th {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.board-table tbody th {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.board-table th:nth-child(2) {
+  text-align: left;
+}
+
+.board-table td:first-child,
+.board-table thead th:first-child {
+  padding-left: 12px;
+  text-align: left;
+}
+
+.board-table .is-you {
+  background: var(--surface);
+  box-shadow: inset 4px 0 0 var(--rosa);
+}
+
+.nickname-form label {
+  font-weight: 650;
+}
+
+.nickname-form input {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 14px;
+  border: 2px solid var(--muted);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+}
+
+.nickname-form input[aria-invalid='true'] {
+  border-color: var(--wrong);
+}
+
+.form-error {
+  color: var(--wrong);
+  font-weight: 650;
+}
+
+/* Kept in the page while empty, so its message is read out. Cancel the form's gap. */
+.form-error:empty {
+  margin-top: -8px;
+}
