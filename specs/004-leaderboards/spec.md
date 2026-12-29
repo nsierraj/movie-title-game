@@ -23,6 +23,10 @@ step 2 spec (`specs/002-progression-survival/spec.md`), daily challenge spec
 - Q: When is *Taquillazo* earned? → A: When a board closes, by whoever is first. The player sees it the
   next time they open the game.
 - Q: How much of a board do players see? → A: Everyone who joined.
+- Q: Does a lone player win *Taquillazo*? → A: No. The board needs at least 2 players.
+- Q: Does a daily finished after midnight count on its board? → A: No. The board closes at midnight. The
+  late finish still counts for XP and the streak.
+- Q: When does the Survival week reset? → A: Sunday at midnight US Eastern, so it runs Monday to Sunday.
 
 ## Purpose
 
@@ -266,13 +270,8 @@ reactions; notifications; any change to scoring.
 
 ## Assumptions
 
-These are defaults I chose. The owner can change any of them when reviewing this spec.
+Defaults the owner can still change:
 
-- *Taquillazo* needs at least 2 players on the board. Otherwise the only person to play on a quiet day would
-  win it automatically.
-- The Survival week starts on Monday. The PRD says only that it resets weekly.
-- A daily finished after midnight misses its board, because the badge goes to whoever is first when the
-  board closes.
 - Both starting languages share one daily board. The movies are the same, though the choices differ.
 - Total answer time is shown on the board, so a tie explains itself.
 - The previous winner is shown because the badge is decided after the board disappears.
