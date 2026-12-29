@@ -182,7 +182,7 @@ export const en = {
   'nickname.changes': "You've changed your nickname too many times today. Try again tomorrow.",
   'badge.blockbuster.name': "Blockbuster",
   'badge.blockbuster.condition': "Be first when a leaderboard closes, with at least one rival",
-  // Filters (specs/005-filters/contracts/locale-keys.md). Waiting for the owner's approval (T016).
+  // Filters (specs/005-filters/contracts/locale-keys.md). Confirmed by the owner on 2026-12-29 (T016).
   'filter.all': "Playing with all movies",
   'filter.active': "Only: {choices}",
   'filter.open': "Filter movies",

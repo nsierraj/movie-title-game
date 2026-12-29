@@ -37,6 +37,6 @@
 
 ## Owner tasks
 
-- [ ] T016 **Owner task**: approve the strings
+- [X] T016 **Owner task**: approve the strings
 - [ ] T017 **Owner task**: back up the live database before the merge
 - [ ] T018 **Owner task**: quickstart.md step 2 on a real phone

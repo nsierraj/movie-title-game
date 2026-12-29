@@ -1,6 +1,6 @@
 # Contract: strings
 
-**Status**: waiting for the owner's approval (T016). `{x}` marks a placeholder. G, PG, PG-13 and R are shown as they are.
+**Status**: the owner approved every value below on 2026-12-29 (T016). `{x}` marks a placeholder. G, PG, PG-13 and R are shown as they are.
 
 | Key | en | es |
 |---|---|---|

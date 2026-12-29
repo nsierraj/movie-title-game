@@ -185,7 +185,7 @@ export const es = {
   'nickname.changes': "Cambiaste de apodo demasiadas veces hoy. Vuelve a intentar mañana.",
   'badge.blockbuster.name': "Taquillazo",
   'badge.blockbuster.condition': "Queda en primer lugar al cerrar una tabla, con al menos un rival",
-  // Filters (specs/005-filters/contracts/locale-keys.md). Waiting for the owner's approval (T016).
+  // Filters (specs/005-filters/contracts/locale-keys.md). Confirmed by the owner on 2026-12-29 (T016).
   'filter.all': "Con todas las películas",
   'filter.active': "Solo: {choices}",
   'filter.open': "Filtrar películas",
