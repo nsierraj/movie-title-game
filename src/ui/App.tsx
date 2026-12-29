@@ -2,7 +2,7 @@
 // scores and remembers everything; this component only shows what the API returns.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { ApiError, createClient, type ApiStatus } from '../api/client.ts'
-import type { BoardView, Current, LevelView, Me, Player, QuestionView, ReportStatus, Results, RevealView, Session } from '../api/types.ts'
+import type { BoardView, Current, LevelView, Me, MissedMovie, Player, QuestionView, ReportStatus, Results, RevealView, Session } from '../api/types.ts'
 import type { BoardKind } from '../game/board.ts'
 import type { FilterChoice, MovieCounts } from '../game/filter.ts'
 import type { StartLanguage } from '../game/types.ts'
@@ -323,6 +323,14 @@ export function App() {
     }
   }
 
+  async function loadMissed(): Promise<MissedMovie[] | null> {
+    try {
+      return (await client.post<{ movies: MissedMovie[] }>('/v1/missed', {})).movies
+    } catch {
+      return null // the screen says so and offers to try again
+    }
+  }
+
   /** Join or rename. On the results screen, also fetch the place the score just got. */
   async function saveNickname(name: string): Promise<MessageKey | null> {
     let nickname: string
@@ -410,7 +418,7 @@ export function App() {
       />
     )
   } else if (screen.kind === 'progress') {
-    body = <ProgressScreen language={language} me={me} onBack={() => setScreen(screen.from)} />
+    body = <ProgressScreen language={language} me={me} loadMissed={loadMissed} onBack={() => setScreen(screen.from)} />
   } else {
     body = (
       <QuestionScreen

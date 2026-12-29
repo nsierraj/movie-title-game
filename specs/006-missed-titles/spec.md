@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-29
 
-**Status**: Draft
+**Status**: Built; strings waiting for the owner's approval
 
 **Input**: The "titles I missed" list, a should-have in PRD section 7.
 
@@ -63,7 +63,7 @@ On the results of any mode, a player opens the movies missed in that round.
 
 - A round left unfinished: its answered questions count, and its unanswered ones don't.
 - A movie later removed from the catalog doesn't show.
-- A failed load shows the usual connection message and can be tried again.
+- A lost connection shows the usual message and retries. A refused request says the list didn't load and offers to try again.
 - A long list (up to 150 movies) scrolls and stays usable at 320 pixels.
 - The list can help someone study during a round. That's accepted: it holds only answers the player already saw.
 

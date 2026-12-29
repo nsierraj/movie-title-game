@@ -351,32 +351,32 @@ dd {
   box-shadow: inset 0 0 0 3px #1c1525, 0 0 0 4px var(--rosa);
 }
 
-.marquee-row {
+.title-row {
   display: grid;
   gap: 2px;
   padding: 8px 0;
 }
 
-.marquee-row + .marquee-row {
+.title-row + .title-row {
   border-top: 1px solid #45385a;
 }
 
-.marquee-row dt {
+.title-row dt {
   font-size: 0.85rem;
   color: var(--bulb-dim);
 }
 
-.marquee-row dd {
+.title-row dd {
   font-size: 1.45rem;
   line-height: 1.1;
   letter-spacing: 0.01em;
 }
 
-.marquee-row.mexico dd {
+.title-row.mexico dd {
   color: #ff8cc6;
 }
 
-.marquee-row dd.note {
+.title-row dd.note {
   font-family: var(--sans);
   font-stretch: normal;
   font-weight: 500;
@@ -392,6 +392,48 @@ dd {
 .status {
   min-height: 1.45em;
   color: var(--muted);
+}
+
+/* Titles I missed */
+.missed summary {
+  min-height: 44px;
+  padding: 10px 0;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.missed ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.missed li {
+  margin-top: 12px;
+  padding-left: 14px;
+  border-left: 4px solid var(--line);
+}
+
+.missed-titles .title-row {
+  padding: 4px 0;
+  border: none;
+}
+
+.missed-titles dt,
+.missed-titles .title-row dd.note {
+  color: var(--muted);
+}
+
+.missed-titles .title-row dd {
+  font-size: 1.15rem;
+}
+
+.missed-titles .title-row.mexico dd {
+  color: var(--rosa);
+}
+
+.missed-titles .title-row dd.note {
+  font-size: 1rem;
 }
 
 /* Results */

@@ -5,7 +5,7 @@ A bilingual quiz about what American movies are called in Mexico.
 | | |
 |---|---|
 | Owner | Amado Sierra |
-| Status | v1.6, 2026-12-29 |
+| Status | v1.7, 2026-12-29 |
 | Next step | Step 3 (section 13) is built: daily challenge, sharing, leaderboards, filters and 150 movies are live. Next: the exit test and cost check due 2027-01-11 |
 
 **How to read this.** Items marked **[You]** are your answers. Items marked **[Proposed]** are defaults that stand unless you change them. **[TBD]** means nobody knows yet.
@@ -180,7 +180,7 @@ With questions ordered easy to hard, a perfect Classic round scores 2,825 and a 
 | F11 | Lost connection | The game says so, keeps the current question and retries |
 | F12 | Decade and classification filters | Follow the section 4 rules; only matching movies are asked; the match count is always right |
 
-**Should have:** a recovery code that moves progress to another device, sound with a mute button and a "titles I missed" list.
+**Should have:** a recovery code that moves progress to another device, and sound with a mute button. The "titles I missed" list is built (`specs/006-missed-titles/`).
 
 **Later:** a locked kids mode, hints, private family groups, timed mode, themed weeks (Christmas, Disney, horror) and titles from other countries.
 

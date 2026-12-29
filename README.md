@@ -10,6 +10,7 @@ you miss three. The daily challenge gives everyone the same 5 movies, once a day
 share that gives nothing away. Points, levels and 18 badges carry over between rounds. Players who choose a nickname appear on
 two leaderboards: today's challenge and the week's Survival. Classic and Survival can be filtered by decade
 and US age rating; filtered rounds don't count for leaderboards or personal bests.
+The titles you missed stay on a list until you get them right.
 
 Play it: https://nsierraj.github.io/movie-title-game/
 
@@ -78,6 +79,8 @@ skipped until the Cloudflare setup in
 
 ## Design documents
 
+- Titles I missed: [spec](specs/006-missed-titles/spec.md), [plan](specs/006-missed-titles/plan.md),
+  [tasks](specs/006-missed-titles/tasks.md), [quickstart](specs/006-missed-titles/quickstart.md)
 - Step 3, filters: [spec](specs/005-filters/spec.md), [plan](specs/005-filters/plan.md),
   [tasks](specs/005-filters/tasks.md), [quickstart](specs/005-filters/quickstart.md)
 - Step 3, leaderboards: [spec](specs/004-leaderboards/spec.md), [plan](specs/004-leaderboards/plan.md),

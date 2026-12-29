@@ -6,6 +6,7 @@ import { BoardNote } from './BoardNote.tsx'
 import { levelLabel } from './config.ts'
 import { Marks, streakText } from './daily.tsx'
 import { LevelProgress } from './LevelProgress.tsx'
+import { MissedTitles } from './MissedTitles.tsx'
 import { ShareButton } from './ShareButton.tsx'
 
 type Props = {
@@ -84,6 +85,7 @@ export function ResultsScreen({ language, results, onPlayAgain, onChange, onProg
       {results.mode !== 'classic' && !results.filtered && (
         <BoardNote language={language} board={results.board} player={player} onJoin={onJoin} onOpen={onBoard} />
       )}
+      {results.missed.length > 0 && <MissedTitles language={language} movies={results.missed} of="round" />}
       <button class="button quiet" type="button" onClick={onChange}>
         {t(language, 'results.change')}
       </button>
