@@ -147,7 +147,7 @@ With questions ordered easy to hard, a perfect Classic round scores 2,825 and a 
 
 **Source [You]:** import from TMDB (The Movie Database), then you approve each title.
 
-**Launch size [Proposed]:** 150 movies, split 60 easy, 60 medium and 30 hard. That is the exact minimum for 30 days of daily challenges without a repeat. The catalog reached 60 on 2026-12-29 (24 easy, 22 medium, 14 hard), enough for 11 days. Filters add a second target: at least 10 movies in every decade and every classification, so each option works on its own.
+**Launch size [Proposed]:** 150 movies, split 60 easy, 60 medium and 30 hard. That is the exact minimum for 30 days of daily challenges without a repeat. The catalog reached 90 on 2026-12-29 (36 easy, 32 medium, 22 hard), enough for 16 days. Filters add a second target: at least 10 movies in every decade and every classification, so each option works on its own.
 
 **What qualifies:** a US movie released in Mexico under a title that differs from the original. Movies that kept their English name are excluded, since there is nothing to guess.
 
