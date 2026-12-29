@@ -3,6 +3,7 @@ import type { ReportStatus, RevealView } from '../api/types.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { format, t } from '../i18n/index.ts'
 import { comboX } from './config.ts'
+import { TitleRows } from './TitleRows.tsx'
 
 type Props = {
   reveal: RevealView
@@ -59,32 +60,7 @@ export function RevealCard({ reveal, language, onNext, onReport }: Props) {
         </p>
       )}
 
-      <dl class="marquee">
-        <div class="marquee-row">
-          <dt>{t(language, 'reveal.original')}</dt>
-          <dd class="title" lang="en-US" data-testid="title-original">
-            {titles.original}
-          </dd>
-        </div>
-        <div class="marquee-row mexico">
-          <dt>{t(language, 'reveal.mexico')}</dt>
-          <dd class="title" lang="es-MX" data-testid="title-mexico">
-            {titles.mexico}
-          </dd>
-        </div>
-        <div class="marquee-row">
-          <dt>{t(language, 'reveal.spain')}</dt>
-          {titles.spain === null ? (
-            <dd class="note" data-testid="title-spain">
-              {t(language, 'reveal.spainKeptOriginal')}
-            </dd>
-          ) : (
-            <dd class="title" lang="es-ES" data-testid="title-spain">
-              {titles.spain}
-            </dd>
-          )}
-        </div>
-      </dl>
+      <TitleRows titles={titles} language={language} className="marquee" />
 
       <div class="reveal-actions">
         <button class="button" type="button" onClick={onNext} data-testid="next">

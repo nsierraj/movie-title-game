@@ -53,7 +53,10 @@ export type Results = {
   newBadges: string[]
   daily: DailyResult | null
   board: { kind: BoardKind; counts: boolean; rank: number | null } | null
+  missed: MissedMovie[]
 }
+
+export type MissedMovie = { movieId: string; titles: RevealView['titles'] }
 
 export type DailyResult = { date: string; marks: boolean[]; streak: number }
 

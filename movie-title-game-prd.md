@@ -5,7 +5,7 @@ A bilingual quiz about what American movies are called in Mexico.
 | | |
 |---|---|
 | Owner | Amado Sierra |
-| Status | v1.6, 2026-12-29 |
+| Status | v1.7, 2026-12-29 |
 | Next step | Step 3 (section 13) is built: daily challenge, sharing, leaderboards, filters and 150 movies are live. Next: the exit test and cost check due 2027-01-11 |
 
 **How to read this.** Items marked **[You]** are your answers. Items marked **[Proposed]** are defaults that stand unless you change them. **[TBD]** means nobody knows yet.
@@ -180,7 +180,7 @@ With questions ordered easy to hard, a perfect Classic round scores 2,825 and a 
 | F11 | Lost connection | The game says so, keeps the current question and retries |
 | F12 | Decade and classification filters | Follow the section 4 rules; only matching movies are asked; the match count is always right |
 
-**Should have:** a recovery code that moves progress to another device, sound with a mute button and a "titles I missed" list.
+**Should have:** a recovery code that moves progress to another device, and sound with a mute button. The "titles I missed" list is built (`specs/006-missed-titles/`).
 
 **Later:** a locked kids mode, hints, private family groups, timed mode, themed weeks (Christmas, Disney, horror) and titles from other countries.
 
@@ -228,6 +228,7 @@ Without a login, progress belongs to one browser. Clearing it wipes XP and badge
 | Decision | Answer |
 |---|---|
 | Name | That's Not What It's Called in English, ¿Así le pusieron? in Spanish [You, 2026-12-29]. The installed app keeps the English name, because it can't follow the player's language |
+| Name clearance | Both names are final [You, 2026-12-29]. Checked on 2026-12-29 for both names: no match in the App Store (US and Mexico), Google Play, web searches, or the trademark databases of the USPTO and Mexico's IMPI. The .com and .app domains of both names, and asilepusieron.mx, looked unregistered. A keyword check, not legal advice |
 | Content | Anything goes, with filters for decade and classification |
 | Classification | US age rating in both languages |
 | Daily challenge | R-rated movies allowed |
@@ -240,7 +241,6 @@ Without a login, progress belongs to one browser. Clearing it wipes XP and badge
 
 | Decision | Needed by | Default |
 |---|---|---|
-| Name clearance | Step 3 | Two web searches on 2026-12-27 found no game or app with this exact name. App stores, domains and the USPTO database still need a direct check |
 | Icon label | Step 2 | [Proposed] "Not Its Name"; the full name is too long to fit under a phone icon |
 | Tagline | Step 3 | [Proposed] "Hollywood movies, Mexican titles." / "Películas de Hollywood, títulos de México." |
 | Launch catalog size | End of step 1 | 150 movies, confirmed after timing the first 20. Evidence from step 2: the owner reviewed 20 new movies in 71 minutes, at most 3.6 minutes each, not counting research and drafting |

@@ -5,6 +5,7 @@ import { DailyLimit, type Env } from './db.ts'
 import { viewBoard } from './routes/board.ts'
 import { startDaily } from './routes/daily.ts'
 import { announced } from './routes/me.ts'
+import { missedList } from './routes/missed.ts'
 import { leaveBoards, setNickname } from './routes/nickname.ts'
 import { report } from './routes/reports.ts'
 import { answerQuestion, nextQuestion, startRound } from './routes/rounds.ts'
@@ -37,6 +38,7 @@ const deviceRoutes: Record<string, Handler> = {
   '/v1/rounds/answer': answerQuestion,
   '/v1/rounds/next': nextQuestion,
   '/v1/me/announced': announced,
+  '/v1/missed': missedList,
   '/v1/nickname': setNickname,
   '/v1/nickname/leave': leaveBoards,
   '/v1/reports': report,

@@ -1,23 +1,33 @@
-import { useEffect, useRef } from 'preact/hooks'
-import type { Me } from '../api/types.ts'
+import { useEffect, useRef, useState } from 'preact/hooks'
+import type { Me, MissedMovie } from '../api/types.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { format, t, type MessageKey } from '../i18n/index.ts'
 import { streakText } from './daily.tsx'
 import { LevelProgress } from './LevelProgress.tsx'
+import { MissedTitles } from './MissedTitles.tsx'
 
 type Props = {
   language: StartLanguage
   /** null while it loads. */
   me: Me | null
+  /** The titles this player still misses, or null if they can't be shown. */
+  loadMissed: () => Promise<MissedMovie[] | null>
   onBack: () => void
 }
 
 /** contracts/ui-screens.md "Progress screen". */
-export function ProgressScreen({ language, me, onBack }: Props) {
+export function ProgressScreen({ language, me, loadMissed, onBack }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
+  const [missed, setMissed] = useState<MissedMovie[] | 'loading' | 'failed'>('loading')
+
+  async function refreshMissed() {
+    setMissed('loading')
+    setMissed((await loadMissed()) ?? 'failed')
+  }
 
   useEffect(() => {
     heading.current?.focus()
+    void refreshMissed()
   }, [])
 
   const best = (key: 'progress.bestClassic' | 'progress.bestSurvival', n: number | null) =>
@@ -53,6 +63,18 @@ export function ProgressScreen({ language, me, onBack }: Props) {
                 </li>
               ))}
             </ul>
+          </section>
+          <section>
+            <div role="status" data-testid="missed-status">
+              {missed === 'loading' && <p>{t(language, 'net.loading')}</p>}
+              {missed === 'failed' && <p>{t(language, 'missed.failed')}</p>}
+            </div>
+            {missed === 'failed' && (
+              <button class="button quiet" type="button" onClick={() => void refreshMissed()}>
+                {t(language, 'board.retry')}
+              </button>
+            )}
+            {typeof missed !== 'string' && <MissedTitles language={language} movies={missed} of="all" />}
           </section>
         </>
       ) : (

@@ -201,6 +201,11 @@ export const en = {
   'filter.note': "With filters you earn XP and badges, but the score doesn't count for the leaderboard or your personal best.",
   'filter.clear': "Clear filters",
   'results.filtered': "You played with filters, so this score doesn't count for the leaderboard or your personal best.",
+  'missed.all': "Titles you missed: {n}",
+  'missed.note': "Get a movie right the next time it comes up and it leaves this list.",
+  'missed.empty': "Nothing here. The movies you miss will show up in this list.",
+  'missed.failed': "Your missed titles didn't load.",
+  'missed.round': "Titles you missed this round: {n}",
 } as const
 
 export type MessageKey = keyof typeof en

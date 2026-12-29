@@ -204,4 +204,9 @@ export const es = {
   'filter.note': "Con filtros ganas XP e insignias, pero tus puntos no cuentan para la tabla ni para tu récord.",
   'filter.clear': "Quitar filtros",
   'results.filtered': "Jugaste con filtros, así que estos puntos no cuentan para la tabla ni para tu récord.",
+  'missed.all': "Películas que se te fueron: {n}",
+  'missed.note': "Cuando le atinas a una película, sale de esta lista.",
+  'missed.empty': "Aquí no hay nada. Las películas que falles van a salir en esta lista.",
+  'missed.failed': "No se pudo cargar la lista.",
+  'missed.round': "Se te fueron en esta ronda: {n}",
 } as const satisfies Record<MessageKey, string>

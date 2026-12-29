@@ -39,4 +39,4 @@
 
 - [X] T016 **Owner task**: approve the strings
 - [X] T017 **Owner task**: back up the live database before the merge
-- [ ] T018 **Owner task**: quickstart.md step 2 on a real phone
+- [X] T018 **Owner task**: quickstart.md step 2 on a real phone
