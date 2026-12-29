@@ -240,7 +240,7 @@ Without a login, progress belongs to one browser. Clearing it wipes XP and badge
 
 | Decision | Needed by | Default |
 |---|---|---|
-| Name clearance | Step 3 | Two web searches on 2026-12-27 found no game or app with this exact name. App stores, domains and the USPTO database still need a direct check |
+| Name clearance | Step 3 | Checked on 2026-12-29 for both names: no match in the App Store (US and Mexico), Google Play, web searches, or the trademark databases of the USPTO and Mexico's IMPI. The .com and .app domains of both names, and asilepusieron.mx, looked unregistered. A keyword check, not legal advice; the owner still has to confirm |
 | Icon label | Step 2 | [Proposed] "Not Its Name"; the full name is too long to fit under a phone icon |
 | Tagline | Step 3 | [Proposed] "Hollywood movies, Mexican titles." / "Películas de Hollywood, títulos de México." |
 | Launch catalog size | End of step 1 | 150 movies, confirmed after timing the first 20. Evidence from step 2: the owner reviewed 20 new movies in 71 minutes, at most 3.6 minutes each, not counting research and drafting |
