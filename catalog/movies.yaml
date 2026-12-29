@@ -2722,3 +2722,901 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/talentos-ocultos-hidden-figures-critica-pelicula.html
   notes: "The literal translation is also Spain's title, so it counts once."
+- id: childs-play-1988
+  status: approved
+  year: 1988
+  genre: thriller
+  rating: R
+  difficulty: easy
+  titles:
+    original: "Child's Play"
+    mexico: "Chucky: el muñeco diabólico"
+    spain: "Muñeco diabólico"
+  alsoValid:
+    es:
+      - "Muñeco diabólico"
+      - "Chucky"
+    en: []
+  startEn:
+    similar: "Pesadilla en la calle del infierno"
+    literal: "Juego de niños"
+    spain: null
+    invented: "El juguete asesino"
+  startEs:
+    similar: "A Nightmare on Elm Street"
+    literal: "The Diabolical Doll"
+    spain: null
+    invented: "The Killer Toy"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-4654/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/chucky-donde-ver-cronologia.html
+  notes: "Spain's title is part of Mexico's, so it can't be a wrong answer."
+- id: a-nightmare-on-elm-street-1984
+  status: approved
+  year: 1984
+  genre: thriller
+  rating: R
+  difficulty: easy
+  titles:
+    original: "A Nightmare on Elm Street"
+    mexico: "Pesadilla en la calle del infierno"
+    spain: "Pesadilla en Elm Street"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Viernes 13"
+    literal: "Pesadilla en Elm Street"
+    spain: null
+    invented: "No te duermas"
+  startEs:
+    similar: "Friday the 13th"
+    literal: "Nightmare on Hell Street"
+    spain: null
+    invented: "Don't Fall Asleep"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-1814/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/robert-englund-quiere-nueva-pesadilla-en-la-calle-del-infierno-60912.html
+  notes: "The literal translation is also Spain's title, so it counts once."
+- id: coming-to-america-1988
+  status: approved
+  year: 1988
+  genre: comedy
+  rating: R
+  difficulty: easy
+  titles:
+    original: "Coming to America"
+    mexico: "Un príncipe en Nueva York"
+    spain: "El príncipe de Zamunda"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "De mendigo a millonario"
+    literal: "Llegando a América"
+    spain: "El príncipe de Zamunda"
+    invented: "Una reina para Akeem"
+  startEs:
+    similar: "Trading Places"
+    literal: "A Prince in New York"
+    spain: "The Prince of Zamunda"
+    invented: "A Queen for Akeem"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-40641/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/secuela-un-principe-en-nueva-york-streaming.html
+- id: beverly-hills-cop-1984
+  status: approved
+  year: 1984
+  genre: comedy
+  rating: R
+  difficulty: easy
+  titles:
+    original: "Beverly Hills Cop"
+    mexico: "Un detective suelto en Hollywood"
+    spain: "Superdetective en Hollywood"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Arma mortal"
+    literal: "Policía de Beverly Hills"
+    spain: "Superdetective en Hollywood"
+    invented: "El detective de Detroit"
+  startEs:
+    similar: "Lethal Weapon"
+    literal: "A Detective Loose in Hollywood"
+    spain: "Super Detective in Hollywood"
+    invented: "The Detroit Detective"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-39139/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/un-detective-suelto-en-hollywood-4-trailer-estreno-eddie-murphy.html
+- id: raiders-of-the-lost-ark-1981
+  status: approved
+  year: 1981
+  genre: action
+  rating: PG
+  difficulty: easy
+  titles:
+    original: "Raiders of the Lost Ark"
+    mexico: "Los cazadores del arca perdida"
+    spain: "En busca del arca perdida"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "La momia"
+    literal: "Los asaltantes del arca perdida"
+    spain: "En busca del arca perdida"
+    invented: "El templo de las serpientes"
+  startEs:
+    similar: "The Mummy"
+    literal: "The Hunters of the Lost Ark"
+    spain: "In Search of the Lost Ark"
+    invented: "Temple of Snakes"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-121/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/review-br-23001-los-cazadores-del-arca-perdida.html
+- id: the-naked-gun-1988
+  status: approved
+  year: 1988
+  genre: comedy
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: "The Naked Gun"
+    mexico: "¿Y dónde está el policía?"
+    spain: "Agárralo como puedas"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "¿Y dónde está el piloto?"
+    literal: "La pistola desnuda"
+    spain: "Agárralo como puedas"
+    invented: "El peor detective del mundo"
+  startEs:
+    similar: "Airplane!"
+    literal: "Where Is the Policeman?"
+    spain: "Grab It Any Way You Can"
+    invented: "The World's Worst Detective"
+  pinned: []
+  sources:
+    - label: "FilmAffinity México"
+      url: https://www.filmaffinity.com/mx/film709700.html
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/the-naked-gun-y-donde-esta-el-policia-cronologia-donde-ver.html
+  notes: "The 2025 movie has the same title in both languages."
+- id: honey-i-shrunk-the-kids-1989
+  status: approved
+  year: 1989
+  genre: comedy
+  rating: PG
+  difficulty: easy
+  titles:
+    original: "Honey, I Shrunk the Kids"
+    mexico: "Querida, encogí a los niños"
+    spain: "Cariño, he encogido a los niños"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Una noche en el museo"
+    literal: null
+    spain: "Cariño, he encogido a los niños"
+    invented: "Perdidos en el jardín"
+  startEs:
+    similar: "Night at the Museum"
+    literal: null
+    spain: "Darling, I Have Shrunk the Children"
+    invented: "Lost in the Backyard"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-5408/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/rick-moranis-secuela-querida-encogi-ninos.html
+  notes: "Mexico's title is the literal translation."
+- id: a-bugs-life-1998
+  status: approved
+  year: 1998
+  genre: comedy
+  rating: G
+  difficulty: easy
+  titles:
+    original: "A Bug's Life"
+    mexico: "Bichos: una aventura en miniatura"
+    spain: "Bichos: una aventura en miniatura"
+  alsoValid:
+    es:
+      - "Bichos"
+    en: []
+  startEn:
+    similar: "Buscando a Nemo"
+    literal: "La vida de un bicho"
+    spain: null
+    invented: "La rebelión de las hormigas"
+  startEs:
+    similar: "Finding Nemo"
+    literal: "Critters: A Miniature Adventure"
+    spain: null
+    invented: "The Ant Rebellion"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-13550/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/las-ovejas-detectives-pelicula-estreno-donde-ver-reparto.html
+  notes: "Spain has the same title."
+- id: scarface-1983
+  status: approved
+  year: 1983
+  genre: crime
+  rating: R
+  difficulty: easy
+  titles:
+    original: "Scarface"
+    mexico: "Caracortada"
+    spain: "El precio del poder"
+  alsoValid:
+    es:
+      - "Cara cortada"
+    en: []
+  startEn:
+    similar: "Buenos muchachos"
+    literal: null
+    spain: "El precio del poder"
+    invented: "El rey de Miami"
+  startEs:
+    similar: "Goodfellas"
+    literal: null
+    spain: "The Price of Power"
+    invented: "The King of Miami"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-900/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/scarface-caracortada-reestreno.html
+  notes: "Mexico's title is the literal translation."
+- id: one-flew-over-the-cuckoos-nest-1975
+  status: approved
+  year: 1975
+  genre: drama
+  rating: R
+  difficulty: easy
+  titles:
+    original: "One Flew Over the Cuckoo's Nest"
+    mexico: "Atrapado sin salida"
+    spain: "Alguien voló sobre el nido del cuco"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Sueño de fuga"
+    literal: "Alguien voló sobre el nido del cuco"
+    spain: null
+    invented: "El pabellón de los olvidados"
+  startEs:
+    similar: "The Shawshank Redemption"
+    literal: "Trapped with No Way Out"
+    spain: null
+    invented: "The Forgotten Ward"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-2072/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/netflix-precuela-atrapado-sin-salida.html
+  notes: "The literal translation is also Spain's title, so it counts once."
+- id: west-side-story-1961
+  status: approved
+  year: 1961
+  genre: musical
+  rating: NR
+  difficulty: easy
+  titles:
+    original: "West Side Story"
+    mexico: "Amor sin barreras"
+    spain: null
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Vaselina"
+    literal: "Historia del lado oeste"
+    spain: null
+    invented: "Dos pandillas, un amor"
+  startEs:
+    similar: "Grease"
+    literal: "Love Without Barriers"
+    spain: null
+    invented: "Two Gangs, One Love"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-1073/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/pelicula-amor-sin-barreras-2021-critica.html
+  notes: "The 2021 movie has the same title in both languages. Spain kept the original."
+- id: the-princess-and-the-frog-2009
+  status: approved
+  year: 2009
+  genre: musical
+  rating: G
+  difficulty: easy
+  titles:
+    original: "The Princess and the Frog"
+    mexico: "La princesa y el sapo"
+    spain: "Tiana y el sapo"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Encantada"
+    literal: null
+    spain: "Tiana y el sapo"
+    invented: "Un beso en el pantano"
+  startEs:
+    similar: "Enchanted"
+    literal: "The Princess and the Toad"
+    spain: "Tiana and the Toad"
+    invented: "A Kiss in the Bayou"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-129003/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/la-princesa-y-el-sapo-live-action-lupita-nyongo.html
+  notes: "Mexico's title is nearly literal, but \"sapo\" means toad."
+- id: meet-the-robinsons-2007
+  status: approved
+  year: 2007
+  genre: comedy
+  rating: G
+  difficulty: medium
+  titles:
+    original: "Meet the Robinsons"
+    mexico: "La familia del futuro"
+    spain: "Descubriendo a los Robinsons"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Los increíbles"
+    literal: "Conoce a los Robinson"
+    spain: "Descubriendo a los Robinsons"
+    invented: "El niño inventor"
+  startEs:
+    similar: "The Incredibles"
+    literal: "The Family of the Future"
+    spain: null
+    invented: "The Boy Inventor"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-60249/
+    - label: "FilmAffinity México"
+      url: https://www.filmaffinity.com/mx/film857762.html
+  notes: "Spain's title is left out in Spanish because it's too close to the right answer."
+- id: the-great-mouse-detective-1986
+  status: approved
+  year: 1986
+  genre: comedy
+  rating: G
+  difficulty: medium
+  titles:
+    original: "The Great Mouse Detective"
+    mexico: "Policías y ratones"
+    spain: "Basil, el ratón superdetective"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Bernardo y Bianca"
+    literal: "El gran ratón detective"
+    spain: "Basil, el ratón superdetective"
+    invented: "Misterio en la ratonera"
+  startEs:
+    similar: "The Rescuers"
+    literal: "Cops and Mice"
+    spain: null
+    invented: "The Mousetrap Mystery"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-32004/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/john-musker-director.html
+  notes: "Spain's title is left out in Spanish because it's too close to the right answer."
+- id: the-love-bug-1968
+  status: approved
+  year: 1968
+  genre: comedy
+  rating: G
+  difficulty: medium
+  titles:
+    original: "The Love Bug"
+    mexico: "Cupido motorizado"
+    spain: "Ahí va ese bólido"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Chitty Chitty Bang Bang"
+    literal: "El bicho del amor"
+    spain: "Ahí va ese bólido"
+    invented: "El vochito campeón"
+  startEs:
+    similar: "Chitty Chitty Bang Bang"
+    literal: "Motorized Cupid"
+    spain: "There Goes That Race Car"
+    invented: "The Little Champion Beetle"
+  pinned: []
+  sources:
+    - label: "FilmAffinity México"
+      url: https://www.filmaffinity.com/mx/film396520.html
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/peliculas-de-automovilismo.html
+- id: the-rescuers-1977
+  status: approved
+  year: 1977
+  genre: comedy
+  rating: G
+  difficulty: medium
+  titles:
+    original: "The Rescuers"
+    mexico: "Bernardo y Bianca"
+    spain: "Los rescatadores"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Policías y ratones"
+    literal: "Los rescatadores"
+    spain: null
+    invented: "Ratones al rescate"
+  startEs:
+    similar: "The Great Mouse Detective"
+    literal: "Bernard and Bianca"
+    spain: null
+    invented: "Mice to the Rescue"
+  pinned: []
+  sources:
+    - label: "FilmAffinity México"
+      url: https://www.filmaffinity.com/mx/film642693.html
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/walt-disney-animation-studios.html
+  notes: "SensaCine México has the same title with a typo. The literal translation is also Spain's title, so it counts once."
+- id: the-fox-and-the-hound-1981
+  status: approved
+  year: 1981
+  genre: comedy
+  rating: G
+  difficulty: medium
+  titles:
+    original: "The Fox and the Hound"
+    mexico: "El zorro y el sabueso"
+    spain: "Tod y Toby"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "La dama y el vagabundo"
+    literal: null
+    spain: "Tod y Toby"
+    invented: "Amigos del bosque"
+  startEs:
+    similar: "Lady and the Tramp"
+    literal: null
+    spain: "Tod and Toby"
+    invented: "Friends of the Forest"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-31995/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/peliculas-olvidadas-de-disney.html
+  notes: "Mexico's title is the literal translation."
+- id: my-fair-lady-1964
+  status: approved
+  year: 1964
+  genre: musical
+  rating: G
+  difficulty: medium
+  titles:
+    original: "My Fair Lady"
+    mexico: "Mi bella dama"
+    spain: null
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "La novicia rebelde"
+    literal: "Mi justa dama"
+    spain: null
+    invented: "La florista de Londres"
+  startEs:
+    similar: "The Sound of Music"
+    literal: "My Beautiful Lady"
+    spain: null
+    invented: "The Flower Girl of London"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-1943/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/oscar-peliculas-con-mas-nominaciones-y-premios.html
+  notes: "Spain kept the original."
+- id: the-seven-year-itch-1955
+  status: approved
+  year: 1955
+  genre: comedy
+  rating: NR
+  difficulty: medium
+  titles:
+    original: "The Seven Year Itch"
+    mexico: "La comezón del séptimo año"
+    spain: "La tentación vive arriba"
+  alsoValid:
+    es:
+      - "La comezón del 7° año"
+    en: []
+  startEn:
+    similar: "Una Eva y dos Adanes"
+    literal: null
+    spain: "La tentación vive arriba"
+    invented: "Un verano sin mi esposa"
+  startEs:
+    similar: "Some Like It Hot"
+    literal: null
+    spain: "Temptation Lives Upstairs"
+    invented: "A Summer Without My Wife"
+  pinned: []
+  sources:
+    - label: "FilmAffinity México"
+      url: https://www.filmaffinity.com/mx/film197320.html
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/marilyn-monroe-peliculas.html
+  notes: "Mexico's title is the literal translation."
+- id: spaceballs-1987
+  status: approved
+  year: 1987
+  genre: comedy
+  rating: PG
+  difficulty: medium
+  titles:
+    original: "Spaceballs"
+    mexico: "S.O.S. Hay un loco suelto en el espacio"
+    spain: "La loca historia de las galaxias"
+  alsoValid:
+    es:
+      - "Hay un loco suelto en el espacio"
+    en: []
+  startEn:
+    similar: "Hombres de negro"
+    literal: "Bolas espaciales"
+    spain: "La loca historia de las galaxias"
+    invented: "La guerra de los chiflados"
+  startEs:
+    similar: "Men in Black"
+    literal: "S.O.S. There's a Madman Loose in Space"
+    spain: "The Crazy Story of the Galaxies"
+    invented: "War of the Wackos"
+  pinned: []
+  sources:
+    - label: "FilmAffinity México"
+      url: https://www.filmaffinity.com/mx/film290779.html
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/comedia-cine-origen-tipos-caracteristicas.html
+- id: trading-places-1983
+  status: approved
+  year: 1983
+  genre: comedy
+  rating: R
+  difficulty: medium
+  titles:
+    original: "Trading Places"
+    mexico: "De mendigo a millonario"
+    spain: "Entre pillos anda el juego"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Un príncipe en Nueva York"
+    literal: "Cambiando lugares"
+    spain: "Entre pillos anda el juego"
+    invented: "La apuesta del millón"
+  startEs:
+    similar: "Coming to America"
+    literal: "From Beggar to Millionaire"
+    spain: null
+    invented: "The Million-Dollar Bet"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-40638/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/peliculas-lado-despiadado-tragicomico-wall-street.html
+  notes: "Spain's title is a saying with no clean translation, so it's left out in Spanish."
+- id: death-wish-1974
+  status: approved
+  year: 1974
+  genre: action
+  rating: R
+  difficulty: medium
+  titles:
+    original: "Death Wish"
+    mexico: "El vengador anónimo"
+    spain: "El justiciero de la ciudad"
+  alsoValid:
+    es:
+      - "Deseo de matar"
+    en: []
+  startEn:
+    similar: "Harry el sucio"
+    literal: "Deseo de muerte"
+    spain: "El justiciero de la ciudad"
+    invented: "Justicia en el metro"
+  startEs:
+    similar: "Dirty Harry"
+    literal: "The Anonymous Avenger"
+    spain: "The City Vigilante"
+    invented: "Justice on the Subway"
+  pinned: []
+  sources:
+    - label: "FilmAffinity México"
+      url: https://www.filmaffinity.com/mx/film593746.html
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/death-wish-bruce-willis-trailer-2.html
+  notes: "The 2018 remake is Deseo de matar in Mexico, so that title is never a wrong answer."
+- id: the-great-escape-1963
+  status: approved
+  year: 1963
+  genre: action
+  rating: NR
+  difficulty: medium
+  titles:
+    original: "The Great Escape"
+    mexico: "El gran escape"
+    spain: "La gran evasión"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Los cañones de Navarone"
+    literal: null
+    spain: "La gran evasión"
+    invented: "El túnel de los valientes"
+  startEs:
+    similar: "The Guns of Navarone"
+    literal: null
+    spain: "The Great Evasion"
+    invented: "The Tunnel of the Brave"
+  pinned: []
+  sources:
+    - label: "FilmAffinity México"
+      url: https://www.filmaffinity.com/mx/film537233.html
+    - label: "El Universal"
+      url: https://archivo.eluniversal.com.mx/notas/838235.html
+  notes: "Mexico's title is the literal translation."
+- id: the-santa-clause-1994
+  status: approved
+  year: 1994
+  genre: comedy
+  rating: PG
+  difficulty: medium
+  titles:
+    original: "The Santa Clause"
+    mexico: "Santa Cláusula"
+    spain: "¡Vaya Santa Claus!"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "El regalo prometido"
+    literal: null
+    spain: "¡Vaya Santa Claus!"
+    invented: "Mi papá es Santa Claus"
+  startEs:
+    similar: "Jingle All the Way"
+    literal: null
+    spain: "What a Santa Claus!"
+    invented: "My Dad Is Santa Claus"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-13564/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/walt-disney-pictures-fundacion-historia-proximas-peliculas.html
+  notes: "Mexico's title keeps the pun on \"clause\"."
+- id: the-towering-inferno-1974
+  status: approved
+  year: 1974
+  genre: action
+  rating: PG
+  difficulty: medium
+  titles:
+    original: "The Towering Inferno"
+    mexico: "Infierno en la torre"
+    spain: "El coloso en llamas"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "La aventura del Poseidón"
+    literal: "El infierno imponente"
+    spain: "El coloso en llamas"
+    invented: "Incendio en el piso 81"
+  startEs:
+    similar: "The Poseidon Adventure"
+    literal: "Hell in the Tower"
+    spain: "The Giant in Flames"
+    invented: "Fire on the 81st Floor"
+  pinned: []
+  sources:
+    - label: "FilmAffinity México"
+      url: https://www.filmaffinity.com/mx/film246863.html
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/fox-legado-historia-cine.html
+- id: rear-window-1954
+  status: approved
+  year: 1954
+  genre: thriller
+  rating: PG
+  difficulty: medium
+  titles:
+    original: "Rear Window"
+    mexico: "La ventana indiscreta"
+    spain: "La ventana indiscreta"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Psicosis"
+    literal: "La ventana trasera"
+    spain: null
+    invented: "El vecino de enfrente"
+  startEs:
+    similar: "Psycho"
+    literal: "The Indiscreet Window"
+    spain: null
+    invented: "The Neighbor Across the Way"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-983/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/mujer-en-la-ventana-critica-pelicula-netflix.html
+  notes: "Spain has the same title."
+- id: notorious-1946
+  status: approved
+  year: 1946
+  genre: thriller
+  rating: NR
+  difficulty: hard
+  titles:
+    original: "Notorious"
+    mexico: "Tuyo es mi corazón"
+    spain: "Encadenados"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Intriga internacional"
+    literal: "Notoria"
+    spain: "Encadenados"
+    invented: "La espía de Río"
+  startEs:
+    similar: "North by Northwest"
+    literal: "My Heart Is Yours"
+    spain: "Chained"
+    invented: "The Spy from Rio"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-3748/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/beso-cine-historia.html
+- id: spellbound-1945
+  status: approved
+  year: 1945
+  genre: thriller
+  rating: NR
+  difficulty: hard
+  titles:
+    original: "Spellbound"
+    mexico: "Cuéntame tu vida"
+    spain: "Recuerda"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "La ventana indiscreta"
+    literal: "Hechizado"
+    spain: "Recuerda"
+    invented: "El doctor sin nombre"
+  startEs:
+    similar: "Rear Window"
+    literal: "Tell Me Your Life"
+    spain: "Remember"
+    invented: "The Doctor with No Name"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-2741/
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/ingrid-bergman-mejores-peliculas.html
+- id: the-hustler-1961
+  status: approved
+  year: 1961
+  genre: drama
+  rating: NR
+  difficulty: hard
+  titles:
+    original: "The Hustler"
+    mexico: "El audaz"
+    spain: "El buscavidas"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "El golpe"
+    literal: "El estafador"
+    spain: "El buscavidas"
+    invented: "La última carambola"
+  startEs:
+    similar: "The Sting"
+    literal: "The Bold One"
+    spain: null
+    invented: "The Last Bank Shot"
+  pinned: []
+  sources:
+    - label: "FilmAffinity México"
+      url: https://www.filmaffinity.com/mx/film858378.html
+    - label: "Cine PREMIERE"
+      url: https://cinepremiere.com.mx/piper-laurie-muere-actriz-carrie-y-twin-peaks.html
+  notes: "Spain's title means the same as the original, so it's left out in Spanish."
+- id: on-the-waterfront-1954
+  status: approved
+  year: 1954
+  genre: drama
+  rating: NR
+  difficulty: hard
+  titles:
+    original: "On the Waterfront"
+    mexico: "Nido de ratas"
+    spain: "La ley del silencio"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Un tranvía llamado deseo"
+    literal: "En los muelles"
+    spain: "La ley del silencio"
+    invented: "El boxeador del puerto"
+  startEs:
+    similar: "A Streetcar Named Desire"
+    literal: "Rats' Nest"
+    spain: "The Law of Silence"
+    invented: "The Harbor Boxer"
+  pinned: []
+  sources:
+    - label: "SensaCine México"
+      url: https://www.sensacine.com.mx/peliculas/pelicula-1627/
+    - label: "FilmAffinity México"
+      url: https://www.filmaffinity.com/mx/film479598.html

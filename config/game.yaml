@@ -16,8 +16,8 @@ choices:
   perQuestion: 4                               # 1 correct + (perQuestion - 1) wrong
 lengthWarning: { min: 0.6, max: 1.6 }          # ratio of correct length to avg wrong length
 release:
-  # The catalog as of 2026-12-29, 90 movies. Raise it with each approved batch.
-  minPerDifficulty: { easy: 36, medium: 32, hard: 22 }
+  # The catalog as of 2026-12-29, 120 movies. Raise it with each approved batch.
+  minPerDifficulty: { easy: 48, medium: 46, hard: 26 }
 scoring:
   points: { easy: 100, medium: 150, hard: 200 }
 combo:                       # multiplier of the highest row whose `from` <= right answers in a row
