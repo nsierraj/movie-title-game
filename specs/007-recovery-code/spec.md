@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-29
 
-**Status**: Built; strings waiting for the owner's approval
+**Status**: Built; strings approved by the owner on 2026-12-29
 
 **Input**: The recovery code, a should-have in PRD section 7 and "first in line after the must-haves" (section 9).
 
