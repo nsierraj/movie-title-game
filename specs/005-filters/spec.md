@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-29
 
-**Status**: Draft
+**Status**: Built, waiting for the owner's approval of the strings
 
 **Input**: User description: "Filters now": the decade and classification filters of PRD section 4 (F12),
 built on the 90-movie catalog.

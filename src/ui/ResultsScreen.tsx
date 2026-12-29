@@ -64,6 +64,7 @@ export function ResultsScreen({ language, results, onPlayAgain, onChange, onProg
               : format(language, 'results.best', { n: personalBest.previous ?? 0 })}
           </p>
         )}
+        {results.filtered && <p data-testid="results-filtered">{t(language, 'results.filtered')}</p>}
         {daily && <p data-testid="results-streak">{streakText(language, daily.streak)}</p>}
         {results.newBadges.map((id) => (
           <div key={id} data-testid="results-new-badge">
@@ -80,7 +81,7 @@ export function ResultsScreen({ language, results, onPlayAgain, onChange, onProg
           {t(language, 'results.playAgain')}
         </button>
       )}
-      {results.mode !== 'classic' && (
+      {results.mode !== 'classic' && !results.filtered && (
         <BoardNote language={language} board={results.board} player={player} onJoin={onJoin} onOpen={onBoard} />
       )}
       <button class="button quiet" type="button" onClick={onChange}>

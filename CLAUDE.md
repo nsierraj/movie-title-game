@@ -6,8 +6,8 @@ A bilingual quiz about the titles American movies were released under in Mexico:
 on GitHub Pages, and a Cloudflare Worker with a D1 database that deals and scores every round.
 
 `main` is what the live site serves: Classic, Survival, XP, levels and badges
-(`specs/002-progression-survival/`), the daily challenge (`specs/003-daily-challenge/`), and leaderboards
-with nicknames (`specs/004-leaderboards/`).
+(`specs/002-progression-survival/`), the daily challenge (`specs/003-daily-challenge/`), leaderboards
+with nicknames (`specs/004-leaderboards/`), and decade and rating filters (`specs/005-filters/`).
 
 ## Commands
 
@@ -73,6 +73,10 @@ Rules that span files:
   closes on the first request after midnight: `settleBoards` records the winner and awards the badge. Call it
   before anything that shows a result or changes a nickname. Only that file builds data about other
   players: nickname, rank, score and time, never a device ID. The word list is in `server/word-filter.ts`.
+- **A filtered round has a `filter_json`** and never counts for a personal best, a board or its badge. Add
+  `filter_json IS NULL` to any SQL that ranks or compares rounds, and deal through `poolOf` in
+  `server/routes/rounds.ts`. A movie outside every `filters.decades` group fails the release check (RC-13), so
+  the first 2020s movie needs a config change.
 - **API calls are CORS simple requests**: POST, `text/plain`, device ID in the body, no custom
   headers. Anything else adds a preflight.
 - **`src/api/types.ts` is a hand-kept copy** of the response types in `server/views.ts`. Change both,
@@ -101,7 +105,7 @@ parameter properties).
   `movie-title-game-prd.md` defines product behavior. Each feature's spec, plan, contracts and
   `tasks.md` are in `specs/`; tick tasks off there and keep the contracts in step with the code.
 - `.specify/feature.json` is git-ignored. In a fresh clone, recreate it with
-  `{"feature_directory": "specs/004-leaderboards"}`.
+  `{"feature_directory": "specs/005-filters"}`.
 - The pre-push hook runs gitleaks and blocks the push if it isn't installed.
 - `main` takes changes only through a pull request with `verify` and `e2e` passing. **Merging deploys**:
   migrations and the API first, then the page. Put `[skip ci]` in the merge message of a docs-only

@@ -1,5 +1,6 @@
 // What the browser keeps (specs/002-progression-survival/data-model.md "Removed from the browser").
 // Progress lives on the server now; the browser keeps only its language, mode and device ID.
+import { NO_FILTER, RATINGS, type FilterChoice } from '../game/filter.ts'
 import type { StartLanguage } from '../game/types.ts'
 
 const LANGUAGE_KEY = 'ntwic.v1.language'
@@ -8,6 +9,7 @@ const MODE_KEY = 'ntwic.v1.mode'
 const RESULTS_SHOWN_KEY = 'ntwic.v1.resultsShown'
 /** Set once the player has said no to the leaderboard offer, which then shrinks to a link. */
 const BOARD_DECLINED_KEY = 'ntwic.v1.boardDeclined'
+const FILTERS_KEY = 'ntwic.v1.filters'
 /** Step 1's per-device freshness map. Freshness moved to the server; deleted on first load. */
 const LEGACY_SEEN_KEY = 'ntwic.v1.seen'
 
@@ -91,6 +93,18 @@ export function loadResultsShown(): string | null {
 
 export function saveResultsShown(roundId: string): void {
   write(RESULTS_SHOWN_KEY, roundId)
+}
+
+/** The last filters, without options that no longer exist. `decades` are the ids config offers now. */
+export function loadFilters(decades: readonly string[]): FilterChoice {
+  const saved = parseJson(read(FILTERS_KEY)) as Partial<Record<keyof FilterChoice, unknown>> | null | undefined
+  const { decades: d, ratings: r } = saved ?? {}
+  if (!Array.isArray(d) || !Array.isArray(r)) return NO_FILTER
+  return { decades: decades.filter((x) => d.includes(x)), ratings: RATINGS.filter((x) => r.includes(x)) }
+}
+
+export function saveFilters(choice: FilterChoice): void {
+  write(FILTERS_KEY, JSON.stringify(choice))
 }
 
 export function loadBoardDeclined(): boolean {
