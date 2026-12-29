@@ -41,6 +41,6 @@ Row numbers are from quickstart.md §4.
 | 4 | Install on Android and iPhone | Pass (owner, 2026-12-28): installs on both, the icon and full screen work, and progress on Android matches the browser |
 | 5 | Persistence (SC-006) | Pass (owner, 2026-12-28): level, XP, personal bests and badges unchanged after 10 reopens |
 | 6 | Connection lost mid-question (SC-005) | Pass (owner, 2026-12-28): worked on every try, after being asked to bring the total to 10; the exact count was not reported |
-| 7 | Report flow | Pass (owner, 2026-12-28): a report from a phone showed in `reports`, `confirm` awarded *Crítico de cine*, and the badge appeared at the next visit |
+| 7 | Report flow | Pass (owner, 2026-12-28): a report from a phone showed in `reports`, `confirm` awarded *Crítico de cine*, and the badge appeared at the next visit. The report was a test on *The Sound of Music*: its title, *La novicia rebelde*, is right, so it does not count against SC-008 |
 | 8 | Export and delete | Pass (2026-12-28): `delete-device` removed a test device; `export` took 2.4 s, and the dump loads into SQLite with the same row counts as the live database |
 | 9 | Cost (SC-007) | Open: check the Cloudflare dashboard on or after 2027-01-11 |
