@@ -1236,7 +1236,7 @@
     - label: "FilmAffinity México"
       url: https://www.filmaffinity.com/mx/reviews/1/972736.html
 - id: despicable-me-2010
-  status: draft
+  status: approved
   year: 2010
   genre: comedy
   rating: PG
@@ -1266,7 +1266,7 @@
       url: https://cinepremiere.com.mx/trailer-mi-villano-favorito.html
   notes: "Spain's title contains the right answer, so there is no Spain choice in either language."
 - id: edward-scissorhands-1990
-  status: draft
+  status: approved
   year: 1990
   genre: romance
   rating: PG-13
@@ -1296,7 +1296,7 @@
       url: https://www.milenio.com/espectaculos/cine/joven-manos-tijera-ponen-venta-casa-filmo-pelicula
   notes: "The literal translation is almost Spain's title, so there is no separate literal choice. Spain's title translated back is the original."
 - id: the-notebook-2004
-  status: draft
+  status: approved
   year: 2004
   genre: romance
   rating: PG-13
@@ -1325,7 +1325,7 @@
     - label: "Excélsior"
       url: https://www.excelsior.com.mx/funcion/video-britney-spears-audiciono-para-diario-de-una-pasion-asi-fue-su-casting/1615619
 - id: legally-blonde-2001
-  status: draft
+  status: approved
   year: 2001
   genre: comedy
   rating: PG-13
@@ -1355,7 +1355,7 @@
       url: https://www.eluniversal.com.mx/espectaculos/reese-witherspoon-hara-serie-de-legalmente-rubia/
   notes: "Mexico's title is the literal translation, so there is no literal choice."
 - id: meet-the-parents-2000
-  status: draft
+  status: approved
   year: 2000
   genre: comedy
   rating: PG-13
@@ -1384,7 +1384,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/se-prepara-secuela-de-la-familia-de-mi-novia.html
 - id: theres-something-about-mary-1998
-  status: draft
+  status: approved
   year: 1998
   genre: comedy
   rating: R
@@ -1414,7 +1414,7 @@
       url: https://www.eluniversal.com.mx/espectaculos/que-ver-loco-por-mary-la-comedia-que-no-pasa-de-moda/
   notes: "Spain's title translated back is too close to the original, so there is no Spain choice when starting in Spanish."
 - id: the-conjuring-2013
-  status: draft
+  status: approved
   year: 2013
   genre: thriller
   rating: R
@@ -1444,7 +1444,7 @@
       url: https://cinepremiere.com.mx/31622-trailer-el-conjuro.html
   notes: "The Spain choice is shortened to Expediente Warren so it doesn't repeat the original title. Mexico's title is the literal translation."
 - id: jaws-1975
-  status: draft
+  status: approved
   year: 1975
   genre: thriller
   rating: PG
@@ -1474,7 +1474,7 @@
       url: https://www.eluniversal.com.mx/espectaculos/tiburon-de-steven-spielberg-cumple-50-anos-de-provocar-terror-al-mar/
   notes: "Spain and Mexico share the title, so there is no Spain choice."
 - id: speed-1994
-  status: draft
+  status: approved
   year: 1994
   genre: action
   rating: R
@@ -1504,7 +1504,7 @@
       url: https://www.eluniversal.com.mx/espectaculos/keanu-reeves-revelo-que-le-gustaba-sandra-bullock/
   notes: "The Mexican title of Cliffhanger (1993) is inferred from SensaCine México's listing for the new Cliffhanger, Riesgo Total."
 - id: grown-ups-2010
-  status: draft
+  status: approved
   year: 2010
   genre: comedy
   rating: PG-13
@@ -1533,7 +1533,7 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/trailer-son-como-ninos.html
 - id: jingle-all-the-way-1996
-  status: draft
+  status: approved
   year: 1996
   genre: comedy
   rating: PG
@@ -1562,7 +1562,7 @@
     - label: "El Universal"
       url: https://www.eluniversal.com.mx/espectaculos/asi-luce-hoy-el-nino-de-la-cinta-el-regalo-prometido-a-sus-34-anos/
 - id: the-ring-2002
-  status: draft
+  status: approved
   year: 2002
   genre: thriller
   rating: PG-13
@@ -1592,7 +1592,7 @@
       url: https://cinepremiere.com.mx/el-aro-3-critica-62393.html
   notes: "The Spain choice is shortened to La señal so it doesn't repeat the original title. La llamada (Argentina, from memory, not sourced) is accepted as correct so it never shows as a wrong choice."
 - id: superbad-2007
-  status: draft
+  status: approved
   year: 2007
   genre: comedy
   rating: R
@@ -1622,7 +1622,7 @@
       url: https://www.milenio.com/espectaculos/cine/mclovin-esta-de-fiesta-cumple-40-anos
   notes: "SensaCine México's own listing has a typo (Suberbad), so its article is cited instead. Spain's title is a crude pun that doesn't translate, so there is no Spain choice when starting in Spanish."
 - id: knocked-up-2007
-  status: draft
+  status: approved
   year: 2007
   genre: comedy
   rating: R
@@ -1652,7 +1652,7 @@
       url: https://cinepremiere.com.mx/28974-review-cine-bienvenido-a-los-40.html
   notes: "The literal translation (Embarazada) is too close to the right answer, so there is no literal choice when starting in English."
 - id: bridesmaids-2011
-  status: draft
+  status: approved
   year: 2011
   genre: comedy
   rating: R
@@ -1682,7 +1682,7 @@
       url: https://cinepremiere.com.mx/trailer-damas-en-guerra.html
   notes: "Spain's title translated back is My Best Friend's Wedding, a different real movie, so there is no Spain choice when starting in Spanish."
 - id: memento-2000
-  status: draft
+  status: approved
   year: 2000
   genre: thriller
   rating: R
@@ -1712,7 +1712,7 @@
       url: https://www.eluniversal.com.mx/blogs/alonso-diaz-de-la-vega/2017/08/2/las-mangas-de-christopher-nolan/
   notes: "Spain kept the original title. Mexican press often calls it Memento too."
 - id: shutter-island-2010
-  status: draft
+  status: approved
   year: 2010
   genre: thriller
   rating: R
@@ -1742,7 +1742,7 @@
       url: https://www.informador.mx/Entretenimiento/Estrenan-Leonardo-DiCaprio-y-Martin-Scorsese-La-isla-siniestra-20100222-0011.html
   notes: "Spain kept the original title, so there is no Spain choice."
 - id: face-off-1997
-  status: draft
+  status: approved
   year: 1997
   genre: action
   rating: R
@@ -1772,7 +1772,7 @@
       url: https://cinepremiere.com.mx/modelos-espeluznantes-john-travolta-nicolas-cage-contracara.html
   notes: "SensaCine México writes it Contra/Cara; the press writes Contracara."
 - id: a-walk-to-remember-2002
-  status: draft
+  status: approved
   year: 2002
   genre: romance
   rating: PG
@@ -1802,7 +1802,7 @@
       url: https://www.eluniversal.com.mx/espectaculos/cine/asi-lucen-los-protagonistas-de-un-amor-para-recordar-17-anos-despues/
   notes: "The literal translation is also Spain's title, so it counts once."
 - id: the-departed-2006
-  status: draft
+  status: approved
   year: 2006
   genre: crime
   rating: R
