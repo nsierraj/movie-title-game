@@ -42,12 +42,30 @@ test('nothing waits for the reaction, and a player who scrolls is left alone', a
   await page.waitForTimeout(900)
   expect(await page.evaluate(() => scrollY)).toBe(0) // the last question's scroll was called off
 
+  await page.evaluate(() => void setInterval(() => dispatchEvent(new Event('touchmove')), 50)) // a finger that keeps moving
   await page.getByTestId('choice').first().click()
   await expect(page.getByTestId('reveal')).toBeVisible()
-  await page.evaluate(() => dispatchEvent(new Event('touchmove')))
   await page.waitForTimeout(900)
   expect(await page.evaluate(() => scrollY)).toBe(0)
 })
+
+for (const [width, height] of [[320, 640], [1200, 500]] as const) {
+  test(`the next question opens at its top, during the scroll or after it, at ${width} by ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await startRound(page, 'es', 72)
+    for (const [i, wait] of [650, 1600].entries()) {
+      await page.getByTestId('choice').first().click()
+      await expect(page.getByTestId('reveal')).toBeVisible()
+      await page.waitForTimeout(wait)
+      expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
+      await page.getByTestId('next').evaluate((b: HTMLElement) => b.click())
+      await expect(page.getByTestId('progress')).toHaveText(`Película ${i + 2} de 10`)
+      await page.waitForTimeout(700)
+      expect(await page.evaluate(() => scrollY)).toBe(0)
+      await expect(page.getByTestId('prompt-title')).toBeFocused()
+    }
+  })
+}
 
 test('the longest titles leave the four choices above the menu', async ({ page }, info) => {
   await page.setViewportSize({ width: 360, height: 640 })
@@ -115,7 +133,7 @@ test('with reduced motion nothing moves, and the numbers are final at once', asy
   expect(await page.getByTestId('popcorn').locator('svg').first().evaluate((el) => getComputedStyle(el).opacity)).toBe('0')
 })
 
-test('the marquee has its character, and the card keeps its height when it fills in', async ({ page }) => {
+for (const font of ['its own font', 'a wide font']) test(`the marquee has its character, and nothing moves when the card fills in, with ${font}`, async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 })
   let release = () => {}
   const held = new Promise<void>((r) => (release = r))
@@ -125,6 +143,7 @@ test('the marquee has its character, and the card keeps its height when it fills
   })
   await page.goto('?seed=76')
   await expect(page.getByTestId('daily').getByTestId('palomitas')).toBeVisible()
+  if (font === 'a wide font') await page.addStyleTag({ content: ':root { --sans: Verdana; --marquee: Verdana }' })
   const before = (await playButton(page).boundingBox())!.y
   release()
   await expect(page.getByRole('button', { name: /reto de hoy/ })).toBeVisible()

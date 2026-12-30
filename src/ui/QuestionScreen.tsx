@@ -53,7 +53,8 @@ export function QuestionScreen({ language, question, reveal, pending, onAnswer, 
   const hud = reveal ? reveal.hud : question.hud
 
   useEffect(() => {
-    heading.current?.focus()
+    heading.current?.focus({ preventScroll: true })
+    scrollTo(0, 0) // the last answer's result was further down
     asked.current = false
   }, [question.roundId, question.idx])
 

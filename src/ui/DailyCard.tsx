@@ -28,9 +28,9 @@ export function DailyCard({ language, daily, busy, onPlay }: Props) {
       <div class="daily-top">
         <div>
           <h2 id="daily-heading">{t(language, 'daily.title')}</h2>
-          {!daily && <p class="muted">{t(language, 'net.loading')}</p>}
-          {status === 'available' && (
-            <p class="muted">
+          {!daily && <p class="muted daily-loading">{t(language, 'net.loading')}</p>}
+          {(!daily || status === 'available') && (
+            <p class={daily ? 'muted' : 'daily-room'}>
               {t(language, 'daily.description')} {t(language, 'daily.oneTry')}
             </p>
           )}
@@ -58,6 +58,8 @@ export function DailyCard({ language, daily, busy, onPlay }: Props) {
           {button('daily.finish', unfinished, true)}
         </div>
       )}
+      {/* While it loads, the usual text and button keep their room, whatever the font, so nothing below moves. */}
+      {!daily && <span class="button daily-room">{t(language, 'daily.play')}</span>}
       {daily && status === 'available' && button('daily.play', daily.date)}
       {daily && status === 'in-progress' && button('daily.continue', daily.date)}
       {daily && result && (

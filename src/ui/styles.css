@@ -860,6 +860,14 @@ dd {
   gap: 8px;
 }
 
+.daily-room {
+  visibility: hidden;
+}
+
+.daily-loading {
+  position: absolute;
+}
+
 .daily-top p {
   margin-top: 8px;
 }
