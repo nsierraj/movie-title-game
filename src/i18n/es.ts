@@ -8,7 +8,6 @@ export const es = {
   'start.chooseLanguage': '¿En qué idioma quieres empezar?',
   'start.english': 'English',
   'start.spanish': 'Español',
-  'start.play': 'Jugar',
   'start.about': 'Acerca del juego',
   'about.body':
     "Qué guarda el juego: un identificador al azar para este dispositivo, tus respuestas, las pistas que usas, puntos, nivel, insignias, resultados del reto del día y racha, y los títulos que reportes, en el servidor del juego. Si entras a las tablas de posiciones, también guarda el apodo que elijas, que cualquiera con el enlace puede ver. Si estás en un grupo privado, guarda el nombre del grupo y quiénes están en él. Solo sus integrantes ven quiénes están y sus puntos, y si no sales en la tabla pública, solo tus grupos ven tu apodo. Todo esto es opcional y te puedes salir en la pantalla de la tabla. Sin nombre real, correo ni cuenta. Tu progreso es de este navegador en este dispositivo, a menos que guardes un código de recuperación. El juego también guarda ese código, y cualquiera que lo tenga puede jugar como si fuera tú. Sin código, si borras los datos del navegador, pierdes tu progreso.",

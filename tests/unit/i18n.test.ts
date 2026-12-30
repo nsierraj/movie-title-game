@@ -17,7 +17,7 @@ describe('locale completeness (constitution Principle III)', () => {
 
   test('every key in the step 1 contract exists, except the ones step 2 removed', () => {
     const contract = readRepoFile('specs/001-classic-mode-prototype/contracts/locale-keys.md')
-    const removed = ['reveal.reportText', 'reveal.reportCopied', 'language.en', 'language.es', 'results.changeLanguage']
+    const removed = ['reveal.reportText', 'reveal.reportCopied', 'language.en', 'language.es', 'results.changeLanguage', 'start.play']
     const keys = [...contract.matchAll(/^\| `([a-zA-Z.]+)` \|/gm)].map((m) => m[1])
     expect(keys.length).toBeGreaterThan(30)
     for (const key of keys) {
@@ -54,7 +54,7 @@ describe('formatting', () => {
   })
 
   test('t returns the raw string', () => {
-    expect(t('es', 'start.play')).toBe('Jugar')
+    expect(t('es', 'nav.play')).toBe('Jugar')
   })
 
   test('langTag maps to the two variants', () => {

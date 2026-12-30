@@ -7,7 +7,7 @@ type Props = { language: StartLanguage; saved: Saved; busy: boolean; onContinue:
 /** The round the player left, on the start screen. */
 export function SavedRound({ language, saved, busy, onContinue }: Props) {
   return (
-    <section class="daily saved" aria-labelledby="saved-heading" data-testid="saved">
+    <section class="card saved" aria-labelledby="saved-heading" data-testid="saved">
       <h2 id="saved-heading">{t(language, 'saved.title')}</h2>
       <p>
         {format(language, saved.total === null ? 'saved.survival' : 'saved.classic', {

@@ -46,8 +46,7 @@ test('two titles go, they stay out after a reload, and a right answer gives half
 test('Survival has them, in Spanish, on a small phone', async ({ page }, info) => {
   await page.setViewportSize({ width: 320, height: 640 })
   await openStart(page, 5)
-  await page.getByLabel('Supervivencia').check()
-  await playButton(page).click()
+  await playButton(page, 'survival').click()
   await use(page).click()
   await expect(page.getByTestId('hint-used')).toHaveText('La pista quitó 2 títulos. Si le atinas, ganas la mitad de los puntos.')
   await noViolations(page)

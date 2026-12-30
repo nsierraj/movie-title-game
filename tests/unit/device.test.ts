@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { _resetMemory, clearLegacy, loadFilters,
-  loadLanguage, loadMode, loadSound, saveFilters,
-  saveLanguage, saveMode, saveSound } from '../../src/storage/device.ts'
+  loadLanguage, loadSound, saveFilters,
+  saveLanguage, saveSound } from '../../src/storage/device.ts'
 
 class FakeStorage {
   data = new Map<string, string>()
@@ -74,30 +74,14 @@ describe('language (contracts/device-storage.md, ntwic.v1.language)', () => {
   })
 })
 
-describe('mode (ntwic.v1.mode)', () => {
-  test('Classic by default and for a malformed value', () => {
-    expect(loadMode()).toBe('classic')
-    for (const bad of ['{', '"daily"', 'survival', '42']) {
-      store.setItem('ntwic.v1.mode', bad)
-      expect(loadMode(), bad).toBe('classic')
-    }
-  })
-
-  test('round-trips survival and classic', () => {
-    saveMode('survival')
-    expect(store.getItem('ntwic.v1.mode')).toBe('"survival"')
-    expect(loadMode()).toBe('survival')
-    saveMode('classic')
-    expect(loadMode()).toBe('classic')
-  })
-})
-
 describe('legacy keys (step 1 ntwic.v1.seen)', () => {
-  test('clearLegacy deletes the old seen map and keeps the language', () => {
+  test('clearLegacy deletes the old seen map and mode, and keeps the language', () => {
+    store.setItem('ntwic.v1.mode', '"survival"')
     store.setItem('ntwic.v1.seen', JSON.stringify({ 'home-alone-1990': '2027-01-03T19:22:05Z' }))
     saveLanguage('es')
     clearLegacy()
     expect(store.getItem('ntwic.v1.seen')).toBeNull()
+    expect(store.getItem('ntwic.v1.mode')).toBeNull()
     expect(loadLanguage()).toBe('es')
   })
 

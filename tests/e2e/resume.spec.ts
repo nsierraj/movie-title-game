@@ -1,6 +1,6 @@
 // A reload resumes the round where it was (spec FR-022).
 import { expect, test } from '@playwright/test'
-import { next, startRound } from './helpers.ts'
+import { next, playButton, startRound } from './helpers.ts'
 
 test('a reload mid-question shows the same question and choices', async ({ page }) => {
   await startRound(page, 'en', 31)
@@ -40,7 +40,7 @@ test('pressing Play before the startup call returns still starts a round, and it
   })
   await page.goto('./?seed=33')
   await page.getByLabel('English', { exact: true }).check()
-  await page.getByTestId('start').getByRole('button', { name: /^(Play|Jugar|Loading…|Cargando…)$/ }).click()
+  await playButton(page).click()
   await expect(page.getByTestId('question')).toBeVisible()
   await page.waitForTimeout(500)
   await expect(page.getByTestId('question')).toBeVisible()

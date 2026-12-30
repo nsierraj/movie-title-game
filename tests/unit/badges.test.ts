@@ -1,5 +1,6 @@
 // Every round badge has a case that earns it and one that just misses (spec SC-003;
 // contracts/config-schema.md "Badges"). Thresholds come from config.
+import { BADGE_ART } from '../../src/ui/badge-art.ts'
 import { describe, expect, test } from 'vitest'
 import { easternDay } from '../../server/day.ts'
 import { addRound, badgeProgress, badgesEarned, type FinishedRound, type Snapshot } from '../../src/game/badges.ts'
@@ -221,4 +222,8 @@ describe('hints (011 FR-008)', () => {
     expect(addRound(fresh, round({ answers: [hinted(true, spain)] })).spainRejected).toBe(0)
     expect(addRound(fresh, round({ answers: [hinted(true, spain, [1, 3])] })).spainRejected).toBe(1)
   })
+})
+
+test('every badge in the config has a drawing, and no drawing is left over', () => {
+  expect(Object.keys(BADGE_ART).sort()).toEqual(loadConfig().badges.map((b) => b.id).sort())
 })

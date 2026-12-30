@@ -3,6 +3,7 @@ import type { Player, Results } from '../api/types.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { format, t, type MessageKey } from '../i18n/index.ts'
 import { BoardNote } from './BoardNote.tsx'
+import { Badge } from './Badge.tsx'
 import { levelLabel } from './config.ts'
 import { Marks, streakText } from './daily.tsx'
 import { LevelProgress } from './LevelProgress.tsx'
@@ -71,9 +72,12 @@ export function ResultsScreen({ language, results, onPlayAgain, onChange, onProg
         {results.filtered && <p data-testid="results-filtered">{t(language, 'results.filtered')}</p>}
         {daily && <p data-testid="results-streak">{streakText(language, daily.streak)}</p>}
         {results.newBadges.map((id) => (
-          <div key={id} data-testid="results-new-badge">
-            <p class="highlight">{format(language, 'results.newBadge', { name: t(language, `badge.${id}.name` as MessageKey) })}</p>
-            <p class="muted">{t(language, `badge.${id}.condition` as MessageKey)}</p>
+          <div key={id} class="with-badge" data-testid="results-new-badge">
+            <Badge id={id} earned />
+            <div>
+              <p class="highlight">{format(language, 'results.newBadge', { name: t(language, `badge.${id}.name` as MessageKey) })}</p>
+              <p class="muted">{t(language, `badge.${id}.condition` as MessageKey)}</p>
+            </div>
           </div>
         ))}
       </section>

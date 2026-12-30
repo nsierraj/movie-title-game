@@ -12,13 +12,12 @@ async function expectNoAxeViolations(page: Page, where: string) {
 test('a full round can be played with the keyboard alone (FR-017)', async ({ page, browserName, isMobile }) => {
   test.skip(isMobile || browserName !== 'chromium', 'keyboard play is checked on desktop')
   await openStart(page, 4)
-  // Focus starts on the preselected language option; Space selects, Tab reaches Play.
+  // Focus starts on the preselected language option; Space selects, Tab reaches Classic.
   await expect(page.getByLabel('Español', { exact: true })).toBeFocused()
   await page.keyboard.press('Space')
   await expect(page.getByRole('button', { name: /reto de hoy/ })).toBeVisible()
   for (let i = 0; i < 5; i++) {
-    const name = await page.evaluate(() => document.activeElement?.textContent ?? '')
-    if (/^(Play|Jugar)$/.test(name.trim())) break
+    if (await playButton(page).evaluate((el) => el === document.activeElement)) break
     await page.keyboard.press('Tab')
   }
   await page.keyboard.press('Enter')

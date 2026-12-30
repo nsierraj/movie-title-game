@@ -1,10 +1,9 @@
 // What the browser keeps (specs/002-progression-survival/data-model.md "Removed from the browser").
-// Progress lives on the server now; the browser keeps only its language, mode and device ID.
+// Progress lives on the server now; the browser keeps only its settings and device ID.
 import { NO_FILTER, RATINGS, type FilterChoice } from '../game/filter.ts'
 import type { StartLanguage } from '../game/types.ts'
 
 const LANGUAGE_KEY = 'ntwic.v1.language'
-const MODE_KEY = 'ntwic.v1.mode'
 /** The last round whose results this browser displayed, so a resume never shows them twice. */
 const RESULTS_SHOWN_KEY = 'ntwic.v1.resultsShown'
 /** Set once the player has said no to the leaderboard offer, which then shrinks to a link. */
@@ -13,8 +12,8 @@ const BOARD_DECLINED_KEY = 'ntwic.v1.boardDeclined'
 const BOARD_GROUP_KEY = 'ntwic.v1.boardGroup'
 const FILTERS_KEY = 'ntwic.v1.filters'
 const SOUND_SETTING = 'ntwic.v1.sound'
-/** Step 1's per-device freshness map. Freshness moved to the server; deleted on first load. */
-const LEGACY_SEEN_KEY = 'ntwic.v1.seen'
+/** No longer used, deleted on first load: step 1's freshness map, and the mode played last. */
+const LEGACY_KEYS = ['ntwic.v1.seen', 'ntwic.v1.mode']
 
 export type Mode = 'classic' | 'survival'
 
@@ -81,15 +80,6 @@ export function saveLanguage(lang: StartLanguage): void {
   write(LANGUAGE_KEY, JSON.stringify(lang))
 }
 
-/** The last mode played; Classic when none is saved or the value is malformed. */
-export function loadMode(): Mode {
-  return parseJson(read(MODE_KEY)) === 'survival' ? 'survival' : 'classic'
-}
-
-export function saveMode(mode: Mode): void {
-  write(MODE_KEY, JSON.stringify(mode))
-}
-
 export function loadResultsShown(): string | null {
   return read(RESULTS_SHOWN_KEY)
 }
@@ -138,5 +128,5 @@ export function saveSound(on: boolean): void {
 
 /** Delete step 1 keys the game no longer uses. Safe to call on every load. */
 export function clearLegacy(): void {
-  remove(LEGACY_SEEN_KEY)
+  LEGACY_KEYS.forEach(remove)
 }

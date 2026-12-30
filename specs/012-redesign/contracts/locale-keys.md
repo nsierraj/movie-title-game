@@ -20,3 +20,7 @@
 | `saved.drop` | Start another one | Empezar otra |
 
 Removed: `start.progress` and `daily.pause`, which the menu replaces.
+
+## Step 2
+
+No new strings. Removed: `start.play`, since each mode's button starts it.
