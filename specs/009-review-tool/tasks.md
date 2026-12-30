@@ -25,4 +25,4 @@
 
 ## Owner tasks
 
-- [ ] T010 **Owner task**: quickstart.md step 2
+- [X] T010 **Owner task**: quickstart.md step 2

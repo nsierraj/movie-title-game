@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-30
 
-**Status**: Built; waiting for the owner's check
+**Status**: Built; checked by the owner on 2026-12-30
 
 **Input**: PRD F9, "You can approve, edit or reject a record without touching code". The last must-have not built.
 
