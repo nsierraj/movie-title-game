@@ -15,9 +15,9 @@ const subsets = <T>(items: readonly T[]): T[][] => items.reduce<T[][]>((all, x) 
 const every: FilterChoice[] = subsets(ids).flatMap((decades) => subsets(RATINGS).map((ratings) => ({ decades, ratings })))
 const poolOf = (c: FilterChoice) => movies.filter((m) => matches(m, toRoundFilter(c, config)))
 
-test('the count shown equals the matching movies, for all 1,024 combinations', () => {
+test('the count shown equals the matching movies, for all 2,048 combinations', () => {
   const counts = countMovies(movies, config)
-  expect(every).toHaveLength(1024)
+  expect(every).toHaveLength(2048)
   for (const c of every) expect(countMatching(counts, c), JSON.stringify(c)).toBe(poolOf(c).length)
   expect(countMatching(counts, NO_FILTER)).toBe(movies.length)
 })

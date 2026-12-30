@@ -15,6 +15,7 @@
 | `filter.decade.1990s` | 1990s | 90s |
 | `filter.decade.2000s` | 2000s | 2000s |
 | `filter.decade.2010s` | 2010s | 2010s |
+| `filter.decade.2020s` | 2020s | 2020s |
 | `filter.notRated` | Not rated | Sin clasificación |
 | `filter.match` | Matching movies: {n} | Películas disponibles: {n} |
 | `filter.tooFewRating` | You need at least {min}. Add another rating. | Se necesitan mínimo {min}. Agrega otra clasificación. |

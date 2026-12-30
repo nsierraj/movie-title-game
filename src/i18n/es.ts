@@ -197,6 +197,7 @@ export const es = {
   'filter.decade.1990s': "90s",
   'filter.decade.2000s': "2000s",
   'filter.decade.2010s': "2010s",
+  'filter.decade.2020s': "2020s",
   'filter.notRated': "Sin clasificación",
   'filter.match': "Películas disponibles: {n}",
   'filter.tooFewRating': "Se necesitan mínimo {min}. Agrega otra clasificación.",

@@ -2,7 +2,8 @@
 // and build-time-only code (zod, yaml) must never ship.
 // Step 2 no-leak check: no original or Mexican title from src/generated/catalog.json (the catalog
 // this build was made with) may appear in dist/. Answers live only on the server. The one exception:
-// interface text that is itself a title (the badge "Lost in Translation") may appear once per use.
+// interface text that is or contains a title (the badge "Lost in Translation", "Unidos" in "Estados
+// Unidos") may appear once per use. Images are skipped: their bytes can spell a short title.
 // Usage: npm run size (after a build)
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
@@ -49,14 +50,15 @@ const catalogPath = resolve(root, 'src/generated/catalog.json')
 if (existsSync(catalogPath)) {
   const catalog = JSON.parse(readFileSync(catalogPath, 'utf8')) as { id: string; titles: { original: string; mexico: string } }[]
   const shipped = all
+    .filter((f) => !f.endsWith('.png'))
     .map((f) => readFileSync(f, 'utf8'))
     .join('\n')
     .replace(/\\u([0-9a-fA-F]{4})/g, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)))
-  const interfaceText: string[] = [...Object.values(en), ...Object.values(es)]
+  const interfaceText = [...Object.values(en), ...Object.values(es)].join('\n')
+  const uses = (text: string, title: string) => text.split(title).length - 1
   for (const m of catalog) {
     for (const title of [m.titles.original, m.titles.mexico]) {
-      const allowed = interfaceText.filter((text) => text === title).length
-      if (shipped.split(title).length - 1 > allowed) problems.push(`dist/ contains the title "${title}" (${m.id})`)
+      if (uses(shipped, title) > uses(interfaceText, title)) problems.push(`dist/ contains the title "${title}" (${m.id})`)
     }
   }
   if (!problems.some((p) => p.includes('contains the title'))) console.log(`✔ none of ${catalog.length} movies' titles in dist/`)

@@ -4,7 +4,7 @@
 # specs/003-daily-challenge/contracts/config-schema.md (daily keys) and
 # specs/004-leaderboards/contracts/config-schema.md (nickname keys) and
 # specs/005-filters/contracts/config-schema.md (filter keys). `groups`: specs/010-family-groups/spec.md FR-006. `hints`: specs/011-hints/spec.md.
-version: 9
+version: 10
 classic:
   questionsPerRound: 10
   mix: { easy: 4, medium: 4, hard: 2 }        # must sum to questionsPerRound
@@ -61,6 +61,7 @@ filters:
     - { id: 1990s, from: 1990, to: 1999 }
     - { id: 2000s, from: 2000, to: 2009 }
     - { id: 2010s, from: 2010, to: 2019 }
+    - { id: 2020s, from: 2020 }
 dayTimeZone: America/New_York
 limits:
   roundsPerDevicePerDay: 100

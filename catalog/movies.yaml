@@ -5187,3 +5187,1127 @@
       url: https://www.sensacine.com.mx/peliculas/pelicula-189077/
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/55220-review-cine-revancha.html
+- id: back-to-the-future-1985
+  status: approved
+  year: 1985
+  genre: comedy
+  rating: PG
+  difficulty: easy
+  titles:
+    original: Back to the Future
+    mexico: Volver al futuro
+    spain: Regreso al futuro
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Los cazafantasmas
+    literal: null
+    spain: Regreso al futuro
+    invented: El reloj de la torre
+  startEs:
+    similar: Ghostbusters
+    literal: Return to the Future
+    spain: null
+    invented: The Clock Tower
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-448/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/volver-al-futuro-back-to-the-future-datos-curiosos.html
+  notes: "Spain's title is almost the literal translation, so there is no separate literal choice."
+- id: saving-private-ryan-1998
+  status: approved
+  year: 1998
+  genre: action
+  rating: R
+  difficulty: easy
+  titles:
+    original: Saving Private Ryan
+    mexico: Rescatando al soldado Ryan
+    spain: Salvar al soldado Ryan
+  alsoValid:
+    es:
+      - Salvando al soldado Ryan
+    en: []
+  startEn:
+    similar: Fuimos soldados
+    literal: null
+    spain: Salvar al soldado Ryan
+    invented: El último de los hermanos
+  startEs:
+    similar: We Were Soldiers
+    literal: Rescuing Private Ryan
+    spain: null
+    invented: The Last Brother
+  pinned: []
+  sources:
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/rescatando-al-soldado-ryan.html
+    - label: Milenio
+      url: https://www.milenio.com/espectaculos/cine/tom-hanks-las-peliculas-mas-iconicas-del-actor
+  notes: "SensaCine México lists it as Salvando al soldado Ryan, so that title is never a wrong choice."
+- id: bourne-identity-2002
+  status: approved
+  year: 2002
+  genre: action
+  rating: PG-13
+  difficulty: medium
+  titles:
+    original: The Bourne Identity
+    mexico: Identidad desconocida
+    spain: El caso Bourne
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "Misión: Imposible"
+    literal: La identidad Bourne
+    spain: El caso Bourne
+    invented: El hombre que salió del mar
+  startEs:
+    similar: "Mission: Impossible"
+    literal: Unknown Identity
+    spain: The Bourne Affair
+    invented: The Man from the Sea
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-29071/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/peppermint-matar-o-morir-critica.html
+- id: how-to-lose-a-guy-in-10-days-2003
+  status: approved
+  year: 2003
+  genre: romance
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: How to Lose a Guy in 10 Days
+    mexico: Cómo perder a un hombre en 10 días
+    spain: Cómo perder a un chico en 10 días
+  alsoValid:
+    es:
+      - Cómo perder un hombre en 10 días
+    en: []
+  startEn:
+    similar: "27 bodas"
+    literal: null
+    spain: Cómo perder a un chico en 10 días
+    invented: Diez citas para terminar
+  startEs:
+    similar: "27 Dresses"
+    literal: How to Lose a Man in 10 Days
+    spain: null
+    invented: Ten Dates to Break Up
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-29087/
+    - label: Excélsior
+      url: https://www.excelsior.com.mx/funcion/como-perder-a-un-hombre-en-10-dias-tendra-remake/1328412
+  notes: "SensaCine México leaves out the \"a\"."
+- id: dead-poets-society-1989
+  status: approved
+  year: 1989
+  genre: drama
+  rating: PG
+  difficulty: easy
+  titles:
+    original: Dead Poets Society
+    mexico: La sociedad de los poetas muertos
+    spain: El club de los poetas muertos
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Mentes peligrosas
+    literal: null
+    spain: El club de los poetas muertos
+    invented: El profesor de la cueva
+  startEs:
+    similar: Dangerous Minds
+    literal: null
+    spain: Dead Poets Club
+    invented: The Teacher on the Desk
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-5280/
+    - label: La Jornada
+      url: https://www.jornada.com.mx/2018/12/29/espectaculos/a05n1esp
+  notes: "The Mexican title is the literal one, so there is no literal choice."
+- id: lethal-weapon-1987
+  status: approved
+  year: 1987
+  genre: action
+  rating: R
+  difficulty: easy
+  titles:
+    original: Lethal Weapon
+    mexico: Arma mortal
+    spain: Arma letal
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Duro de matar
+    literal: null
+    spain: Arma letal
+    invented: Dos policías al límite
+  startEs:
+    similar: Die Hard
+    literal: Deadly Weapon
+    spain: null
+    invented: Partners on the Edge
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-2626/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/nueva-pelicula-arma-mortal.html
+- id: inglourious-basterds-2009
+  status: approved
+  year: 2009
+  genre: action
+  rating: R
+  difficulty: medium
+  titles:
+    original: Inglourious Basterds
+    mexico: Bastardos sin gloria
+    spain: Malditos bastardos
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Doce del patíbulo
+    literal: Bastardos infames
+    spain: Malditos bastardos
+    invented: La noche del cine en llamas
+  startEs:
+    similar: The Dirty Dozen
+    literal: Bastards Without Glory
+    spain: Damned Bastards
+    invented: Cinema on Fire
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-60208/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/muertes-violentas-peliculas.html
+- id: martian-2015
+  status: approved
+  year: 2015
+  genre: drama
+  rating: PG-13
+  difficulty: medium
+  titles:
+    original: The Martian
+    mexico: Misión rescate
+    spain: Marte (The Martian)
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Apolo 13
+    literal: El marciano
+    spain: Marte
+    invented: Perdido en el planeta rojo
+  startEs:
+    similar: Apollo 13
+    literal: Rescue Mission
+    spain: Mars
+    invented: Lost on the Red Planet
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-221524/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/bad-times-at-the-el-royale-trailer-2-con-chris-hemsworth.html
+- id: django-unchained-2012
+  status: approved
+  year: 2012
+  genre: western
+  rating: R
+  difficulty: medium
+  titles:
+    original: Django Unchained
+    mexico: Django sin cadenas
+    spain: Django desencadenado
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Los siete magníficos
+    literal: null
+    spain: Django desencadenado
+    invented: La venganza de Django
+  startEs:
+    similar: The Magnificent Seven
+    literal: Django Without Chains
+    spain: null
+    invented: Django's Revenge
+  pinned: []
+  sources:
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/tarantino-brad-pitt-pelicula-1969.html
+    - label: El Universal
+      url: https://www.eluniversal.com.mx/espectaculos/cine/abolicion-de-la-esclavitud-cinco-peliculas-que-retratan-su-crueldad/
+  notes: "SensaCine México lists it under Spain's title."
+- id: total-recall-1990
+  status: approved
+  year: 1990
+  genre: action
+  rating: R
+  difficulty: medium
+  titles:
+    original: Total Recall
+    mexico: El vengador del futuro
+    spain: Desafío total
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: RoboCop
+    literal: Recuerdo total
+    spain: Desafío total
+    invented: Vacaciones en Marte
+  startEs:
+    similar: RoboCop
+    literal: The Avenger of the Future
+    spain: Total Challenge
+    invented: Vacation on Mars
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-6079/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/peores-videojuegos-basados-en-peliculas-2.html
+- id: ferris-buellers-day-off-1986
+  status: approved
+  year: 1986
+  genre: comedy
+  rating: PG-13
+  difficulty: medium
+  titles:
+    original: Ferris Bueller's Day Off
+    mexico: Un experto en diversiones
+    spain: Todo en un día
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: El club de los cinco
+    literal: El día libre de Ferris Bueller
+    spain: Todo en un día
+    invented: La gran pinta
+  startEs:
+    similar: The Breakfast Club
+    literal: An Expert in Fun
+    spain: All in One Day
+    invented: The Great Skip Day
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-46543/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/spin-off-ferris-bueller.html
+- id: air-force-one-1997
+  status: approved
+  year: 1997
+  genre: action
+  rating: R
+  difficulty: medium
+  titles:
+    original: Air Force One
+    mexico: Avión presidencial
+    spain: Air Force One (El avión del presidente)
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: En la línea de fuego
+    literal: Fuerza Aérea Uno
+    spain: El avión del presidente
+    invented: Secuestro en las alturas
+  startEs:
+    similar: In the Line of Fire
+    literal: Presidential Plane
+    spain: The President's Plane
+    invented: Hijack at 30,000 Feet
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-10371/
+    - label: El Universal
+      url: https://www.eluniversal.com.mx/espectaculos/cine/actores-que-han-interpretado-al-presidente-de-estados-unidos/
+- id: point-break-1991
+  status: approved
+  year: 1991
+  genre: action
+  rating: R
+  difficulty: medium
+  titles:
+    original: Point Break
+    mexico: Punto de quiebre
+    spain: Le llaman Bodhi
+  alsoValid:
+    es:
+      - Punto de quiebra
+    en: []
+  startEn:
+    similar: Rápido y furioso
+    literal: null
+    spain: Le llaman Bodhi
+    invented: Los ladrones de la ola
+  startEs:
+    similar: The Fast and the Furious
+    literal: Breaking Point
+    spain: They Call Him Bodhi
+    invented: The Surf Bandits
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-6991/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/56970-punto-de-quiebre.html
+  notes: "Some articles write Punto de quiebra."
+- id: dances-with-wolves-1990
+  status: approved
+  year: 1990
+  genre: western
+  rating: PG-13
+  difficulty: medium
+  titles:
+    original: Dances with Wolves
+    mexico: Danza con lobos
+    spain: Bailando con lobos
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: El último de los mohicanos
+    literal: null
+    spain: Bailando con lobos
+    invented: El teniente de la pradera
+  startEs:
+    similar: The Last of the Mohicans
+    literal: null
+    spain: Dancing with Wolves
+    invented: The Prairie Lieutenant
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-6480/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/woman-walks-ahead-trailer.html
+- id: usual-suspects-1995
+  status: approved
+  year: 1995
+  genre: crime
+  rating: R
+  difficulty: hard
+  titles:
+    original: The Usual Suspects
+    mexico: Sospechosos comunes
+    spain: Sospechosos habituales
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Perros de reserva
+    literal: null
+    spain: Sospechosos habituales
+    invented: Cinco en la fila
+  startEs:
+    similar: Reservoir Dogs
+    literal: Common Suspects
+    spain: Habitual Suspects
+    invented: Five in a Lineup
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-12837/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/christopher-mcquarrie-descarta-star-wars.html
+  notes: "Spain's title is the literal one, so there is no separate literal choice."
+- id: heat-1995
+  status: approved
+  year: 1995
+  genre: crime
+  rating: R
+  difficulty: medium
+  titles:
+    original: Heat
+    mexico: Fuego contra fuego
+    spain: null
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Los infiltrados
+    literal: Calor
+    spain: null
+    invented: El último golpe en Los Ángeles
+  startEs:
+    similar: The Departed
+    literal: Fire Against Fire
+    spain: null
+    invented: One Last Job
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-14046/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/val-kilmer-peliculas.html
+  notes: "Spain kept the original title. SensaCine México lists it as Heat: fuego contra fuego."
+- id: black-hawk-down-2001
+  status: approved
+  year: 2001
+  genre: action
+  rating: R
+  difficulty: medium
+  titles:
+    original: Black Hawk Down
+    mexico: La caída del halcón negro
+    spain: Black Hawk derribado
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Fuimos soldados
+    literal: null
+    spain: Black Hawk derribado
+    invented: Atrapados en Mogadiscio
+  startEs:
+    similar: We Were Soldiers
+    literal: The Fall of the Black Hawk
+    spain: null
+    invented: Trapped in Mogadishu
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-35144/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/ridley-scott-mejores-peliculas.html
+- id: unforgiven-1992
+  status: approved
+  year: 1992
+  genre: western
+  rating: R
+  difficulty: medium
+  titles:
+    original: Unforgiven
+    mexico: Los imperdonables
+    spain: Sin perdón
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: A la hora señalada
+    literal: null
+    spain: Sin perdón
+    invented: El último trabajo de William Munny
+  startEs:
+    similar: High Noon
+    literal: The Unforgivable Ones
+    spain: Without Forgiveness
+    invented: William Munny's Last Job
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-7663/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/23914-arnold-schwarzenegger-estelarizara-the-legend-of-conan.html
+- id: true-grit-2010
+  status: approved
+  year: 2010
+  genre: western
+  rating: PG-13
+  difficulty: hard
+  titles:
+    original: True Grit
+    mexico: Temple de acero
+    spain: Valor de ley
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Sin lugar para los débiles
+    literal: Verdadero valor
+    spain: Valor de ley
+    invented: La niña y el alguacil
+  startEs:
+    similar: No Country for Old Men
+    literal: Nerves of Steel
+    spain: Sterling Courage
+    invented: The Girl and the Marshal
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-145213/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/the-ballad-of-buster-scruggs-trailer.html
+- id: hell-or-high-water-2016
+  status: approved
+  year: 2016
+  genre: crime
+  rating: R
+  difficulty: hard
+  titles:
+    original: Hell or High Water
+    mexico: Enemigo de todos
+    spain: Comanchería
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Sin lugar para los débiles
+    literal: Contra viento y marea
+    spain: Comanchería
+    invented: El último banco de Texas
+  startEs:
+    similar: No Country for Old Men
+    literal: Everybody's Enemy
+    spain: Comancheria
+    invented: The Last Bank in Texas
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-206412/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/sicario-day-of-the-soldado-trailer-final.html
+- id: children-of-men-2006
+  status: approved
+  year: 2006
+  genre: drama
+  rating: R
+  difficulty: hard
+  titles:
+    original: Children of Men
+    mexico: Niños del hombre
+    spain: Hijos de los hombres
+  alsoValid:
+    es:
+      - Los hijos del hombre
+    en: []
+  startEn:
+    similar: Soy leyenda
+    literal: null
+    spain: Hijos de los hombres
+    invented: El último nacimiento
+  startEs:
+    similar: I Am Legend
+    literal: null
+    spain: Sons of Men
+    invented: The Last Birth
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-60792/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/alfonso-cuaron-casey-affleck-television.html
+  notes: "Some articles use the novel's title, Los hijos del hombre, so it is never a wrong choice."
+- id: prisoners-2013
+  status: approved
+  year: 2013
+  genre: thriller
+  rating: R
+  difficulty: hard
+  titles:
+    original: Prisoners
+    mexico: Intriga
+    spain: Prisioneros
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Perdida
+    literal: null
+    spain: Prisioneros
+    invented: El laberinto del sótano
+  startEs:
+    similar: Gone Girl
+    literal: Intrigue
+    spain: null
+    invented: The Maze in the Basement
+  pinned: []
+  sources:
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/sicario-pelicula-critica.html
+    - label: Milenio
+      url: https://www.milenio.com/opinion/maximiliano-torres/bambi-vs-godzilla/intriga-un-thriller-sin-piedad
+  notes: "SensaCine México lists it as Prisioneros, which is Spain's title; both sources here use Intriga."
+- id: phone-booth-2002
+  status: approved
+  year: 2002
+  genre: thriller
+  rating: R
+  difficulty: hard
+  titles:
+    original: Phone Booth
+    mexico: Enlace mortal
+    spain: Última llamada
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Celular
+    literal: Cabina telefónica
+    spain: Última llamada
+    invented: El que cuelga pierde
+  startEs:
+    similar: Cellular
+    literal: Deadly Link
+    spain: Last Call
+    invented: You Hang Up, You Lose
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-28771/
+    - label: Excélsior
+      url: https://www.excelsior.com.mx/funcion/las-redes-sociales-nos-alejan-de-la-intimidad-asegura-el-actor-colin-farrell/1568940
+- id: dreamgirls-2006
+  status: approved
+  year: 2006
+  genre: musical
+  rating: PG-13
+  difficulty: medium
+  titles:
+    original: Dreamgirls
+    mexico: Soñadoras
+    spain: null
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Nace una estrella
+    literal: Chicas de ensueño
+    spain: null
+    invented: Tres voces en Detroit
+  startEs:
+    similar: A Star Is Born
+    literal: Dreamers
+    spain: null
+    invented: Three Voices from Detroit
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-60581/
+    - label: El Universal
+      url: https://archivo.eluniversal.com.mx/espectaculos/74227.html
+  notes: "Spain kept the original title."
+- id: promising-young-woman-2020
+  status: approved
+  year: 2020
+  genre: thriller
+  rating: R
+  difficulty: medium
+  titles:
+    original: Promising Young Woman
+    mexico: Hermosa venganza
+    spain: Una joven prometedora
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Perdida
+    literal: null
+    spain: Una joven prometedora
+    invented: La libreta de Cassie
+  startEs:
+    similar: Gone Girl
+    literal: Beautiful Revenge
+    spain: null
+    invented: Cassie's Notebook
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-273120/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/saltburn-pelicula-trailer-estreno-emerald-fennell.html
+  notes: "Spain's title is the literal one, so there is no separate literal choice."
+- id: no-hard-feelings-2023
+  status: approved
+  year: 2023
+  genre: comedy
+  rating: R
+  difficulty: medium
+  titles:
+    original: No Hard Feelings
+    mexico: Hazme el favor
+    spain: Sin malos rollos
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Ligeramente embarazada
+    literal: Sin resentimientos
+    spain: Sin malos rollos
+    invented: Novia por encargo
+  startEs:
+    similar: Knocked Up
+    literal: Do Me the Favor
+    spain: No Bad Vibes
+    invented: Girlfriend for Hire
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-297253/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/hazme-el-favor-pelicula-trailer-estreno-jennifer-lawrence.html
+- id: fall-guy-2024
+  status: approved
+  year: 2024
+  genre: action
+  rating: PG-13
+  difficulty: medium
+  titles:
+    original: The Fall Guy
+    mexico: Profesión peligro
+    spain: El especialista
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Tren bala
+    literal: El chivo expiatorio
+    spain: El especialista
+    invented: La última acrobacia
+  startEs:
+    similar: Bullet Train
+    literal: Dangerous Profession
+    spain: The Stuntman
+    invented: One Last Stunt
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-199083/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/profesion-peligro-pelicula-trailer-estreno-ryan-gosling.html
+- id: wrath-of-man-2021
+  status: approved
+  year: 2021
+  genre: action
+  rating: R
+  difficulty: hard
+  titles:
+    original: Wrath of Man
+    mexico: Justicia implacable
+    spain: Despierta la furia
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: El transportador
+    literal: La ira del hombre
+    spain: Despierta la furia
+    invented: El camión blindado
+  startEs:
+    similar: The Transporter
+    literal: Relentless Justice
+    spain: Awaken the Fury
+    invented: The Armored Truck
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-242600/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/taquilla-global-saw-franquicia-de-mil-millones.html
+- id: cocaine-bear-2023
+  status: approved
+  year: 2023
+  genre: comedy
+  rating: R
+  difficulty: easy
+  titles:
+    original: Cocaine Bear
+    mexico: Oso intoxicado
+    spain: Oso vicioso
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Serpientes a bordo
+    literal: El oso de la cocaína
+    spain: Oso vicioso
+    invented: Pánico en el bosque
+  startEs:
+    similar: Snakes on a Plane
+    literal: Intoxicated Bear
+    spain: Addicted Bear
+    invented: Panic in the Woods
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-291027/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/oso-intoxicado-pelicula-trailer-historia-real.html
+- id: onward-2020
+  status: approved
+  year: 2020
+  genre: comedy
+  rating: PG
+  difficulty: medium
+  titles:
+    original: Onward
+    mexico: Unidos
+    spain: null
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Intensa-Mente
+    literal: Adelante
+    spain: null
+    invented: El último hechizo
+  startEs:
+    similar: Inside Out
+    literal: United
+    spain: null
+    invented: The Last Spell
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-251353/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/taquilla-global-raya-triunfa-pero.html
+  notes: "Spain kept the original title."
+- id: weapons-2025
+  status: approved
+  year: 2025
+  genre: thriller
+  rating: R
+  difficulty: medium
+  titles:
+    original: Weapons
+    mexico: La hora de la desaparición
+    spain: null
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Háblame
+    literal: Armas
+    spain: null
+    invented: El misterio de las sillas vacías
+  startEs:
+    similar: Talk to Me
+    literal: The Hour of the Disappearance
+    spain: null
+    invented: Empty Chairs
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-312827/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/la-hora-de-la-desaparicion-weapons-final-explicado-zach-cregger.html
+  notes: "Spain kept the original title."
+- id: companion-2025
+  status: approved
+  year: 2025
+  genre: thriller
+  rating: R
+  difficulty: hard
+  titles:
+    original: Companion
+    mexico: Compañera perfecta
+    spain: La acompañante
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: "¡Huye!"
+    literal: Compañía
+    spain: La acompañante
+    invented: Fin de semana en el lago
+  startEs:
+    similar: Get Out
+    literal: Perfect Partner
+    spain: null
+    invented: Weekend at the Lake
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-313075/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/las-mejores-peliculas-de-2025-y-donde-verlas.html
+- id: materialists-2025
+  status: approved
+  year: 2025
+  genre: romance
+  rating: R
+  difficulty: medium
+  titles:
+    original: Materialists
+    mexico: Amores materialistas
+    spain: Materialistas
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: La propuesta
+    literal: null
+    spain: Materialistas
+    invented: La casamentera de Manhattan
+  startEs:
+    similar: The Proposal
+    literal: Materialistic Loves
+    spain: null
+    invented: The Manhattan Matchmaker
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-326585/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/amores-materialistas-pelicula-critica.html
+  notes: "Spain's title is the literal one, so there is no separate literal choice."
+- id: it-ends-with-us-2024
+  status: approved
+  year: 2024
+  genre: romance
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: It Ends with Us
+    mexico: Romper el círculo
+    spain: Romper el círculo
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Diario de una pasión
+    literal: Termina con nosotros
+    spain: null
+    invented: Las flores de Lily
+  startEs:
+    similar: The Notebook
+    literal: Breaking the Circle
+    spain: null
+    invented: Lily's Flowers
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-275673/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/no-te-olvidare-pelicula-2026.html
+  notes: "Spain uses the same title."
+- id: holdovers-2023
+  status: approved
+  year: 2023
+  genre: drama
+  rating: R
+  difficulty: medium
+  titles:
+    original: The Holdovers
+    mexico: Los que se quedan
+    spain: Los que se quedan
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: La sociedad de los poetas muertos
+    literal: Los rezagados
+    spain: null
+    invented: Navidad en el internado
+  startEs:
+    similar: Dead Poets Society
+    literal: The Ones Who Stay
+    spain: null
+    invented: Christmas at Boarding School
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-293640/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/los-que-se-quedan-trailer-estreno-pelicula-alexander-payne.html
+  notes: "Spain uses the same title."
+- id: if-2024
+  status: approved
+  year: 2024
+  genre: comedy
+  rating: PG
+  difficulty: easy
+  titles:
+    original: IF
+    mexico: Amigos imaginarios
+    spain: Amigos imaginarios
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Intensa-Mente
+    literal: Si
+    spain: null
+    invented: La niña que veía de más
+  startEs:
+    similar: Inside Out
+    literal: Imaginary Friends
+    spain: null
+    invented: The Girl Who Saw Too Much
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-278151/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/amigos-imaginarios-resena.html
+  notes: "Spain uses the same title. IF stands for imaginary friend."
+- id: man-called-otto-2022
+  status: approved
+  year: 2022
+  genre: comedy
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: A Man Called Otto
+    mexico: Un vecino gruñón
+    spain: El peor vecino del mundo
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Mejor... imposible
+    literal: Un hombre llamado Otto
+    spain: El peor vecino del mundo
+    invented: El señor de la cuadra
+  startEs:
+    similar: As Good as It Gets
+    literal: A Grumpy Neighbor
+    spain: The World's Worst Neighbor
+    invented: The Man on the Block
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-259131/
+    - label: Milenio
+      url: https://www.milenio.com/espectaculos/cine/tom-hanks-solo-se-considero-a-si-mismo-para-un-vecino-grunon
+- id: migration-2023
+  status: approved
+  year: 2023
+  genre: comedy
+  rating: PG
+  difficulty: easy
+  titles:
+    original: Migration
+    mexico: "¡Patos!"
+    spain: Migración. Un viaje patas arriba
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Vecinos invasores
+    literal: Migración
+    spain: Migración. Un viaje patas arriba
+    invented: Vacaciones con plumas
+  startEs:
+    similar: Over the Hedge
+    literal: "Ducks!"
+    spain: "Migration: An Upside-Down Trip"
+    invented: Feathered Vacation
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-253760/
+    - label: El Informador
+      url: https://www.informador.mx/entretenimiento/Peliculas-A-divertirse-como-Patos-20231213-0025.html

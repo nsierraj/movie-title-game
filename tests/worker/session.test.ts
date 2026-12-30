@@ -32,7 +32,7 @@ describe('GET /v1/health', () => {
     const json = (await res.json()) as { ok: boolean; catalog: number; config: number }
     expect(json.ok).toBe(true)
     expect(json.catalog).toBeGreaterThanOrEqual(10)
-    expect(json.config).toBe(9)
+    expect(json.config).toBe(10)
   })
 })
 
