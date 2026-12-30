@@ -1,6 +1,6 @@
 # Contract: strings
 
-**Status**: waiting for the owner's approval (T014). `{x}` marks a placeholder.
+**Status**: approved by the owner on 2026-12-30 (T014). `{x}` marks a placeholder.
 
 | Key | en | es |
 |---|---|---|
