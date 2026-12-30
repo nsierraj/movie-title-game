@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { answerAndContinue, config, correctIndex, expectedRound, label, next, openStart, startRound } from './helpers.ts'
+import { answerAndContinue, config, correctIndex, expectedRound, next, openStart, playButton, startRound } from './helpers.ts'
 
 const total = config.classic.questionsPerRound
 
@@ -152,7 +152,7 @@ test('portrait 360×640: four choices fit without scrolling and long titles wrap
     const last = page.getByTestId('choice').last()
     const box = await last.boundingBox()
     expect(box, q.movieId).not.toBeNull()
-    expect(box!.y + box!.height, `${q.movieId}: last choice below the fold`).toBeLessThanOrEqual(640)
+    expect(box!.y + box!.height, `${q.movieId}: last choice under the menu`).toBeLessThanOrEqual((await page.getByTestId('menu').boundingBox())!.y)
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
     expect(overflow, `${q.movieId}: horizontal overflow`).toBe(false)
     if (q.movieId === 'eternal-sunshine-of-the-spotless-mind-2004') {
@@ -165,5 +165,5 @@ test('portrait 360×640: four choices fit without scrolling and long titles wrap
     await page.getByTestId('choice').first().click()
     await next(page)
   }
-  await expect(page.getByRole('button', { name: label.play })).toHaveCount(0)
+  await expect(playButton(page)).toHaveCount(0)
 })

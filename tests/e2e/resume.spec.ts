@@ -40,7 +40,7 @@ test('pressing Play before the startup call returns still starts a round, and it
   })
   await page.goto('./?seed=33')
   await page.getByLabel('English', { exact: true }).check()
-  await page.getByRole('button', { name: /^(Play|Jugar|Loading…|Cargando…)$/ }).click()
+  await page.getByTestId('start').getByRole('button', { name: /^(Play|Jugar|Loading…|Cargando…)$/ }).click()
   await expect(page.getByTestId('question')).toBeVisible()
   await page.waitForTimeout(500)
   await expect(page.getByTestId('question')).toBeVisible()

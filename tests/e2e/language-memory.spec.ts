@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { en } from '../../src/i18n/en.ts'
 import { es } from '../../src/i18n/es.ts'
-import { answerAndContinue, config, startRound } from './helpers.ts'
+import { answerAndContinue, config, playButton, startRound } from './helpers.ts'
 
 const total = config.classic.questionsPerRound
 
@@ -31,12 +31,11 @@ test('a returning player lands in the language used last (US2 scenario 1)', asyn
   await expect(spanish).toBeFocused()
   // The daily's button starts with the same word, so wait for it and match Play exactly.
   await expect(page.getByRole('button', { name: 'Jugar el reto de hoy' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Jugar', exact: true })).toBeVisible()
+  await expect(playButton(page)).toBeVisible()
 })
 
 test('switching language on Start changes every string at once (US2 scenario 2)', async ({ page }) => {
   await page.goto('./')
-  await page.getByRole('button', { name: /About this game|Acerca del juego/ }).click()
   for (const [lang, from, to, tag] of [
     ['Español', en, es, 'es-MX'],
     ['English', es, en, 'en-US'],
@@ -59,7 +58,7 @@ test('Change mode or language on Results returns to Start with the current langu
 
 test('Spanish comes first, and each language has its own game title', async ({ page }) => {
   await page.goto('./')
-  await expect(page.locator('.language-option')).toHaveText(['Español', 'English'])
+  await expect(page.locator('.language-option')).toHaveText(['ES', 'EN'])
   await expect(page.getByRole('heading', { level: 1 })).toContainText('¿Así le pusieron?')
   await expect(page).toHaveTitle('¿Así le pusieron?')
   await page.getByLabel('English', { exact: true }).check()
@@ -72,7 +71,7 @@ test('a first visit is in Spanish, with Spanish preselected, even in an English 
   await expect(page.locator('html')).toHaveAttribute('lang', 'es-MX')
   await expect(page.getByLabel('Español', { exact: true })).toBeChecked()
   await expect(page.getByLabel('Español', { exact: true })).toBeFocused()
-  await page.getByRole('button', { name: es['start.play'], exact: true }).click()
+  await playButton(page).click()
   await expect(page.getByTestId('prompt-title')).toHaveAttribute('lang', 'es-MX')
 })
 
@@ -81,5 +80,5 @@ test('a player who chose English gets English on the next visit', async ({ page 
   await page.getByLabel('English', { exact: true }).check()
   await page.reload()
   await expect(page.getByLabel('English', { exact: true })).toBeChecked()
-  await expect(page.getByRole('button', { name: en['start.play'], exact: true })).toBeVisible()
+  await expect(playButton(page)).toBeVisible()
 })

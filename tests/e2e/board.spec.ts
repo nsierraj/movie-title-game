@@ -2,7 +2,7 @@
 // test has its own month, and each attempt its own year and nicknames.
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Browser, type Page, type TestInfo } from '@playwright/test'
-import { answerAndContinue, chooseLanguage, label } from './helpers.ts'
+import { answerAndContinue, chooseLanguage, menu, playButton } from './helpers.ts'
 
 /** A number of its own for every project, retry and repeat, since all of them share one database. */
 const attempt = (info: TestInfo) => 4 * info.repeatEachIndex + 2 * info.retry + (info.project.name === 'desktop-chromium' ? 0 : 1)
@@ -16,6 +16,8 @@ const noViolations = async (page: Page, where: string) =>
 
 async function open(page: Page, now: string, lang: 'en' | 'es' = 'en') {
   await page.goto(`./?now=${now}`)
+  // The same address again is a reload, which stays in its section.
+  await page.getByTestId('menu').getByRole('button').first().click()
   await expect(page.getByTestId('daily')).toHaveAttribute('data-status', /./)
   await chooseLanguage(page, lang)
 }
@@ -61,8 +63,8 @@ test('join from the results; a second player sees both, and the winner is told t
   await expect(second.getByTestId('board-your-place')).toBeInViewport()
   await noViolations(second, 'board')
   const winner = (await rows(second).first().getByRole('rowheader').textContent())!.replace(' (you)', '')
-  // Back goes to the results, place included.
-  await button(second, 'Back').click()
+  // The phone's Back goes to the results, place included.
+  await second.goBack()
   await expect(second.getByTestId('board-place')).toBeVisible()
 
   const [won, lost] = winner === named(info, 'Ana') ? [page, second] : [second, page]
@@ -94,7 +96,7 @@ test('Survival has its own board, and Classic none', async ({ page }, info) => {
   const now = at(info, '05-10')
   await open(page, now)
   await page.getByRole('radio', { name: 'Survival' }).check()
-  await button(page, 'Play').click()
+  await playButton(page).click()
   await expect(page.getByTestId('question')).toBeVisible()
   while ((await page.getByTestId('results').count()) === 0) await answerAndContinue(page, 0)
   await join(page, named(info, 'Zoe'))
@@ -108,7 +110,7 @@ test('Survival has its own board, and Classic none', async ({ page }, info) => {
 
   await open(page, now)
   await page.getByRole('radio', { name: 'Classic' }).check()
-  await page.getByRole('button', { name: label.play }).click()
+  await playButton(page).click()
   for (let i = 0; i < 10; i++) await answerAndContinue(page, 0)
   await expect(page.getByTestId('results')).toBeVisible()
   await expect(page.getByTestId('board-note')).toHaveCount(0)
@@ -137,7 +139,7 @@ test('change the nickname, then leave, by keyboard', async ({ page }, info) => {
 test('in Spanish, without a nickname, a board can be read and fits a small phone', async ({ page }, info) => {
   await page.setViewportSize({ width: 320, height: 640 })
   await open(page, at(info, '09-10'), 'es')
-  await button(page, 'Tabla de posiciones').click()
+  await menu(page, 'Tabla').click()
   await expect(page.getByTestId('board-empty')).toHaveText('Todavía no hay nadie. Termina el reto de hoy y estrena la tabla.')
   await expect(page.getByTestId('board-closes')).toHaveText(/^Cierra: /)
   await page.route('**/v1/board', (route) =>
@@ -153,7 +155,7 @@ test('in Spanish, without a nickname, a board can be read and fits a small phone
   await expect(rows(page)).toHaveCount(1)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
   await noViolations(page, 'Spanish board')
-  await button(page, 'Regresar').click()
+  await menu(page, 'Jugar').click()
   await expect(page.getByTestId('start')).toBeVisible()
 })
 

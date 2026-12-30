@@ -1,7 +1,7 @@
 // Hints in the browser (specs/011-hints).
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { answerAndContinue, chooseLanguage, config, correctIndex, expectedRound, next, openStart, startRound } from './helpers.ts'
+import { answerAndContinue, chooseLanguage, config, correctIndex, expectedRound, next, openStart, playButton, startRound } from './helpers.ts'
 
 const use = (page: Page) => page.getByRole('button', { name: /^(Use a hint|Usar una pista)/ })
 const out = (page: Page) => page.locator('.choice.is-removed')
@@ -47,7 +47,7 @@ test('Survival has them, in Spanish, on a small phone', async ({ page }, info) =
   await page.setViewportSize({ width: 320, height: 640 })
   await openStart(page, 5)
   await page.getByLabel('Supervivencia').check()
-  await page.getByRole('button', { name: 'Jugar', exact: true }).click()
+  await playButton(page).click()
   await use(page).click()
   await expect(page.getByTestId('hint-used')).toHaveText('La pista quitó 2 títulos. Si le atinas, ganas la mitad de los puntos.')
   await noViolations(page)

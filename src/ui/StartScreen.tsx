@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'preact/hooks'
-import type { DailyStatus, LevelView } from '../api/types.ts'
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
+import type { DailyStatus, LevelView, SavedRound as Saved } from '../api/types.ts'
 import type { FilterChoice, MovieCounts } from '../game/filter.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { format, t, type MessageKey } from '../i18n/index.ts'
@@ -7,7 +7,8 @@ import type { Mode } from '../storage/device.ts'
 import { levelLabel } from './config.ts'
 import { DailyCard } from './DailyCard.tsx'
 import { FilterPicker, filterState } from './FilterPicker.tsx'
-import { SoundButton, type SoundSetting } from './SoundButton.tsx'
+import { LanguageSwitch } from './LanguageSwitch.tsx'
+import { SavedRound } from './SavedRound.tsx'
 
 type Props = {
   /** Interface language and preselected option: the saved one, else Spanish. */
@@ -33,11 +34,13 @@ type Props = {
   /** The note is on screen, so the server can stop listing them. */
   onNewsShown: () => void
   onNewsDismiss: () => void
-  onProgress: () => void
-  onBoard: () => void
-  /** Enter a recovery code; null once this device has progress. */
-  onRecover: (() => void) | null
-  sound: SoundSetting
+  /** The Classic or Survival round left unfinished. */
+  saved: Saved | null
+  onContinue: () => void
+  /** Play was pressed with a round saved: ask before dropping it. */
+  asking: boolean
+  onDrop: () => void
+  onKeep: () => void
 }
 
 /** contracts/ui-screens.md "Start". */
@@ -57,16 +60,19 @@ export function StartScreen({
   news,
   onNewsShown,
   onNewsDismiss,
-  onProgress,
-  onBoard,
-  onRecover,
-  sound,
+  saved,
+  onContinue,
+  asking,
+  onDrop,
+  onKeep,
 }: Props) {
-  const [aboutOpen, setAboutOpen] = useState(false)
   const [filtersOpen, setFiltersOpen] = useState(false)
   const focusTarget = useRef<HTMLInputElement>(null)
   const filterToggle = useRef<HTMLButtonElement>(null)
   const filterStatus = useRef<HTMLDivElement>(null)
+  const playButton = useRef<HTMLButtonElement>(null)
+  const question = useRef<HTMLParagraphElement>(null)
+  const wasAsking = useRef(false)
 
   useEffect(() => {
     // The preselected language option.
@@ -76,6 +82,13 @@ export function StartScreen({
   useEffect(() => {
     if (news.length > 0) onNewsShown()
   }, [news])
+
+  // Before the paint, so the focus never falls on the page between the two.
+  useLayoutEffect(() => {
+    if (asking) question.current?.focus()
+    else if (wasAsking.current) playButton.current?.focus()
+    wasAsking.current = asking
+  }, [asking])
 
   function dismiss() {
     onNewsDismiss()
@@ -93,20 +106,6 @@ export function StartScreen({
     setFiltersOpen(true)
     filterStatus.current?.focus()
   }
-
-  const option = (lang: StartLanguage, labelKey: 'start.english' | 'start.spanish', tag: string) => (
-    <label class="language-option">
-      <input
-        ref={language === lang ? focusTarget : undefined}
-        type="radio"
-        name="start-language"
-        value={lang}
-        checked={language === lang}
-        onChange={() => onLanguageChange(lang)}
-      />
-      <span lang={tag}>{t(language, labelKey)}</span>
-    </label>
-  )
 
   const modeOption = (value: Mode) => (
     <label class="mode-option">
@@ -132,11 +131,13 @@ export function StartScreen({
 
   return (
     <main class="screen" data-testid="start">
-      <SoundButton language={language} sound={sound} />
-      <h1 class="wordmark">
-        {t(language, 'app.title')}
-        <span class="tagline">{t(language, 'start.tagline')}</span>
-      </h1>
+      <header class="masthead">
+        <h1 class="wordmark">
+          {t(language, 'app.title')}
+          <span class="tagline">{t(language, 'start.tagline')}</span>
+        </h1>
+        <LanguageSwitch language={language} onChange={onLanguageChange} chosen={focusTarget} />
+      </header>
       <div class={news.length > 0 ? 'news' : 'news-empty'}>
         {/* Always in the page, so a note that arrives after the session call is announced. */}
         <div role="status">
@@ -155,11 +156,7 @@ export function StartScreen({
           {format(language, 'start.level', { n: level.level, name: levelLabel(level.level, language) })}
         </p>
       )}
-      <fieldset class="language-picker">
-        <legend>{t(language, 'start.chooseLanguage')}</legend>
-        {option('es', 'start.spanish', 'es-MX')}
-        {option('en', 'start.english', 'en-US')}
-      </fieldset>
+      {saved && <SavedRound language={language} saved={saved} busy={busy} onContinue={onContinue} />}
       <DailyCard language={language} daily={daily} busy={busy} onPlay={onDaily} />
       <fieldset class="mode-picker">
         <legend>{t(language, 'start.chooseMode')}</legend>
@@ -176,33 +173,25 @@ export function StartScreen({
         toggleRef={filterToggle}
         statusRef={filterStatus}
       />
-      <button class="button" type="button" onClick={play} aria-disabled={busy ? 'true' : 'false'}>
-        {busy ? t(language, 'net.loading') : t(language, 'start.play')}
-      </button>
-      <button class="text-button" type="button" onClick={onBoard}>
-        {t(language, 'board.title')}
-      </button>
-      <button class="text-button" type="button" onClick={onProgress}>
-        {t(language, 'start.progress')}
-      </button>
-      {onRecover && (
-        <button class="text-button" type="button" onClick={onRecover}>
-          {t(language, 'recovery.enter')}
+      {asking ? (
+        <section class="board-note" aria-labelledby="drop-question">
+          <p id="drop-question" tabIndex={-1} ref={question} data-testid="question-note">
+            {t(language, 'saved.ask')}
+          </p>
+          <button class="button" type="button" onClick={onContinue} aria-disabled={busy ? 'true' : 'false'}>
+            {t(language, 'saved.keep')}
+          </button>
+          <button class="button quiet" type="button" onClick={onDrop} aria-disabled={busy ? 'true' : 'false'}>
+            {t(language, 'saved.drop')}
+          </button>
+          <button class="text-button" type="button" onClick={onKeep}>
+            {t(language, 'nickname.cancel')}
+          </button>
+        </section>
+      ) : (
+        <button class="button" type="button" ref={playButton} onClick={play} aria-disabled={busy ? 'true' : 'false'}>
+          {busy ? t(language, 'net.loading') : t(language, 'start.play')}
         </button>
-      )}
-      <button
-        class="text-button"
-        type="button"
-        aria-expanded={aboutOpen}
-        aria-controls="about"
-        onClick={() => setAboutOpen(!aboutOpen)}
-      >
-        {t(language, 'start.about')}
-      </button>
-      {aboutOpen && (
-        <p id="about" class="about">
-          {t(language, 'about.body')}
-        </p>
       )}
     </main>
   )

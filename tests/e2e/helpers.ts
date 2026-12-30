@@ -30,6 +30,12 @@ export const label = {
   next: /^(Next movie|Siguiente película|See results|Ver resultados)$/,
 }
 
+/** Play on the start screen, not the menu's. */
+export const playButton = (page: Page) => page.getByTestId('start').getByRole('button', { name: label.play })
+
+export type Section = 'Play' | 'Leaderboard' | 'Progress' | 'More' | 'Jugar' | 'Tabla' | 'Progreso' | 'Más'
+export const menu = (page: Page, name: Section) => page.getByTestId('menu').getByRole('button', { name, exact: true })
+
 export async function openStart(page: Page, seed?: number) {
   await page.goto(seed === undefined ? './' : `./?seed=${seed}`)
   await expect(page.getByTestId('start')).toBeVisible()
@@ -42,7 +48,7 @@ export async function chooseLanguage(page: Page, lang: StartLanguage) {
 export async function startRound(page: Page, lang: StartLanguage, seed?: number) {
   await openStart(page, seed)
   await chooseLanguage(page, lang)
-  await page.getByRole('button', { name: label.play }).click()
+  await playButton(page).click()
   await expect(page.getByTestId('question')).toBeVisible()
 }
 

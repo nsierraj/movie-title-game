@@ -66,7 +66,6 @@ export const en = {
   'results.completed': "You've seen every movie. Nice run!",
   'results.newBadge': "New badge: {name}",
   'results.progress': "See your progress",
-  'start.progress': "Your progress",
   'progress.title': "Your progress",
   'progress.bestClassic': "Best in Classic: {n}",
   'progress.bestSurvival': "Best in Survival: {n}",
@@ -120,7 +119,6 @@ export const en = {
   'daily.oneTry': "You get one try a day.",
   'daily.play': "Play today's challenge",
   'daily.continue': "Continue today's challenge",
-  'daily.pause': "Pause",
   'daily.unfinished': "You didn't finish the {date} challenge.",
   'daily.finish': "Finish it",
   'daily.closesOld': "Starting today's challenge closes that one.",
@@ -293,6 +291,19 @@ export const en = {
   'recovery.done': "Done! Your progress is here.",
   'sound.label': "Sound",
   'sound.silentMode': "No sound? Turn off silent mode.",
+  // The menu and saved rounds (specs/012-redesign/contracts/locale-keys.md). Waiting for the owner.
+  'nav.label': "Sections",
+  'nav.play': "Play",
+  'nav.board': "Leaderboard",
+  'nav.progress': "Progress",
+  'nav.more': "More",
+  'saved.title': "Round in progress",
+  'saved.classic': "Classic: movie {n} of {total}, {score} points",
+  'saved.survival': "Survival: movie {n}, {score} points",
+  'saved.continue': "Keep playing",
+  'saved.ask': "You have a round in progress. If you start another one, you lose it.",
+  'saved.keep': "Go back to my round",
+  'saved.drop': "Start another one",
 } as const
 
 export type MessageKey = keyof typeof en

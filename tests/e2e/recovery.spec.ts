@@ -1,7 +1,7 @@
 // Recovery codes (specs/007-recovery-code). Each browser context is its own device.
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Browser, type Page } from '@playwright/test'
-import { answerAndContinue, chooseLanguage, openStart, startRound } from './helpers.ts'
+import { answerAndContinue, chooseLanguage, menu, openStart, playButton, startRound } from './helpers.ts'
 
 const noViolations = async (page: Page, where: string) =>
   expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${v.id}: ${v.help}`), where).toEqual([])
@@ -13,9 +13,9 @@ const fits = async (page: Page) => expect(await page.evaluate(() => document.doc
 async function finishClassic(page: Page, seed: number) {
   await startRound(page, 'en', seed)
   for (let i = 0; i < 10; i++) await answerAndContinue(page, 0)
-  await button(page, 'See your progress').click()
 }
 async function getCode(page: Page): Promise<string> {
+  await menu(page, 'More').click()
   await button(page, 'Show my code').click()
   return (await page.getByTestId('recovery-code').textContent())!
 }
@@ -26,29 +26,32 @@ async function otherDevice(browser: Browser, info: { project: { use: any } }) {
   return page
 }
 
-test('a code brings progress and an open round to a new device, from the start screen', async ({ page, browser }, info) => {
+test('a code brings progress and an open round to a new device', async ({ page, browser }, info) => {
   await narrow(page)
   await openStart(page)
   await chooseLanguage(page, 'en')
-  await button(page, 'Your progress').click()
+  await menu(page, 'More').click()
   await expect(panel(page)).toContainText('Finish a round')
   await expect(button(page, 'Show my code')).toHaveCount(0)
 
   await finishClassic(page, 41)
+  await menu(page, 'More').click()
   await button(page, 'Show my code').click()
   await expect(page.getByTestId('recovery-code')).toHaveText(/^([346789CDFHJKMNPQRTVWXY]{4}-){2}[346789CDFHJKMNPQRTVWXY]{4}$/)
   await expect(page.getByText(/^Your code:/)).toBeFocused()
   await noViolations(page, 'code')
   await fits(page)
   const code = (await page.getByTestId('recovery-code').textContent())!
+  await menu(page, 'Progress').click()
   const best = await page.getByTestId('best-classic').textContent()
-  await button(page, 'Back').click()
-  await button(page, 'Play again').click()
+  await menu(page, 'Play').click()
+  await playButton(page).click()
   const prompt = await page.getByTestId('prompt-title').textContent()
 
   const other = await otherDevice(browser, info)
   await openStart(other)
   await chooseLanguage(other, 'en')
+  await menu(other, 'More').click()
   await button(other, 'I have a recovery code').click()
   const input = other.getByLabel('Your recovery code')
   await expect(input).toBeFocused()
@@ -66,7 +69,8 @@ test('a code brings progress and an open round to a new device, from the start s
   await expect(other.getByRole('heading', { level: 1 })).toBeFocused()
   await expect(other.getByTestId('best-classic')).toHaveText(best!)
   await noViolations(other, 'recovered')
-  await button(other, 'Back').click()
+  await menu(other, 'Play').click()
+  await button(other, 'Keep playing').click()
   await expect(other.getByTestId('prompt-title')).toHaveText(prompt!)
 
   // The first device still works, and the second goes on from its answer.
@@ -82,8 +86,8 @@ test('a device with progress is asked first, can cancel, and can recover twice i
   const other = await otherDevice(browser, info)
   await finishClassic(other, 43)
   const own = await getCode(other)
-  await button(other, 'Back').click()
-  await button(other, 'See your progress').click()
+  await menu(other, 'Progress').click()
+  await menu(other, 'More').click()
 
   await button(other, 'I have a recovery code').click()
   await other.getByLabel('Your recovery code').fill(code)
@@ -98,14 +102,15 @@ test('a device with progress is asked first, can cancel, and can recover twice i
   await button(other, 'Show my code').click()
   await expect(other.getByTestId('recovery-code')).toHaveText(own)
 
-  await button(other, 'Back').click()
-  await button(other, 'See your progress').click()
+  await menu(other, 'Progress').click()
+  await menu(other, 'More').click()
   for (const [enter, shown] of [[code, code], [own, own]]) {
     await button(other, 'I have a recovery code').click()
     await other.getByLabel('Your recovery code').fill(enter)
     await button(other, 'Get my progress').click()
     await button(other, 'Yes, use the code').click()
     await expect(other.getByTestId('recovered')).toBeVisible()
+    await menu(other, 'More').click()
     await button(other, 'Show my code').click()
     await expect(other.getByTestId('recovery-code')).toHaveText(shown)
     await button(other, 'Close').click()
@@ -134,10 +139,4 @@ test('copy a code, and replace it after a question', async ({ page }) => {
   await button(page, 'Yes, get a new one').click()
   await expect(page.getByTestId('recovery-code')).not.toHaveText(code)
   await expect(page.getByText(/^Your code:/)).toBeFocused()
-
-  // The start screen offers the form only to a device without progress.
-  await button(page, 'Back').click()
-  await page.getByRole('button', { name: /^Change mode/ }).click()
-  await expect(page.getByTestId('start-level')).toBeVisible()
-  await expect(button(page, 'I have a recovery code')).toHaveCount(0)
 })

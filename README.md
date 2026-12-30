@@ -14,6 +14,7 @@ has two hints that remove two wrong titles for half the points. Private groups, 
 link or a code, have the same leaderboards for their members only.
 The titles you missed stay on a list until you get them right. A recovery code
 brings your progress to another device. Sound is off until you turn it on with the speaker button.
+A menu on every screen leads to the game, the leaderboard, your progress and the rest. An unfinished round waits for you.
 
 Play it: https://nsierraj.github.io/movie-title-game/
 
@@ -84,6 +85,7 @@ skipped until the Cloudflare setup in
 
 ## Design documents
 
+- Redesign, in three steps: [design](specs/012-redesign/design.md), [step 1, the menu](specs/012-redesign/step-1-menu.md)
 - Hints: [spec](specs/011-hints/spec.md), [plan](specs/011-hints/plan.md), [tasks](specs/011-hints/tasks.md),
   [quickstart](specs/011-hints/quickstart.md)
 - Private groups: [spec](specs/010-family-groups/spec.md), [plan](specs/010-family-groups/plan.md),

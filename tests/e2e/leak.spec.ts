@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, test } from '@playwright/test'
-import { fixture, next } from './helpers.ts'
+import { fixture, next, playButton } from './helpers.ts'
 
 // FR-013: draft and dropped titles never ship. The webServer has just run `build:fixture`.
 const dist = new URL('../../dist/', import.meta.url).pathname
@@ -63,7 +63,7 @@ test('no API response before a lock marks the answer or carries es-ES', async ({
   })
   await page.goto('./?seed=21')
   await page.getByLabel('English', { exact: true }).check()
-  await page.getByRole('button', { name: /^(Play|Jugar)$/ }).click()
+  await playButton(page).click()
   for (let i = 0; i < 10; i++) {
     await page.getByTestId('choice').first().click()
     await next(page)

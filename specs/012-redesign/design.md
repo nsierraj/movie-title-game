@@ -1,6 +1,6 @@
 # Design: a playful redesign with a menu that never disappears
 
-**Date**: 2026-12-30 | **Status**: waiting for the owner's approval
+**Date**: 2026-12-30 | **Status**: approved by the owner on 2026-12-30
 **Mockups**: https://claude.ai/artifact/HJoqdwA8Bc1ytgZz723apJ (private to the owner)
 
 ## Why

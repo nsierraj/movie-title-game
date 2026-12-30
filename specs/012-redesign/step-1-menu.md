@@ -34,10 +34,10 @@ gets one function that changes screens, which also saves the open round, keeps t
 **Produces:** `SavedRound = { roundId: string; mode: 'classic' | 'survival'; idx: number; total: number | null; score: number }`;
 `Me.saved: SavedRound | null`; `POST /v1/rounds/resume` with `{ deviceId }` returns `Current`, `{}` when nothing is saved.
 
-- [ ] Tests: `saved` is null at first, follows a round's question and score, and is null once it ends; with a daily open too,
+- [X] Tests: `saved` is null at first, follows a round's question and score, and is null once it ends; with a daily open too,
   `resume` returns the Classic round; an answered question comes back as its reveal; an unanswered one carries no answer;
   another device's round is never returned; a new round replaces the saved one.
-- [ ] Run `npm run test:worker`: the new tests fail. Implement. Run again: all pass. Commit.
+- [X] Run `npm run test:worker`: the new tests fail. Implement. Run again: all pass. Commit.
 
 ## Task 2: the menu, the saved round and the history
 
@@ -48,15 +48,15 @@ gets one function that changes screens, which also saves the open round, keeps t
 **Produces:** `type Section = 'play' | 'board' | 'progress' | 'more'`; `Menu({ language, current, onGo })`;
 `SavedRound({ language, saved, busy, onContinue })`; in `App`, `open(screen, replace?)` for every change of screen.
 
-- [ ] Tests, one per line of the review focus, plus: leave a round for each section and continue it at the same movie; the question
+- [X] Tests, one per line of the review focus, plus: leave a round for each section and continue it at the same movie; the question
   before dropping a round (continue, start another, cancel); the menu on every screen, by keyboard, with axe, at 320 px and at 1200 px.
-- [ ] Implement. Remove the start screen's links, the "Back" buttons of Tabla and Progreso, and the daily's "Pause".
-- [ ] Update the old specs. Run `npm test` and `npx playwright test`: all pass. Commit.
+- [X] Implement. Remove the start screen's links, the "Back" buttons of Tabla and Progreso, and the daily's "Pause".
+- [X] Update the old specs. Run `npm test` and `npx playwright test`: all pass. Commit.
 
 ## Task 3: documents and the full check
 
-- [ ] PRD v1.13 with the redesign in scope; README.md and CLAUDE.md; T010 ticked in `specs/011-hints/tasks.md`.
-- [ ] `npm test`, `npm run test:worker`, `npx playwright test`, `npm run build`, `npm run size`. Screenshots of each screen, checked. Commit.
+- [X] PRD v1.13 with the redesign in scope; README.md and CLAUDE.md; T010 ticked in `specs/011-hints/tasks.md`.
+- [X] `npm test`, `npm run test:worker`, `npx playwright test`, `npm run build`, `npm run size`. Screenshots of each screen, checked. Commit.
 
 ## Owner tasks
 
