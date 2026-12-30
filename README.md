@@ -15,7 +15,7 @@ brings your progress to another device. Sound is off until you turn it on with t
 
 Play it: https://nsierraj.github.io/movie-title-game/
 
-**Status**: live. The catalog has 150 movies, the launch target.
+**Status**: live. The catalog has 173 movies.
 
 ## How it works
 

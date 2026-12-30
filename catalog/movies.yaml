@@ -4512,7 +4512,7 @@
       url: https://cinepremiere.com.mx/trailer-amor-sin-escalas.html
   notes: "Spain kept the original."
 - id: fight-club-1999
-  status: draft
+  status: approved
   year: 1999
   genre: drama
   rating: R
@@ -4542,7 +4542,7 @@
       url: https://cinepremiere.com.mx/el-club-de-la-pelea-pelicula-david-fincher.html
   notes: The Mexican title is a literal translation, so there is no literal choice.
 - id: frozen-2013
-  status: draft
+  status: approved
   year: 2013
   genre: musical
   rating: PG
@@ -4571,7 +4571,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/33717-trailer-frozen-una-aventura-congelada.html
 - id: were-the-millers-2013
-  status: draft
+  status: approved
   year: 2013
   genre: comedy
   rating: R
@@ -4601,7 +4601,7 @@
       url: https://cinepremiere.com.mx/31866-review-cine-quien-son-los-miller.html
   notes: Spain's title translated back into English is the right answer.
 - id: now-you-see-me-2013
-  status: draft
+  status: approved
   year: 2013
   genre: thriller
   rating: PG-13
@@ -4632,7 +4632,7 @@
       url: https://cinepremiere.com.mx/los-ilusionistas-3-director.html
   notes: Also shown with the subtitle Nada es lo que parece. Spain's title is a literal translation.
 - id: the-intern-2015
-  status: draft
+  status: approved
   year: 2015
   genre: comedy
   rating: PG-13
@@ -4662,7 +4662,7 @@
       url: https://cinepremiere.com.mx/55818-pasante-de-moda.html
   notes: Spain's title translated back into English is the right answer.
 - id: blended-2014
-  status: draft
+  status: approved
   year: 2014
   genre: comedy
   rating: PG-13
@@ -4691,7 +4691,7 @@
     - label: SensaCine México
       url: https://www.sensacine.com.mx/noticias/noticia-1000159786/
 - id: i-now-pronounce-you-chuck-and-larry-2007
-  status: draft
+  status: approved
   year: 2007
   genre: comedy
   rating: PG-13
@@ -4720,7 +4720,7 @@
     - label: FilmAffinity México
       url: https://www.filmaffinity.com/mx/film301465.html
 - id: monster-in-law-2005
-  status: draft
+  status: approved
   year: 2005
   genre: comedy
   rating: PG-13
@@ -4749,7 +4749,7 @@
     - label: FilmAffinity México
       url: https://www.filmaffinity.com/mx/film858563.html
 - id: along-came-polly-2004
-  status: draft
+  status: approved
   year: 2004
   genre: comedy
   rating: PG-13
@@ -4778,7 +4778,7 @@
     - label: FilmAffinity México
       url: https://www.filmaffinity.com/mx/film404109.html
 - id: identity-thief-2013
-  status: draft
+  status: approved
   year: 2013
   genre: comedy
   rating: R
@@ -4808,7 +4808,7 @@
       url: https://lumiere.obs.coe.int/movie/43158
   notes: Lumiere lists the title for Mexico (MX).
 - id: due-date-2010
-  status: draft
+  status: approved
   year: 2010
   genre: comedy
   rating: R
@@ -4837,7 +4837,7 @@
     - label: TV Azteca
       url: https://www.tvazteca.com/azteca7/destinos-internacionales/todo-un-parto-mexico-locaciones-pelicula/
 - id: bad-teacher-2011
-  status: draft
+  status: approved
   year: 2011
   genre: comedy
   rating: R
@@ -4867,7 +4867,7 @@
       url: https://cinepremiere.com.mx/review-cine-malas-ensenanzas.html
   notes: Spain kept the original.
 - id: no-strings-attached-2011
-  status: draft
+  status: approved
   year: 2011
   genre: comedy
   rating: R
@@ -4897,7 +4897,7 @@
       url: https://cinepremiere.com.mx/review-cine-amigos-con-derechos.html
   notes: Amigos con beneficios is a different movie from the same year with nearly the same story.
 - id: its-complicated-2009
-  status: draft
+  status: approved
   year: 2009
   genre: comedy
   rating: R
@@ -4926,7 +4926,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/review-cine-enamorandome-de-mi-ex.html
 - id: olympus-has-fallen-2013
-  status: draft
+  status: approved
   year: 2013
   genre: action
   rating: R
@@ -4955,7 +4955,7 @@
     - label: Quién
       url: https://www.quien.com/espectaculos/2013/04/12/gerard-butler-visita-mexico-para-promocionar-pelicula
 - id: life-as-we-know-it-2010
-  status: draft
+  status: approved
   year: 2010
   genre: comedy
   rating: PG-13
@@ -4984,7 +4984,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/review-cine-bajo-el-mismo-techo.html
 - id: forgetting-sarah-marshall-2008
-  status: draft
+  status: approved
   year: 2008
   genre: comedy
   rating: R
@@ -5014,7 +5014,7 @@
       url: https://lumiere.obs.coe.int/movie/30194
   notes: Lumiere lists the title without question marks.
 - id: the-internship-2013
-  status: draft
+  status: approved
   year: 2013
   genre: comedy
   rating: PG-13
@@ -5043,7 +5043,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/31950-review-cine-aprendices-fuera-de-linea.html
 - id: the-other-guys-2010
-  status: draft
+  status: approved
   year: 2010
   genre: comedy
   rating: PG-13
@@ -5072,7 +5072,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/review-cine-policias-de-repuesto.html
 - id: role-models-2008
-  status: draft
+  status: approved
   year: 2008
   genre: comedy
   rating: R
@@ -5101,7 +5101,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/review-cine-un-par-nada-ejemplar.html
 - id: law-abiding-citizen-2009
-  status: draft
+  status: approved
   year: 2009
   genre: thriller
   rating: R
@@ -5130,7 +5130,7 @@
     - label: FilmAffinity México
       url: https://www.filmaffinity.com/mx/film565861.html
 - id: the-lincoln-lawyer-2011
-  status: draft
+  status: approved
   year: 2011
   genre: crime
   rating: R
@@ -5159,7 +5159,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/review-cine-el-defensor.html
 - id: southpaw-2015
-  status: draft
+  status: approved
   year: 2015
   genre: drama
   rating: R
