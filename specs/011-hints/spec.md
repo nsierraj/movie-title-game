@@ -2,7 +2,7 @@
 
 **Feature Branch**: `011-hints`
 **Created**: 2026-12-30
-**Status**: Approved by the owner through questions on 2026-12-30; strings pending
+**Status**: Approved by the owner through questions on 2026-12-30, strings included
 **Input**: "Which idea should I build next?" Hints.
 
 ## Decisions by the owner (2026-12-30)

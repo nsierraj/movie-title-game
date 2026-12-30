@@ -13,6 +13,6 @@
 
 ## Owner tasks
 
-- [ ] T009 **Owner task**: approve the PRD changes and the strings
+- [X] T009 **Owner task**: approve the PRD changes and the strings
 - [ ] T010 **Owner task**: back up the live database before the merge, and compare after
 - [ ] T011 **Owner task**: quickstart.md step 2 on a real phone
