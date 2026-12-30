@@ -10,7 +10,7 @@ import { missedList } from './routes/missed.ts'
 import { leaveBoards, setNickname, setPublic } from './routes/nickname.ts'
 import { applyCode, recoveryCode } from './routes/recovery.ts'
 import { report } from './routes/reports.ts'
-import { answerQuestion, nextQuestion, startRound, useHint } from './routes/rounds.ts'
+import { answerQuestion, nextQuestion, startRound, useHint, resumeSaved } from './routes/rounds.ts'
 import { session } from './routes/session.ts'
 
 const MAX_BODY = 2048
@@ -49,6 +49,7 @@ const deviceRoutes: Record<string, Handler> = {
   '/v1/rounds/answer': answerQuestion,
   '/v1/rounds/hint': useHint,
   '/v1/rounds/next': nextQuestion,
+  '/v1/rounds/resume': resumeSaved,
   '/v1/me/announced': announced,
   '/v1/missed': missedList,
   '/v1/nickname': setNickname,

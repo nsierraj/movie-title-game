@@ -499,3 +499,9 @@ export async function resume(ctx: Ctx, round: RoundRow): Promise<Current> {
   if (a) return { reveal: await reveal(ctx, round, q, a) }
   return { question: await questionView(ctx, q, round) }
 }
+
+/** POST /v1/rounds/resume: the saved Classic or Survival round, even with a daily open too. `{}` if there is none. */
+export async function resumeSaved(ctx: Ctx, deviceId: string): Promise<Current> {
+  const round = await ctx.db.savedRound(deviceId)
+  return round ? resume(ctx, round) : {}
+}
