@@ -291,7 +291,7 @@ export const en = {
   'recovery.done': "Done! Your progress is here.",
   'sound.label': "Sound",
   'sound.silentMode': "No sound? Turn off silent mode.",
-  // The menu and saved rounds (specs/012-redesign/contracts/locale-keys.md). Waiting for the owner.
+  // The menu and saved rounds (specs/012-redesign/contracts/locale-keys.md). Confirmed by the owner on 2026-12-30.
   'nav.label': "Sections",
   'nav.play': "Play",
   'nav.board': "Leaderboard",

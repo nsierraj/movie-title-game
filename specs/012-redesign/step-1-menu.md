@@ -60,6 +60,6 @@ gets one function that changes screens, which also saves the open round, keeps t
 
 ## Owner tasks
 
-- [ ] Approve the text and the screens
+- [X] Approve the text and the screens
 - [ ] Approve the release: back up the live database, merge, compare
 - [ ] Try it on a phone

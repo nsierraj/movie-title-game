@@ -294,7 +294,7 @@ export const es = {
   'recovery.done': "¡Listo! Aquí está tu progreso.",
   'sound.label': "Sonido",
   'sound.silentMode': "¿No se oye? Quita el modo silencio.",
-  // The menu and saved rounds (specs/012-redesign/contracts/locale-keys.md). Waiting for the owner.
+  // The menu and saved rounds (specs/012-redesign/contracts/locale-keys.md). Confirmed by the owner on 2026-12-30.
   'nav.label': "Secciones",
   'nav.play': "Jugar",
   'nav.board': "Tabla",
