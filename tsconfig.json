@@ -24,6 +24,7 @@
   "include": [
     "src",
     "scripts",
+    "review",
     "tests",
     "vite.config.ts",
     "playwright.config.ts"
