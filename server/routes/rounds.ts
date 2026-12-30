@@ -4,7 +4,7 @@ import { nextCombo, pointsFor } from '../../src/game/scoring.ts'
 import { xpFor } from '../../src/game/progress.ts'
 import { dailyOpen, streakEnding } from '../../src/game/daily.ts'
 import { buildQuestion, dealRound } from '../../src/game/deal.ts'
-import { createRng } from '../../src/game/random.ts'
+import { createRng, pick } from '../../src/game/random.ts'
 import { nextMovie } from '../../src/game/survival.ts'
 import { matches, parseChoice, toRoundFilter, type RoundFilter } from '../../src/game/filter.ts'
 import type { Choice, PlayableMovie, Question } from '../../src/game/types.ts'
@@ -34,10 +34,14 @@ async function storedQuestion(ctx: Ctx, roundId: string, idx: number): Promise<S
   return row ? parseQuestion(row) : null
 }
 
+async function questionView(ctx: Ctx, q: StoredQuestion, round: RoundRow): Promise<QuestionView> {
+  return toQuestionView(q, round, await ctx.db.hintsUsed(round.id), ctx.config)
+}
+
 /** A dealt question in the form round_question stores. */
 export function toStored(q: Question, idx: number, shownAt: string | null): StoredQuestion {
   const titles: StoredTitles = { ...q.movie.titles, year: q.movie.year, genre: q.movie.genre }
-  return { idx, movieId: q.movieId, difficulty: q.movie.difficulty, choices: q.choices, titles, shownAt }
+  return { idx, movieId: q.movieId, difficulty: q.movie.difficulty, choices: q.choices, titles, shownAt, removed: null }
 }
 
 /** The movies a round may use: all of them, or those its filter matches. */
@@ -181,7 +185,7 @@ export async function startRound(ctx: Ctx, deviceId: string, body: Record<string
   }
   await db.batch(statements)
   const round = (await db.round(id))!
-  return toQuestionView(stored[0], round, ctx.config)
+  return toQuestionView(stored[0], round, 0, ctx.config)
 }
 
 export async function answerQuestion(ctx: Ctx, deviceId: string, body: Record<string, unknown>): Promise<RevealView> {
@@ -201,10 +205,12 @@ export async function answerQuestion(ctx: Ctx, deviceId: string, body: Record<st
   if (isClosed(ctx, round)) throw new ApiError(409, 'stale')
   if (round.status !== 'active' || round.next_idx !== idx || q.shownAt === null) throw new ApiError(409, 'stale')
 
+  if (q.removed?.includes(choice)) throw new ApiError(400, 'bad-request')
+
   const now = ctx.now()
   const picked: Choice = q.choices[choice]
   const comboAfter = nextCombo(round.combo, picked.correct)
-  const points = pointsFor(q.difficulty, comboAfter, ctx.config)
+  const points = pointsFor(q.difficulty, comboAfter, ctx.config, q.removed ? ctx.config.hints.pointsFactor : 1)
   const ms = Math.max(0, Date.parse(now) - Date.parse(q.shownAt))
 
   // One transaction. The round update runs only if this request's answer row went in.
@@ -236,6 +242,41 @@ export async function answerQuestion(ctx: Ctx, deviceId: string, body: Record<st
   const a = (await ctx.db.answer(round.id, idx))!
   if (round.mode === 'daily') await endDailyIfDone(ctx, round.id, idx)
   return reveal(ctx, round, q, a)
+}
+
+/**
+ * POST /v1/rounds/hint (specs/011-hints/contracts/api.md): take wrong titles out of the current question.
+ * The update writes once per question and only while the round has hints, so a repeat reads the same ones.
+ */
+export async function useHint(ctx: Ctx, deviceId: string, body: Record<string, unknown>): Promise<QuestionView> {
+  const round = await ownRound(ctx, deviceId, body.roundId)
+  const idx = int(body.idx)
+  if (idx === null || round.mode === 'daily') throw new ApiError(400, 'bad-request')
+  if (round.status !== 'active' || round.next_idx !== idx) throw new ApiError(409, 'stale')
+  const q = await storedQuestion(ctx, round.id, idx)
+  if (!q || (await ctx.db.answer(round.id, idx))) throw new ApiError(409, 'stale')
+  if (q.removed) return questionView(ctx, q, round)
+
+  const wrong = q.choices.flatMap((c, i) => (c.correct ? [] : [i]))
+  const removed = pick(wrong, ctx.config.hints.remove, createRng()).sort((a, b) => a - b)
+  await ctx.db.run(
+    `UPDATE round_question SET hint_json = ? WHERE round_id = ? AND idx = ? AND hint_json IS NULL
+       AND (SELECT COUNT(*) FROM round_question h WHERE h.round_id = ? AND h.hint_json IS NOT NULL) < ?
+       AND EXISTS (SELECT 1 FROM round WHERE id = ? AND status = 'active' AND next_idx = ?)
+       AND NOT EXISTS (SELECT 1 FROM answer WHERE round_id = ? AND idx = ?)`,
+    JSON.stringify(removed),
+    round.id,
+    idx,
+    round.id,
+    ctx.config.hints.perRound,
+    round.id,
+    idx,
+    round.id,
+    idx,
+  )
+  const after = (await storedQuestion(ctx, round.id, idx))!
+  if (!after.removed) throw new ApiError(409, 'stale')
+  return questionView(ctx, after, round)
 }
 
 /** Previous best in this mode: the highest score among the device's earlier ended rounds. */
@@ -276,8 +317,8 @@ async function endRound(ctx: Ctx, round: RoundRow, status: 'finished' | 'complet
   const daily = round.daily_date
   const xp = xpFor(round.score, ctx.config) + (daily === null ? 0 : ctx.config.xp.dailyBonus)
   const before = await ctx.db.snapshot(round.device_id, day)
-  const rows = await ctx.db.all<{ choices_json: string; movie_id: string; choice: number; correct: number }>(
-    `SELECT q.choices_json, q.movie_id, a.choice, a.correct FROM answer a
+  const rows = await ctx.db.all<{ choices_json: string; movie_id: string; choice: number; correct: number; hint_json: string | null }>(
+    `SELECT q.choices_json, q.hint_json, q.movie_id, a.choice, a.correct FROM answer a
      JOIN round_question q ON q.round_id = a.round_id AND q.idx = a.idx WHERE a.round_id = ? ORDER BY a.idx`,
     round.id,
   )
@@ -289,7 +330,12 @@ async function endRound(ctx: Ctx, round: RoundRow, status: 'finished' | 'complet
     day,
     // From the run itself, so a config change mid-run can't shift which life was the last.
     livesAtStart: round.lives_left === null ? null : round.lives_left + rows.filter((r) => r.correct === 0).length,
-    answers: rows.map((r) => ({ movieId: r.movie_id, choices: JSON.parse(r.choices_json) as Choice[], choice: r.choice })),
+    answers: rows.map((r) => ({
+      movieId: r.movie_id,
+      choices: JSON.parse(r.choices_json) as Choice[],
+      choice: r.choice,
+      ...(r.hint_json !== null && { removed: JSON.parse(r.hint_json) as number[] }),
+    })),
     ...(daily !== null && { dailyStreak: streakEnding((await ctx.db.dailyDates(round.device_id)).add(daily), daily) }),
   }
   const after = addRound(before, played)
@@ -374,7 +420,7 @@ export async function nextQuestion(
   // A repeat after the round already moved on returns the same next question.
   if (round.next_idx === idx + 1) {
     const q = (await storedQuestion(ctx, round.id, idx + 1))!
-    return { question: toQuestionView(q, round, ctx.config) }
+    return { question: await questionView(ctx, q, round) }
   }
   if (round.next_idx !== idx || !(await ctx.db.answer(round.id, idx))) throw new ApiError(409, 'stale')
 
@@ -391,7 +437,7 @@ export async function nextQuestion(
   round = (await ctx.db.round(round.id))!
   const q = await storedQuestion(ctx, round.id, idx + 1)
   if (!q) throw new ApiError(409, 'stale') // the run was abandoned while this request was dealing
-  return { question: toQuestionView(q, round, ctx.config) }
+  return { question: await questionView(ctx, q, round) }
 }
 
 /**
@@ -451,5 +497,5 @@ export async function resume(ctx: Ctx, round: RoundRow): Promise<Current> {
   if (!q) return {}
   const a = await ctx.db.answer(round.id, round.next_idx)
   if (a) return { reveal: await reveal(ctx, round, q, a) }
-  return { question: toQuestionView(q, round, ctx.config) }
+  return { question: await questionView(ctx, q, round) }
 }

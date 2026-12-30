@@ -1,6 +1,6 @@
 // The no-leak boundary (constitution Principle IV, contracts/api.md "No-leak rule").
 // Only this file builds what the API sends about a question. Before the lock a question goes out
-// as a QuestionView: four texts and one language tag, nothing that marks the right answer.
+// as a QuestionView: four texts, one language tag and what a hint took out, nothing that marks the right answer.
 import { levelFor, type LevelView } from '../src/game/progress.ts'
 import { dailyTotal } from '../src/game/daily.ts'
 import type { GameConfig, LangTag, RoundMode, SourceType, StartLanguage } from '../src/game/types.ts'
@@ -18,6 +18,10 @@ export type QuestionView = {
   prompt: { title: string; lang: LangTag; year: number; genre: string }
   choicesLang: LangTag
   choices: string[]
+  /** Hints left in the round; null in the daily, which has none. */
+  hintsLeft: number | null
+  /** Positions in `choices` the hint took out. */
+  removed: number[]
   hud: Hud
 }
 
@@ -34,6 +38,7 @@ export type RevealView = {
   titles: { original: string; mexico: string; spain: string | null }
   movieId: string
   points: number
+  hinted: boolean
   hud: Hud
   roundOver: boolean
 }
@@ -78,7 +83,7 @@ export function hudOf(round: RoundRow): Hud {
   return { score: round.score, combo: round.combo, lives: round.lives_left }
 }
 
-export function toQuestionView(q: StoredQuestion, round: RoundRow, config: GameConfig): QuestionView {
+export function toQuestionView(q: StoredQuestion, round: RoundRow, hintsUsed: number, config: GameConfig): QuestionView {
   return {
     roundId: round.id,
     mode: round.mode,
@@ -87,6 +92,8 @@ export function toQuestionView(q: StoredQuestion, round: RoundRow, config: GameC
     prompt: promptOf(q, round),
     choicesLang: answerLang(round.start_lang),
     choices: q.choices.map((c) => c.text),
+    hintsLeft: round.mode === 'daily' ? null : Math.max(0, config.hints.perRound - hintsUsed),
+    removed: q.removed ?? [],
     hud: hudOf(round),
   }
 }
@@ -121,6 +128,7 @@ export function toRevealView(
     titles: { original: q.titles.original, mexico: q.titles.mexico, spain: q.titles.spain },
     movieId: q.movieId,
     points: a.points,
+    hinted: q.removed !== null,
     hud,
     roundOver,
   }

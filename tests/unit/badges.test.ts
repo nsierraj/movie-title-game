@@ -196,3 +196,29 @@ test('badgeProgress counts toward the running totals only, capped at the goal', 
     if (!counted.includes(b.rule) || b.n === 1) expect(badgeProgress(b, s), b.id).toBeUndefined()
   }
 })
+
+describe('hints (011 FR-008)', () => {
+  const hinted = (ok = true, choices = plain, removed = [2, 3]) => ({ ...ans(ok, choices), removed })
+
+  test('full-marquee needs a round without one', () => {
+    expect(earned(round({ answers: run([true, 10]) }))).toContain('full-marquee')
+    expect(earned(round({ answers: [...run([true, 9]), hinted()] }))).not.toContain('full-marquee')
+  })
+
+  test('not-a-scratch needs its first answers without one; later ones may have it', () => {
+    const first = run([true, n('not-a-scratch') - 1])
+    expect(earned(survival([...first, hinted()]))).not.toContain('not-a-scratch')
+    expect(earned(survival([...first, ans(true), hinted()]))).toContain('not-a-scratch')
+  })
+
+  test('hard-to-beat and happy-ending still count', () => {
+    const answers = Array.from({ length: n('hard-to-beat') }, () => hinted())
+    expect(earned(survival(answers, { livesAtStart: 1 }))).toEqual(expect.arrayContaining(['hard-to-beat', 'happy-ending']))
+  })
+
+  test("Spain's title counts as rejected only if it was still there", () => {
+    const spain = [right, wrong('similar'), wrong('spain'), wrong('invented')]
+    expect(addRound(fresh, round({ answers: [hinted(true, spain)] })).spainRejected).toBe(0)
+    expect(addRound(fresh, round({ answers: [hinted(true, spain, [1, 3])] })).spainRejected).toBe(1)
+  })
+})

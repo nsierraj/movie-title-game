@@ -48,6 +48,7 @@ export function checkConfigRules(c: GameConfig, localeKeys?: { en: readonly stri
   if (c.survival.lives < 1) out.push('survival.lives must be at least 1')
 
   if (c.nickname.minLength > c.nickname.maxLength) out.push('nickname.minLength is above nickname.maxLength')
+  if (c.hints.remove > c.choices.perQuestion - 2) out.push('hints.remove leaves no wrong title')
   if (c.groups.minLength > c.groups.maxLength) out.push('groups.minLength is above groups.maxLength')
 
   if (c.filters.minMovies < c.classic.questionsPerRound) out.push('filters.minMovies is below classic.questionsPerRound')

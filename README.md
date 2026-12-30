@@ -9,7 +9,8 @@ explains every wrong choice. Classic is a round of 10 movies, easy to hard. Surv
 you miss three. The daily challenge gives everyone the same 5 movies, once a day, with a result to
 share that gives nothing away. Points, levels and 18 badges carry over between rounds. Players who choose a nickname appear on
 two leaderboards: today's challenge and the week's Survival. Classic and Survival can be filtered by decade
-and US age rating; filtered rounds don't count for leaderboards or personal bests. Private groups, joined with a
+and US age rating; filtered rounds don't count for leaderboards or personal bests. Each Classic or Survival round
+has two hints that remove two wrong titles for half the points. Private groups, joined with a
 link or a code, have the same leaderboards for their members only.
 The titles you missed stay on a list until you get them right. A recovery code
 brings your progress to another device. Sound is off until you turn it on with the speaker button.
@@ -26,7 +27,7 @@ Play it: https://nsierraj.github.io/movie-title-game/
   questions, checks the answers and keeps the score. A right answer leaves the server only after the
   player has locked a choice.
 
-**Privacy**: the server stores a random ID for the device, the player's answers, scores, level,
+**Privacy**: the server stores a random ID for the device, the player's answers and hints, scores, level,
 badges, daily results and streak, any titles they report, and the nickname of anyone who joins the
 leaderboards, which is public, optional and removable. For private groups it stores the group's name and members,
 shown only to the group. It stores no real name, email, login or IP address.
@@ -83,6 +84,8 @@ skipped until the Cloudflare setup in
 
 ## Design documents
 
+- Hints: [spec](specs/011-hints/spec.md), [plan](specs/011-hints/plan.md), [tasks](specs/011-hints/tasks.md),
+  [quickstart](specs/011-hints/quickstart.md)
 - Private groups: [spec](specs/010-family-groups/spec.md), [plan](specs/010-family-groups/plan.md),
   [tasks](specs/010-family-groups/tasks.md), [quickstart](specs/010-family-groups/quickstart.md)
 - Recovery code: [spec](specs/007-recovery-code/spec.md), [plan](specs/007-recovery-code/plan.md),

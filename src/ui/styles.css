@@ -530,6 +530,23 @@ dd {
   outline: 2px dashed var(--muted);
 }
 
+/* Taken out by a hint: struck through and labeled, not only dimmed. */
+.choice.is-removed {
+  border-style: dashed;
+  background: none;
+  color: var(--muted);
+}
+
+.choice.is-removed .choice-text {
+  text-decoration: line-through;
+}
+
+.hint {
+  display: grid;
+  justify-items: start;
+  color: var(--muted);
+}
+
 .results {
   display: grid;
   gap: 0.5rem;

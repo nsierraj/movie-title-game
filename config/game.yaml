@@ -3,8 +3,8 @@
 # specs/002-progression-survival/contracts/config-schema.md (step 2 keys) and
 # specs/003-daily-challenge/contracts/config-schema.md (daily keys) and
 # specs/004-leaderboards/contracts/config-schema.md (nickname keys) and
-# specs/005-filters/contracts/config-schema.md (filter keys). `groups`: specs/010-family-groups/spec.md FR-006.
-version: 8
+# specs/005-filters/contracts/config-schema.md (filter keys). `groups`: specs/010-family-groups/spec.md FR-006. `hints`: specs/011-hints/spec.md.
+version: 9
 classic:
   questionsPerRound: 10
   mix: { easy: 4, medium: 4, hard: 2 }        # must sum to questionsPerRound
@@ -25,6 +25,10 @@ combo:                       # multiplier of the highest row whose `from` <= rig
   - { from: 3, x: 1.5 }
   - { from: 6, x: 2 }
   - { from: 9, x: 3 }
+hints:                       # Classic and Survival only
+  perRound: 2
+  remove: 2                  # wrong titles a hint takes out
+  pointsFactor: 0.5          # the strings say "half": change hint.* and reveal.hinted too
 xp:
   scoreDivisor: 10           # XP = floor(score / 10)
   dailyBonus: 50             # added for completing the daily challenge

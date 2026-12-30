@@ -32,16 +32,23 @@ export type FinishedRound = {
   /** The daily only: the streak counting this one. */
   dailyStreak?: number
   /** In the order played. */
-  answers: readonly { movieId: string; choices: readonly Choice[]; choice: number }[]
+  answers: readonly {
+    movieId: string
+    choices: readonly Choice[]
+    choice: number
+    /** Positions a hint removed; absent without one (011 FR-008). */
+    removed?: readonly number[]
+  }[]
 }
 
 type Answer = FinishedRound['answers'][number]
 const picked = (a: Answer) => a.choices[a.choice]
 const isRight = (a: Answer) => picked(a).correct
+const isClean = (a: Answer) => isRight(a) && !a.removed
 
 /** The totals once a finished round is added. */
 export function addRound(before: Snapshot, r: FinishedRound): Snapshot {
-  const rejectedSpain = (a: Answer) => a.choices.some((c) => c.types.includes('spain')) && !picked(a).types.includes('spain')
+  const rejectedSpain = (a: Answer) => a.choices.some((c, i) => c.types.includes('spain') && !a.removed?.includes(i)) && !picked(a).types.includes('spain')
   const best = { ...before.best }
   if (r.mode !== 'daily' && !r.filtered) best[r.mode] = Math.max(best[r.mode] ?? r.score, r.score)
   return {
@@ -85,7 +92,7 @@ function meets(badge: BadgeDef, before: Snapshot, r: FinishedRound, after: Snaps
     case 'roundsFinished':
       return after.roundsFinished >= n
     case 'perfectClassic':
-      return classic && r.answers.every(isRight)
+      return classic && r.answers.every(isClean)
     case 'zeroClassic':
       return classic && !r.answers.some(isRight)
     case 'bothLanguages':
@@ -93,7 +100,7 @@ function meets(badge: BadgeDef, before: Snapshot, r: FinishedRound, after: Snaps
     case 'survivalCorrect':
       return survival && r.answers.filter(isRight).length >= n
     case 'survivalFlawlessStart':
-      return survival && r.answers.length >= n && r.answers.slice(0, n).every(isRight)
+      return survival && r.answers.length >= n && r.answers.slice(0, n).every(isClean)
     case 'lastLifeStreak':
       return survival && lastLifeStreak(r) >= n
     case 'spainRejected':

@@ -1,5 +1,6 @@
 // Migrations run on live data: 0002 must keep every step 2 row (003 FR-025), 0003 every daily (004 FR-030)
-// 0004 every round (005 FR-019), 0005 everything (007 SC-003) and 0006 everyone's place in public (010 FR-013).
+// 0004 every round (005 FR-019), 0005 everything (007 SC-003) 0006 everyone's place in public (010 FR-013)
+// and 0007 every answer (011 SC-003).
 import { applyD1Migrations } from 'cloudflare:test'
 import { env } from 'cloudflare:workers'
 import { expect, test } from 'vitest'
@@ -65,8 +66,16 @@ test('step 2 data survives, and the new indexes allow exactly one daily per date
   const five = [...four.filter((t) => t !== 'player'), 'recovery', 'recovery_try']
   const beforeGroups = await Promise.all(five.map((t) => all(`SELECT * FROM ${t}`)))
   const [player] = await all('SELECT * FROM player')
-  await applyD1Migrations(db, env.TEST_MIGRATIONS)
+  await applyD1Migrations(db, env.TEST_MIGRATIONS.slice(0, 6))
   expect(await Promise.all(five.map((t) => all(`SELECT * FROM ${t}`)))).toEqual(beforeGroups)
   expect(await all('SELECT * FROM player')).toEqual([{ ...player, public: 1 }])
   for (const t of ['player_group', 'group_member', 'invite_try']) expect(await all(`SELECT * FROM ${t}`)).toEqual([])
+
+  // Hints: nothing changes, and no earlier question had one.
+  const six = [...five.filter((t) => t !== 'round_question'), 'player']
+  const beforeHints = await Promise.all(six.map((t) => all(`SELECT * FROM ${t}`)))
+  const questions = await all('SELECT * FROM round_question')
+  await applyD1Migrations(db, env.TEST_MIGRATIONS)
+  expect(await Promise.all(six.map((t) => all(`SELECT * FROM ${t}`)))).toEqual(beforeHints)
+  expect(await all('SELECT * FROM round_question')).toEqual(questions.map((q) => ({ ...q, hint_json: null })))
 })

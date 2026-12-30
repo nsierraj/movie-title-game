@@ -52,6 +52,7 @@ export type QuestionRow = {
   choices_json: string
   titles_json: string
   shown_at: string | null
+  hint_json: string | null
 }
 
 export type AnswerRow = {
@@ -89,6 +90,8 @@ export type StoredQuestion = {
   choices: Choice[]
   titles: StoredTitles
   shownAt: string | null
+  /** Positions in `choices` a hint took out; null without one. */
+  removed: number[] | null
 }
 
 export class Db {
@@ -206,6 +209,11 @@ export class Db {
     return this.first<QuestionRow>('SELECT * FROM round_question WHERE round_id = ? AND idx = ?', roundId, idx)
   }
 
+  async hintsUsed(roundId: string): Promise<number> {
+    const row = await this.first<{ n: number }>('SELECT COUNT(*) AS n FROM round_question WHERE round_id = ? AND hint_json IS NOT NULL', roundId)
+    return row?.n ?? 0
+  }
+
   answer(roundId: string, idx: number) {
     return this.first<AnswerRow>('SELECT * FROM answer WHERE round_id = ? AND idx = ?', roundId, idx)
   }
@@ -239,5 +247,6 @@ export function parseQuestion(row: QuestionRow): StoredQuestion {
     choices: JSON.parse(row.choices_json) as Choice[],
     titles: JSON.parse(row.titles_json) as StoredTitles,
     shownAt: row.shown_at,
+    removed: row.hint_json === null ? null : (JSON.parse(row.hint_json) as number[]),
   }
 }

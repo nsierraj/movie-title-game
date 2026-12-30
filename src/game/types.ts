@@ -120,6 +120,7 @@ export type GameConfig = {
   dayTimeZone: string
   limits: { roundsPerDevicePerDay: number; codeTriesPerDay: number }
   nickname: { minLength: number; maxLength: number; changesPerDay: number }
+  hints: { perRound: number; remove: number; pointsFactor: number }
   groups: { minLength: number; maxLength: number; perPlayer: number; members: number; codeTriesPerDay: number }
   badges: BadgeDef[]
 }

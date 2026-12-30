@@ -9,10 +9,10 @@ export function multiplier(inARow: number, combo: readonly ComboRow[]): number {
   return x
 }
 
-/** Points for an answer, given the combo after it (0 for a wrong answer). Whole numbers only. */
-export function pointsFor(difficulty: Difficulty, comboAfter: number, config: Pick<GameConfig, 'scoring' | 'combo'>): number {
+/** Points for an answer, given the combo after it (0 for a wrong answer) and what a hint leaves of them. Whole numbers only. */
+export function pointsFor(difficulty: Difficulty, comboAfter: number, config: Pick<GameConfig, 'scoring' | 'combo'>, factor = 1): number {
   if (comboAfter <= 0) return 0
-  return Math.round(config.scoring.points[difficulty] * multiplier(comboAfter, config.combo))
+  return Math.round(config.scoring.points[difficulty] * multiplier(comboAfter, config.combo) * factor)
 }
 
 export function nextCombo(combo: number, correct: boolean): number {
