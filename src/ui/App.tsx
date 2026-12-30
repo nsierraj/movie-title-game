@@ -27,7 +27,7 @@ import { StartScreen } from './StartScreen.tsx'
 type Screen =
   | { kind: 'start' }
   | { kind: 'question'; question: QuestionView; pending: number | null; reveal: RevealView | null }
-  | { kind: 'results' }
+  | { kind: 'results'; /** Not shown before. */ fresh?: boolean }
   | { kind: 'progress'; /** A code just brought this player here. */ recovered?: boolean }
   | { kind: 'board'; board: BoardKind }
   | { kind: 'more' }
@@ -217,7 +217,7 @@ export function App() {
     // Results resume only when this browser never displayed them (the reply to `next` was lost).
     if ('results' in current && current.results.roundId !== loadResultsShown()) {
       keepResults(current.results)
-      return { kind: 'results' }
+      return { kind: 'results', fresh: true }
     }
     return { kind: 'start' }
   }
@@ -501,7 +501,7 @@ export function App() {
           return void refresh()
         }
         keepResults(res.results)
-        enter({ kind: 'results' })
+        enter({ kind: 'results', fresh: true })
         if (res.results.mode !== 'daily') setSaved(null)
         audio.play(res.results.levelUp || res.results.newBadges.length > 0 ? 'reward' : 'finish')
       } else if (onShow({ roundId, idx })) {
@@ -662,6 +662,7 @@ export function App() {
       <ResultsScreen
         language={language}
         results={results}
+        fresh={screen.fresh ?? false}
         onPlayAgain={() => {
           if (results.mode !== 'daily') void play(results.mode)
         }}

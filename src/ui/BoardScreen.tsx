@@ -7,6 +7,7 @@ import { loadBoardGroup, saveBoardGroup } from '../storage/device.ts'
 import { clockTime, closingTime } from './board.ts'
 import { NicknameForm } from './NicknameForm.tsx'
 import { Question } from './Question.tsx'
+import { Palomitas } from './Palomitas.tsx'
 
 type Props = {
   language: StartLanguage
@@ -129,7 +130,10 @@ export function BoardScreen({ language, initial, player, load, onSave, onLeave, 
         )}
         {view && !view.you && view.rows.length > 0 && (group || !hidden) && <p>{t(language, 'board.notOnIt')}</p>}
         {view && view.rows.length === 0 && (
-          <p data-testid="board-empty">{t(language, kind === 'daily' ? 'board.emptyDaily' : 'board.emptySurvival')}</p>
+          <div class="with-palomitas">
+            <Palomitas mood="sleep" />
+            <p data-testid="board-empty">{t(language, kind === 'daily' ? 'board.emptyDaily' : 'board.emptySurvival')}</p>
+          </div>
         )}
         {view && view.best !== null && <p data-testid="board-best">{format(language, 'results.best', { n: view.best })}</p>}
       </div>

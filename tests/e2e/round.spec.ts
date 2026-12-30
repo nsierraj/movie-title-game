@@ -81,7 +81,7 @@ for (const start of ['en', 'es'] as const) {
       await expect(page.getByTestId('results-right')).toHaveText(start === 'en' ? '10 right' : '10 correctas')
       await expect(page.getByTestId('results-xp')).toHaveText('+282 XP')
       await expect(page.getByTestId('results-level-up')).toBeVisible()
-      await expect(page.getByTestId('results-best')).toHaveText(start === 'en' ? 'New personal best!' : '¡Nuevo récord personal!')
+      await expect(page.getByTestId('results-best')).toHaveText(start === 'en' ? /^Your best: \d+$/ : /^Tu récord: \d+$/) // none before to beat
       await expect(page.getByRole('progressbar')).toHaveAttribute(
         'aria-valuetext',
         start === 'en' ? '182 of 200 XP to level 3' : '182 de 200 XP para el nivel 3',

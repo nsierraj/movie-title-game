@@ -6,6 +6,7 @@ import { format, t, type MessageKey } from '../i18n/index.ts'
 import type { Mode } from '../storage/device.ts'
 import { Badge } from './Badge.tsx'
 import { levelLabel } from './config.ts'
+import { Popcorn } from './Palomitas.tsx'
 import { DailyCard } from './DailyCard.tsx'
 import { FilterPicker, filterState } from './FilterPicker.tsx'
 import { LanguageSwitch } from './LanguageSwitch.tsx'
@@ -124,6 +125,7 @@ export function StartScreen({
 
   return (
     <main class="screen" data-testid="start">
+      {news.length > 0 && <Popcorn />}
       <header class="masthead">
         <h1 class="wordmark">
           {t(language, 'app.title')}
