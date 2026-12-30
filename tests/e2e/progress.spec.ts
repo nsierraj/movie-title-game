@@ -1,7 +1,7 @@
 // Badges and the progress screen (spec US3).
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { answerAndContinue, config, correctIndex, expectedRound, openStart, startRound } from './helpers.ts'
+import { answerAndContinue, config, correctIndex, expectedRound, menu, openStart, startRound } from './helpers.ts'
 
 const API = 'http://localhost:8787'
 const noViolations = async (page: Page) => expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
@@ -28,7 +28,7 @@ test('the first round earns Opening Night, and the progress screen lists every b
   await expect(badge(page, 'not-from-madrid')).toContainText(`${rejected} of 25`)
   await noViolations(page)
 
-  await page.getByRole('button', { name: 'Back' }).click()
+  await page.goBack()
   await expect(page.getByTestId('results')).toBeVisible()
   await expect(fresh.first()).toContainText('Opening Night')
 })
@@ -36,12 +36,12 @@ test('the first round earns Opening Night, and the progress screen lists every b
 test('from the start screen, in Spanish, and back', async ({ page }) => {
   await openStart(page)
   await page.getByLabel('Español', { exact: true }).check()
-  await page.getByRole('button', { name: 'Tu progreso' }).click()
+  await menu(page, 'Progreso').click()
   await expect(page.getByRole('heading', { level: 1, name: 'Tu progreso' })).toBeFocused()
   await expect(badge(page, 'opening-night')).toContainText('Función de estreno')
   await expect(badge(page, 'opening-night')).toContainText('Todavía no')
   await noViolations(page)
-  await page.getByRole('button', { name: 'Regresar' }).click()
+  await menu(page, 'Jugar').click()
   await expect(page.getByTestId('start')).toBeVisible()
 })
 

@@ -2,7 +2,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { SOUNDS, type SoundName } from '../../src/audio/sound.ts'
-import { answerAndContinue, correctIndex, expectedRound, next, openStart, startRound } from './helpers.ts'
+import { answerAndContinue, correctIndex, expectedRound, menu, next, openStart, startRound } from './helpers.ts'
 
 type Recorder = { contexts: number; notes: number[] }
 
@@ -51,6 +51,7 @@ test('each moment sounds once, a reload repeats nothing, and mute works mid-roun
   const round = expectedRound(21, 'en')
   const pick = (i: number, right: boolean) => (correctIndex(round[i]) + (right ? 0 : 1)) % 4
   await openStart(page)
+  await menu(page, 'Más').click()
   await noViolations(page)
   await button(page).focus()
   await page.keyboard.press('Enter')
@@ -90,6 +91,7 @@ test('each moment sounds once, a reload repeats nothing, and mute works mid-roun
 
 test('a round without a new badge or level ends with the plain sound', async ({ page }) => {
   await openStart(page)
+  await menu(page, 'Más').click()
   await button(page).click()
   // The server's results, without the first round's badge and level.
   await page.route('**/v1/rounds/next', async (route) => {
@@ -110,6 +112,7 @@ test('turning sound on says how to hear it, only on an iPhone', async ({ page },
   const iphone = info.project.name === 'mobile-webkit'
   await page.setViewportSize({ width: 320, height: 640 })
   await openStart(page)
+  await menu(page, 'Más').click()
   await expect(hint).toBeEmpty()
   await button(page).click()
   await expect(hint).toHaveText(iphone ? '¿No se oye? Quita el modo silencio.' : '')
@@ -127,6 +130,7 @@ test('turning sound on says how to hear it, only on an iPhone', async ({ page },
 test('a browser without audio plays on', async ({ page }) => {
   await page.addInitScript(() => Object.assign(window, { AudioContext: undefined }))
   await openStart(page)
+  await menu(page, 'Más').click()
   await button(page).click()
   await startRound(page, 'es', 5)
   await answerAndContinue(page, 0)

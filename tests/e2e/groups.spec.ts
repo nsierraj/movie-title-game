@@ -2,7 +2,7 @@
 // so each attempt has its own; each test that plays has its own dates.
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Browser, type Page, type TestInfo } from '@playwright/test'
-import { answerAndContinue, chooseLanguage, startRound } from './helpers.ts'
+import { answerAndContinue, chooseLanguage, menu, startRound } from './helpers.ts'
 
 const attempt = (info: TestInfo) => 4 * info.repeatEachIndex + 2 * info.retry + (info.project.name === 'desktop-chromium' ? 0 : 1)
 const at = (info: TestInfo, date: string) => `${2054 + attempt(info)}-${date}T17:00:00Z`
@@ -17,6 +17,8 @@ const fits = async (page: Page) => expect(await page.evaluate(() => document.doc
 
 async function open(page: Page, now: string) {
   await page.goto(`./?now=${now}`)
+  // The same address again is a reload, which stays in its section.
+  await page.getByTestId('menu').getByRole('button').first().click()
   await expect(page.getByTestId('daily')).toHaveAttribute('data-status', /./)
   await chooseLanguage(page, 'en')
 }
@@ -196,7 +198,8 @@ test('a link opened in the middle of a round keeps the round, and works in a tab
   await second.getByLabel('Your nickname').fill(named(info, 'Tres'))
   await button(second, 'Join the group').click()
   await expect(second.getByTestId('board-screen')).toBeVisible()
-  await button(second, 'Back').click()
+  await menu(second, 'Play').click()
+  await button(second, 'Keep playing').click()
   await expect(second.getByTestId('question').getByRole('heading').first()).toHaveText(title!)
   await answerAndContinue(second)
   await second.context().close()
@@ -206,7 +209,7 @@ test('in Spanish, with the longest names, it fits a small phone', async ({ page 
   await page.setViewportSize({ width: 320, height: 640 })
   await page.goto(`./?now=${at(info, '09-10')}`)
   await expect(page.getByTestId('daily')).toHaveAttribute('data-status', /./)
-  await button(page, 'Tabla de posiciones').click()
+  await menu(page, 'Tabla').click()
   await button(page, 'Crear un grupo').click()
   await fits(page)
   await page.getByLabel('Nombre del grupo').fill('W'.repeat(25))

@@ -2,7 +2,7 @@
 // scores and remembers everything; this component only shows what the API returns.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { ApiError, createClient, type ApiStatus } from '../api/client.ts'
-import type { BoardView, Current, GroupReply, GroupView, InviteView, LevelView, Me, MissedMovie, Player, QuestionView, Replaces, ReportStatus, Results, RevealView, Session } from '../api/types.ts'
+import type { BoardView, Current, GroupReply, GroupView, InviteView, LevelView, Me, MissedMovie, Player, QuestionView, Replaces, ReportStatus, Results, RevealView, SavedRound, Session } from '../api/types.ts'
 import { createSound } from '../audio/sound.ts'
 import type { BoardKind } from '../game/board.ts'
 import type { FilterChoice, MovieCounts } from '../game/filter.ts'
@@ -15,6 +15,8 @@ import { ConnectionBanner } from './ConnectionBanner.tsx'
 import { GROUP_ERRORS, inviteIn, type GroupCall } from './groups.ts'
 import { GroupScreen, NewGroupScreen } from './GroupScreen.tsx'
 import { InviteScreen } from './InviteScreen.tsx'
+import { Menu, type Section } from './Menu.tsx'
+import { MoreScreen } from './MoreScreen.tsx'
 import { ProgressScreen } from './ProgressScreen.tsx'
 import { QuestionScreen } from './QuestionScreen.tsx'
 import type { Recovery } from './RecoveryPanel.tsx'
@@ -25,12 +27,34 @@ import { StartScreen } from './StartScreen.tsx'
 type Screen =
   | { kind: 'start' }
   | { kind: 'question'; question: QuestionView; pending: number | null; reveal: RevealView | null }
-  | { kind: 'results'; results: Results }
-  | { kind: 'progress'; from: Screen; entering?: boolean; /** The player a code just brought here. */ recovered?: string }
-  | { kind: 'board'; board: BoardKind; from: Screen }
-  | { kind: 'new-group'; from: Screen }
-  | { kind: 'group'; id: string; /** Just made. */ made?: GroupView; from: Screen }
+  | { kind: 'results' }
+  | { kind: 'progress'; /** A code just brought this player here. */ recovered?: boolean }
+  | { kind: 'board'; board: BoardKind }
+  | { kind: 'more' }
+  | { kind: 'new-group' }
+  | { kind: 'group'; id: string; /** Just made. */ made?: GroupView }
   | { kind: 'invite'; code: string | null; from: Screen }
+
+/** What the browser's history remembers of a screen, so the phone's Back button works (012 step 1). */
+type Place = 'start' | 'round' | 'results' | 'board' | 'progress' | 'more' | 'inside'
+
+function placeOf(screen: Screen): Place {
+  if (screen.kind === 'question') return 'round'
+  if (screen.kind === 'new-group' || screen.kind === 'group' || screen.kind === 'invite') return 'inside'
+  return screen.kind
+}
+
+/** The menu's section a screen belongs to. */
+function sectionOf(screen: Screen): Section {
+  const place = placeOf(screen)
+  if (place === 'inside') return 'board'
+  return place === 'board' || place === 'progress' || place === 'more' ? place : 'play'
+}
+
+/** The place the current history entry stands for; undefined on a new visit and on a link. */
+function placeNow(): Place | undefined {
+  return (history.state as { at?: Place } | null)?.at
+}
 
 /** First visit, whatever the browser's language. index.html is written in it too. */
 const DEFAULT_LANGUAGE: StartLanguage = 'es'
@@ -64,25 +88,18 @@ function questionOf(r: RevealView, choicesLang: QuestionView['choicesLang']): Qu
   return { roundId: r.roundId, mode: r.mode, idx: r.idx, total: r.total, prompt: r.prompt, choicesLang, choices: r.choices.map((c) => c.text), hintsLeft: null, removed: [], hud: r.hud }
 }
 
-/** An invite in the address opens first, over whatever the session resumes. */
+/** An invite in the address opens first, over whatever the session resumes. A reload stays in its section. */
 function firstScreen(): Screen {
   const code = inviteIn(location.hash)
-  return code ? { kind: 'invite', code, from: { kind: 'start' } } : { kind: 'start' }
+  if (code) return { kind: 'invite', code, from: { kind: 'start' } }
+  const at = placeNow()
+  if (at === 'board' || at === 'inside') return { kind: 'board', board: 'daily' }
+  return at === 'progress' || at === 'more' ? { kind: at } : { kind: 'start' }
 }
 
-function screenFor(current: Current): Screen {
-  if ('question' in current) return { kind: 'question', question: current.question, pending: null, reveal: null }
-  if ('reveal' in current) {
-    const r = current.reveal
-    const choicesLang = r.prompt.lang === 'en-US' ? 'es-MX' : 'en-US'
-    return { kind: 'question', question: questionOf(r, choicesLang), pending: r.picked, reveal: r }
-  }
-  // Results resume only when this browser never displayed them (the reply to `next` was lost).
-  if ('results' in current && current.results.roundId !== loadResultsShown()) {
-    saveResultsShown(current.results.roundId)
-    return { kind: 'results', results: current.results }
-  }
-  return { kind: 'start' }
+/** What the start screen says of the round on show; null for a daily, which has its own card. */
+function savedFrom({ roundId, mode, idx, total, hud }: QuestionView | RevealView): SavedRound | null {
+  return mode === 'daily' ? null : { roundId, mode, idx, total, score: hud.score }
 }
 
 const ERROR_MESSAGES: Record<string, MessageKey> = {
@@ -116,9 +133,15 @@ export function App() {
   const [screen, setScreen] = useState<Screen>(firstScreen)
   const [level, setLevel] = useState<LevelView | null>(null)
   /** Badges and bests; null until loaded, and again once a round has changed them. */
-  const [me, setMe] = useState<Me | null>(null)
+  const [me, setMeState] = useState<Me | null>(null)
   /** The leaderboard nickname. Kept apart from `me`, which each finished round clears. */
   const [player, setPlayer] = useState<Player | null>(null)
+  /** The Classic or Survival round to go on with. */
+  const [saved, setSavedState] = useState<SavedRound | null>(null)
+  /** Play was pressed with a round saved. */
+  const [asking, setAsking] = useState(false)
+  /** The latest results, for its screen and for Back from the leaderboard. */
+  const [results, setResults] = useState<Results | null>(null)
   /** Badges earned outside a round, for the start screen's note. */
   const [news, setNews] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
@@ -131,9 +154,20 @@ export function App() {
   const ready = useRef<Promise<unknown> | null>(null)
   /** One `next` at a time: a double tap on "See results" sends one request. */
   const nextBusy = useRef(false)
-  /** The screen showing now, for replies that arrive after it changed. */
-  const screenKind = useRef<Screen['kind']>(screen.kind)
-  screenKind.current = screen.kind
+  /** What is showing and known now, for replies that arrive after it changed. */
+  const now = useRef({ screen, me, saved })
+  now.current.screen = screen
+  /** Counts the changes of screen. A reply to a request from before one must not undo it. */
+  const visit = useRef(0)
+
+  function setMe(value: Me | null) {
+    now.current.me = value
+    setMeState(value)
+  }
+  function setSaved(value: SavedRound | null) {
+    now.current.saved = value
+    setSavedState(value)
+  }
 
   const client = useMemo(
     () =>
@@ -158,36 +192,96 @@ export function App() {
   }, [language])
 
   async function startSession(resume: boolean): Promise<Session> {
+    const at = visit.current
     const s = await client.session<Session>()
     setMe(s.me)
+    setSaved(s.me.saved)
     setPlayer(s.me.player)
     setCounts(s.movieCounts)
     setNews(s.me.unannounced)
     setLevel(hasPlayed(s.me) ? s.me.level : null)
-    // Resume only from the start screen: a late reply must not undo a round already begun.
-    if (resume && screenKind.current === 'start') show(s.current)
-    if (resume && screenKind.current === 'invite') {
-      const from = screenFor(s.current)
-      setScreen((prev) => (prev.kind === 'invite' && prev.from.kind === 'start' ? { ...prev, from } : prev))
-    }
+    const shown = now.current.screen
+    // Resume only if the player hasn't moved: a late reply must not undo a round already begun.
+    if (resume && visit.current === at && shown.kind === 'start') show(s.current)
+    if (resume && shown.kind === 'invite' && shown.from.kind === 'start') setScreen({ ...shown, from: screenFor(s.current) })
     return s
+  }
+
+  /** The screen for what the server says is open. */
+  function screenFor(current: Current): Screen {
+    if ('question' in current) return { kind: 'question', question: current.question, pending: null, reveal: null }
+    if ('reveal' in current) {
+      const r = current.reveal
+      const choicesLang = r.prompt.lang === 'en-US' ? 'es-MX' : 'en-US'
+      return { kind: 'question', question: questionOf(r, choicesLang), pending: r.picked, reveal: r }
+    }
+    // Results resume only when this browser never displayed them (the reply to `next` was lost).
+    if ('results' in current && current.results.roundId !== loadResultsShown()) {
+      keepResults(current.results)
+      return { kind: 'results' }
+    }
+    return { kind: 'start' }
+  }
+
+  function keepResults(r: Results) {
+    saveResultsShown(r.roundId)
+    setResults(r)
   }
 
   /** Open the round the server says is current, in the language it was started in. */
   function show(current: Current) {
     const lang = startedIn(current)
     if (lang) chooseLanguage(lang)
-    setScreen(screenFor(current))
+    const next = screenFor(current)
+    // Nothing to resume: not a change of screen, so a Play already pressed goes ahead.
+    if (next.kind !== 'start') open(next)
   }
 
-  /** The start screen, with the daily and the badges as they stand now. */
-  function goToStart() {
-    setScreen({ kind: 'start' })
-    if (!me) void startSession(false).catch(handleError)
+  /** Every change of screen goes through here. It keeps the round being left, and the history. */
+  function enter(next: Screen, replace = false) {
+    const from = now.current.screen
+    visit.current++
+    if (from.kind === 'question') {
+      setSaved(savedFrom(from.reveal ?? from.question) ?? now.current.saved)
+      setMe(null) // the daily's status and the points are out of date
+    }
+    if (from.kind === 'start' && next.kind !== 'start') setNews([]) // seen
+    setAsking(false)
+    const at = placeOf(next)
+    const here = placeNow()
+    // A round, its results on the way to another, and a group leave no entry of their own to come back to.
+    const spent = here === 'round' || here === 'inside' || (here === 'results' && (at === 'round' || at === 'start'))
+    if (replace || spent || here === at) history.replaceState({ at }, '')
+    else history.pushState({ at }, '')
+    now.current.screen = next
+    setScreen(next)
+    // Each screen takes the focus, but a long one could keep the scroll of the one before.
+    scrollTo(0, 0)
   }
 
-  /** Map a refused request to what the player sees (contracts/api.md "Errors"). */
-  async function handleError(err: unknown) {
+  function open(next: Screen, replace = false) {
+    enter(next, replace)
+    if (next.kind === 'start' || next.kind === 'progress' || next.kind === 'more') void refresh()
+  }
+
+  /** Load the player's progress again if a round changed it. */
+  async function refresh() {
+    await ready.current
+    if (!now.current.me) await startSession(false).catch((err) => handleError(err))
+  }
+
+  /** The menu, from any screen. */
+  function go(section: Section) {
+    if (section === 'play') open({ kind: 'start' })
+    else if (section === 'board') open({ kind: 'board', board: 'daily' })
+    else open({ kind: section })
+  }
+
+  /**
+   * Map a refused request to what the player sees (contracts/api.md "Errors").
+   * `left`: the player has moved on from the screen that asked.
+   */
+  async function handleError(err: unknown, left = false) {
     if (!(err instanceof ApiError)) {
       setNetMessage('net.error')
       return
@@ -196,39 +290,58 @@ export function App() {
       setNetMessage(ERROR_MESSAGES[err.code])
       return
     }
-    if (err.code === 'stale') {
-      // Leave the refused question first, or the session's answer couldn't replace it.
+    if (left) {
       setMe(null)
-      setScreen({ kind: 'start' })
-      screenKind.current = 'start'
-      await startSession(true).catch(() => setNetMessage('net.error'))
+      if (now.current.screen.kind !== 'question') await refresh()
       return
     }
-    if (err.code === 'too-few-movies') {
-      // The catalog changed since the counts loaded. New ones make the start screen explain it.
-      setScreen({ kind: 'start' })
-      await startSession(false).catch(() => setNetMessage('net.error'))
-      return
-    }
-    if (err.code === 'unknown-device' || err.code === 'not-found') {
-      setScreen({ kind: 'start' })
-      await startSession(false).catch(() => setNetMessage('net.error'))
+    if (err.code === 'stale' || err.code === 'too-few-movies' || err.code === 'unknown-device' || err.code === 'not-found') {
+      // Leave the refused question first, or the session's answer couldn't replace it. After
+      // too-few-movies, the new counts make the start screen explain it.
+      enter({ kind: 'start' })
+      await startSession(err.code === 'stale').catch(() => setNetMessage('net.error'))
       return
     }
     setNetMessage('net.error')
   }
 
+  /** The phone's Back button, and Forward. */
+  const back = useRef(() => {})
+  back.current = () => {
+    if (inviteIn(location.hash)) return // a link was opened: `hashchange` shows it
+    const at = placeNow()
+    const { screen } = now.current
+    // Two entries of one section in a row: go past both, so no press seems to do nothing.
+    if (at === placeOf(screen) && sectionOf(screen) !== 'play') return history.back()
+    if (at === 'start' && screen.kind === 'start') return history.back()
+    if (at === 'round' && screen.kind === 'invite' && screen.from.kind === 'question') return leaveTo(screen.from)
+    if (at === 'results' && results) open({ kind: 'results' }, true)
+    else if (at === 'board' || at === 'inside') open({ kind: 'board', board: 'daily' }, true)
+    else if (at === 'progress' || at === 'more') open({ kind: at }, true)
+    else open({ kind: 'start' }, true)
+  }
+
   // Before the screens' own effects: an invite opened from a link needs `ready` right away.
   useLayoutEffect(() => {
     clearLegacy()
-    ready.current = startSession(true).catch(handleError)
+    const at = placeNow()
+    const opened = now.current.screen
+    if (opened.kind !== 'invite') history.replaceState({ at: placeOf(opened) }, '')
+    // A new visit goes on with the round; a reload does so only if that is where the player was.
+    ready.current = startSession(at === undefined || at === 'round' || opened.kind === 'invite').catch((err) => handleError(err))
     // An invite opened where the game already is changes only the address.
     const onHash = () => {
       const code = inviteIn(location.hash)
-      if (code) setScreen((prev) => ({ kind: 'invite', code, from: prev.kind === 'invite' ? prev.from : prev }))
+      const prev = now.current.screen
+      if (code) setScreen({ kind: 'invite', code, from: prev.kind === 'invite' ? prev.from : prev })
     }
+    const onPop = () => back.current()
     addEventListener('hashchange', onHash)
-    return () => removeEventListener('hashchange', onHash)
+    addEventListener('popstate', onPop)
+    return () => {
+      removeEventListener('hashchange', onHash)
+      removeEventListener('popstate', onPop)
+    }
   }, [])
 
   // A page left open past midnight gets the new daily.
@@ -236,7 +349,7 @@ export function App() {
   useEffect(() => {
     if (!nextAt || screen.kind !== 'start') return
     const wait = Date.parse(nextAt) - Date.now()
-    const refresh = () => void startSession(false).catch(handleError)
+    const refresh = () => void startSession(false).catch((err) => handleError(err))
     const onVisible = () => {
       if (document.visibilityState === 'visible' && Date.now() >= Date.parse(nextAt)) refresh()
     }
@@ -264,21 +377,49 @@ export function App() {
     },
   }
 
-  async function play(chosen: Mode) {
+  /** `drop`: the player agreed to lose the saved round. */
+  async function play(chosen: Mode, drop = false) {
     if (busy) return
+    const at = visit.current
     chooseLanguage(language)
     setMode(chosen)
     saveMode(chosen)
     setBusy(true)
     try {
       await ready.current
-      if (ready.current === null) await startSession(false)
+      if (visit.current !== at) return // the session opened the round left unfinished, or the player moved on
+      if (now.current.saved && !drop) {
+        if (screen.kind !== 'start') open({ kind: 'start' })
+        setAsking(true)
+        return
+      }
       const question = await client.post<QuestionView>('/v1/rounds', { mode: chosen, lang: language, filter: filters, seed: seedFromUrl() })
       setNetMessage(null)
-      leaveStart()
-      setScreen({ kind: 'question', question, pending: null, reveal: null })
+      setSaved(savedFrom(question))
+      if (visit.current === at) open({ kind: 'question', question, pending: null, reveal: null })
     } catch (err) {
-      await handleError(err)
+      await handleError(err, visit.current !== at)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  /** Go on with the saved round. */
+  async function continueRound() {
+    if (busy) return
+    const at = visit.current
+    setBusy(true)
+    try {
+      const current = await client.post<Current>('/v1/rounds/resume', {})
+      setNetMessage(null)
+      if (visit.current !== at) return
+      if ('question' in current || 'reveal' in current) return show(current)
+      // It ended or was replaced in another tab.
+      setAsking(false)
+      setSaved(null)
+      await startSession(false)
+    } catch (err) {
+      await handleError(err, visit.current !== at)
     } finally {
       setBusy(false)
     }
@@ -287,21 +428,35 @@ export function App() {
   /** Start the daily on offer, or go on with one left unfinished. */
   async function playDaily(date: string) {
     if (busy) return
+    const at = visit.current
     setBusy(true)
     try {
       await ready.current
+      if (visit.current !== at) return
       const current = await client.post<Current>('/v1/daily', { date, lang: language, seed: seedFromUrl() })
       setNetMessage(null)
-      leaveStart()
       setMe(null) // its daily status is out of date now
-      if ('results' in current) saveResultsShown(current.results.roundId)
-      if ('results' in current) setScreen({ kind: 'results', results: current.results })
-      else show(current)
+      if (visit.current !== at) return void refresh()
+      if ('results' in current) {
+        keepResults(current.results)
+        open({ kind: 'results' })
+      } else show(current)
     } catch (err) {
-      await handleError(err)
+      await handleError(err, visit.current !== at)
     } finally {
       setBusy(false)
     }
+  }
+
+  /** The question a reply belongs to is still the one on show. */
+  function onShow({ roundId, idx }: { roundId: string; idx: number }): boolean {
+    const { screen } = now.current
+    return screen.kind === 'question' && screen.question.roundId === roundId && screen.question.idx === idx
+  }
+
+  /** A reply moved on a round the player has left: the start screen should say where it stands. */
+  function follow(q: QuestionView | RevealView) {
+    if (now.current.saved?.roundId === q.roundId) setSaved(savedFrom(q))
   }
 
   /** Answers wait until the titles are out, so nobody pays for a hint they didn't see. */
@@ -311,9 +466,9 @@ export function App() {
     setHinting(true)
     try {
       const question = await client.post<QuestionView>('/v1/rounds/hint', { roundId, idx })
-      setScreen((prev) => (prev.kind === 'question' && prev.question.roundId === roundId && prev.question.idx === idx ? { ...prev, question } : prev))
+      if (onShow(question)) setScreen({ kind: 'question', question, pending: null, reveal: null })
     } catch (err) {
-      await handleError(err)
+      await handleError(err, !onShow({ roundId, idx }))
     } finally {
       setHinting(false)
     }
@@ -326,10 +481,11 @@ export function App() {
     setScreen({ ...screen, pending: choice })
     try {
       const reveal = await client.post<RevealView>('/v1/rounds/answer', { roundId: question.roundId, idx: question.idx, choice })
+      if (!onShow(question)) return follow(reveal)
       setScreen({ kind: 'question', question, pending: reveal.picked, reveal })
       audio.play(reveal.picked === reveal.correctIdx ? 'right' : 'wrong')
     } catch (err) {
-      await handleError(err)
+      await handleError(err, !onShow(question))
     }
   }
 
@@ -341,16 +497,21 @@ export function App() {
     try {
       const res = await client.post<{ question: QuestionView } | { results: Results }>('/v1/rounds/next', { roundId, idx })
       if ('results' in res) {
-        saveResultsShown(res.results.roundId)
         setLevel(res.results.level)
-        setMe(null)
-        setScreen({ kind: 'results', results: res.results })
+        if (!onShow({ roundId, idx })) {
+          if (now.current.saved?.roundId === roundId) setSaved(null)
+          setMe(null)
+          return void refresh()
+        }
+        keepResults(res.results)
+        enter({ kind: 'results' })
+        if (res.results.mode !== 'daily') setSaved(null)
         audio.play(res.results.levelUp || res.results.newBadges.length > 0 ? 'reward' : 'finish')
-      } else {
+      } else if (onShow({ roundId, idx })) {
         setScreen({ kind: 'question', question: res.question, pending: null, reveal: null })
-      }
+      } else follow(res.question)
     } catch (err) {
-      await handleError(err)
+      await handleError(err, !onShow({ roundId, idx }))
     } finally {
       nextBusy.current = false
     }
@@ -362,31 +523,13 @@ export function App() {
     try {
       return (await client.post<ReportStatus>('/v1/reports', { roundId, idx })).status
     } catch (err) {
-      await handleError(err)
+      await handleError(err, !onShow({ roundId, idx }))
       return null
     }
   }
 
-  /** The start screen's note has been seen once the player moves on from it. */
-  function leaveStart() {
-    if (screen.kind === 'start') setNews([])
-  }
-
-  async function openProgress(entering = false) {
-    // Wait for the startup call: it may resume a round, or be the one creating this device.
-    await ready.current
-    leaveStart()
-    setScreen((prev) => (prev.kind === 'start' || prev.kind === 'results' ? { kind: 'progress', from: prev, entering } : prev))
-    if (!me) await startSession(false).catch(handleError)
-  }
-
-  async function openBoard(board: BoardKind) {
-    await ready.current // as for progress
-    leaveStart()
-    setScreen((prev) => (prev.kind === 'start' || prev.kind === 'results' ? { kind: 'board', board, from: prev } : prev))
-  }
-
   async function loadBoard(kind: BoardKind, from: number, group: string | null = null): Promise<BoardView | null> {
+    await ready.current // a reload opens the board before this device's ID is checked
     try {
       return await client.post<BoardView>('/v1/board', { kind, from, ...(group && { group }) })
     } catch (err) {
@@ -397,6 +540,7 @@ export function App() {
   }
 
   async function loadMissed(): Promise<MissedMovie[] | null> {
+    await ready.current
     try {
       return (await client.post<{ movies: MissedMovie[] }>('/v1/missed', {})).movies
     } catch {
@@ -417,10 +561,9 @@ export function App() {
         const res = await client.post<{ deviceId: string } | { replaces: Replaces }>('/v1/recovery/use', { code, ...(confirm && { confirm }) })
         if ('replaces' in res) return res
         client.adopt(res.deviceId)
-        const s = await startSession(false)
+        await startSession(false)
         setNetMessage(null)
-        // Back opens what the recovered player left open.
-        setScreen({ kind: 'progress', from: screenFor(s.current), recovered: res.deviceId })
+        open({ kind: 'progress', recovered: true })
         return null
       } catch (err) {
         return { error: (err instanceof ApiError && CODE_ERRORS[err.code]) || 'net.error' }
@@ -443,15 +586,14 @@ export function App() {
 
   /** The invite has done its job; without it in the address, a reload doesn't ask again. */
   function closeInvite(next: Screen) {
-    if (location.hash) history.replaceState(null, '', location.pathname + location.search)
-    if (next.kind === 'start') goToStart()
-    else leaveTo(next)
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
+    leaveTo(next)
   }
 
   /** Go back to a screen from before. An open round may be in the other language. */
   function leaveTo(from: Screen) {
     if (from.kind === 'question') chooseLanguage(from.question.prompt.lang === 'en-US' ? 'en' : 'es')
-    setScreen(from)
+    open(from, true)
   }
 
   /** Join or rename. On the results screen, also fetch the place the score just got. */
@@ -462,17 +604,11 @@ export function App() {
     } catch (err) {
       return (err instanceof ApiError && NAME_ERRORS[err.code]) || 'net.error'
     }
-    const shown = screen.kind === 'results' ? screen : screen.kind === 'board' && screen.from.kind === 'results' ? screen.from : null
-    const board = shown?.results.board
+    const board = results?.board
     // The place comes first, so the name and place appear, and focus moves, in one step.
     const rank = board?.counts && saved.public ? ((await loadBoard(board.kind, 0))?.you?.rank ?? null) : null
     setPlayer(saved)
-    if (shown && board) {
-      const results = { ...shown.results, board: { ...board, rank } }
-      const update = (s: Screen): Screen =>
-        s.kind === 'results' && s.results.roundId === results.roundId ? { ...s, results } : s.kind === 'board' ? { ...s, from: update(s.from) } : s
-      setScreen(update)
-    }
+    if (board) setResults((prev) => prev && (prev.roundId === results.roundId ? { ...prev, board: { ...board, rank } } : prev))
     return null
   }
 
@@ -496,6 +632,7 @@ export function App() {
     }
   }
 
+  const boards: Screen = { kind: 'board', board: 'daily' }
   let body
   if (screen.kind === 'start') {
     body = (
@@ -510,7 +647,7 @@ export function App() {
           saveFilters(choice)
         }}
         counts={counts}
-        onPlay={() => play(mode)}
+        onPlay={() => void play(mode)}
         level={level}
         daily={me?.daily ?? null}
         onDaily={playDaily}
@@ -518,25 +655,26 @@ export function App() {
         news={news}
         onNewsShown={() => void client.post('/v1/me/announced', { badges: news }).catch(() => {})}
         onNewsDismiss={() => setNews([])}
-        onProgress={() => void openProgress()}
-        onBoard={() => void openBoard('daily')}
-        onRecover={me && !hasPlayed(me) ? () => void openProgress(true) : null}
-        sound={sound}
+        saved={saved}
+        onContinue={() => void continueRound()}
+        asking={asking}
+        onDrop={() => void play(mode, true)}
+        onKeep={() => setAsking(false)}
       />
     )
-  } else if (screen.kind === 'results') {
+  } else if (screen.kind === 'results' && results) {
     body = (
       <ResultsScreen
         language={language}
-        results={screen.results}
+        results={results}
         onPlayAgain={() => {
-          if (screen.results.mode !== 'daily') void play(screen.results.mode)
+          if (results.mode !== 'daily') void play(results.mode)
         }}
-        onChange={goToStart}
-        onProgress={() => void openProgress()}
+        onChange={() => open({ kind: 'start' })}
+        onProgress={() => open({ kind: 'progress' })}
         player={player}
         onJoin={saveNickname}
-        onBoard={() => void openBoard(screen.results.mode === 'survival' ? 'survival' : 'daily')}
+        onBoard={() => open({ kind: 'board', board: results.mode === 'survival' ? 'survival' : 'daily' })}
         sound={sound}
       />
     )
@@ -550,10 +688,9 @@ export function App() {
         onSave={saveNickname}
         onLeave={leaveBoards}
         onPublic={goPublic}
-        onGroup={(id) => setScreen({ kind: 'group', id, from: screen })}
-        onNewGroup={() => setScreen({ kind: 'new-group', from: screen })}
-        onCode={() => setScreen({ kind: 'invite', code: null, from: screen })}
-        onBack={() => (screen.from.kind === 'start' ? goToStart() : leaveTo(screen.from))}
+        onGroup={(id) => open({ kind: 'group', id })}
+        onNewGroup={() => open({ kind: 'new-group' })}
+        onCode={() => open({ kind: 'invite', code: null, from: screen })}
       />
     )
   } else if (screen.kind === 'new-group') {
@@ -564,13 +701,13 @@ export function App() {
         call={groups}
         onCreated={(made) => {
           saveBoardGroup(made.id)
-          setScreen({ kind: 'group', id: made.id, made, from: screen.from })
+          open({ kind: 'group', id: made.id, made })
         }}
-        onClose={() => setScreen(screen.from)}
+        onClose={() => open(boards)}
       />
     )
   } else if (screen.kind === 'group') {
-    body = <GroupScreen key={screen.id} language={language} id={screen.id} initial={screen.made} call={groups} onBack={() => setScreen(screen.from)} />
+    body = <GroupScreen key={screen.id} language={language} id={screen.id} initial={screen.made} call={groups} onBack={() => open(boards)} />
   } else if (screen.kind === 'invite') {
     const { from } = screen
     body = (
@@ -583,7 +720,7 @@ export function App() {
         call={groups}
         onJoined={({ id }) => {
           saveBoardGroup(id)
-          closeInvite(from.kind === 'board' ? from : { kind: 'board', board: 'daily', from })
+          closeInvite(boards)
         }}
         onClose={() => closeInvite(from)}
       />
@@ -591,18 +728,15 @@ export function App() {
   } else if (screen.kind === 'progress') {
     body = (
       <ProgressScreen
-        key={screen.recovered ?? 'own'} // starts over after a recovery
         language={language}
         me={me}
         loadMissed={loadMissed}
-        hasProgress={me !== null && hasPlayed(me)}
-        recovery={recovery}
-        entering={screen.entering ?? false}
-        recovered={screen.recovered !== undefined}
-        onBack={() => leaveTo(screen.from)}
+        recovered={screen.recovered ?? false}
       />
     )
-  } else {
+  } else if (screen.kind === 'more') {
+    body = <MoreScreen language={language} sound={sound} recovery={recovery} hasProgress={me && hasPlayed(me)} />
+  } else if (screen.kind === 'question') {
     body = (
       <QuestionScreen
         key={`${screen.question.roundId}-${screen.question.idx}`}
@@ -613,7 +747,6 @@ export function App() {
         onAnswer={answer}
         hinting={hinting}
         onHint={hint}
-        onPause={goToStart}
         sound={sound}
       >
         {screen.reveal && <RevealCard reveal={screen.reveal} language={language} onNext={next} onReport={report} />}
@@ -625,6 +758,7 @@ export function App() {
     <>
       <ConnectionBanner language={language} message={netMessage} />
       {body}
+      <Menu language={language} current={sectionOf(screen)} onGo={go} />
     </>
   )
 }

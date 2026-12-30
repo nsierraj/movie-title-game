@@ -1,7 +1,7 @@
 // Titles I missed (specs/006-missed-titles).
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { answerAndContinue, correctIndex, expectedRound, openStart, startRound } from './helpers.ts'
+import { answerAndContinue, correctIndex, expectedRound, menu, openStart, startRound } from './helpers.ts'
 
 const noViolations = async (page: Page) => expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 const missed = (page: Page) => page.getByTestId('missed')
@@ -51,7 +51,7 @@ test('a perfect round shows no list on the results, and an empty one on the prog
 test('a list that fails to load says so and can be tried again', async ({ page }) => {
   await page.route('**/v1/missed', (route) => route.fulfill({ status: 400, headers: { 'Access-Control-Allow-Origin': '*' }, json: { error: 'x' } }))
   await openStart(page)
-  await button(page, 'Tu progreso').click()
+  await menu(page, 'Progreso').click()
   await expect(page.getByTestId('missed-status')).toHaveText('No se pudo cargar la lista.')
   await noViolations(page)
   await page.unroute('**/v1/missed')

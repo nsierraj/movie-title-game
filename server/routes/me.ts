@@ -2,6 +2,7 @@
 import { badgeProgress } from '../../src/game/badges.ts'
 import { levelFor, type LevelView } from '../../src/game/progress.ts'
 import type { Ctx } from '../context.ts'
+import { totalFor } from '../views.ts'
 import { dailyStatus, type DailyStatus } from './daily.ts'
 import { playerOf, type Player } from './nickname.ts'
 
@@ -12,15 +13,20 @@ export type Me = {
   unannounced: string[]
   daily: DailyStatus
   player: Player
+  saved: SavedRound | null
 }
 
+/** The Classic or Survival round waiting to be continued (specs/012-redesign). */
+export type SavedRound = { roundId: string; mode: 'classic' | 'survival'; idx: number; total: number | null; score: number }
+
 export async function me(ctx: Ctx, deviceId: string): Promise<Me> {
-  const [p, totals, awards, daily, player] = await Promise.all([
+  const [p, totals, awards, daily, player, round] = await Promise.all([
     ctx.db.progress(deviceId),
     ctx.db.snapshot(deviceId),
     ctx.db.all<{ badge_id: string; awarded_at: string; announced: 0 | 1 }>('SELECT badge_id, awarded_at, announced FROM badge_award WHERE device_id = ?', deviceId),
     dailyStatus(ctx, deviceId),
     playerOf(ctx, deviceId),
+    ctx.db.savedRound(deviceId),
   ])
   const awardOf = new Map(awards.map((a) => [a.badge_id, a]))
   return {
@@ -35,6 +41,7 @@ export async function me(ctx: Ctx, deviceId: string): Promise<Me> {
     unannounced: ctx.config.badges.filter((b) => awardOf.get(b.id)?.announced === 0).map((b) => b.id),
     daily,
     player,
+    saved: round && { roundId: round.id, mode: round.mode as SavedRound['mode'], idx: round.next_idx, total: totalFor(round, ctx.config), score: round.score },
   }
 }
 

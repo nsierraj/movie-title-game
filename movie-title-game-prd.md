@@ -5,8 +5,8 @@ A bilingual quiz about what American movies are called in Mexico.
 | | |
 |---|---|
 | Owner | Amado Sierra |
-| Status | v1.12, 2026-12-30 |
-| Next step | Step 3 (section 13) is built: daily challenge, sharing, leaderboards, filters and 173 movies are live, and so are private groups. Next: hints, then the exit test and cost check due 2027-01-11 |
+| Status | v1.13, 2026-12-30 |
+| Next step | Step 3 (section 13) is built: daily challenge, sharing, leaderboards, filters and 173 movies are live, and so are private groups and hints. Next: the redesign (`specs/012-redesign/`), in three steps, and the exit test and cost check due 2027-01-11 |
 
 **How to read this.** Items marked **[You]** are your answers. Items marked **[Proposed]** are defaults that stand unless you change them. **[TBD]** means nobody knows yet.
 
@@ -186,7 +186,7 @@ F9 is a page on the owner's Mac (`npm run review`, `specs/009-review-tool/`), no
 
 **Should have:** all built. The "titles I missed" list (`specs/006-missed-titles/`), the recovery code that brings progress to another device (`specs/007-recovery-code/`), and sound with a mute button, off until the player turns it on (`specs/008-sound/`).
 
-**Added after launch:** private family groups (`specs/010-family-groups/`): anyone can create a group and invite people with a link or code, each group has its own daily and Survival leaderboards, and a player can stay off the public one. [You, 2026-12-30] Hints (`specs/011-hints/`), as section 4 describes. [You, 2026-12-30]
+**Added after launch:** private family groups (`specs/010-family-groups/`): anyone can create a group and invite people with a link or code, each group has its own daily and Survival leaderboards, and a player can stay off the public one. [You, 2026-12-30] Hints (`specs/011-hints/`), as section 4 describes. [You, 2026-12-30] A playful redesign (`specs/012-redesign/`) that keeps the cinema look, released in three steps: a menu on every screen, with unfinished rounds saved; the new look; and Palomitas, a popcorn character that reacts to the answers. [You, 2026-12-30]
 
 **Dropped [You, 2026-12-30]:** posters, a locked kids mode, timed mode, themed weeks and titles from other countries. The rating filter already covers playing with kids.
 

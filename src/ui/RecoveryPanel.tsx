@@ -16,20 +16,18 @@ type Props = Recovery & {
   language: StartLanguage
   /** A round is finished, so there is something to keep. */
   hasProgress: boolean
-  /** Open on the form, as the start screen's link does. */
-  entering: boolean
 }
 
 type Panel = { kind: 'none' } | { kind: 'code'; code: string; asking: boolean } | { kind: 'enter'; replaces: Replaces | null }
 
 /** specs/007-recovery-code/contracts/ui-screens.md "Keep your progress". */
-export function RecoveryPanel({ language, hasProgress, entering, getCode, enterCode }: Props) {
+export function RecoveryPanel({ language, hasProgress, getCode, enterCode }: Props) {
   const id = useId()
   const heading = useRef<HTMLHeadingElement>(null)
   const input = useRef<HTMLInputElement>(null)
   /** What just opened: the code, or a question. */
   const opened = useRef<HTMLParagraphElement>(null)
-  const [panel, setPanel] = useState<Panel>(entering ? { kind: 'enter', replaces: null } : { kind: 'none' })
+  const [panel, setPanel] = useState<Panel>({ kind: 'none' })
   const [typed, setTyped] = useState('')
   const [error, setError] = useState<MessageKey | null>(null)
   const [copied, setCopied] = useState<MessageKey | null>(null)

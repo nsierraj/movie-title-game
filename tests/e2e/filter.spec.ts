@@ -2,7 +2,7 @@
 // 10 are R or not rated, and one is G.
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { answerAndContinue, approved, chooseLanguage, label, openStart } from './helpers.ts'
+import { answerAndContinue, approved, chooseLanguage, openStart, playButton } from './helpers.ts'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const box = (page: Page, name: RegExp) => page.getByRole('checkbox', { name })
@@ -29,7 +29,7 @@ test('a filtered Classic round: matching movies only, the note, and the same fil
   await expect(summary(page)).toHaveText('Only: 1970s and earlier, 1980s, 1990s')
   await noViolations(page, 'filters open')
 
-  await button(page, 'Play').click()
+  await playButton(page).click()
   const titles = new Set(approved.filter((m) => m.year < 2000).map((m) => m.titles.original))
   for (let i = 0; i < 10; i++) {
     expect(titles).toContain(await page.getByTestId('prompt-title').textContent())
@@ -47,7 +47,7 @@ test('too few movies: Play explains instead of starting', async ({ page }) => {
   await box(page, /^G \(1\)$/).check()
   await expect(status(page)).toContainText('You need at least 10. Add another rating.')
   await button(page, 'Filter movies').click() // closed, the reason stays
-  await button(page, 'Play').click()
+  await playButton(page).click()
   await expect(status(page)).toBeFocused()
   await expect(box(page, /^G /)).toBeVisible()
   await expect(page.getByTestId('question')).toHaveCount(0)
@@ -55,7 +55,7 @@ test('too few movies: Play explains instead of starting', async ({ page }) => {
   await box(page, /^R /).check()
   await expect(status(page)).toHaveText('Matching movies: 8You need at least 10. Add another rating.')
   await box(page, /^Not rated /).check()
-  await button(page, 'Play').click()
+  await playButton(page).click()
   await expect(page.getByTestId('question')).toBeVisible()
 })
 
@@ -76,7 +76,7 @@ test('a filtered Survival run offers no place and no nickname; the daily ignores
   await box(page, /^R /).check()
   await box(page, /^Sin clasificación /).check()
   await page.getByRole('radio', { name: 'Supervivencia' }).check()
-  await page.getByRole('button', { name: label.play }).click()
+  await playButton(page).click()
   await expect(page.getByTestId('question')).toBeVisible()
   while ((await page.getByTestId('results').count()) === 0) await answerAndContinue(page, 0)
   await expect(page.getByTestId('results-filtered')).toHaveText('Jugaste con filtros, así que estos puntos no cuentan para la tabla ni para tu récord.')

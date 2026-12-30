@@ -9,7 +9,8 @@ on GitHub Pages, and a Cloudflare Worker with a D1 database that deals and score
 (`specs/002-progression-survival/`), the daily challenge (`specs/003-daily-challenge/`), leaderboards
 with nicknames (`specs/004-leaderboards/`), decade and rating filters (`specs/005-filters/`), the list of
 missed titles (`specs/006-missed-titles/`), recovery codes (`specs/007-recovery-code/`), sound
-(`specs/008-sound/`), private groups (`specs/010-family-groups/`), and hints (`specs/011-hints/`).
+(`specs/008-sound/`), private groups (`specs/010-family-groups/`), hints (`specs/011-hints/`), and the menu on every screen with
+saved rounds (`specs/012-redesign/`, step 1 of 3).
 
 ## Commands
 
@@ -69,6 +70,9 @@ Rules that span files:
   depends on position and no movie may repeat.
 - **A hint is stored on its question** (`round_question.hint_json`, the positions taken out). The server picks them and
   halves the points; the hints left are a count, never stored. The daily has none.
+- **Every change of screen goes through `open` or `enter` in `App.tsx`**, never `setScreen` alone: they save the round
+  being left and keep the browser's history. The player can leave while a request is on its way, so a reply checks
+  `onShow` or `visit` before it changes the screen. Play never drops a saved round without asking.
 - **A daily is a `round` row with a `daily_date`.** Its `mode` column says `classic`, because the CHECK
   can't change without rebuilding a table live answers cascade from. Load rounds through `asRound` in
   `server/db.ts`, which turns them into mode `daily`, and add `daily_date IS NULL` to any SQL that
@@ -123,7 +127,7 @@ parameter properties).
   `movie-title-game-prd.md` defines product behavior. Each feature's spec, plan, contracts and
   `tasks.md` are in `specs/`; tick tasks off there and keep the contracts in step with the code.
 - `.specify/feature.json` is git-ignored. In a fresh clone, recreate it with
-  `{"feature_directory": "specs/011-hints"}`.
+  `{"feature_directory": "specs/012-redesign"}`.
 - The pre-push hook runs gitleaks and blocks the push if it isn't installed.
 - `main` takes changes only through a pull request with `verify` and `e2e` passing. **Merging deploys**:
   migrations and the API first, then the page. Put `[skip ci]` in the merge message of a docs-only

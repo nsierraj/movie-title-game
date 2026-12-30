@@ -23,11 +23,10 @@ type Props = {
   onGroup: (id: string) => void
   onNewGroup: () => void
   onCode: () => void
-  onBack: () => void
 }
 
 /** specs/004-leaderboards/contracts/ui-screens.md "Leaderboard". */
-export function BoardScreen({ language, initial, player, load, onSave, onLeave, onPublic, onGroup, onNewGroup, onCode, onBack }: Props) {
+export function BoardScreen({ language, initial, player, load, onSave, onLeave, onPublic, onGroup, onNewGroup, onCode }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   const manage = useRef<HTMLHeadingElement>(null)
   const scopeId = useId()
@@ -261,9 +260,6 @@ export function BoardScreen({ language, initial, player, load, onSave, onLeave, 
           </button>
         </section>
       )}
-      <button class="button quiet" type="button" onClick={onBack}>
-        {t(language, 'progress.back')}
-      </button>
     </main>
   )
 }

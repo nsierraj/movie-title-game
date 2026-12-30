@@ -1,7 +1,7 @@
 // Survival, played in the browser (spec US2).
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { approved, config, label, next, openStart } from './helpers.ts'
+import { approved, config, next, openStart, playButton } from './helpers.ts'
 
 const { lives } = config.survival
 
@@ -20,7 +20,7 @@ async function startSurvival(page: Page) {
   await openStart(page)
   await page.getByLabel('English', { exact: true }).check()
   await page.getByRole('radio', { name: 'Survival' }).check()
-  await page.getByRole('button', { name: label.play }).click()
+  await playButton(page).click()
   await expect(page.getByTestId('question')).toBeVisible()
 }
 
@@ -36,7 +36,7 @@ test('choose Survival with the keyboard and see the lives', async ({ page }) => 
   await expect(survival).toBeChecked()
   await expect(survival).toHaveAccessibleDescription('Keep going until you miss 3.')
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
-  await page.getByRole('button', { name: label.play }).focus()
+  await playButton(page).focus()
   await page.keyboard.press('Enter')
 
   await expect(page.getByTestId('question')).toBeVisible()
@@ -67,7 +67,7 @@ test('three misses end the run, and the mode is remembered', async ({ page }) =>
   await page.reload()
   await expect(page.getByTestId('start')).toBeVisible()
   await expect(page.getByRole('radio', { name: 'Survival' })).toBeChecked()
-  await page.getByRole('button', { name: label.play }).click()
+  await playButton(page).click()
   await expect(page.getByTestId('hud-lives')).toBeVisible()
 })
 

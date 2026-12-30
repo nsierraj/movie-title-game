@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { answerAndContinue, config, expectedRound, next, openStart, startRound } from './helpers.ts'
+import { answerAndContinue, config, expectedRound, menu, next, openStart, playButton, startRound } from './helpers.ts'
 
 const total = config.classic.questionsPerRound
 
@@ -75,10 +75,11 @@ for (const start of ['en', 'es'] as const) {
 test('no accessibility violations on any screen (axe)', async ({ page }) => {
   await openStart(page, 2)
   await expectNoAxeViolations(page, 'start')
-  await page.getByRole('button', { name: /About this game|Acerca del juego/ }).click()
-  await expectNoAxeViolations(page, 'start + about')
+  await menu(page, 'Más').click()
+  await expectNoAxeViolations(page, 'more')
+  await menu(page, 'Jugar').click()
   await page.getByLabel('Español', { exact: true }).check()
-  await page.getByRole('button', { name: /^(Play|Jugar)$/ }).click()
+  await playButton(page).click()
   await expectNoAxeViolations(page, 'question')
   await page.getByTestId('choice').first().click()
   await expectNoAxeViolations(page, 'reveal')
@@ -98,7 +99,7 @@ test('a first visit reaches the first question with two simple API requests (res
   })
   await openStart(page)
   await page.getByLabel('English', { exact: true }).check()
-  await page.getByRole('button', { name: /^(Play|Jugar)$/ }).click()
+  await playButton(page).click()
   await expect(page.getByTestId('question')).toBeVisible()
   expect(api.map((a) => `${a.method} ${a.path}`)).toEqual(['POST /v1/session', 'POST /v1/rounds'])
   for (const a of api) {

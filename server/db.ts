@@ -186,6 +186,11 @@ export class Db {
     )
   }
 
+  /** The Classic or Survival round left unfinished; `round_one_active` allows only one. */
+  async savedRound(deviceId: string) {
+    return asRound(await this.first<RoundRow>("SELECT * FROM round WHERE device_id = ? AND status = 'active' AND daily_date IS NULL", deviceId))
+  }
+
   async dailyRound(deviceId: string, date: string) {
     return asRound(await this.first<RoundRow>('SELECT * FROM round WHERE device_id = ? AND daily_date = ?', deviceId, date))
   }

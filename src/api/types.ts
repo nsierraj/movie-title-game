@@ -85,7 +85,11 @@ export type Me = {
   unannounced: string[]
   daily: DailyStatus
   player: Player
+  saved: SavedRound | null
 }
+
+/** The Classic or Survival round waiting to be continued. */
+export type SavedRound = { roundId: string; mode: 'classic' | 'survival'; idx: number; total: number | null; score: number }
 
 export type GroupRef = { id: string; name: string }
 

@@ -2,7 +2,7 @@
 // date; each test has its own month, so no test sees a challenge another one made.
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { answerAndContinue, chooseLanguage, label } from './helpers.ts'
+import { answerAndContinue, chooseLanguage, menu, playButton } from './helpers.ts'
 
 const noViolations = async (page: Page, where: string) =>
   expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${v.id}: ${v.help}`), where).toEqual([])
@@ -55,13 +55,12 @@ test('play, reload, pause for a Classic round, go on and finish; then no second 
 
   await page.reload()
   await expect(page.getByTestId('prompt-title')).toHaveText(title!)
-  await button(page, 'Pause').click()
+  await menu(page, 'Play').click()
   await expect(card(page)).toHaveAttribute('data-status', 'in-progress')
   await noViolations(page, 'card in progress')
 
-  await page.getByRole('button', { name: label.play }).click()
+  await playButton(page).click()
   await expect(page.getByTestId('progress')).toHaveText('Movie 1 of 10')
-  await expect(button(page, 'Pause')).toHaveCount(0)
   for (let i = 0; i < 10; i++) await answerAndContinue(page, 0)
   await button(page, 'Change mode or language').click()
 
@@ -82,8 +81,7 @@ test('play, reload, pause for a Classic round, go on and finish; then no second 
   await button(page, 'See your progress').click()
   await expect(page.getByTestId('progress-streak')).toHaveText('Streak: 1 day')
   await expect(page.getByTestId('badge-all-day-ticket')).toContainText('1 of 7')
-  await button(page, 'Back').click()
-  await button(page, 'Change mode or language').click()
+  await menu(page, 'Play').click()
   await expect(card(page)).toHaveAttribute('data-status', 'completed')
   await expect(page.getByTestId('daily-next')).toBeVisible()
   await chooseLanguage(page, 'es')
