@@ -32,7 +32,7 @@ describe('replaceMovie on the real catalog', () => {
     for (const i of [0, 70, records.length - 1]) {
       const r = copy(records[i])
       r.titles.mexico = '¿Qué: "cambio"?'
-      r.status = 'draft'
+      r.status = r.status === 'draft' ? 'approved' : 'draft'
       const next = replaceMovie(text, r)
       expect(changed(text, next)).toHaveLength(2)
       expect((parse(next) as MovieRecord[])[i]).toEqual(r)
