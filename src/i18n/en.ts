@@ -231,6 +231,7 @@ export const en = {
   'recovery.losesYes': "Yes, use the code",
   'recovery.done': "Done! Your progress is here.",
   'sound.label': "Sound",
+  'sound.silentMode': "No sound? Turn off silent mode.",
 } as const
 
 export type MessageKey = keyof typeof en

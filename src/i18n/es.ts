@@ -234,4 +234,5 @@ export const es = {
   'recovery.losesYes': "Sí, usar el código",
   'recovery.done': "¡Listo! Aquí está tu progreso.",
   'sound.label': "Sonido",
+  'sound.silentMode': "¿No se oye? Quita el modo silencio.",
 } as const satisfies Record<MessageKey, string>

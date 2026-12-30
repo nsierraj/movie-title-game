@@ -54,6 +54,8 @@ test('a badge earned outside a round is noted at the next visit and can be dismi
   })
   const announced = page.waitForRequest(`${API}/v1/me/announced`)
   await openStart(page)
+  // The note moves the language options down, so a click before it arrives could miss.
+  await expect(page.getByRole('status').filter({ hasText: 'Crítico de cine' })).toBeVisible()
   await page.getByLabel('English', { exact: true }).check()
   await expect(page.getByRole('status').filter({ hasText: 'New since your last visit: Film Critic' })).toBeVisible()
   expect(JSON.parse((await announced).postData()!).badges).toEqual(['film-critic'])

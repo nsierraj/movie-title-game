@@ -105,6 +105,25 @@ test('a round without a new badge or level ends with the plain sound', async ({ 
   await expectHeard(page, ...round.map(() => 'wrong' as const), 'finish')
 })
 
+test('turning sound on says how to hear it, only on an iPhone', async ({ page }, info) => {
+  const hint = page.getByTestId('sound-hint')
+  const iphone = info.project.name === 'mobile-webkit'
+  await page.setViewportSize({ width: 320, height: 640 })
+  await openStart(page)
+  await expect(hint).toBeEmpty()
+  await button(page).click()
+  await expect(hint).toHaveText(iphone ? '¿No se oye? Quita el modo silencio.' : '')
+  await noViolations(page)
+  await button(page).click()
+  await expect(hint).toBeEmpty()
+  await startRound(page, 'en', 5)
+  await button(page).click()
+  await expect(hint).toHaveText(iphone ? 'No sound? Turn off silent mode.' : '')
+  await noViolations(page)
+  await answerAndContinue(page, 0)
+  await expect(hint).toBeEmpty()
+})
+
 test('a browser without audio plays on', async ({ page }) => {
   await page.addInitScript(() => Object.assign(window, { AudioContext: undefined }))
   await openStart(page)
