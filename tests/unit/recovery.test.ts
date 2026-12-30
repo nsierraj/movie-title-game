@@ -1,9 +1,17 @@
 import { describe, expect, test } from 'vitest'
-import { cleanCode, newCode, showCode } from '../../src/game/recovery.ts'
+import { cleanCode, INVITE_LENGTH, newCode, showCode } from '../../src/game/recovery.ts'
 
 const random = (n: number) => crypto.getRandomValues(new Uint8Array(n))
 
 describe('recovery codes', () => {
+  test('an invite is shorter, and one is never taken for the other', () => {
+    const invite = newCode(random, INVITE_LENGTH)
+    expect(invite).toMatch(/^[346789CDFHJKMNPQRTVWXY]{8}$/)
+    expect(cleanCode(showCode(invite), INVITE_LENGTH)).toBe(invite)
+    expect(cleanCode(invite)).toBeNull()
+    expect(cleanCode(newCode(random), INVITE_LENGTH)).toBeNull()
+  })
+
   test('12 characters, no vowels or look-alikes, all of them used, no repeats', () => {
     const codes = Array.from({ length: 2000 }, () => newCode(random))
     for (const c of codes) expect(c).toMatch(/^[346789CDFHJKMNPQRTVWXY]{12}$/)

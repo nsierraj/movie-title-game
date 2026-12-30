@@ -8,27 +8,35 @@ import { createInterface } from 'node:readline/promises'
 import { parseArgs } from 'node:util'
 import { parse } from 'yaml'
 import { easternDay } from '../server/day.ts'
+import { INVITE_LENGTH, newCode } from '../src/game/recovery.ts'
 import type { GameConfig, MovieRecord } from '../src/game/types.ts'
 import {
   confirmSql,
   dailyDatesSql,
   dailyRegularsSql,
   deleteDeviceSql,
+  deleteGroupSql,
   deviceSql,
   dismissSql,
   EXIT_TEST_DAYS,
   exitTestSql,
+  groupMembersSql,
+  groupSql,
+  groupsSql,
   joinedSql,
   nicknameSql,
   nicknamesSql,
   openReportsSql,
   playerSql,
+  removeMemberSql,
   removeNicknameSql,
+  renameGroupSql,
   reportSql,
   unblockSql,
   type DailyDateRow,
   type DeviceRow,
   type ExitTestRow,
+  type GroupRow,
   type NicknameRow,
   type OpenReport,
   type ReportRow,
@@ -46,6 +54,10 @@ const USAGE = `Usage: npm run owner -- <command> [--local] [--yes]
   remove-nickname <nickname>      Take a nickname off the leaderboards; progress stays
             [--block]             Also stop that device from joining again
   unblock-device <deviceId>       Let a blocked device join again
+  groups                          List the private groups and who is in each
+  rename-group <groupId> <name>   Change a group's name
+  remove-member <groupId> <nickname>  Take a player out of a group and change its invite
+  delete-group <groupId>          Delete a group; nobody loses scores or badges
   export [--out file]             Save a full copy of the database
   exit-test --since YYYY-MM-DD    Count the days each device played in the ${EXIT_TEST_DAYS} days from that date
             [--exclude <id start>]  Leave out a device; can be repeated
@@ -92,7 +104,9 @@ function wrangler(args: string[], capture: boolean): string {
 
 async function main() {
   const { values: opts, positionals } = readArgs()
-  const [command, target, ...extra] = positionals
+  const [command, target, ...rest] = positionals
+  const second = command === 'rename-group' || command === 'remove-member' ? rest.shift() : undefined
+  const extra = rest
   const where = opts.local ? '--local' : '--remote'
 
   /** Run the statements and return the last one's rows. */
@@ -117,6 +131,18 @@ async function main() {
   function needTarget(name: string): string {
     if (!target) throw new Stop(`Missing ${name}.\n\n${USAGE}`)
     return target
+  }
+
+  function needGroup(): GroupRow {
+    const groupId = needTarget('<groupId>')
+    const [group] = query<GroupRow>(groupSql(groupId))
+    if (!group) throw new Stop(`No group ${groupId}. This command needs the full ID.`)
+    return group
+  }
+
+  function printGroup(g: GroupRow) {
+    const members = query<{ name: string | null }>(groupMembersSql(g.id)).map((m) => m.name ?? '(no nickname)')
+    console.log(`${g.id}  ${g.name}  since ${dayOf(g.created_at)}\n  ${members.join(', ')}`)
   }
 
   async function resolveReport(status: 'confirmed' | 'dismissed') {
@@ -157,7 +183,7 @@ async function main() {
       if (!device) throw new Stop(`No device ${deviceId}. This command needs the full ID.`)
       console.log(`Device ${deviceId}: first seen ${dayOf(device.created_at)}, rounds: ${device.rounds}, reports: ${device.reports}`)
       if (!(await confirmed('Delete everything stored for this device? This cannot be undone.'))) return
-      const left = query<DeviceRow>([deleteDeviceSql(deviceId), deviceSql(deviceId)])
+      const left = query<DeviceRow>([...deleteDeviceSql(deviceId), deviceSql(deviceId)])
       if (left.length > 0) throw new Stop('The device was not deleted.')
       console.log('Deleted.')
       return
@@ -190,6 +216,38 @@ async function main() {
       const [player] = query<NicknameRow>([unblockSql(deviceId), playerSql(deviceId)])
       if (!player) throw new Stop(`Device ${deviceId} never joined the leaderboards.`)
       console.log('That device can join the leaderboards.')
+      return
+    }
+    case 'groups': {
+      const groups = query<GroupRow>(groupsSql())
+      if (groups.length === 0) console.log('No groups yet.')
+      for (const g of groups) printGroup(g)
+      return
+    }
+    case 'rename-group': {
+      const group = needGroup()
+      if (!second) throw new Stop(`Missing <name>. Put a name with spaces in quotes.\n\n${USAGE}`)
+      const sql = renameGroupSql(group.id, second, readYaml<GameConfig>('config/game.yaml'))
+      if (!(await confirmed(`Change "${group.name}" to "${second}"?`))) return
+      printGroup(query<GroupRow>([sql, groupSql(group.id)])[0])
+      return
+    }
+    case 'remove-member': {
+      const group = needGroup()
+      if (!second) throw new Stop(`Missing <nickname>.\n\n${USAGE}`)
+      const invite = newCode((n) => crypto.getRandomValues(new Uint8Array(n)), INVITE_LENGTH)
+      if (!(await confirmed(`Take ${second} out of "${group.name}" and change its invite?`))) return
+      const [after] = query<GroupRow>([...removeMemberSql(group.id, second, invite), groupSql(group.id)])
+      if (after?.members === group.members) throw new Stop(`Nobody called ${second} is in that group.`)
+      console.log(after ? 'Removed. The old invite no longer works.' : 'Removed. Nobody was left, so the group is gone.')
+      return
+    }
+    case 'delete-group': {
+      const group = needGroup()
+      printGroup(group)
+      if (!(await confirmed('Delete this group?'))) return
+      if (query<GroupRow>([deleteGroupSql(group.id), groupSql(group.id)]).length > 0) throw new Stop('The group was not deleted.')
+      console.log('Deleted.')
       return
     }
     case 'export': {

@@ -4,9 +4,10 @@ import { levelFor } from '../../src/game/progress.ts'
 import { cleanCode, newCode } from '../../src/game/recovery.ts'
 import { ApiError, type Ctx } from '../context.ts'
 import { easternDay } from '../day.ts'
+import { leaveAllGroups } from './groups.ts'
 import { leaveBoards, playerOf } from './nickname.ts'
 
-type Replaces = { level: number; badges: number; nickname: string | null; hasCode: boolean }
+type Replaces = { level: number; badges: number; nickname: string | null; groups: number; hasCode: boolean }
 
 const makeCode = () => newCode((n) => crypto.getRandomValues(new Uint8Array(n)))
 
@@ -38,7 +39,7 @@ async function progressAt(ctx: Ctx, deviceId: string): Promise<Replaces | null> 
     codeOf(ctx, deviceId),
   ])
   if (!progress?.rounds_finished && player.nickname === null) return null
-  return { level: levelFor(progress?.xp ?? 0, ctx.config).level, badges: badges?.n ?? 0, nickname: player.nickname, hasCode: code !== null }
+  return { level: levelFor(progress?.xp ?? 0, ctx.config).level, badges: badges?.n ?? 0, nickname: player.nickname, groups: player.groups.length, hasCode: code !== null }
 }
 
 /** POST /v1/recovery/use: the player a code belongs to, or first what this device would lose. */
@@ -63,7 +64,10 @@ export async function applyCode(ctx: Ctx, deviceId: string, body: Record<string,
 
   const replaces = await progressAt(ctx, deviceId)
   if (replaces && body.confirm !== true) return { replaces }
-  // Without a code nobody can come back to this progress, so its nickname is free again.
-  if (replaces?.nickname && !replaces.hasCode) await leaveBoards(ctx, deviceId)
+  // Without a code nobody can come back to this progress, so it leaves its groups and its nickname is free again.
+  if (!replaces?.hasCode) {
+    await leaveAllGroups(ctx, deviceId)
+    if (replaces?.nickname) await leaveBoards(ctx, deviceId)
+  }
   return { deviceId: owner.device_id }
 }

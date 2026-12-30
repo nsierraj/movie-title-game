@@ -7,16 +7,21 @@ import {
   dailyDatesSql,
   dailyRegularsSql,
   deleteDeviceSql,
+  deleteGroupSql,
   deviceSql,
   dismissSql,
   exitTestSql,
+  groupMembersSql,
+  groupsSql,
   joinedSql,
   nicknameSql,
   nicknamesSql,
   FILM_CRITIC,
   openReportsSql,
   playerSql,
+  removeMemberSql,
   removeNicknameSql,
+  renameGroupSql,
   reportSql,
   unblockSql,
 } from '../../scripts/owner-sql.ts'
@@ -99,11 +104,13 @@ test('delete-device leaves nothing of that device in any table, and other device
     await db.prepare("INSERT INTO board_winner VALUES ('daily', '2020-01-01', ?, 1, 1)").bind(id).run()
     await post('/v1/recovery', { deviceId: id })
     await post('/v1/recovery/use', { deviceId: id, code: 'CCCC-CCCC-CCCC' })
+    await post('/v1/groups/create', { deviceId: id, id: crypto.randomUUID(), name: 'Familia' })
+    await post('/v1/groups/invite', { deviceId: id, code: 'CCCC-CCCC' })
   }
   const tables = (await run("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'd1_%' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '\\_cf%' ESCAPE '\\'")).map((t) => t.name)
-    // The day's shared challenge and the list of closed boards hold nothing about a device.
-    .filter((t) => !t.startsWith('daily_') && t !== 'board')
-  expect(tables.length).toBe(13)
+    // The day's shared challenge, the list of closed boards and a group's name hold nothing about a device.
+    .filter((t) => !t.startsWith('daily_') && t !== 'board' && t !== 'player_group')
+  expect(tables.length).toBe(15)
   const count = async (id: string) => {
     const counts: Record<string, number> = {}
     for (const t of tables) {
@@ -199,7 +206,7 @@ describe('nicknames', () => {
     await run(removeNicknameSql('senor malo', false))
     expect(await run(nicknameSql('Señor Malo'))).toEqual([])
     const { player, ...after } = (await post('/v1/session', { deviceId: id })).json.me
-    expect(player).toEqual({ nickname: null, canJoin: true })
+    expect(player).toEqual({ nickname: null, canJoin: true, public: false, groups: [] })
     expect(after).toEqual(before)
     expect((await join(id, 'Bueno')).status).toBe(200)
   })
@@ -218,5 +225,34 @@ describe('nicknames', () => {
     expect(removeNicknameSql("x'; DROP TABLE player; --", false)).toContain("key = 'xdroptableplayer'")
     expect(() => nicknameSql("';--")).toThrow(/Not a valid nickname/)
     expect(() => unblockSql("x' OR 1=1")).toThrow(/Not a valid ID/)
+  })
+})
+
+describe('groups', () => {
+  test('list, rename, remove a member with a new invite, and delete; a group left empty by delete-device goes too', async () => {
+    const [a, b] = [await newDevice(), await newDevice()]
+    const id = crypto.randomUUID()
+    const { json } = await post('/v1/groups/create', { deviceId: a, id, name: 'Los Sierra', nickname: 'Jefa Uno' })
+    await post('/v1/groups/join', { deviceId: b, code: json.group.code, nickname: 'Primo Dos' })
+    expect((await run(groupsSql())).find((g) => g.id === id)).toMatchObject({ name: 'Los Sierra', members: 2 })
+    expect((await run(groupMembersSql(id))).map((m) => m.name)).toEqual(['Jefa Uno', 'Primo Dos'])
+
+    await run(renameGroupSql(id, "D'Artagnan y los demás", config))
+    expect((await run(groupsSql())).find((g) => g.id === id).name).toBe("D'Artagnan y los demás")
+    for (const bad of ["x'; DROP TABLE device; --", 'x']) expect(() => renameGroupSql(id, bad, config)).toThrow()
+    expect(() => deleteGroupSql("' OR 1=1")).toThrow()
+
+    await run(removeMemberSql(id, 'nadie', 'CCCCCCCC'))
+    expect((await post('/v1/groups/view', { deviceId: a, id })).json.group.code).toBe(json.group.code)
+    await run(removeMemberSql(id, 'primo dos', 'CCCCCCCC'))
+    expect((await post('/v1/groups/view', { deviceId: a, id })).json.group).toMatchObject({ code: 'CCCCCCCC', members: [{ name: 'Jefa Uno' }] })
+    expect((await post('/v1/groups/view', { deviceId: b, id })).status).toBe(404)
+
+    await run(deleteDeviceSql(a))
+    expect((await run(groupsSql())).some((g) => g.id === id)).toBe(false)
+    const second = crypto.randomUUID()
+    await post('/v1/groups/create', { deviceId: b, id: second, name: 'Otro' })
+    await run(deleteGroupSql(second))
+    expect((await post('/v1/session', { deviceId: b })).json.me.player).toMatchObject({ nickname: 'Primo Dos', groups: [] })
   })
 })

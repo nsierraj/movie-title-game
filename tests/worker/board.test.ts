@@ -22,7 +22,7 @@ const setTime = (roundId: string, ms: number) =>
 
 async function player(name: string, now: string): Promise<string> {
   const id = await newDevice()
-  expect((await join(id, name, now)).json).toEqual({ nickname: name })
+  expect((await join(id, name, now)).json).toEqual({ nickname: name, canJoin: true, public: true, groups: [] })
   return id
 }
 async function daily(id: string, now: string, right = 5, ms = 1000) {
@@ -40,15 +40,15 @@ describe('joining', () => {
   test('a score earned before joining counts at once, and later results show the rank', async () => {
     const now = noon('2030-01-08')
     const [a, b] = [await newDevice(), await newDevice()]
-    expect((await daily(a, now, 5)).board).toEqual({ kind: 'daily', counts: true, rank: null })
+    expect((await daily(a, now, 5)).board).toEqual({ kind: 'daily', counts: true, rank: null, groups: [] })
     await survival(a, now, 1)
     expect((await board(a, 'daily', now)).rows).toEqual([])
     await join(a, 'Ana', now)
     expect(list(await board(a, 'daily', now))).toEqual(['1 Ana 950'])
     expect((await board(a, 'survival', now)).rows).toHaveLength(1)
     await join(b, 'Beto', now)
-    expect((await daily(b, now, 1)).board).toEqual({ kind: 'daily', counts: true, rank: 2 })
-    expect((await session(a, now)).me.player).toEqual({ nickname: 'Ana', canJoin: true })
+    expect((await daily(b, now, 1)).board).toEqual({ kind: 'daily', counts: true, rank: 2, groups: [] })
+    expect((await session(a, now)).me.player).toEqual({ nickname: 'Ana', canJoin: true, public: true, groups: [] })
   })
 
   test('says which thing is wrong with a nickname', async () => {
@@ -88,7 +88,7 @@ describe('joining', () => {
     const id = await player('Bloqueo', now)
     await env.DB.prepare('UPDATE player SET name = NULL, key = NULL, joined_at = NULL, blocked = 1 WHERE device_id = ?').bind(id).run()
     expect(await join(id, 'Otro', now)).toMatchObject({ status: 403, json: { error: 'name-blocked' } })
-    expect((await session(id, now)).me.player).toEqual({ nickname: null, canJoin: false })
+    expect((await session(id, now)).me.player).toEqual({ nickname: null, canJoin: false, public: false, groups: [] })
     expect((await daily(id, now)).score).toBe(950)
   })
 })
@@ -175,7 +175,7 @@ describe('closing', () => {
       if (n.results) results = n.results
       else q = n.question
     }
-    expect(results.board).toEqual({ kind: 'daily', counts: false, rank: null })
+    expect(results.board).toEqual({ kind: 'daily', counts: false, rank: null, groups: [] })
     expect(results.xp).toBeGreaterThanOrEqual(config.xp.dailyBonus)
     const view = await board(a, 'daily', after)
     expect(view.rows).toEqual([])
@@ -193,7 +193,7 @@ describe('closing', () => {
       if (n.results) results = n.results
       else q = n.question
     }
-    expect(results.board).toEqual({ kind: 'survival', counts: true, rank: 1 })
+    expect(results.board).toEqual({ kind: 'survival', counts: true, rank: 1, groups: [] })
     expect(await board(id, 'survival', monday)).toMatchObject({ period: '2030-12-02', previous: null })
   })
 
@@ -288,7 +288,7 @@ describe('changing and leaving', () => {
     await leave(a, now)
     expect((await board(b, 'daily', now)).rows).toEqual([])
     const { player: after, ...rest } = (await session(a, now)).me
-    expect(after).toEqual({ nickname: null, canJoin: true })
+    expect(after).toEqual({ nickname: null, canJoin: true, public: false, groups: [] })
     expect(rest).toEqual(before)
     await join(a, 'Vuelve', now)
     expect(list(await board(b, 'daily', now))).toEqual(['1 Vuelve 950'])

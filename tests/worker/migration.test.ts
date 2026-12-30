@@ -1,5 +1,5 @@
 // Migrations run on live data: 0002 must keep every step 2 row (003 FR-025), 0003 every daily (004 FR-030)
-// 0004 every round (005 FR-019) and 0005 everything (007 SC-003).
+// 0004 every round (005 FR-019), 0005 everything (007 SC-003) and 0006 everyone's place in public (010 FR-013).
 import { applyD1Migrations } from 'cloudflare:test'
 import { env } from 'cloudflare:workers'
 import { expect, test } from 'vitest'
@@ -9,7 +9,7 @@ const all = async (sql: string) => (await db.prepare(sql).all<any>()).results
 
 test('step 2 data survives, and the new indexes allow exactly one daily per date', async () => {
   // Back to an empty database, then only the step 2 migration.
-  for (const t of ['answer', 'round_question', 'round', 'progress', 'movie_correct', 'play_day', 'badge_award', 'report', 'daily_movie', 'daily_challenge', 'player', 'board', 'board_winner', 'recovery', 'recovery_try', 'device', 'd1_migrations']) {
+  for (const t of ['answer', 'round_question', 'round', 'progress', 'movie_correct', 'play_day', 'badge_award', 'report', 'daily_movie', 'daily_challenge', 'player', 'board', 'board_winner', 'recovery', 'recovery_try', 'group_member', 'player_group', 'invite_try', 'device', 'd1_migrations']) {
     await db.prepare(`DROP TABLE IF EXISTS ${t}`).run()
   }
   await applyD1Migrations(db, env.TEST_MIGRATIONS.slice(0, 1))
@@ -55,7 +55,18 @@ test('step 2 data survives, and the new indexes allow exactly one daily per date
   // Recovery codes: nothing changes, and nobody has a code without asking.
   const four = [...kept, 'player', 'board', 'board_winner']
   const beforeCodes = await Promise.all(four.map((t) => all(`SELECT * FROM ${t}`)))
-  await applyD1Migrations(db, env.TEST_MIGRATIONS)
+  await applyD1Migrations(db, env.TEST_MIGRATIONS.slice(0, 5))
   expect(await Promise.all(four.map((t) => all(`SELECT * FROM ${t}`)))).toEqual(beforeCodes)
   for (const t of ['recovery', 'recovery_try']) expect(await all(`SELECT * FROM ${t}`)).toEqual([])
+
+  // Groups: whoever had a nickname stays on the public boards, and nobody is in a group.
+  await db.prepare("INSERT INTO player (device_id, name, key, joined_at, day) VALUES ('d', 'Ana', 'ana', 't', 't')").run()
+  await db.prepare("INSERT INTO recovery VALUES ('d', 'CODE', 't')").run()
+  const five = [...four.filter((t) => t !== 'player'), 'recovery', 'recovery_try']
+  const beforeGroups = await Promise.all(five.map((t) => all(`SELECT * FROM ${t}`)))
+  const [player] = await all('SELECT * FROM player')
+  await applyD1Migrations(db, env.TEST_MIGRATIONS)
+  expect(await Promise.all(five.map((t) => all(`SELECT * FROM ${t}`)))).toEqual(beforeGroups)
+  expect(await all('SELECT * FROM player')).toEqual([{ ...player, public: 1 }])
+  for (const t of ['player_group', 'group_member', 'invite_try']) expect(await all(`SELECT * FROM ${t}`)).toEqual([])
 })

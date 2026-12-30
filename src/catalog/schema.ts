@@ -119,6 +119,13 @@ export const GameConfigSchema = z
       maxLength: z.number().int().positive(),
       changesPerDay: count,
     }),
+    groups: z.strictObject({
+      minLength: z.number().int().positive(),
+      maxLength: z.number().int().positive(),
+      perPlayer: z.number().int().positive(),
+      members: z.number().int().min(2),
+      codeTriesPerDay: z.number().int().positive(),
+    }),
     badges: z.array(
       z.strictObject({
         id: z.string().regex(/^[a-z]+(-[a-z]+)*$/, 'badge id must be kebab-case'),
