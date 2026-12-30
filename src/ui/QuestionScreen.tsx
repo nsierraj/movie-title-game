@@ -3,6 +3,7 @@ import type { ComponentChildren } from 'preact'
 import type { QuestionView, RevealChoice, RevealView } from '../api/types.ts'
 import type { SourceType, StartLanguage } from '../game/types.ts'
 import { t, type MessageKey } from '../i18n/index.ts'
+import { SoundButton, type SoundSetting } from './SoundButton.tsx'
 import { StatusBar } from './StatusBar.tsx'
 
 type Props = {
@@ -15,6 +16,7 @@ type Props = {
   onAnswer: (choiceIndex: number) => void
   /** Leave the daily for later. */
   onPause: () => void
+  sound: SoundSetting
   children?: ComponentChildren
 }
 
@@ -36,7 +38,7 @@ function choiceLabels(choice: RevealChoice, isPick: boolean, language: StartLang
  * contracts/ui-screens.md "Question screen". Before the lock the choices are bare texts sharing one
  * language tag. Once locked, each gains its real tag, its ✓/✗ mark and its labels in place.
  */
-export function QuestionScreen({ language, question, reveal, pending, onAnswer, onPause, children }: Props) {
+export function QuestionScreen({ language, question, reveal, pending, onAnswer, onPause, sound, children }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   const locked = reveal !== null
   const disabled = locked || pending !== null
@@ -49,6 +51,7 @@ export function QuestionScreen({ language, question, reveal, pending, onAnswer, 
 
   return (
     <main class="screen" data-testid="question">
+      <SoundButton language={language} sound={sound} />
       <StatusBar language={language} idx={question.idx} total={question.total} hud={hud} />
       <div class="prompt">
         <h1 class="title" lang={question.prompt.lang} tabIndex={-1} ref={heading} data-testid="prompt-title">

@@ -233,4 +233,5 @@ export const es = {
   'recovery.losesForGood': "Ya no lo vas a poder recuperar.",
   'recovery.losesYes': "Sí, usar el código",
   'recovery.done': "¡Listo! Aquí está tu progreso.",
+  'sound.label': "Sonido",
 } as const satisfies Record<MessageKey, string>

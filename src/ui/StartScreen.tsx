@@ -7,6 +7,7 @@ import type { Mode } from '../storage/device.ts'
 import { levelLabel } from './config.ts'
 import { DailyCard } from './DailyCard.tsx'
 import { FilterPicker, filterState } from './FilterPicker.tsx'
+import { SoundButton, type SoundSetting } from './SoundButton.tsx'
 
 type Props = {
   /** Interface language and preselected option: the saved one, else Spanish. */
@@ -36,6 +37,7 @@ type Props = {
   onBoard: () => void
   /** Enter a recovery code; null once this device has progress. */
   onRecover: (() => void) | null
+  sound: SoundSetting
 }
 
 /** contracts/ui-screens.md "Start". */
@@ -58,6 +60,7 @@ export function StartScreen({
   onProgress,
   onBoard,
   onRecover,
+  sound,
 }: Props) {
   const [aboutOpen, setAboutOpen] = useState(false)
   const [filtersOpen, setFiltersOpen] = useState(false)
@@ -129,6 +132,7 @@ export function StartScreen({
 
   return (
     <main class="screen" data-testid="start">
+      <SoundButton language={language} sound={sound} />
       <h1 class="wordmark">
         {t(language, 'app.title')}
         <span class="tagline">{t(language, 'start.tagline')}</span>

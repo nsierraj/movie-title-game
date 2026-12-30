@@ -8,6 +8,7 @@ import { Marks, streakText } from './daily.tsx'
 import { LevelProgress } from './LevelProgress.tsx'
 import { MissedTitles } from './MissedTitles.tsx'
 import { ShareButton } from './ShareButton.tsx'
+import { SoundButton, type SoundSetting } from './SoundButton.tsx'
 
 type Props = {
   language: StartLanguage
@@ -19,10 +20,11 @@ type Props = {
   player: Player | null
   onJoin: (name: string) => Promise<MessageKey | null>
   onBoard: () => void
+  sound: SoundSetting
 }
 
 /** contracts/ui-screens.md "Results screen". */
-export function ResultsScreen({ language, results, onPlayAgain, onChange, onProgress, player, onJoin, onBoard }: Props) {
+export function ResultsScreen({ language, results, onPlayAgain, onChange, onProgress, player, onJoin, onBoard, sound }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   const { level, personalBest, daily } = results
 
@@ -32,6 +34,7 @@ export function ResultsScreen({ language, results, onPlayAgain, onChange, onProg
 
   return (
     <main class="screen" data-testid="results">
+      <SoundButton language={language} sound={sound} />
       <section class="results" aria-labelledby="results-heading">
         <h1 id="results-heading" class="score" tabIndex={-1} ref={heading} data-testid="score">
           {format(language, 'results.points', { n: results.score })}

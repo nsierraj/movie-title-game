@@ -8,7 +8,8 @@ on GitHub Pages, and a Cloudflare Worker with a D1 database that deals and score
 `main` is what the live site serves: Classic, Survival, XP, levels and badges
 (`specs/002-progression-survival/`), the daily challenge (`specs/003-daily-challenge/`), leaderboards
 with nicknames (`specs/004-leaderboards/`), decade and rating filters (`specs/005-filters/`), the list of
-missed titles (`specs/006-missed-titles/`), and recovery codes (`specs/007-recovery-code/`).
+missed titles (`specs/006-missed-titles/`), recovery codes (`specs/007-recovery-code/`), and sound
+(`specs/008-sound/`).
 
 ## Commands
 
@@ -83,6 +84,8 @@ Rules that span files:
 - **A device ID is a player, and a player can be on several devices**: a recovery code (`server/routes/recovery.ts`)
   returns the player's device ID, so two browsers can send requests for the same round. Never log or return a code
   or device ID anywhere else.
+- **Sounds play on the server's replies**, in `App.tsx`, never when a screen draws, so a reload repeats none. Any tap
+  that leads to one calls `audio.wake()` first, because browsers allow sound only from a tap.
 - **API calls are CORS simple requests**: POST, `text/plain`, device ID in the body, no custom
   headers. Anything else adds a preflight.
 - **`src/api/types.ts` is a hand-kept copy** of the response types in `server/views.ts`. Change both,
@@ -111,7 +114,7 @@ parameter properties).
   `movie-title-game-prd.md` defines product behavior. Each feature's spec, plan, contracts and
   `tasks.md` are in `specs/`; tick tasks off there and keep the contracts in step with the code.
 - `.specify/feature.json` is git-ignored. In a fresh clone, recreate it with
-  `{"feature_directory": "specs/007-recovery-code"}`.
+  `{"feature_directory": "specs/008-sound"}`.
 - The pre-push hook runs gitleaks and blocks the push if it isn't installed.
 - `main` takes changes only through a pull request with `verify` and `e2e` passing. **Merging deploys**:
   migrations and the API first, then the page. Put `[skip ci]` in the merge message of a docs-only
