@@ -190,7 +190,8 @@ export function RecoveryPanel({ language, hasProgress, entering, getCode, enterC
         <>
           <p tabIndex={-1} ref={opened} data-testid="recovery-loses">
             {format(language, 'recovery.loses', { level: levelLabel(replaces.level, language), n: replaces.badges })}
-            {replaces.nickname && ` ${format(language, 'recovery.losesNickname', { name: replaces.nickname })}`}{' '}
+            {replaces.nickname && ` ${format(language, 'recovery.losesNickname', { name: replaces.nickname })}`}
+            {replaces.groups > 0 && ` ${t(language, 'recovery.losesGroups')}`}{' '}
             {t(language, replaces.hasCode ? 'recovery.losesHasCode' : 'recovery.losesForGood')}
           </p>
           <div class="form-actions">

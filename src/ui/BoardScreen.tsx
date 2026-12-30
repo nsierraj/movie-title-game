@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from 'preact/hooks'
+import { useEffect, useId, useRef, useState } from 'preact/hooks'
 import type { BoardView, Player } from '../api/types.ts'
 import type { BoardKind } from '../game/board.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { format, t, type MessageKey } from '../i18n/index.ts'
+import { loadBoardGroup, saveBoardGroup } from '../storage/device.ts'
 import { clockTime, closingTime } from './board.ts'
 import { NicknameForm } from './NicknameForm.tsx'
+import { Question } from './Question.tsx'
 
 type Props = {
   language: StartLanguage
@@ -12,18 +14,28 @@ type Props = {
   initial: BoardKind
   player: Player | null
   /** One part of a board, or null if it can't be shown. */
-  load: (kind: BoardKind, from: number) => Promise<BoardView | null>
+  load: (kind: BoardKind, from: number, group: string | null) => Promise<BoardView | null>
   onSave: (name: string) => Promise<MessageKey | null>
   /** Resolves to false if it didn't work. */
   onLeave: () => Promise<boolean>
+  /** Go on the public boards. */
+  onPublic: () => Promise<boolean>
+  onGroup: (id: string) => void
+  onNewGroup: () => void
+  onCode: () => void
   onBack: () => void
 }
 
 /** specs/004-leaderboards/contracts/ui-screens.md "Leaderboard". */
-export function BoardScreen({ language, initial, player, load, onSave, onLeave, onBack }: Props) {
+export function BoardScreen({ language, initial, player, load, onSave, onLeave, onPublic, onGroup, onNewGroup, onCode, onBack }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   const manage = useRef<HTMLHeadingElement>(null)
+  const scopeId = useId()
   const [kind, setKind] = useState(initial)
+  const [chosen, setChosen] = useState(loadBoardGroup)
+  /** The group on show, or null for everyone. One the player is no longer in falls back to that. */
+  const group = player?.groups.find((g) => g.id === chosen) ?? null
+  const groupId = group?.id ?? null
   const [view, setView] = useState<BoardView | null>(null)
   const [failed, setFailed] = useState(false)
   const [loadingMore, setLoadingMore] = useState(false)
@@ -38,7 +50,7 @@ export function BoardScreen({ language, initial, player, load, onSave, onLeave, 
   async function refresh(which: BoardKind) {
     const mine = ++request.current
     setFailed(false)
-    const loaded = await load(which, 0)
+    const loaded = await load(which, 0, groupId)
     if (mine !== request.current) return
     setView(loaded)
     setFailed(loaded === null)
@@ -47,7 +59,7 @@ export function BoardScreen({ language, initial, player, load, onSave, onLeave, 
   // A new name, or none, changes the rows.
   useEffect(() => {
     void refresh(kind)
-  }, [kind, player?.nickname])
+  }, [kind, groupId, player?.nickname, player?.public])
 
   function choose(next: BoardKind) {
     if (next === kind) return
@@ -55,11 +67,17 @@ export function BoardScreen({ language, initial, player, load, onSave, onLeave, 
     setKind(next)
   }
 
+  function chooseGroup(id: string | null) {
+    saveBoardGroup(id)
+    setView(null)
+    setChosen(id)
+  }
+
   async function more() {
     if (!view || loadingMore) return
     const mine = request.current
     setLoadingMore(true)
-    const part = await load(kind, view.rows.length)
+    const part = await load(kind, view.rows.length, groupId)
     setLoadingMore(false)
     if (part && mine === request.current) setView({ ...part, rows: [...view.rows, ...part.rows] })
   }
@@ -69,6 +87,9 @@ export function BoardScreen({ language, initial, player, load, onSave, onLeave, 
     setPanel('none')
     manage.current?.focus()
   }
+
+  /** Plays under a nickname, but not in public. */
+  const hidden = player !== null && player.nickname !== null && !player.public
 
   const tab = (value: BoardKind) => (
     <button class="board-tab" type="button" aria-pressed={kind === value ? 'true' : 'false'} onClick={() => choose(value)}>
@@ -81,6 +102,19 @@ export function BoardScreen({ language, initial, player, load, onSave, onLeave, 
       <h1 class="score" tabIndex={-1} ref={heading}>
         {t(language, 'board.title')}
       </h1>
+      {player && player.groups.length > 0 && (
+        <div class="board-scope">
+          <label for={scopeId}>{t(language, 'board.scope')}</label>
+          <select id={scopeId} value={groupId ?? ''} onChange={(e) => chooseGroup(e.currentTarget.value || null)}>
+            <option value="">{t(language, 'board.everyone')}</option>
+            {player.groups.map((g) => (
+              <option key={g.id} value={g.id}>
+                {g.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
       <div class="board-tabs">
         {tab('daily')}
         {tab('survival')}
@@ -94,7 +128,7 @@ export function BoardScreen({ language, initial, player, load, onSave, onLeave, 
             {format(language, 'board.yourPlace', { rank: view.you.rank })}
           </p>
         )}
-        {view && !view.you && view.rows.length > 0 && <p>{t(language, 'board.notOnIt')}</p>}
+        {view && !view.you && view.rows.length > 0 && (group || !hidden) && <p>{t(language, 'board.notOnIt')}</p>}
         {view && view.rows.length === 0 && (
           <p data-testid="board-empty">{t(language, kind === 'daily' ? 'board.emptyDaily' : 'board.emptySurvival')}</p>
         )}
@@ -152,11 +186,18 @@ export function BoardScreen({ language, initial, player, load, onSave, onLeave, 
         </section>
       )}
 
+      {group && (
+        <button class="button" type="button" onClick={() => onGroup(group.id)}>
+          {t(language, 'groups.open')}
+        </button>
+      )}
+
       {player && (player.canJoin || player.nickname) && (
         <section class="board-note" aria-labelledby="nickname-heading">
           <h2 id="nickname-heading" tabIndex={-1} ref={manage} data-testid="nickname-heading">
             {player.nickname ? format(language, 'nickname.current', { name: player.nickname }) : t(language, 'nickname.join')}
           </h2>
+          {hidden && <p data-testid="board-hidden">{t(language, 'public.off')}</p>}
           {(!player.nickname || panel === 'change') && (
             <NicknameForm
               key={player.nickname ?? ''}
@@ -176,14 +217,29 @@ export function BoardScreen({ language, initial, player, load, onSave, onLeave, 
               <button class="text-button" type="button" onClick={() => setPanel('change')}>
                 {t(language, 'nickname.change')}
               </button>
-              <button class="text-button" type="button" onClick={() => setPanel('leave')}>
-                {t(language, 'nickname.leave')}
-              </button>
+              {hidden && (
+                <button
+                  class="text-button"
+                  type="button"
+                  onClick={async () => {
+                    if (await onPublic()) closePanel()
+                  }}
+                >
+                  {t(language, 'public.show')}
+                </button>
+              )}
+              {(player.public || player.groups.length === 0) && (
+                <button class="text-button" type="button" onClick={() => setPanel('leave')}>
+                  {t(language, player.groups.length > 0 ? 'public.hide' : 'nickname.leave')}
+                </button>
+              )}
             </>
           )}
           {player.nickname && panel === 'leave' && (
-            <LeaveQuestion
+            <Question
               language={language}
+              note={t(language, player.groups.length > 0 ? 'public.hideNote' : 'nickname.leaveNote')}
+              yes={t(language, 'nickname.leaveYes')}
               onCancel={closePanel}
               onConfirm={async () => {
                 if (await onLeave()) closePanel()
@@ -192,31 +248,22 @@ export function BoardScreen({ language, initial, player, load, onSave, onLeave, 
           )}
         </section>
       )}
+
+      {player && (player.canJoin || player.nickname) && (
+        <section class="board-note" aria-labelledby="groups-heading">
+          <h2 id="groups-heading">{t(language, 'groups.title')}</h2>
+          <p>{t(language, 'groups.intro')}</p>
+          <button class="text-button" type="button" onClick={onNewGroup}>
+            {t(language, 'groups.create')}
+          </button>
+          <button class="text-button" type="button" onClick={onCode}>
+            {t(language, 'groups.haveCode')}
+          </button>
+        </section>
+      )}
       <button class="button quiet" type="button" onClick={onBack}>
         {t(language, 'progress.back')}
       </button>
     </main>
-  )
-}
-
-function LeaveQuestion({ language, onConfirm, onCancel }: { language: StartLanguage; onConfirm: () => void; onCancel: () => void }) {
-  const note = useRef<HTMLParagraphElement>(null)
-  useEffect(() => {
-    note.current?.focus()
-  }, [])
-  return (
-    <>
-      <p tabIndex={-1} ref={note}>
-        {t(language, 'nickname.leaveNote')}
-      </p>
-      <div class="form-actions">
-        <button class="button" type="button" onClick={onConfirm}>
-          {t(language, 'nickname.leaveYes')}
-        </button>
-        <button class="button quiet" type="button" onClick={onCancel}>
-          {t(language, 'nickname.cancel')}
-        </button>
-      </div>
-    </>
   )
 }

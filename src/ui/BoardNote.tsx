@@ -24,6 +24,7 @@ export function BoardNote({ language, board, player, onJoin, onOpen }: Props) {
   const declined = useRef(false)
   const canOffer = player !== null && player.canJoin && player.nickname === null
   const rank = player?.nickname ? board?.rank : null
+  const groups = board?.groups ?? []
 
   useEffect(() => {
     if (joining.current && player?.nickname) place.current?.focus()
@@ -38,13 +39,18 @@ export function BoardNote({ language, board, player, onJoin, onOpen }: Props) {
   return (
     <section class="board-note" aria-label={t(language, 'board.title')} data-testid="board-note">
       {board?.counts === false && <p data-testid="board-late">{t(language, 'board.late')}</p>}
-      {player?.nickname && (
+      {player?.nickname && (rank || groups.length === 0) && (
         <p class="highlight" tabIndex={-1} ref={place} data-testid="board-place">
           {rank
             ? format(language, board?.kind === 'survival' ? 'board.placeWeek' : 'board.placeToday', { rank })
             : format(language, 'nickname.current', { name: player.nickname })}
         </p>
       )}
+      {groups.map((g) => (
+        <p class="highlight" key={g.id} data-testid="group-place">
+          {format(language, board?.kind === 'survival' ? 'group.placeWeek' : 'group.placeToday', { name: g.name, rank: g.rank })}
+        </p>
+      ))}
       {canOffer && form !== 'closed' && (
         <>
           <h2>{t(language, 'nickname.join')}</h2>

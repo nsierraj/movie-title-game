@@ -52,12 +52,12 @@ export type Results = {
   personalBest: { previous: number | null; isNew: boolean } | null
   newBadges: string[]
   daily: DailyResult | null
-  board: { kind: BoardKind; counts: boolean; rank: number | null } | null
+  board: { kind: BoardKind; counts: boolean; rank: number | null; groups: (GroupRef & { rank: number })[] } | null
   missed: MissedMovie[]
 }
 
 /** What a device loses when it takes another player's code (007 contracts/api.md). */
-export type Replaces = { level: number; badges: number; nickname: string | null; hasCode: boolean }
+export type Replaces = { level: number; badges: number; nickname: string | null; groups: number; hasCode: boolean }
 
 export type MissedMovie = { movieId: string; titles: RevealView['titles'] }
 
@@ -82,7 +82,23 @@ export type Me = {
   player: Player
 }
 
-export type Player = { nickname: string | null; canJoin: boolean }
+export type GroupRef = { id: string; name: string }
+
+/** `public`: on the public leaderboards. */
+export type Player = { nickname: string | null; canJoin: boolean; public: boolean; groups: GroupRef[] }
+
+export type GroupView = {
+  id: string
+  name: string
+  code: string
+  /** This player manages it. */
+  manager: boolean
+  members: { ref: number; name: string | null; you: boolean; manager: boolean }[]
+}
+/** `group` is null once the player is out of it. */
+export type GroupReply = { group: GroupView | null; player: Player }
+/** What an invite shows. `joined` is the group's ID if this player is in it. */
+export type InviteView = { name: string; members: number; joined: string | null }
 
 export type BoardRow = { rank: number; name: string; score: number; ms: number; you: boolean }
 

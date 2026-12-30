@@ -8,8 +8,8 @@ on GitHub Pages, and a Cloudflare Worker with a D1 database that deals and score
 `main` is what the live site serves: Classic, Survival, XP, levels and badges
 (`specs/002-progression-survival/`), the daily challenge (`specs/003-daily-challenge/`), leaderboards
 with nicknames (`specs/004-leaderboards/`), decade and rating filters (`specs/005-filters/`), the list of
-missed titles (`specs/006-missed-titles/`), recovery codes (`specs/007-recovery-code/`), and sound
-(`specs/008-sound/`).
+missed titles (`specs/006-missed-titles/`), recovery codes (`specs/007-recovery-code/`), sound
+(`specs/008-sound/`), and private groups (`specs/010-family-groups/`).
 
 ## Commands
 
@@ -74,7 +74,11 @@ Rules that span files:
 - **Leaderboards are queries over finished rounds** (`server/routes/board.ts`), never stored scores. A board
   closes on the first request after midnight: `settleBoards` records the winner and awards the badge. Call it
   before anything that shows a result or changes a nickname. Only that file builds data about other
-  players: nickname, rank, score and time, never a device ID. The word list is in `server/word-filter.ts`.
+  players' scores: nickname, rank, score and time, never a device ID. The word list is in `server/word-filter.ts`.
+- **Private groups are private** (`server/routes/groups.ts`). Someone outside a group gets the same `group-gone`
+  whether it exists or not, and members are sent as a nickname and a `ref`. `player.public = 0` keeps a player off
+  every public board, winner and badge, so add `p.public = 1` to any new SQL about public players. The member with
+  the lowest `group_member.id` manages the group; nothing stores it.
 - **A filtered round has a `filter_json`** and never counts for a personal best, a board or its badge. Add
   `filter_json IS NULL` to any SQL that ranks or compares rounds, and deal through `poolOf` in
   `server/routes/rounds.ts`. A movie outside every `filters.decades` group fails the release check (RC-13), so
@@ -117,7 +121,7 @@ parameter properties).
   `movie-title-game-prd.md` defines product behavior. Each feature's spec, plan, contracts and
   `tasks.md` are in `specs/`; tick tasks off there and keep the contracts in step with the code.
 - `.specify/feature.json` is git-ignored. In a fresh clone, recreate it with
-  `{"feature_directory": "specs/009-review-tool"}`.
+  `{"feature_directory": "specs/010-family-groups"}`.
 - The pre-push hook runs gitleaks and blocks the push if it isn't installed.
 - `main` takes changes only through a pull request with `verify` and `e2e` passing. **Merging deploys**:
   migrations and the API first, then the page. Put `[skip ci]` in the merge message of a docs-only

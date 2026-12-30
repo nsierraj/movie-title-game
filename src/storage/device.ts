@@ -9,6 +9,8 @@ const MODE_KEY = 'ntwic.v1.mode'
 const RESULTS_SHOWN_KEY = 'ntwic.v1.resultsShown'
 /** Set once the player has said no to the leaderboard offer, which then shrinks to a link. */
 const BOARD_DECLINED_KEY = 'ntwic.v1.boardDeclined'
+/** The group whose board was open last; absent for the public one. */
+const BOARD_GROUP_KEY = 'ntwic.v1.boardGroup'
 const FILTERS_KEY = 'ntwic.v1.filters'
 const SOUND_SETTING = 'ntwic.v1.sound'
 /** Step 1's per-device freshness map. Freshness moved to the server; deleted on first load. */
@@ -114,6 +116,15 @@ export function loadBoardDeclined(): boolean {
 
 export function saveBoardDeclined(): void {
   write(BOARD_DECLINED_KEY, '1')
+}
+
+export function loadBoardGroup(): string | null {
+  return read(BOARD_GROUP_KEY)
+}
+
+export function saveBoardGroup(id: string | null): void {
+  if (id === null) remove(BOARD_GROUP_KEY)
+  else write(BOARD_GROUP_KEY, id)
 }
 
 /** Off until the player turns it on. */

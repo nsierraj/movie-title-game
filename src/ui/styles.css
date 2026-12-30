@@ -769,6 +769,88 @@ dd {
   margin-top: -8px;
 }
 
+/* Private groups. A name can be one long word. */
+[data-testid='group'] h1,
+[data-testid='invite'] h1 {
+  overflow-wrap: anywhere;
+}
+
+.board-scope {
+  display: grid;
+  gap: 6px;
+}
+
+.board-scope label {
+  font-weight: 650;
+}
+
+/* Safari keeps its own small menu button unless its look is turned off, arrow included. */
+.board-scope select {
+  appearance: none;
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 44px 10px 14px;
+  border: 2px solid var(--muted);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.board-scope {
+  position: relative;
+}
+
+.board-scope::after {
+  content: '';
+  position: absolute;
+  right: 20px;
+  bottom: 22px;
+  width: 9px;
+  height: 9px;
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  pointer-events: none;
+}
+
+.nickname-form .check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 400;
+}
+
+.nickname-form .check input {
+  width: 24px;
+  min-height: 24px;
+  accent-color: var(--rosa);
+}
+
+.member-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.member-list li:last-child {
+  border-bottom: none;
+}
+
 /* Filters on the start screen. */
 .filters,
 .filter-options {

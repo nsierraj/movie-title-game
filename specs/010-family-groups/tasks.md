@@ -9,12 +9,12 @@
 - [X] T005 [US1] [US2] [US3] Worker tests in tests/worker/groups.test.ts
 - [X] T006 [US2] Public flag in server/routes/nickname.ts and server/routes/board.ts
 - [X] T007 [US1] [US3] server/routes/groups.ts, group boards, results and recovery
-- [ ] T008 [US1] [US2] [US3] Screens: src/ui/GroupScreen.tsx, InviteScreen.tsx, GroupForm.tsx, BoardScreen.tsx, BoardNote.tsx, App.tsx
-- [ ] T009 Strings and the About text, with contracts/locale-keys.md
-- [ ] T010 tests/e2e/groups.spec.ts with axe, at 320 pixels too
+- [X] T008 [US1] [US2] [US3] Screens: src/ui/GroupScreen.tsx, InviteScreen.tsx, GroupForm.tsx, BoardScreen.tsx, BoardNote.tsx, App.tsx
+- [X] T009 Strings and the About text, with contracts/locale-keys.md
+- [X] T010 tests/e2e/groups.spec.ts with axe, at 320 pixels too
 - [X] T011 Owner's tools: groups, rename-group, delete-group, remove-member, with tests/worker/owner-sql.test.ts
-- [ ] T012 README.md, CLAUDE.md
-- [ ] T013 Full check
+- [X] T012 README.md, CLAUDE.md
+- [X] T013 Full check
 
 ## Owner tasks
 
