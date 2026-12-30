@@ -173,6 +173,7 @@ test('a file changed or broken outside the tool is never overwritten', async ({ 
   await expect(page.getByTestId('note')).toContainText('changed outside this page')
   expect(tool.text()).toBe(outside)
   await button(page, /^Load the file again/).click()
+  await expect(button(page, /^Load the file again/)).toBeHidden() // it has arrived
   await button(page, 'Approve').click()
   await expect(page.getByTestId('note')).toHaveText('Home Alone: approved.')
   expect(tool.text().endsWith('# added by hand\n')).toBe(true)

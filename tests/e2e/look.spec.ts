@@ -67,6 +67,14 @@ for (const [size, width, height] of [['phone', 360, 740], ['computer', 1200, 800
       await noViolations(page, name)
       expect(await page.evaluate(() => document.documentElement.scrollWidth), name).toBeLessThanOrEqual(width)
       await page.screenshot({ path: info.outputPath(`${name}.png`), fullPage: true })
+      if (size !== 'phone') return
+      // Many phones have none of the narrow title fonts, and use a wider one.
+      await page.setViewportSize({ width: 320, height })
+      await page.evaluate(() => document.documentElement.style.setProperty('--marquee', 'Verdana'))
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${name}, wide font`).toBeLessThanOrEqual(320)
+      await page.screenshot({ path: info.outputPath(`${name}-wide-font.png`), fullPage: true })
+      await page.evaluate(() => document.documentElement.style.removeProperty('--marquee'))
+      await page.setViewportSize({ width, height })
     }
     await openStart(page, 21)
     await expect(page.getByTestId('daily')).toHaveAttribute('data-status', /./)

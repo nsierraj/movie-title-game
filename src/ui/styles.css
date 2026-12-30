@@ -197,14 +197,15 @@ dd {
   cursor: default;
 }
 
-/* Start: the two modes. */
+/* Start: the two modes, one above the other where a wide font leaves no room for both. */
 .modes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
 .mode {
+  flex: 1 1 8.5rem;
   display: grid;
   align-content: start;
   gap: 4px;
@@ -625,7 +626,7 @@ dd {
 .badges {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr));
-  gap: 12px 8px;
+  gap: 12px 4px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -636,7 +637,7 @@ dd {
   align-content: start;
   width: 100%;
   height: 100%;
-  padding: 6px 2px;
+  padding: 6px 0;
   border: none;
   border-radius: 14px;
   background: none;
