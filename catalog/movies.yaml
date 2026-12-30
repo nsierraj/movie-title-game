@@ -4511,3 +4511,679 @@
     - label: "Cine PREMIERE"
       url: https://cinepremiere.com.mx/trailer-amor-sin-escalas.html
   notes: "Spain kept the original."
+- id: fight-club-1999
+  status: draft
+  year: 1999
+  genre: drama
+  rating: R
+  difficulty: easy
+  titles:
+    original: Fight Club
+    mexico: El club de la pelea
+    spain: El club de la lucha
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Perdida
+    literal: null
+    spain: El club de la lucha
+    invented: Puños y jabón
+  startEs:
+    similar: Gone Girl
+    literal: null
+    spain: The Wrestling Club
+    invented: Fists and Soap
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-21189/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/el-club-de-la-pelea-pelicula-david-fincher.html
+  notes: The Mexican title is a literal translation, so there is no literal choice.
+- id: frozen-2013
+  status: draft
+  year: 2013
+  genre: musical
+  rating: PG
+  difficulty: easy
+  titles:
+    original: Frozen
+    mexico: "Frozen: Una aventura congelada"
+    spain: "Frozen: El reino del hielo"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Valiente
+    literal: Congelada
+    spain: "Frozen: El reino del hielo"
+    invented: "Frozen: Dos hermanas y un reino"
+  startEs:
+    similar: Brave
+    literal: A Frozen Adventure
+    spain: The Kingdom of Ice
+    invented: Two Sisters and a Kingdom
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-203691/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/33717-trailer-frozen-una-aventura-congelada.html
+- id: were-the-millers-2013
+  status: draft
+  year: 2013
+  genre: comedy
+  rating: R
+  difficulty: easy
+  titles:
+    original: We're the Millers
+    mexico: ¿Quién *&$%! son los Miller?
+    spain: Somos los Miller
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Ladrona de identidades
+    literal: Nosotros somos los Miller
+    spain: Somos los Miller
+    invented: Los Miller se van de viaje
+  startEs:
+    similar: Identity Thief
+    literal: Who the *&$%! Are the Millers?
+    spain: null
+    invented: The Millers Hit the Road
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-193459/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/31866-review-cine-quien-son-los-miller.html
+  notes: Spain's title translated back into English is the right answer.
+- id: now-you-see-me-2013
+  status: draft
+  year: 2013
+  genre: thriller
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: Now You See Me
+    mexico: Los ilusionistas
+    spain: Ahora me ves...
+  alsoValid:
+    es:
+      - "Los ilusionistas: Nada es lo que parece"
+    en: []
+  startEn:
+    similar: El gran truco
+    literal: Ahora me ves
+    spain: Ahora me ves...
+    invented: Los cuatro magos
+  startEs:
+    similar: The Prestige
+    literal: The Illusionists
+    spain: null
+    invented: The Four Magicians
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-182605/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/los-ilusionistas-3-director.html
+  notes: Also shown with the subtitle Nada es lo que parece. Spain's title is a literal translation.
+- id: the-intern-2015
+  status: draft
+  year: 2015
+  genre: comedy
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: The Intern
+    mexico: Pasante de moda
+    spain: El becario
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Enamorándome de mi ex
+    literal: El interno
+    spain: El becario
+    invented: Nunca es tarde para empezar
+  startEs:
+    similar: It's Complicated
+    literal: Fashionable Intern
+    spain: null
+    invented: Never Too Late to Start
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-206217/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/55818-pasante-de-moda.html
+  notes: Spain's title translated back into English is the right answer.
+- id: blended-2014
+  status: draft
+  year: 2014
+  genre: comedy
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: Blended
+    mexico: Luna de miel en familia
+    spain: Juntos y revueltos
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Como si fuera la primera vez
+    literal: Mezclados
+    spain: Juntos y revueltos
+    invented: Safari para dos familias
+  startEs:
+    similar: 50 First Dates
+    literal: Family Honeymoon
+    spain: Together and Scrambled
+    invented: Safari for Two Families
+  pinned: []
+  sources:
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/37434-review-cine-luna-de-miel-en-familia.html
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/noticias/noticia-1000159786/
+- id: i-now-pronounce-you-chuck-and-larry-2007
+  status: draft
+  year: 2007
+  genre: comedy
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: I Now Pronounce You Chuck & Larry
+    mexico: Yo los declaro marido y... Larry
+    spain: Os declaro marido y marido
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Un papá genial
+    literal: Los declaro Chuck y Larry
+    spain: Os declaro marido y marido
+    invented: Bomberos hasta que la muerte los separe
+  startEs:
+    similar: Big Daddy
+    literal: I Pronounce You Husband and... Larry
+    spain: I Pronounce You Husband and Husband
+    invented: Firefighters Till Death Do Us Part
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-110195/
+    - label: FilmAffinity México
+      url: https://www.filmaffinity.com/mx/film301465.html
+- id: monster-in-law-2005
+  status: draft
+  year: 2005
+  genre: comedy
+  rating: PG-13
+  difficulty: easy
+  titles:
+    original: Monster-in-Law
+    mexico: Si te casas... te mato
+    spain: La madre del novio
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: La familia de mi novia
+    literal: Suegra monstruo
+    spain: La madre del novio
+    invented: Mi suegra me odia
+  startEs:
+    similar: Meet the Parents
+    literal: If You Get Married... I'll Kill You
+    spain: The Mother of the Groom
+    invented: My Mother-in-Law Hates Me
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-53933/
+    - label: FilmAffinity México
+      url: https://www.filmaffinity.com/mx/film858563.html
+- id: along-came-polly-2004
+  status: draft
+  year: 2004
+  genre: comedy
+  rating: PG-13
+  difficulty: medium
+  titles:
+    original: Along Came Polly
+    mexico: Mi novia Polly
+    spain: Y entonces llegó ella
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Loco por Mary
+    literal: Y llegó Polly
+    spain: Y entonces llegó ella
+    invented: Amor de alto riesgo
+  startEs:
+    similar: There's Something About Mary
+    literal: My Girlfriend Polly
+    spain: And Then She Came Along
+    invented: High-Risk Love
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-54679/
+    - label: FilmAffinity México
+      url: https://www.filmaffinity.com/mx/film404109.html
+- id: identity-thief-2013
+  status: draft
+  year: 2013
+  genre: comedy
+  rating: R
+  difficulty: medium
+  titles:
+    original: Identity Thief
+    mexico: Ladrona de identidades
+    spain: Por la cara
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Chicas armadas y peligrosas
+    literal: Robo de identidad
+    spain: Por la cara
+    invented: Mi otro yo gasta mucho
+  startEs:
+    similar: The Heat
+    literal: The Woman Who Stole Identities
+    spain: Just Because
+    invented: My Other Self Spends a Lot
+  pinned: []
+  sources:
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/29267-trailer-ladrona-de-identidades.html
+    - label: Lumiere (European Audiovisual Observatory)
+      url: https://lumiere.obs.coe.int/movie/43158
+  notes: Lumiere lists the title for Mexico (MX).
+- id: due-date-2010
+  status: draft
+  year: 2010
+  genre: comedy
+  rating: R
+  difficulty: medium
+  titles:
+    original: Due Date
+    mexico: Todo un parto
+    spain: Salidos de cuentas
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: ¿Qué pasó ayer?
+    literal: Fecha de parto
+    spain: Salidos de cuentas
+    invented: Papá en camino
+  startEs:
+    similar: The Hangover
+    literal: Quite a Delivery
+    spain: Past Term
+    invented: Daddy on the Way
+  pinned: []
+  sources:
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/review-cine-todo-un-parto.html
+    - label: TV Azteca
+      url: https://www.tvazteca.com/azteca7/destinos-internacionales/todo-un-parto-mexico-locaciones-pelicula/
+- id: bad-teacher-2011
+  status: draft
+  year: 2011
+  genre: comedy
+  rating: R
+  difficulty: medium
+  titles:
+    original: Bad Teacher
+    mexico: Malas enseñanzas
+    spain: null
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Quiero matar a mi jefe
+    literal: Mala maestra
+    spain: null
+    invented: Reprobada en conducta
+  startEs:
+    similar: Horrible Bosses
+    literal: Bad Teachings
+    spain: null
+    invented: Failing in Conduct
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-138880/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/review-cine-malas-ensenanzas.html
+  notes: Spain kept the original.
+- id: no-strings-attached-2011
+  status: draft
+  year: 2011
+  genre: comedy
+  rating: R
+  difficulty: medium
+  titles:
+    original: No Strings Attached
+    mexico: Amigos con derechos
+    spain: Sin compromiso
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Amigos con beneficios
+    literal: Sin ataduras
+    spain: Sin compromiso
+    invented: Prohibido enamorarse
+  startEs:
+    similar: Friends with Benefits
+    literal: Friends with Rights
+    spain: No Commitment
+    invented: Falling in Love Is Forbidden
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-185929/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/review-cine-amigos-con-derechos.html
+  notes: Amigos con beneficios is a different movie from the same year with nearly the same story.
+- id: its-complicated-2009
+  status: draft
+  year: 2009
+  genre: comedy
+  rating: R
+  difficulty: medium
+  titles:
+    original: It's Complicated
+    mexico: Enamorándome de mi ex
+    spain: No es tan fácil
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Alguien tiene que ceder
+    literal: Es complicado
+    spain: No es tan fácil
+    invented: Divorciados otra vez
+  startEs:
+    similar: Something's Gotta Give
+    literal: Falling in Love with My Ex
+    spain: It's Not That Easy
+    invented: Divorced Again
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-138728/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/review-cine-enamorandome-de-mi-ex.html
+- id: olympus-has-fallen-2013
+  status: draft
+  year: 2013
+  genre: action
+  rating: R
+  difficulty: medium
+  titles:
+    original: Olympus Has Fallen
+    mexico: Olimpo bajo fuego
+    spain: "Objetivo: La Casa Blanca"
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Duro de matar
+    literal: El Olimpo ha caído
+    spain: "Objetivo: La Casa Blanca"
+    invented: Rescate en Washington
+  startEs:
+    similar: Die Hard
+    literal: Olympus Under Fire
+    spain: "Target: The White House"
+    invented: Rescue in Washington
+  pinned: []
+  sources:
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/28975-review-cine-olimpo-bajo-fuego.html
+    - label: Quién
+      url: https://www.quien.com/espectaculos/2013/04/12/gerard-butler-visita-mexico-para-promocionar-pelicula
+- id: life-as-we-know-it-2010
+  status: draft
+  year: 2010
+  genre: comedy
+  rating: PG-13
+  difficulty: medium
+  titles:
+    original: Life as We Know It
+    mexico: Bajo el mismo techo
+    spain: Como la vida misma
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: 27 bodas
+    literal: La vida como la conocemos
+    spain: Como la vida misma
+    invented: Padres de repente
+  startEs:
+    similar: 27 Dresses
+    literal: Under the Same Roof
+    spain: Like Life Itself
+    invented: Suddenly Parents
+  pinned: []
+  sources:
+    - label: FilmAffinity México
+      url: https://www.filmaffinity.com/mx/film583579.html
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/review-cine-bajo-el-mismo-techo.html
+- id: forgetting-sarah-marshall-2008
+  status: draft
+  year: 2008
+  genre: comedy
+  rating: R
+  difficulty: medium
+  titles:
+    original: Forgetting Sarah Marshall
+    mexico: ¿Cómo sobrevivir a mi ex?
+    spain: Paso de ti
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Ligeramente embarazada
+    literal: Olvidando a Sarah Marshall
+    spain: Paso de ti
+    invented: Corazón roto en Hawái
+  startEs:
+    similar: Knocked Up
+    literal: How to Survive My Ex?
+    spain: I'm Over You
+    invented: Heartbreak in Hawaii
+  pinned: []
+  sources:
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/charlie-hunnam-como-sobrevivir-a-mi-ex.html
+    - label: Lumiere (European Audiovisual Observatory)
+      url: https://lumiere.obs.coe.int/movie/30194
+  notes: Lumiere lists the title without question marks.
+- id: the-internship-2013
+  status: draft
+  year: 2013
+  genre: comedy
+  rating: PG-13
+  difficulty: medium
+  titles:
+    original: The Internship
+    mexico: Aprendices fuera de línea
+    spain: Los becarios
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Policías de repuesto
+    literal: Las prácticas
+    spain: Los becarios
+    invented: Novatos en Google
+  startEs:
+    similar: The Other Guys
+    literal: Offline Apprentices
+    spain: The Interns
+    invented: Rookies at Google
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-206149/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/31950-review-cine-aprendices-fuera-de-linea.html
+- id: the-other-guys-2010
+  status: draft
+  year: 2010
+  genre: comedy
+  rating: PG-13
+  difficulty: medium
+  titles:
+    original: The Other Guys
+    mexico: Policías de repuesto
+    spain: Los otros dos
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Una pareja explosiva
+    literal: Los otros tipos
+    spain: Los otros dos
+    invented: Detectives de escritorio
+  startEs:
+    similar: Rush Hour
+    literal: Spare Cops
+    spain: The Other Two
+    invented: Desk Detectives
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-144195/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/review-cine-policias-de-repuesto.html
+- id: role-models-2008
+  status: draft
+  year: 2008
+  genre: comedy
+  rating: R
+  difficulty: hard
+  titles:
+    original: Role Models
+    mexico: Un par nada ejemplar
+    spain: Mal ejemplo
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Hermanastros
+    literal: Modelos a seguir
+    spain: Mal ejemplo
+    invented: Niñeros a la fuerza
+  startEs:
+    similar: Step Brothers
+    literal: A Less Than Exemplary Pair
+    spain: Bad Example
+    invented: Babysitters by Force
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-119022/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/review-cine-un-par-nada-ejemplar.html
+- id: law-abiding-citizen-2009
+  status: draft
+  year: 2009
+  genre: thriller
+  rating: R
+  difficulty: hard
+  titles:
+    original: Law Abiding Citizen
+    mexico: El vengador
+    spain: Un ciudadano ejemplar
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Búsqueda implacable
+    literal: Ciudadano respetuoso de la ley
+    spain: Un ciudadano ejemplar
+    invented: Justicia desde la celda
+  startEs:
+    similar: Taken
+    literal: The Avenger
+    spain: A Model Citizen
+    invented: Justice from the Cell
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-134690/
+    - label: FilmAffinity México
+      url: https://www.filmaffinity.com/mx/film565861.html
+- id: the-lincoln-lawyer-2011
+  status: draft
+  year: 2011
+  genre: crime
+  rating: R
+  difficulty: hard
+  titles:
+    original: The Lincoln Lawyer
+    mexico: El defensor
+    spain: El inocente
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Desapareció una noche
+    literal: El abogado del Lincoln
+    spain: El inocente
+    invented: Culpable hasta el final
+  startEs:
+    similar: Gone Baby Gone
+    literal: The Defender
+    spain: The Innocent Man
+    invented: Guilty to the End
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-185082/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/review-cine-el-defensor.html
+- id: southpaw-2015
+  status: draft
+  year: 2015
+  genre: drama
+  rating: R
+  difficulty: hard
+  titles:
+    original: Southpaw
+    mexico: Revancha
+    spain: Redención
+  alsoValid:
+    es: []
+    en: []
+  startEn:
+    similar: Golpes del destino
+    literal: Zurdo
+    spain: Redención
+    invented: El último asalto
+  startEs:
+    similar: Million Dollar Baby
+    literal: Rematch
+    spain: Redemption
+    invented: The Last Round
+  pinned: []
+  sources:
+    - label: SensaCine México
+      url: https://www.sensacine.com.mx/peliculas/pelicula-189077/
+    - label: Cine PREMIERE
+      url: https://cinepremiere.com.mx/55220-review-cine-revancha.html
