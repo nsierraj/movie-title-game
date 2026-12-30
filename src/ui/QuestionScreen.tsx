@@ -2,7 +2,8 @@ import { useEffect, useRef } from 'preact/hooks'
 import type { ComponentChildren } from 'preact'
 import type { QuestionView, RevealChoice, RevealView } from '../api/types.ts'
 import type { SourceType, StartLanguage } from '../game/types.ts'
-import { t, type MessageKey } from '../i18n/index.ts'
+import { format, t, type MessageKey } from '../i18n/index.ts'
+import { config } from './config.ts'
 import { SoundButton, type SoundSetting } from './SoundButton.tsx'
 import { StatusBar } from './StatusBar.tsx'
 
@@ -14,6 +15,9 @@ type Props = {
   /** The choice sent and not yet confirmed, while waiting for the reveal. */
   pending: number | null
   onAnswer: (choiceIndex: number) => void
+  /** A hint was asked for and hasn't arrived. */
+  hinting: boolean
+  onHint: () => void
   /** Leave the daily for later. */
   onPause: () => void
   sound: SoundSetting
@@ -38,16 +42,26 @@ function choiceLabels(choice: RevealChoice, isPick: boolean, language: StartLang
  * contracts/ui-screens.md "Question screen". Before the lock the choices are bare texts sharing one
  * language tag. Once locked, each gains its real tag, its ✓/✗ mark and its labels in place.
  */
-export function QuestionScreen({ language, question, reveal, pending, onAnswer, onPause, sound, children }: Props) {
+export function QuestionScreen({ language, question, reveal, pending, onAnswer, hinting, onHint, onPause, sound, children }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   const locked = reveal !== null
-  const disabled = locked || pending !== null
+  const hintLine = useRef<HTMLParagraphElement>(null)
+  /** True from the tap until the titles are out: then the line that replaces the button takes the focus. */
+  const asked = useRef(false)
+  const disabled = locked || pending !== null || hinting
+  const hinted = question.removed.length > 0
   const start: StartLanguage = question.prompt.lang === 'en-US' ? 'en' : 'es'
   const hud = reveal ? reveal.hud : question.hud
 
   useEffect(() => {
     heading.current?.focus()
+    asked.current = false
   }, [question.roundId, question.idx])
+
+  useEffect(() => {
+    if (hinted && asked.current) hintLine.current?.focus()
+    asked.current = false
+  }, [hinted])
 
   return (
     <main class="screen" data-testid="question">
@@ -69,7 +83,8 @@ export function QuestionScreen({ language, question, reveal, pending, onAnswer, 
           {question.choices.map((text, i) => {
             const shown = reveal?.choices[i]
             const isPick = reveal ? reveal.picked === i : pending === i
-            const state = !shown ? (isPick ? 'is-pending' : '') : shown.correct ? 'is-correct' : isPick ? 'is-wrong-pick' : ''
+            const out = !shown && question.removed.includes(i)
+            const state = out ? 'is-removed' : !shown ? (isPick ? 'is-pending' : '') : shown.correct ? 'is-correct' : isPick ? 'is-wrong-pick' : ''
             return (
               <li key={`${i}-${text}`}>
                 <button
@@ -79,9 +94,9 @@ export function QuestionScreen({ language, question, reveal, pending, onAnswer, 
                   data-picked={isPick ? 'true' : 'false'}
                   // Correctness is exposed only after the answer locks.
                   data-correct={shown ? String(shown.correct) : undefined}
-                  aria-disabled={disabled ? 'true' : 'false'}
+                  aria-disabled={disabled || out ? 'true' : 'false'}
                   onClick={() => {
-                    if (!disabled) onAnswer(i)
+                    if (!disabled && !out) onAnswer(i)
                   }}
                 >
                   {shown && (
@@ -93,6 +108,7 @@ export function QuestionScreen({ language, question, reveal, pending, onAnswer, 
                     <span class="choice-text" lang={shown ? shown.lang : question.choicesLang} data-testid="choice-text">
                       {shown ? shown.text : text}
                     </span>
+                    {out && <span class="labels">{t(language, 'hint.removed')}</span>}
                     {shown && (
                       <span class="labels" data-testid="source-labels">
                         {choiceLabels(shown, isPick, language, start)}
@@ -105,6 +121,34 @@ export function QuestionScreen({ language, question, reveal, pending, onAnswer, 
           })}
         </ul>
       </div>
+      {!locked && question.hintsLeft !== null && (
+        <div class="hint" data-testid="hint">
+          {hinted ? (
+            <p tabIndex={-1} ref={hintLine} data-testid="hint-used">
+              {format(language, 'hint.used', { n: question.removed.length })}
+            </p>
+          ) : question.hintsLeft === 0 ? (
+            <p>{t(language, 'hint.none')}</p>
+          ) : (
+            <>
+              <button
+                class="text-button"
+                type="button"
+                aria-describedby="hint-note"
+                aria-disabled={disabled ? 'true' : 'false'}
+                onClick={() => {
+                  if (disabled) return
+                  asked.current = true
+                  onHint()
+                }}
+              >
+                {format(language, 'hint.use', { n: question.hintsLeft })}
+              </button>
+              <p id="hint-note">{format(language, 'hint.note', { n: config.hints.remove })}</p>
+            </>
+          )}
+        </div>
+      )}
       {children}
       {question.mode === 'daily' && (
         <button class="text-button" type="button" onClick={onPause}>

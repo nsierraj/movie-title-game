@@ -61,7 +61,7 @@ function hasPlayed(me: Me): boolean {
 
 /** The question a reveal belongs to, for redrawing the screen after a reload. */
 function questionOf(r: RevealView, choicesLang: QuestionView['choicesLang']): QuestionView {
-  return { roundId: r.roundId, mode: r.mode, idx: r.idx, total: r.total, prompt: r.prompt, choicesLang, choices: r.choices.map((c) => c.text), hud: r.hud }
+  return { roundId: r.roundId, mode: r.mode, idx: r.idx, total: r.total, prompt: r.prompt, choicesLang, choices: r.choices.map((c) => c.text), hintsLeft: null, removed: [], hud: r.hud }
 }
 
 /** An invite in the address opens first, over whatever the session resumes. */
@@ -122,6 +122,7 @@ export function App() {
   /** Badges earned outside a round, for the start screen's note. */
   const [news, setNews] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
+  const [hinting, setHinting] = useState(false)
   const [soundOn, setSoundOn] = useState(loadSound)
   const audio = useMemo(() => createSound(soundOn), [])
   const [netMessage, setNetMessage] = useState<MessageKey | null>(null)
@@ -303,8 +304,23 @@ export function App() {
     }
   }
 
+  /** Answers wait until the titles are out, so nobody pays for a hint they didn't see. */
+  async function hint() {
+    if (screen.kind !== 'question' || screen.pending !== null || hinting) return
+    const { roundId, idx } = screen.question
+    setHinting(true)
+    try {
+      const question = await client.post<QuestionView>('/v1/rounds/hint', { roundId, idx })
+      setScreen((prev) => (prev.kind === 'question' && prev.question.roundId === roundId && prev.question.idx === idx ? { ...prev, question } : prev))
+    } catch (err) {
+      await handleError(err)
+    } finally {
+      setHinting(false)
+    }
+  }
+
   async function answer(choice: number) {
-    if (screen.kind !== 'question' || screen.pending !== null) return
+    if (screen.kind !== 'question' || screen.pending !== null || hinting) return
     const { question } = screen
     audio.wake()
     setScreen({ ...screen, pending: choice })
@@ -595,6 +611,8 @@ export function App() {
         reveal={screen.reveal}
         pending={screen.pending}
         onAnswer={answer}
+        hinting={hinting}
+        onHint={hint}
         onPause={goToStart}
         sound={sound}
       >

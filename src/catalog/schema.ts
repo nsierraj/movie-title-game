@@ -119,6 +119,11 @@ export const GameConfigSchema = z
       maxLength: z.number().int().positive(),
       changesPerDay: count,
     }),
+    hints: z.strictObject({
+      perRound: z.number().int().min(0),
+      remove: z.number().int().positive(),
+      pointsFactor: z.number().min(0).max(1),
+    }),
     groups: z.strictObject({
       minLength: z.number().int().positive(),
       maxLength: z.number().int().positive(),

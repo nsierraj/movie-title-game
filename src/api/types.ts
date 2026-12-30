@@ -15,6 +15,10 @@ export type QuestionView = {
   prompt: Prompt
   choicesLang: LangTag
   choices: string[]
+  /** null in the daily, which has no hints. */
+  hintsLeft: number | null
+  /** Positions in `choices` a hint took out. */
+  removed: number[]
   hud: Hud
 }
 
@@ -32,6 +36,7 @@ export type RevealView = {
   titles: { original: string; mexico: string; spain: string | null }
   movieId: string
   points: number
+  hinted: boolean
   hud: Hud
   roundOver: boolean
 }

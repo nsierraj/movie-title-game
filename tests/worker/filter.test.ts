@@ -49,7 +49,7 @@ describe('dealing', () => {
   test('the question says nothing about the filter, and the counts hold no titles', async () => {
     const id = await newDevice()
     const q = (await start(id, OLD)).json
-    expect(Object.keys(q).sort()).toEqual(['choices', 'choicesLang', 'hud', 'idx', 'mode', 'prompt', 'roundId', 'total'])
+    expect(Object.keys(q).sort()).toEqual(['choices', 'choicesLang', 'hintsLeft', 'hud', 'idx', 'mode', 'prompt', 'removed', 'roundId', 'total'])
     const { movieCounts, current } = (await post('/v1/session', { deviceId: id })).json
     expect(current).toEqual({ question: q })
     const numbers = Object.values(movieCounts).flatMap((r: any) => Object.values(r)) as number[]

@@ -5,8 +5,8 @@ A bilingual quiz about what American movies are called in Mexico.
 | | |
 |---|---|
 | Owner | Amado Sierra |
-| Status | v1.11, 2026-12-30 |
-| Next step | Step 3 (section 13) is built: daily challenge, sharing, leaderboards, filters and 173 movies are live. Next: the exit test and cost check due 2027-01-11 |
+| Status | v1.12, 2026-12-30 |
+| Next step | Step 3 (section 13) is built: daily challenge, sharing, leaderboards, filters and 173 movies are live, and so are private groups. Next: hints, then the exit test and cost check due 2027-01-11 |
 
 **How to read this.** Items marked **[You]** are your answers. Items marked **[Proposed]** are defaults that stand unless you change them. **[TBD]** means nobody knows yet.
 
@@ -29,12 +29,12 @@ All targets are [Proposed], measured 30 days after launch.
 | Difficulty is right | Average correct answers in Classic | 6 to 7 of 10 |
 | Titles are trustworthy | Confirmed wrong Mexican titles | 0 |
 
-**Out of scope for v1:** timed mode, hints, offline play, accounts, native apps, TV series, other Latin American title variants and live multiplayer.
+**Out of scope for v1:** posters, a kids mode, timed mode, themed weeks, offline play, accounts, native apps, TV series, other Latin American title variants and live multiplayer.
 
 ## 3. How a question works
 
 1. The player picks a starting language. The whole interface follows it. Spanish is the default on a first visit. [You]
-2. The prompt shows the title, year, genre and poster. [You]
+2. The prompt shows the title, year and genre. [You] *Changed 2026-12-30:* no posters. [You]
 3. Four choices appear in the other language, in random order. One is correct.
 4. The answer locks on tap.
 5. A reveal card shows the original title, the Mexican title and the Spanish (Spain) title, and labels where each wrong choice came from. This is the moment people will laugh at or screenshot.
@@ -97,6 +97,10 @@ Rules [Proposed]:
 - The daily challenge has no filters. Everyone gets the same 5 movies, and R-rated ones are allowed. [You]
 - The game remembers the last filters on that device, and always shows the active ones and what they don't count for.
 
+### Hints [You, 2026-12-30]
+
+In Classic and Survival, each round has 2 hints. A hint removes two of the three wrong titles. A right answer then gives half the points and still counts for the combo. The daily challenge has no hints, so it stays the same test for everyone. Rounds with hints count for XP, personal bests and leaderboards at their lower score. Two badges need no hints: *Cartelera llena* in the round, and *Sin rasguños* in its first 15 movies.
+
 ## 5. Gamification [You]
 
 You approved the scoring, combos and levels as drafted and asked for more badges. Values should live in one config file so you can tune them.
@@ -123,12 +127,12 @@ With questions ordered easy to hard, a perfect Classic round scores 2,825 and a 
 | Badge | Earned by |
 |---|---|
 | Función de estreno | Finishing the first round |
-| Cartelera llena | Perfect Classic round |
+| Cartelera llena | Perfect Classic round, without hints |
 | Doble función | Finishing a round in each starting language |
 | Permanencia voluntaria | 7-day daily streak |
 | Clásico de culto | 30-day daily streak |
 | Duro de vencer | 25 correct in one Survival run |
-| Sin rasguños | First 15 in Survival without losing a life |
+| Sin rasguños | First 15 in Survival without losing a life or using hints |
 | No soy de Madrid | Rejecting Spain's title 25 times |
 | Traductor traicionero | Falling for 10 literal translations |
 | Cinéfilo | 30 different movies answered correctly (was 100; lowered for the 40-movie catalog, can rise as it grows) |
@@ -151,15 +155,13 @@ With questions ordered easy to hard, a perfect Classic round scores 2,825 and a 
 
 **What qualifies:** a US movie released in Mexico under a title that differs from the original. Movies that kept their English name are excluded, since there is nothing to guess.
 
-**Content [You]:** anything goes, so horror and R-rated movies are in by default. Players can leave them out with the classification filter. Explicit posters get swapped for a tamer one.
+**Content [You]:** anything goes, so horror and R-rated movies are in by default. Players can leave them out with the classification filter.
 
 **Difficulty [Proposed]:** easy means a famous movie with a famous Mexican title. Hard means a title far from the original or a lesser-known movie. You set the first rating and real answer data corrects it later.
 
-**Each record holds:** TMDB ID, year, genre, US rating, original title, Mexican title, Spain title, both literal translations, invented titles in both languages, one approved poster per starting language, difficulty and approval status.
+**Each record holds:** TMDB ID, year, genre, US rating, original title, Mexican title, Spain title, both literal translations, invented titles in both languages, difficulty and approval status.
 
 **Review rule:** TMDB is edited by its community and its Spanish data can mix regions. Each Mexican title needs a second source before approval. Only approved records reach players.
-
-**Poster rule:** TMDB tags image language as "es" with no country, so a Spanish poster may carry Spain's title. A person picks each poster. If a poster shows the answer or a title that conflicts with the prompt, use a textless one or none.
 
 ## 7. Functional requirements
 
@@ -184,9 +186,9 @@ F9 is a page on the owner's Mac (`npm run review`, `specs/009-review-tool/`), no
 
 **Should have:** all built. The "titles I missed" list (`specs/006-missed-titles/`), the recovery code that brings progress to another device (`specs/007-recovery-code/`), and sound with a mute button, off until the player turns it on (`specs/008-sound/`).
 
-**Added after launch:** private family groups (`specs/010-family-groups/`): anyone can create a group and invite people with a link or code, each group has its own daily and Survival leaderboards, and a player can stay off the public one. [You, 2026-12-30]
+**Added after launch:** private family groups (`specs/010-family-groups/`): anyone can create a group and invite people with a link or code, each group has its own daily and Survival leaderboards, and a player can stay off the public one. [You, 2026-12-30] Hints (`specs/011-hints/`), as section 4 describes. [You, 2026-12-30]
 
-**Later:** a locked kids mode, hints, timed mode, themed weeks (Christmas, Disney, horror) and titles from other countries.
+**Dropped [You, 2026-12-30]:** posters, a locked kids mode, timed mode, themed weeks and titles from other countries. The rating filter already covers playing with kids.
 
 ## 8. Platform and technical constraints
 
@@ -208,7 +210,7 @@ Without a login, progress belongs to one browser. Clearing it wipes XP and badge
 
 - TMDB is free for non-commercial use with attribution. The About page needs its logo and its required notice.
 - Ads, payments or sponsorship would change that and require a commercial agreement.
-- TMDB supplying a poster doesn't mean it owns the rights. Studios do. The risk is low for a family game and higher if it spreads. The game must work with posters switched off by one setting.
+- The game shows no posters or other studio images. [You, 2026-12-30]
 - I could not open TMDB's full API terms. Read them before building, mainly for the limits on storing data and images. [TBD]
 
 ## 11. Risks
@@ -220,10 +222,9 @@ Without a login, progress belongs to one browser. Clearing it wipes XP and badge
 | Filters leave too few movies to play | At least 10 per option at launch, live match count, multiple choices allowed |
 | Players memorize the catalog | Add movies monthly; no repeats within 5 Classic rounds |
 | A leaderboard with 8 players looks empty | Show rank and personal best together; no global counts |
-| Kids in the family see R-rated posters or titles | Classification filter and tamer posters. The daily challenge can still show an R-rated movie; you accepted this |
+| Kids in the family see R-rated titles | Classification filter. The daily challenge can still show an R-rated movie; you accepted this |
 | Strangers post offensive nicknames | Word filter in both languages; you can delete any entry |
 | Nickname impersonation | Tie each nickname to its device ID |
-| Studio or TMDB objects to posters | Turn posters off; the game still works |
 
 ## 12. Decisions
 

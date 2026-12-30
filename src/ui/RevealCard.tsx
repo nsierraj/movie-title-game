@@ -54,6 +54,11 @@ export function RevealCard({ reveal, language, onNext, onReport }: Props) {
           </span>
         )}
       </p>
+      {reveal.hinted && right && (
+        <p class="muted" data-testid="reveal-hinted">
+          {t(language, 'reveal.hinted')}
+        </p>
+      )}
       {reveal.hud.lives !== null && !right && (
         <p class="life-lost" data-testid="life-lost">
           {format(language, 'reveal.lifeLost', { n: reveal.hud.lives })}

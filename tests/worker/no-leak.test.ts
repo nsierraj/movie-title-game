@@ -20,7 +20,7 @@ function scan(value: unknown, path = '$'): string[] {
 }
 
 function checkQuestionView(q: any, lang: 'en' | 'es') {
-  expect(Object.keys(q).sort()).toEqual(['choices', 'choicesLang', 'hud', 'idx', 'mode', 'prompt', 'roundId', 'total'])
+  expect(Object.keys(q).sort()).toEqual(['choices', 'choicesLang', 'hintsLeft', 'hud', 'idx', 'mode', 'prompt', 'removed', 'roundId', 'total'])
   expect(Object.keys(q.prompt).sort()).toEqual(['genre', 'lang', 'title', 'year'])
   expect(Object.keys(q.hud).sort()).toEqual(['combo', 'lives', 'score'])
   expect(q.choices).toHaveLength(4)
@@ -41,6 +41,10 @@ describe.each(['en', 'es'] as const)('starting in %s', (lang) => {
       const s = await post('/v1/session', { deviceId: id })
       checkQuestionView(s.json.current.question, lang)
       expect(s.json.current.question).toEqual(fresh)
+      // With a hint: only which titles are out (011 FR-003).
+      const { json: hinted } = await post('/v1/rounds/hint', { deviceId: id, roundId: fresh.roundId, idx: 0 })
+      checkQuestionView(hinted, lang)
+      expect(hinted.removed).toHaveLength(2)
 
       const rows = (await env.DB.prepare('SELECT choices_json FROM round_question WHERE round_id = ?').bind(played.results.roundId).all<{ choices_json: string }>()).results
       spainShown += rows.filter((r) => (JSON.parse(r.choices_json) as { types: string[] }[]).some((c) => c.types.includes('spain'))).length

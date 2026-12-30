@@ -41,3 +41,10 @@ describe('nextCombo', () => {
     expect(nextCombo(4, false)).toBe(0)
   })
 })
+
+test('a hint halves the points after the combo, in whole numbers; the config matches the strings that say "half"', () => {
+  expect(cfg.hints.pointsFactor).toBe(0.5)
+  expect(pointsFor('easy', 1, cfg, 0.5)).toBe(Math.round(cfg.scoring.points.easy / 2))
+  expect(pointsFor('medium', 3, cfg, 0.5)).toBe(Math.round((cfg.scoring.points.medium * expectedX(3)) / 2))
+  expect(pointsFor('hard', 0, cfg, 0.5)).toBe(0)
+})
