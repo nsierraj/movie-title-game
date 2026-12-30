@@ -18,7 +18,7 @@ A menu on every screen leads to the game, the leaderboard, your progress and the
 
 Play it: https://nsierraj.github.io/movie-title-game/
 
-**Status**: live. The catalog has 173 movies.
+**Status**: live. The catalog has 211 movies.
 
 ## How it works
 

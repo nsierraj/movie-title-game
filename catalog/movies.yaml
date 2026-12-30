@@ -5188,7 +5188,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/55220-review-cine-revancha.html
 - id: back-to-the-future-1985
-  status: draft
+  status: approved
   year: 1985
   genre: comedy
   rating: PG
@@ -5218,7 +5218,7 @@
       url: https://cinepremiere.com.mx/volver-al-futuro-back-to-the-future-datos-curiosos.html
   notes: "Spain's title is almost the literal translation, so there is no separate literal choice."
 - id: saving-private-ryan-1998
-  status: draft
+  status: approved
   year: 1998
   genre: action
   rating: R
@@ -5249,7 +5249,7 @@
       url: https://www.milenio.com/espectaculos/cine/tom-hanks-las-peliculas-mas-iconicas-del-actor
   notes: "SensaCine México lists it as Salvando al soldado Ryan, so that title is never a wrong choice."
 - id: bourne-identity-2002
-  status: draft
+  status: approved
   year: 2002
   genre: action
   rating: PG-13
@@ -5278,7 +5278,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/peppermint-matar-o-morir-critica.html
 - id: how-to-lose-a-guy-in-10-days-2003
-  status: draft
+  status: approved
   year: 2003
   genre: romance
   rating: PG-13
@@ -5309,7 +5309,7 @@
       url: https://www.excelsior.com.mx/funcion/como-perder-a-un-hombre-en-10-dias-tendra-remake/1328412
   notes: "SensaCine México leaves out the \"a\"."
 - id: dead-poets-society-1989
-  status: draft
+  status: approved
   year: 1989
   genre: drama
   rating: PG
@@ -5339,7 +5339,7 @@
       url: https://www.jornada.com.mx/2018/12/29/espectaculos/a05n1esp
   notes: "The Mexican title is the literal one, so there is no literal choice."
 - id: lethal-weapon-1987
-  status: draft
+  status: approved
   year: 1987
   genre: action
   rating: R
@@ -5368,7 +5368,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/nueva-pelicula-arma-mortal.html
 - id: inglourious-basterds-2009
-  status: draft
+  status: approved
   year: 2009
   genre: action
   rating: R
@@ -5397,7 +5397,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/muertes-violentas-peliculas.html
 - id: martian-2015
-  status: draft
+  status: approved
   year: 2015
   genre: drama
   rating: PG-13
@@ -5426,7 +5426,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/bad-times-at-the-el-royale-trailer-2-con-chris-hemsworth.html
 - id: django-unchained-2012
-  status: draft
+  status: approved
   year: 2012
   genre: western
   rating: R
@@ -5456,7 +5456,7 @@
       url: https://www.eluniversal.com.mx/espectaculos/cine/abolicion-de-la-esclavitud-cinco-peliculas-que-retratan-su-crueldad/
   notes: "SensaCine México lists it under Spain's title."
 - id: total-recall-1990
-  status: draft
+  status: approved
   year: 1990
   genre: action
   rating: R
@@ -5485,7 +5485,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/peores-videojuegos-basados-en-peliculas-2.html
 - id: ferris-buellers-day-off-1986
-  status: draft
+  status: approved
   year: 1986
   genre: comedy
   rating: PG-13
@@ -5514,7 +5514,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/spin-off-ferris-bueller.html
 - id: air-force-one-1997
-  status: draft
+  status: approved
   year: 1997
   genre: action
   rating: R
@@ -5543,7 +5543,7 @@
     - label: El Universal
       url: https://www.eluniversal.com.mx/espectaculos/cine/actores-que-han-interpretado-al-presidente-de-estados-unidos/
 - id: point-break-1991
-  status: draft
+  status: approved
   year: 1991
   genre: action
   rating: R
@@ -5574,7 +5574,7 @@
       url: https://cinepremiere.com.mx/56970-punto-de-quiebre.html
   notes: "Some articles write Punto de quiebra."
 - id: dances-with-wolves-1990
-  status: draft
+  status: approved
   year: 1990
   genre: western
   rating: PG-13
@@ -5603,7 +5603,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/woman-walks-ahead-trailer.html
 - id: usual-suspects-1995
-  status: draft
+  status: approved
   year: 1995
   genre: crime
   rating: R
@@ -5633,7 +5633,7 @@
       url: https://cinepremiere.com.mx/christopher-mcquarrie-descarta-star-wars.html
   notes: "Spain's title is the literal one, so there is no separate literal choice."
 - id: heat-1995
-  status: draft
+  status: approved
   year: 1995
   genre: crime
   rating: R
@@ -5663,7 +5663,7 @@
       url: https://cinepremiere.com.mx/val-kilmer-peliculas.html
   notes: "Spain kept the original title. SensaCine México lists it as Heat: fuego contra fuego."
 - id: black-hawk-down-2001
-  status: draft
+  status: approved
   year: 2001
   genre: action
   rating: R
@@ -5692,7 +5692,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/ridley-scott-mejores-peliculas.html
 - id: unforgiven-1992
-  status: draft
+  status: approved
   year: 1992
   genre: western
   rating: R
@@ -5721,7 +5721,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/23914-arnold-schwarzenegger-estelarizara-the-legend-of-conan.html
 - id: true-grit-2010
-  status: draft
+  status: approved
   year: 2010
   genre: western
   rating: PG-13
@@ -5750,7 +5750,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/the-ballad-of-buster-scruggs-trailer.html
 - id: hell-or-high-water-2016
-  status: draft
+  status: approved
   year: 2016
   genre: crime
   rating: R
@@ -5779,7 +5779,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/sicario-day-of-the-soldado-trailer-final.html
 - id: children-of-men-2006
-  status: draft
+  status: approved
   year: 2006
   genre: drama
   rating: R
@@ -5810,7 +5810,7 @@
       url: https://cinepremiere.com.mx/alfonso-cuaron-casey-affleck-television.html
   notes: "Some articles use the novel's title, Los hijos del hombre, so it is never a wrong choice."
 - id: prisoners-2013
-  status: draft
+  status: approved
   year: 2013
   genre: thriller
   rating: R
@@ -5840,7 +5840,7 @@
       url: https://www.milenio.com/opinion/maximiliano-torres/bambi-vs-godzilla/intriga-un-thriller-sin-piedad
   notes: "SensaCine México lists it as Prisioneros, which is Spain's title; both sources here use Intriga."
 - id: phone-booth-2002
-  status: draft
+  status: approved
   year: 2002
   genre: thriller
   rating: R
@@ -5869,7 +5869,7 @@
     - label: Excélsior
       url: https://www.excelsior.com.mx/funcion/las-redes-sociales-nos-alejan-de-la-intimidad-asegura-el-actor-colin-farrell/1568940
 - id: dreamgirls-2006
-  status: draft
+  status: approved
   year: 2006
   genre: musical
   rating: PG-13
@@ -5899,7 +5899,7 @@
       url: https://archivo.eluniversal.com.mx/espectaculos/74227.html
   notes: "Spain kept the original title."
 - id: promising-young-woman-2020
-  status: draft
+  status: approved
   year: 2020
   genre: thriller
   rating: R
@@ -5929,7 +5929,7 @@
       url: https://cinepremiere.com.mx/saltburn-pelicula-trailer-estreno-emerald-fennell.html
   notes: "Spain's title is the literal one, so there is no separate literal choice."
 - id: no-hard-feelings-2023
-  status: draft
+  status: approved
   year: 2023
   genre: comedy
   rating: R
@@ -5958,7 +5958,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/hazme-el-favor-pelicula-trailer-estreno-jennifer-lawrence.html
 - id: fall-guy-2024
-  status: draft
+  status: approved
   year: 2024
   genre: action
   rating: PG-13
@@ -5987,7 +5987,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/profesion-peligro-pelicula-trailer-estreno-ryan-gosling.html
 - id: wrath-of-man-2021
-  status: draft
+  status: approved
   year: 2021
   genre: action
   rating: R
@@ -6016,7 +6016,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/taquilla-global-saw-franquicia-de-mil-millones.html
 - id: cocaine-bear-2023
-  status: draft
+  status: approved
   year: 2023
   genre: comedy
   rating: R
@@ -6045,7 +6045,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/oso-intoxicado-pelicula-trailer-historia-real.html
 - id: onward-2020
-  status: draft
+  status: approved
   year: 2020
   genre: comedy
   rating: PG
@@ -6075,7 +6075,7 @@
       url: https://cinepremiere.com.mx/taquilla-global-raya-triunfa-pero.html
   notes: "Spain kept the original title."
 - id: weapons-2025
-  status: draft
+  status: approved
   year: 2025
   genre: thriller
   rating: R
@@ -6105,7 +6105,7 @@
       url: https://cinepremiere.com.mx/la-hora-de-la-desaparicion-weapons-final-explicado-zach-cregger.html
   notes: "Spain kept the original title."
 - id: companion-2025
-  status: draft
+  status: approved
   year: 2025
   genre: thriller
   rating: R
@@ -6134,7 +6134,7 @@
     - label: Cine PREMIERE
       url: https://cinepremiere.com.mx/las-mejores-peliculas-de-2025-y-donde-verlas.html
 - id: materialists-2025
-  status: draft
+  status: approved
   year: 2025
   genre: romance
   rating: R
@@ -6164,7 +6164,7 @@
       url: https://cinepremiere.com.mx/amores-materialistas-pelicula-critica.html
   notes: "Spain's title is the literal one, so there is no separate literal choice."
 - id: it-ends-with-us-2024
-  status: draft
+  status: approved
   year: 2024
   genre: romance
   rating: PG-13
@@ -6194,7 +6194,7 @@
       url: https://cinepremiere.com.mx/no-te-olvidare-pelicula-2026.html
   notes: "Spain uses the same title."
 - id: holdovers-2023
-  status: draft
+  status: approved
   year: 2023
   genre: drama
   rating: R
@@ -6224,7 +6224,7 @@
       url: https://cinepremiere.com.mx/los-que-se-quedan-trailer-estreno-pelicula-alexander-payne.html
   notes: "Spain uses the same title."
 - id: if-2024
-  status: draft
+  status: approved
   year: 2024
   genre: comedy
   rating: PG
@@ -6254,7 +6254,7 @@
       url: https://cinepremiere.com.mx/amigos-imaginarios-resena.html
   notes: "Spain uses the same title. IF stands for imaginary friend."
 - id: man-called-otto-2022
-  status: draft
+  status: approved
   year: 2022
   genre: comedy
   rating: PG-13
@@ -6283,7 +6283,7 @@
     - label: Milenio
       url: https://www.milenio.com/espectaculos/cine/tom-hanks-solo-se-considero-a-si-mismo-para-un-vecino-grunon
 - id: migration-2023
-  status: draft
+  status: approved
   year: 2023
   genre: comedy
   rating: PG

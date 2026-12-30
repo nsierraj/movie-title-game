@@ -6,7 +6,7 @@ A bilingual quiz about what American movies are called in Mexico.
 |---|---|
 | Owner | Amado Sierra |
 | Status | v1.13, 2026-12-30 |
-| Next step | Step 3 (section 13) is built: daily challenge, sharing, leaderboards, filters and 173 movies are live, and so are private groups and hints. Next: the redesign (`specs/012-redesign/`), in three steps, and the exit test and cost check due 2027-01-11 |
+| Next step | Step 3 (section 13) is built: daily challenge, sharing, leaderboards, filters and 211 movies are live, and so are private groups and hints. The redesign (`specs/012-redesign/`) is live too. Next: the exit test and cost check due 2027-01-11 |
 
 **How to read this.** Items marked **[You]** are your answers. Items marked **[Proposed]** are defaults that stand unless you change them. **[TBD]** means nobody knows yet.
 
@@ -151,7 +151,7 @@ With questions ordered easy to hard, a perfect Classic round scores 2,825 and a 
 
 **Source [You]:** import from TMDB (The Movie Database), then you approve each title.
 
-**Launch size [Proposed]:** 150 movies, split 60 easy, 60 medium and 30 hard. That is the exact minimum for 30 days of daily challenges without a repeat. The catalog reached this target on 2026-12-29 and has 173 movies (68, 71 and 34) since 2026-12-30. Filters add a second target: at least 10 movies in every decade and every classification, so each option works on its own. Every classification now has at least 10. Decades before 1980 are still grouped.
+**Launch size [Proposed]:** 150 movies, split 60 easy, 60 medium and 30 hard. That is the exact minimum for 30 days of daily challenges without a repeat. The catalog reached this target on 2026-12-29 and has 211 movies (78, 91 and 42) since 2026-12-30. Filters add a second target: at least 10 movies in every decade and every classification, so each option works on its own. Every classification now has at least 10. Decades before 1980 are still grouped.
 
 **What qualifies:** a US movie released in Mexico under a title that differs from the original. Movies that kept their English name are excluded, since there is nothing to guess.
 
