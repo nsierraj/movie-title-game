@@ -26,4 +26,4 @@ above the menu on a 360×640 phone.
 
 ## Owner tasks
 
-- [ ] Approve the screens and the release
+- [x] Approve the screens and the release
