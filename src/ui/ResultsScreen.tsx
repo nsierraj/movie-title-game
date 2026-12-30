@@ -8,12 +8,17 @@ import { levelLabel } from './config.ts'
 import { Marks, streakText } from './daily.tsx'
 import { LevelProgress } from './LevelProgress.tsx'
 import { MissedTitles } from './MissedTitles.tsx'
+import { isNewRecord, isPerfect, isSpecial, isStreakMilestone } from './moments.ts'
+import { Palomitas, Popcorn } from './Palomitas.tsx'
 import { ShareButton } from './ShareButton.tsx'
 import { SoundButton, type SoundSetting } from './SoundButton.tsx'
+import { useCount } from './useCount.ts'
 
 type Props = {
   language: StartLanguage
   results: Results
+  /** Shown for the first time: the points count up, and a special moment gets its popcorn. */
+  fresh: boolean
   onPlayAgain: () => void
   onChange: () => void
   onProgress: () => void
@@ -25,9 +30,11 @@ type Props = {
 }
 
 /** contracts/ui-screens.md "Results screen". */
-export function ResultsScreen({ language, results, onPlayAgain, onChange, onProgress, player, onJoin, onBoard, sound }: Props) {
+export function ResultsScreen({ language, results, fresh, onPlayAgain, onChange, onProgress, player, onJoin, onBoard, sound }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   const { level, personalBest, daily } = results
+  const special = isSpecial(results)
+  const score = useCount(results.score, fresh ? 0 : results.score)
 
   useEffect(() => {
     heading.current?.focus()
@@ -35,11 +42,23 @@ export function ResultsScreen({ language, results, onPlayAgain, onChange, onProg
 
   return (
     <main class="screen" data-testid="results">
+      {fresh && special && <Popcorn />}
       <SoundButton language={language} sound={sound} />
       <section class="results" aria-labelledby="results-heading">
-        <h1 id="results-heading" class="score" tabIndex={-1} ref={heading} data-testid="score">
-          {format(language, 'results.points', { n: results.score })}
-        </h1>
+        <div class="with-palomitas">
+          <Palomitas mood={special ? 'party' : 'hello'} />
+          <h1
+            id="results-heading"
+            class="score"
+            tabIndex={-1}
+            ref={heading}
+            // Read out at once, not while it counts.
+            aria-label={format(language, 'results.points', { n: results.score })}
+            data-testid="score"
+          >
+            {format(language, 'results.points', { n: score })}
+          </h1>
+        </div>
         {results.status === 'completed' && (
           <p class="highlight" data-testid="results-completed">
             {t(language, 'results.completed')}
@@ -55,6 +74,11 @@ export function ResultsScreen({ language, results, onPlayAgain, onChange, onProg
         ) : (
           <p data-testid="results-right">{format(language, 'results.right', { n: results.correct })}</p>
         )}
+        {isPerfect(results) && (
+          <p class="highlight" data-testid="results-perfect">
+            {t(language, 'results.perfect')}
+          </p>
+        )}
         <p data-testid="results-xp">{format(language, 'results.xp', { n: results.xp })}</p>
         <LevelProgress level={level} language={language} />
         {results.levelUp && (
@@ -63,14 +87,18 @@ export function ResultsScreen({ language, results, onPlayAgain, onChange, onProg
           </p>
         )}
         {personalBest && (
-          <p data-testid="results-best" class={personalBest.isNew ? 'highlight' : undefined}>
-            {personalBest.isNew
+          <p data-testid="results-best" class={isNewRecord(results) ? 'highlight' : undefined}>
+            {isNewRecord(results)
               ? t(language, 'results.newBest')
-              : format(language, 'results.best', { n: personalBest.previous ?? 0 })}
+              : format(language, 'results.best', { n: personalBest.previous ?? results.score })}
           </p>
         )}
         {results.filtered && <p data-testid="results-filtered">{t(language, 'results.filtered')}</p>}
-        {daily && <p data-testid="results-streak">{streakText(language, daily.streak)}</p>}
+        {daily && (
+          <p data-testid="results-streak" class={isStreakMilestone(results) ? 'highlight' : undefined}>
+            {isStreakMilestone(results) ? format(language, 'results.milestone', { n: daily.streak }) : streakText(language, daily.streak)}
+          </p>
+        )}
         {results.newBadges.map((id) => (
           <div key={id} class="with-badge" data-testid="results-new-badge">
             <Badge id={id} earned />

@@ -9,8 +9,8 @@ on GitHub Pages, and a Cloudflare Worker with a D1 database that deals and score
 (`specs/002-progression-survival/`), the daily challenge (`specs/003-daily-challenge/`), leaderboards
 with nicknames (`specs/004-leaderboards/`), decade and rating filters (`specs/005-filters/`), the list of
 missed titles (`specs/006-missed-titles/`), recovery codes (`specs/007-recovery-code/`), sound
-(`specs/008-sound/`), private groups (`specs/010-family-groups/`), hints (`specs/011-hints/`), and the menu on every screen with
-saved rounds (`specs/012-redesign/`, step 1 of 3).
+(`specs/008-sound/`), private groups (`specs/010-family-groups/`), hints (`specs/011-hints/`), and the redesign: a menu on every
+screen, saved rounds, the marquee look and Palomitas, the character (`specs/012-redesign/`).
 
 ## Commands
 

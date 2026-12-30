@@ -261,6 +261,10 @@ dd {
   line-height: 1.04;
 }
 
+.prompt .title.is-long {
+  font-size: 1.75rem;
+}
+
 .prompt .meta {
   color: var(--muted);
 }
@@ -335,6 +339,46 @@ dd {
 
 .choice.is-wrong-pick .mark {
   color: var(--wrong);
+}
+
+/* Palomitas, and the popcorn it throws at special moments. */
+.palomitas {
+  display: block;
+  width: 100%;
+}
+
+.with-palomitas {
+  display: grid;
+  grid-template-columns: clamp(76px, 25vw, 100px) 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.with-palomitas > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Smaller on a small phone, so a wide font doesn't break the number. */
+.with-palomitas .score {
+  padding-top: 0;
+  font-size: clamp(1.6rem, 8vw, 2.6rem);
+}
+
+/* Only ever in motion: hidden before and after, and always with reduced motion. */
+.popcorn {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.popcorn svg {
+  position: absolute;
+  top: 100%;
+  width: 44px;
+  opacity: 0;
 }
 
 /* Reveal: marquee letter board */
@@ -475,6 +519,55 @@ dd {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .palomitas.is-right {
+    animation: hop 450ms ease-out 2;
+  }
+
+  .palomitas.is-party {
+    animation: hop 450ms ease-out 3;
+  }
+
+  .palomitas.is-wrong {
+    animation: shake 300ms ease-in-out 2;
+  }
+
+  .popcorn svg {
+    animation: toss 1900ms linear;
+  }
+
+  @keyframes hop {
+    40% {
+      transform: translateY(-14px);
+    }
+  }
+
+  @keyframes shake {
+    25% {
+      transform: rotate(-5deg);
+    }
+    75% {
+      transform: rotate(5deg);
+    }
+  }
+
+  /* Up fast, then down. */
+  @keyframes toss {
+    from {
+      opacity: 1;
+      transform: none;
+      animation-timing-function: cubic-bezier(0.1, 0.7, 0.4, 1);
+    }
+    45% {
+      opacity: 1;
+      transform: translate(calc(var(--turn) * 24px), var(--up)) rotate(calc(var(--turn) * 200deg));
+      animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+    }
+    to {
+      opacity: 1;
+      transform: translate(calc(var(--turn) * 48px), 20px) rotate(calc(var(--turn) * 420deg));
+    }
+  }
+
   .marquee {
     animation: board-flip 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
     transform-origin: top center;
@@ -740,7 +833,7 @@ dd {
   display: grid;
   gap: 10px;
   /* Room for the usual state, so Play doesn't move when the card fills in. */
-  min-height: 11rem;
+  min-height: 15rem;
   align-content: start;
   position: relative;
   padding: 24px 22px 20px;
@@ -757,6 +850,26 @@ dd {
   border: 4px dotted #ffd76a;
   border-radius: 12px;
   pointer-events: none;
+}
+
+/* On the board, beside the words. */
+.daily-top {
+  display: grid;
+  grid-template-columns: 1fr clamp(76px, 26vw, 112px);
+  align-items: end;
+  gap: 8px;
+}
+
+.daily-room {
+  visibility: hidden;
+}
+
+.daily-loading {
+  position: absolute;
+}
+
+.daily-top p {
+  margin-top: 8px;
 }
 
 .daily h2 {

@@ -4,6 +4,7 @@ import type { QuestionView, RevealChoice, RevealView } from '../api/types.ts'
 import type { SourceType, StartLanguage } from '../game/types.ts'
 import { format, t, type MessageKey } from '../i18n/index.ts'
 import { config } from './config.ts'
+import { Palomitas } from './Palomitas.tsx'
 import { SoundButton, type SoundSetting } from './SoundButton.tsx'
 import { StatusBar } from './StatusBar.tsx'
 
@@ -52,7 +53,8 @@ export function QuestionScreen({ language, question, reveal, pending, onAnswer, 
   const hud = reveal ? reveal.hud : question.hud
 
   useEffect(() => {
-    heading.current?.focus()
+    heading.current?.focus({ preventScroll: true })
+    scrollTo(0, 0) // the last answer's result was further down
     asked.current = false
   }, [question.roundId, question.idx])
 
@@ -65,13 +67,16 @@ export function QuestionScreen({ language, question, reveal, pending, onAnswer, 
     <main class="screen" data-testid="question">
       <SoundButton language={language} sound={sound} />
       <StatusBar language={language} idx={question.idx} total={question.total} hud={hud} answered={locked} />
-      <div class="prompt">
-        <h1 class="title" lang={question.prompt.lang} tabIndex={-1} ref={heading} data-testid="prompt-title">
-          {question.prompt.title}
-        </h1>
-        <p class="meta" data-testid="prompt-meta">
-          {t(language, `genre.${question.prompt.genre}` as MessageKey)}, {question.prompt.year}
-        </p>
+      <div class="prompt with-palomitas">
+        <Palomitas mood={!reveal ? 'ask' : reveal.picked === reveal.correctIdx ? 'right' : 'wrong'} />
+        <div>
+          <h1 class={question.prompt.title.length > 28 ? 'title is-long' : 'title'} lang={question.prompt.lang} tabIndex={-1} ref={heading} data-testid="prompt-title">
+            {question.prompt.title}
+          </h1>
+          <p class="meta" data-testid="prompt-meta">
+            {t(language, `genre.${question.prompt.genre}` as MessageKey)}, {question.prompt.year}
+          </p>
+        </div>
       </div>
       <p class="question-text" id="question-text">
         {t(language, 'question.prompt')}

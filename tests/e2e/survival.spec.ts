@@ -58,7 +58,7 @@ test('three misses end the run, and another can start', async ({ page }) => {
   }
   await expect(page.getByTestId('results')).toBeVisible()
   await expect(page.getByTestId('results-right')).toHaveText('1 right')
-  await expect(page.getByTestId('results-best')).toHaveText('New personal best!')
+  await expect(page.getByTestId('results-best')).toHaveText(/^Your best: \d+$/)
   await expect(page.getByTestId('results-completed')).toHaveCount(0)
 
   await page.reload()

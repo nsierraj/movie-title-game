@@ -72,6 +72,12 @@ for (const [size, width, height] of [['phone', 360, 740], ['computer', 1200, 800
       await page.setViewportSize({ width: 320, height })
       await page.evaluate(() => document.documentElement.style.setProperty('--marquee', 'Verdana'))
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `${name}, wide font`).toBeLessThanOrEqual(320)
+      if (name === '4-results') {
+        // The number and the word, each whole on its line.
+        const score = page.getByTestId('score')
+        const lines = await score.evaluate((h) => h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight))
+        expect(Math.round(lines)).toBeLessThanOrEqual(2)
+      }
       await page.screenshot({ path: info.outputPath(`${name}-wide-font.png`), fullPage: true })
       await page.evaluate(() => document.documentElement.style.removeProperty('--marquee'))
       await page.setViewportSize({ width, height })

@@ -1,6 +1,6 @@
 # Contract: strings
 
-**Status**: step 1 approved by the owner on 2026-12-30.
+**Status**: approved by the owner on 2026-12-30.
 
 ## Step 1
 
@@ -24,3 +24,13 @@ Removed: `start.progress` and `daily.pause`, which the menu replaces.
 ## Step 2
 
 No new strings. Removed: `start.play`, since each mode's button starts it.
+
+## Step 3
+
+| Key | en | es |
+|---|---|---|
+| `results.perfect` | Perfect round! | ¡Ronda perfecta! |
+| `results.milestone` | {n}-day streak! | ¡Racha de {n} días! |
+| `about.palomitas` | I'm Palomitas, and I ask the questions. | Soy Palomitas y yo hago las preguntas. |
+
+A first round now shows `results.best` with its own score, since it beat no earlier one.
