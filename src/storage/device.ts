@@ -10,6 +10,7 @@ const RESULTS_SHOWN_KEY = 'ntwic.v1.resultsShown'
 /** Set once the player has said no to the leaderboard offer, which then shrinks to a link. */
 const BOARD_DECLINED_KEY = 'ntwic.v1.boardDeclined'
 const FILTERS_KEY = 'ntwic.v1.filters'
+const SOUND_SETTING = 'ntwic.v1.sound'
 /** Step 1's per-device freshness map. Freshness moved to the server; deleted on first load. */
 const LEGACY_SEEN_KEY = 'ntwic.v1.seen'
 
@@ -113,6 +114,15 @@ export function loadBoardDeclined(): boolean {
 
 export function saveBoardDeclined(): void {
   write(BOARD_DECLINED_KEY, '1')
+}
+
+/** Off until the player turns it on. */
+export function loadSound(): boolean {
+  return read(SOUND_SETTING) === '1'
+}
+
+export function saveSound(on: boolean): void {
+  write(SOUND_SETTING, on ? '1' : '0')
 }
 
 /** Delete step 1 keys the game no longer uses. Safe to call on every load. */

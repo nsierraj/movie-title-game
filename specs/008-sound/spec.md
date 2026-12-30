@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-29
 
-**Status**: Draft, waiting for the owner's approval
+**Status**: Built; sounds and string approved by the owner on 2026-12-29
 
 **Input**: Sound with a mute button, the last should-have in PRD section 7.
 

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { _resetMemory, clearLegacy, loadFilters,
-  loadLanguage, loadMode, saveFilters,
-  saveLanguage, saveMode } from '../../src/storage/device.ts'
+  loadLanguage, loadMode, loadSound, saveFilters,
+  saveLanguage, saveMode, saveSound } from '../../src/storage/device.ts'
 
 class FakeStorage {
   data = new Map<string, string>()
@@ -120,4 +120,12 @@ describe('filters (005 FR-006)', () => {
     expect(loadFilters(decades)).toEqual({ decades: ['1990s'], ratings: ['G', 'PG'] })
     expect(loadFilters(['2000s'])).toEqual({ decades: [], ratings: ['G', 'PG'] })
   })
+})
+
+test('sound is off until it is turned on, and stays as it was left', () => {
+  expect(loadSound()).toBe(false)
+  saveSound(true)
+  expect(loadSound()).toBe(true)
+  saveSound(false)
+  expect(loadSound()).toBe(false)
 })

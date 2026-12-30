@@ -230,6 +230,7 @@ export const en = {
   'recovery.losesForGood': "You won't be able to get it back.",
   'recovery.losesYes': "Yes, use the code",
   'recovery.done': "Done! Your progress is here.",
+  'sound.label': "Sound",
 } as const
 
 export type MessageKey = keyof typeof en

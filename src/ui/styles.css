@@ -818,3 +818,41 @@ dd {
   margin: 0;
   accent-color: var(--rosa);
 }
+
+/* Sound: at the top right of a screen, beside its first line, which leaves room for it. */
+.screen {
+  position: relative;
+}
+
+.sound {
+  position: absolute;
+  top: 0;
+  right: -10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.sound path + path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.sound + .wordmark,
+.sound + .status-bar,
+.sound + .results .score {
+  padding-right: 44px;
+}
+
+.sound + .status-bar {
+  min-height: 44px;
+  align-content: center;
+}

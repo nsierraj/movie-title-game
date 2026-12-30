@@ -3,11 +3,12 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { ApiError, createClient, type ApiStatus } from '../api/client.ts'
 import type { BoardView, Current, LevelView, Me, MissedMovie, Player, QuestionView, Replaces, ReportStatus, Results, RevealView, Session } from '../api/types.ts'
+import { createSound } from '../audio/sound.ts'
 import type { BoardKind } from '../game/board.ts'
 import type { FilterChoice, MovieCounts } from '../game/filter.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { langTag, t, type MessageKey } from '../i18n/index.ts'
-import { clearLegacy, loadFilters, loadLanguage, loadMode, loadResultsShown, saveFilters, saveLanguage, saveMode, saveResultsShown, type Mode } from '../storage/device.ts'
+import { clearLegacy, loadFilters, loadLanguage, loadMode, loadResultsShown, loadSound, saveFilters, saveLanguage, saveMode, saveResultsShown, saveSound, type Mode } from '../storage/device.ts'
 import { BoardScreen } from './BoardScreen.tsx'
 import { config } from './config.ts'
 import { ConnectionBanner } from './ConnectionBanner.tsx'
@@ -109,6 +110,8 @@ export function App() {
   /** Badges earned outside a round, for the start screen's note. */
   const [news, setNews] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
+  const [soundOn, setSoundOn] = useState(loadSound)
+  const audio = useMemo(() => createSound(soundOn), [])
   const [netMessage, setNetMessage] = useState<MessageKey | null>(null)
   const backTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   /** The startup call. Play waits for it, so a round never starts without a device ID. */
@@ -226,6 +229,16 @@ export function App() {
     saveLanguage(lang)
   }
 
+  const sound = {
+    on: soundOn,
+    toggle() {
+      setSoundOn(!soundOn)
+      saveSound(!soundOn)
+      audio.set(!soundOn)
+      audio.play('right') // a sample; silent when it was just turned off
+    },
+  }
+
   async function play(chosen: Mode) {
     if (busy) return
     chooseLanguage(language)
@@ -269,10 +282,12 @@ export function App() {
   async function answer(choice: number) {
     if (screen.kind !== 'question' || screen.pending !== null) return
     const { question } = screen
+    audio.wake()
     setScreen({ ...screen, pending: choice })
     try {
       const reveal = await client.post<RevealView>('/v1/rounds/answer', { roundId: question.roundId, idx: question.idx, choice })
       setScreen({ kind: 'question', question, pending: reveal.picked, reveal })
+      audio.play(reveal.picked === reveal.correctIdx ? 'right' : 'wrong')
     } catch (err) {
       await handleError(err)
     }
@@ -282,6 +297,7 @@ export function App() {
     if (screen.kind !== 'question' || !screen.reveal || nextBusy.current) return
     const { roundId, idx } = screen.reveal
     nextBusy.current = true
+    audio.wake()
     try {
       const res = await client.post<{ question: QuestionView } | { results: Results }>('/v1/rounds/next', { roundId, idx })
       if ('results' in res) {
@@ -289,6 +305,7 @@ export function App() {
         setLevel(res.results.level)
         setMe(null)
         setScreen({ kind: 'results', results: res.results })
+        audio.play(res.results.levelUp || res.results.newBadges.length > 0 ? 'reward' : 'finish')
       } else {
         setScreen({ kind: 'question', question: res.question, pending: null, reveal: null })
       }
@@ -433,6 +450,7 @@ export function App() {
         onProgress={() => void openProgress()}
         onBoard={() => void openBoard('daily')}
         onRecover={me && !hasPlayed(me) ? () => void openProgress(true) : null}
+        sound={sound}
       />
     )
   } else if (screen.kind === 'results') {
@@ -448,6 +466,7 @@ export function App() {
         player={player}
         onJoin={saveNickname}
         onBoard={() => void openBoard(screen.results.mode === 'survival' ? 'survival' : 'daily')}
+        sound={sound}
       />
     )
   } else if (screen.kind === 'board') {
@@ -486,6 +505,7 @@ export function App() {
         pending={screen.pending}
         onAnswer={answer}
         onPause={goToStart}
+        sound={sound}
       >
         {screen.reveal && <RevealCard reveal={screen.reveal} language={language} onNext={next} onReport={report} />}
       </QuestionScreen>
