@@ -84,7 +84,7 @@ Before a Classic or Survival round, the player can narrow the movies by decade a
 
 | Filter | Options |
 |---|---|
-| Decade | 1970s and earlier, 1980s, 1990s, 2000s, 2010s. Older decades split out, and the 2020s appear, once they reach 10 movies [You, 2026-12-29] |
+| Decade | 1970s and earlier, 1980s, 1990s, 2000s, 2010s, 2020s. Older decades split out once they reach 10 movies [You, 2026-12-29] |
 | Classification | G, PG, PG-13, R, Not rated, each with its number of movies [You, 2026-12-29] |
 
 Rules [Proposed]:

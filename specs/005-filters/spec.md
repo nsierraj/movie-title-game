@@ -116,7 +116,8 @@ all movies.
 
 - **FR-001**: Before a Classic or Survival round the player MUST be able to choose any number of decades and any
   number of ratings. By default there MUST be no filter.
-- **FR-002**: The decades MUST be 1970s and earlier, 1980s, 1990s, 2000s and 2010s. The groups MUST be read from the config
+- **FR-002**: The decades MUST be 1970s and earlier, 1980s, 1990s, 2000s, 2010s and 2020s (added
+  2026-12-30, once they had 10 movies). The groups MUST be read from the config
   file, so one can be split or added as the catalog grows (constitution Principle V).
 - **FR-003**: The ratings MUST be the US ratings G, PG, PG-13, R and Not rated.
 - **FR-004**: Each option MUST show how many movies it has, and the screen MUST show how many match the whole
