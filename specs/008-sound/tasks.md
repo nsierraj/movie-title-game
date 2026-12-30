@@ -20,6 +20,10 @@
 - [X] T008 README.md, CLAUDE.md and the PRD
 - [X] T009 Full check
 
+## Phase 4: After the owner's phone check
+
+- [X] T012 Silent mode hint: src/ui/SoundButton.tsx, both locale files, tests/e2e/sound.spec.ts
+
 ## Owner tasks
 
 - [X] T010 **Owner task**: listen to the four sounds and approve them and the string

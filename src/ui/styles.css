@@ -846,13 +846,28 @@ dd {
   stroke-linecap: round;
 }
 
-.sound + .wordmark,
-.sound + .status-bar,
-.sound + .results .score {
+.sound ~ .wordmark,
+.sound ~ .status-bar,
+.sound ~ .results .score {
   padding-right: 44px;
 }
 
-.sound + .status-bar {
+.sound ~ .status-bar {
   min-height: 44px;
   align-content: center;
+}
+
+/* The hint shows below the first line. Empty, it cancels the screen's gap. */
+.sound ~ .wordmark,
+.sound ~ .status-bar {
+  order: -1;
+}
+
+.sound-hint {
+  padding-right: 44px;
+  color: var(--muted);
+}
+
+.sound-hint:empty {
+  margin-top: -16px;
 }

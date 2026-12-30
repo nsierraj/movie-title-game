@@ -16,6 +16,10 @@
 - Q: Which moments have a sound? → A: Right answer, wrong answer, end of a round, and a new badge or level.
 - Q: What are they like? → A: Soft chimes, made by the game's own code, with no audio files.
 
+### Session 2026-12-30
+
+- Q: An iPhone in silent mode mutes the game while its button shows sound on. What then? → A: Respect it, and show a hint.
+
 ## Purpose
 
 Short sounds make a right answer feel better and a finished round feel finished. They're for players who want them:
@@ -82,6 +86,7 @@ it's still off.
 - **FR-009**: A sound that fails MUST NOT delay or stop the game.
 - **FR-010**: The game MUST NOT download audio files or use third-party sounds.
 - **FR-011**: The button MUST fit at 320 pixels wide without hiding or moving the question's score line out of view.
+- **FR-012**: On an iPhone, turning sound on MUST say that silent mode mutes it, because the page can't tell when it does.
 
 ## Success Criteria *(mandatory)*
 
@@ -99,5 +104,5 @@ Music, a volume control, vibration, sounds on ordinary buttons, a choice of soun
 
 - Nothing on the server or in the database changes, so the release needs no backup.
 - The family playtest is running. With sound off at first, the game only changes by one button for those who ignore it.
-- Whether silent mode on an iPhone mutes the game depends on the browser, so it's part of the phone check.
+- An iPhone in silent mode mutes the game. The owner confirmed it in Safari on 2026-12-30.
 - The owner approves the English and Spanish text before it ships.
