@@ -1,6 +1,6 @@
 # Contract: strings
 
-**Status**: step 1 approved by the owner on 2026-12-30.
+**Status**: approved by the owner on 2026-12-30.
 
 ## Step 1
 

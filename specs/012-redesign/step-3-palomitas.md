@@ -29,4 +29,4 @@ text; before the answer locks the character always looks the same; with reduced 
 
 ## Owner tasks
 
-- [ ] Approve the new text, the screens and the release
+- [x] Approve the new text, the screens and the release
