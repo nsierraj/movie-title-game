@@ -27,4 +27,4 @@
 ## Owner tasks
 
 - [X] T010 **Owner task**: listen to the four sounds and approve them and the string
-- [ ] T011 **Owner task**: quickstart.md step 2 on a real phone
+- [X] T011 **Owner task**: quickstart.md step 2 on a real phone

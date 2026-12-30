@@ -28,6 +28,7 @@
     "test:e2e": "playwright test",
     "size": "node scripts/check-size.ts",
     "owner": "node scripts/owner.ts",
+    "review": "node scripts/review.ts",
     "prepare": "git config core.hooksPath .githooks"
   },
   "devDependencies": {

@@ -104,6 +104,9 @@ parameter properties).
 - The interface is American English and Mexican Spanish (tú) only. Spain's real titles are game
   content, tagged `es-ES`. Every string goes in both `src/i18n/en.ts` and `es.ts`, and in
   `contracts/locale-keys.md`.
+- The owner reviews movies with `npm run review` (`review/`, `scripts/review.ts`, `specs/009-review-tool/`): a page on
+  their Mac that saves to `catalog/movies.yaml`. Add researched movies as `draft`; the owner approves them there. The
+  tool runs the release check itself, so give a new rule plain words in `review/words.ts`.
 - Only `approved` movies reach players. Approval needs two independent sources for the Mexican title
   (TMDB alone doesn't count) and is the owner's decision, so never set a record to `approved`
   without it.
@@ -114,7 +117,7 @@ parameter properties).
   `movie-title-game-prd.md` defines product behavior. Each feature's spec, plan, contracts and
   `tasks.md` are in `specs/`; tick tasks off there and keep the contracts in step with the code.
 - `.specify/feature.json` is git-ignored. In a fresh clone, recreate it with
-  `{"feature_directory": "specs/008-sound"}`.
+  `{"feature_directory": "specs/009-review-tool"}`.
 - The pre-push hook runs gitleaks and blocks the push if it isn't installed.
 - `main` takes changes only through a pull request with `verify` and `e2e` passing. **Merging deploys**:
   migrations and the API first, then the page. Put `[skip ci]` in the merge message of a docs-only

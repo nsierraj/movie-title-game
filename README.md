@@ -46,6 +46,7 @@ Requires Node 26 or later.
 | `npm run build:fixture` | Production build of the test catalog (works before the real catalog exists) |
 | `npm run preview` | Serves `dist/` |
 | `npm run size` | Fails if the shipped JavaScript is over 50 KB gzipped, or if a movie title is in it |
+| `npm run review` | The catalog review tool: opens a page on this computer to approve, edit or reject movies. Saves to `catalog/movies.yaml` |
 | `npm run owner -- <command>` | The owner's tools: title reports, data export and deletion, the exit test, daily challenge stats, removing nicknames. Add `--local` for the local database |
 | `npm run catalog:import` | One-time import of the starter markdown into `catalog/movies.yaml` (done 2026-12-27; the source is in `docs/archive/`, and the import refuses to overwrite) |
 
@@ -82,6 +83,8 @@ skipped until the Cloudflare setup in
 
 - Recovery code: [spec](specs/007-recovery-code/spec.md), [plan](specs/007-recovery-code/plan.md),
   [tasks](specs/007-recovery-code/tasks.md), [quickstart](specs/007-recovery-code/quickstart.md)
+- Catalog review tool: [spec](specs/009-review-tool/spec.md), [plan](specs/009-review-tool/plan.md),
+  [tasks](specs/009-review-tool/tasks.md), [quickstart](specs/009-review-tool/quickstart.md)
 - Sound: [spec](specs/008-sound/spec.md), [plan](specs/008-sound/plan.md),
   [tasks](specs/008-sound/tasks.md), [quickstart](specs/008-sound/quickstart.md)
 - Titles I missed: [spec](specs/006-missed-titles/spec.md), [plan](specs/006-missed-titles/plan.md),
