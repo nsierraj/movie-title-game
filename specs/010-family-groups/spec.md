@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-30
 
-**Status**: Draft, waiting for the owner's approval
+**Status**: Approved by the owner on 2026-12-30; in progress
 
 **Input**: "Private family groups", from the "later" list in PRD section 7. The owner chose it on 2026-12-30.
 
@@ -150,7 +150,7 @@ boards of group against group; all-time boards; badges for groups; and a list of
 
 ## Rules this changes
 
-The project's rules need two changes, which only the owner can approve:
+The owner approved two changes to the project's rules on 2026-12-30:
 
 - **PRD section 7**: private family groups move from "later" into scope.
 - **Constitution, Privacy** (version 1.3.0): "store only a nickname, a random device ID, scores and answers" also allows a

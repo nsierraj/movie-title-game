@@ -5,7 +5,7 @@ A bilingual quiz about what American movies are called in Mexico.
 | | |
 |---|---|
 | Owner | Amado Sierra |
-| Status | v1.10, 2026-12-30 |
+| Status | v1.11, 2026-12-30 |
 | Next step | Step 3 (section 13) is built: daily challenge, sharing, leaderboards, filters and 173 movies are live. Next: the exit test and cost check due 2027-01-11 |
 
 **How to read this.** Items marked **[You]** are your answers. Items marked **[Proposed]** are defaults that stand unless you change them. **[TBD]** means nobody knows yet.
@@ -184,7 +184,9 @@ F9 is a page on the owner's Mac (`npm run review`, `specs/009-review-tool/`), no
 
 **Should have:** all built. The "titles I missed" list (`specs/006-missed-titles/`), the recovery code that brings progress to another device (`specs/007-recovery-code/`), and sound with a mute button, off until the player turns it on (`specs/008-sound/`).
 
-**Later:** a locked kids mode, hints, private family groups, timed mode, themed weeks (Christmas, Disney, horror) and titles from other countries.
+**Added after launch:** private family groups (`specs/010-family-groups/`): anyone can create a group and invite people with a link or code, each group has its own daily and Survival leaderboards, and a player can stay off the public one. [You, 2026-12-30]
+
+**Later:** a locked kids mode, hints, timed mode, themed weeks (Christmas, Disney, horror) and titles from other countries.
 
 ## 8. Platform and technical constraints
 
@@ -198,7 +200,7 @@ F9 is a page on the owner's Mac (`npm run review`, `specs/009-review-tool/`), no
 
 ## 9. Privacy
 
-The game stores a nickname, a random device ID, scores and answers. No email and no real name required. Nicknames pass a basic word filter in both languages, and you can delete any entry. The app says all this on its About page.
+The game stores a nickname, a random device ID, scores, answers, and the names and members of private groups. No email and no real name required. Nicknames and group names pass a basic word filter in both languages, and you can delete any entry. The app says all this on its About page.
 
 Without a login, progress belongs to one browser. Clearing it wipes XP and badges unless the player saved a recovery code, which brings everything back on any device. Whoever has the code can play as that player.
 
