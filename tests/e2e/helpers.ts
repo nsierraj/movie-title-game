@@ -26,12 +26,12 @@ export function correctIndex(q: { choices: { correct: boolean }[] }): number {
 }
 
 export const label = {
-  play: /^(Play|Jugar)$/,
   next: /^(Next movie|Siguiente película|See results|Ver resultados)$/,
 }
 
-/** Play on the start screen, not the menu's. */
-export const playButton = (page: Page) => page.getByTestId('start').getByRole('button', { name: label.play })
+/** The start screen's button for a mode, which starts it right away. */
+export const playButton = (page: Page, mode: 'classic' | 'survival' = 'classic') =>
+  page.getByTestId('start').getByRole('button', { name: mode === 'classic' ? /^(Classic|Clásico) / : /^(Survival|Supervivencia) / })
 
 export type Section = 'Play' | 'Leaderboard' | 'Progress' | 'More' | 'Jugar' | 'Tabla' | 'Progreso' | 'Más'
 export const menu = (page: Page, name: Section) => page.getByTestId('menu').getByRole('button', { name, exact: true })

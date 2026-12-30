@@ -5,7 +5,6 @@ export const en = {
   'start.chooseLanguage': 'Which language do you want to start in?',
   'start.english': 'English',
   'start.spanish': 'Español',
-  'start.play': 'Play',
   'start.about': 'About this game',
   'about.body':
     "What the game stores: a random ID for this device, your answers, the hints you use, scores, level, badges, daily results and streak, and any titles you report, on the game's server. If you join the leaderboards, it also stores the nickname you choose, which anyone with the link can see. If you're in a private group, it stores the group's name and who is in it. Only its members see who's in it and their scores, and only your groups see your nickname if you stay off the public leaderboard. All of this is optional, and you can leave on the leaderboard screen. No real name, email or login. Your progress belongs to this browser on this device, unless you save a recovery code. The game stores that code too, and anyone who has it can play as you. Without one, clearing the browser's data loses your progress.",

@@ -85,7 +85,8 @@ skipped until the Cloudflare setup in
 
 ## Design documents
 
-- Redesign, in three steps: [design](specs/012-redesign/design.md), [step 1, the menu](specs/012-redesign/step-1-menu.md)
+- Redesign, in three steps: [design](specs/012-redesign/design.md), [step 1, the menu](specs/012-redesign/step-1-menu.md),
+  [step 2, the new look](specs/012-redesign/step-2-look.md)
 - Hints: [spec](specs/011-hints/spec.md), [plan](specs/011-hints/plan.md), [tasks](specs/011-hints/tasks.md),
   [quickstart](specs/011-hints/quickstart.md)
 - Private groups: [spec](specs/010-family-groups/spec.md), [plan](specs/010-family-groups/plan.md),

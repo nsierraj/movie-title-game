@@ -55,13 +55,15 @@ export function FilterPicker({ language, choice, counts, onChange, open, onToggl
 
   return (
     <section class="filters" aria-label={t(language, 'filter.open')} data-testid="filters">
-      <p data-testid="filter-summary">
-        {filtered ? <strong>{format(language, 'filter.active', { choices: names })}</strong> : t(language, 'filter.all')}
-      </p>
+      <div class="filter-line">
+        <p data-testid="filter-summary">
+          {filtered ? <strong>{format(language, 'filter.active', { choices: names })}</strong> : t(language, 'filter.all')}
+        </p>
+        <button class="text-button" type="button" ref={toggleRef} aria-expanded={open} aria-controls="filter-options" onClick={onToggle}>
+          {t(language, 'filter.open')}
+        </button>
+      </div>
       {filtered && !tooFew && <p class="muted">{t(language, 'filter.note')}</p>}
-      <button class="text-button" type="button" ref={toggleRef} aria-expanded={open} aria-controls="filter-options" onClick={onToggle}>
-        {t(language, 'filter.open')}
-      </button>
       {open && (
         <div id="filter-options" class="filter-options">
           <p class="muted">{t(language, 'filter.scope')}</p>

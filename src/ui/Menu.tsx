@@ -18,7 +18,7 @@ export function Menu({ language, current, onGo }: Props) {
     <nav class="menu" aria-label={t(language, 'nav.label')} data-testid="menu">
       {(Object.keys(ICONS) as Section[]).map((section) => (
         <button key={section} type="button" aria-current={section === current ? 'page' : undefined} onClick={() => onGo(section)}>
-          <svg class={section} viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <svg class={`icon-${section}`} viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
             <path d={ICONS[section]} />
           </svg>
           {t(language, `nav.${section}`)}

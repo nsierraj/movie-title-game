@@ -95,8 +95,7 @@ test('declining shrinks the offer to a link for good', async ({ page }, info) =>
 test('Survival has its own board, and Classic none', async ({ page }, info) => {
   const now = at(info, '05-10')
   await open(page, now)
-  await page.getByRole('radio', { name: 'Survival' }).check()
-  await playButton(page).click()
+  await playButton(page, 'survival').click()
   await expect(page.getByTestId('question')).toBeVisible()
   while ((await page.getByTestId('results').count()) === 0) await answerAndContinue(page, 0)
   await join(page, named(info, 'Zoe'))
@@ -109,7 +108,6 @@ test('Survival has its own board, and Classic none', async ({ page }, info) => {
   await expect(page.getByTestId('board-empty')).toBeVisible()
 
   await open(page, now)
-  await page.getByRole('radio', { name: 'Classic' }).check()
   await playButton(page).click()
   for (let i = 0; i < 10; i++) await answerAndContinue(page, 0)
   await expect(page.getByTestId('results')).toBeVisible()

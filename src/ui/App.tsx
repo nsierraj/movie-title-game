@@ -8,7 +8,7 @@ import type { BoardKind } from '../game/board.ts'
 import type { FilterChoice, MovieCounts } from '../game/filter.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { langTag, t, type MessageKey } from '../i18n/index.ts'
-import { clearLegacy, loadFilters, loadLanguage, loadMode, loadResultsShown, loadSound, saveBoardGroup, saveFilters, saveLanguage, saveMode, saveResultsShown, saveSound, type Mode } from '../storage/device.ts'
+import { clearLegacy, loadFilters, loadLanguage, loadResultsShown, loadSound, saveBoardGroup, saveFilters, saveLanguage, saveResultsShown, saveSound, type Mode } from '../storage/device.ts'
 import { BoardScreen } from './BoardScreen.tsx'
 import { config } from './config.ts'
 import { ConnectionBanner } from './ConnectionBanner.tsx'
@@ -127,7 +127,6 @@ const CODE_ERRORS: Record<string, MessageKey> = {
 
 export function App() {
   const [language, setLanguage] = useState<StartLanguage>(() => loadLanguage() ?? DEFAULT_LANGUAGE)
-  const [mode, setMode] = useState<Mode>(loadMode)
   const [filters, setFilters] = useState<FilterChoice>(() => loadFilters(config.filters.decades.map((d) => d.id)))
   const [counts, setCounts] = useState<MovieCounts | null>(null)
   const [screen, setScreen] = useState<Screen>(firstScreen)
@@ -138,8 +137,8 @@ export function App() {
   const [player, setPlayer] = useState<Player | null>(null)
   /** The Classic or Survival round to go on with. */
   const [saved, setSavedState] = useState<SavedRound | null>(null)
-  /** Play was pressed with a round saved. */
-  const [asking, setAsking] = useState(false)
+  /** The mode chosen with a round saved. */
+  const [asking, setAsking] = useState<Mode | null>(null)
   /** The latest results, for its screen and for Back from the leaderboard. */
   const [results, setResults] = useState<Results | null>(null)
   /** Badges earned outside a round, for the start screen's note. */
@@ -246,7 +245,7 @@ export function App() {
       setMe(null) // the daily's status and the points are out of date
     }
     if (from.kind === 'start' && next.kind !== 'start') setNews([]) // seen
-    setAsking(false)
+    setAsking(null)
     const at = placeOf(next)
     const here = placeNow()
     // A round, its results on the way to another, and a group leave no entry of their own to come back to.
@@ -382,15 +381,13 @@ export function App() {
     if (busy) return
     const at = visit.current
     chooseLanguage(language)
-    setMode(chosen)
-    saveMode(chosen)
     setBusy(true)
     try {
       await ready.current
       if (visit.current !== at) return // the session opened the round left unfinished, or the player moved on
       if (now.current.saved && !drop) {
         if (screen.kind !== 'start') open({ kind: 'start' })
-        setAsking(true)
+        setAsking(chosen)
         return
       }
       const question = await client.post<QuestionView>('/v1/rounds', { mode: chosen, lang: language, filter: filters, seed: seedFromUrl() })
@@ -415,7 +412,7 @@ export function App() {
       if (visit.current !== at) return
       if ('question' in current || 'reveal' in current) return show(current)
       // It ended or was replaced in another tab.
-      setAsking(false)
+      setAsking(null)
       setSaved(null)
       await startSession(false)
     } catch (err) {
@@ -639,15 +636,13 @@ export function App() {
       <StartScreen
         language={language}
         onLanguageChange={chooseLanguage}
-        mode={mode}
-        onModeChange={setMode}
         filters={filters}
         onFiltersChange={(choice) => {
           setFilters(choice)
           saveFilters(choice)
         }}
         counts={counts}
-        onPlay={() => void play(mode)}
+        onPlay={(mode) => void play(mode)}
         level={level}
         daily={me?.daily ?? null}
         onDaily={playDaily}
@@ -658,8 +653,8 @@ export function App() {
         saved={saved}
         onContinue={() => void continueRound()}
         asking={asking}
-        onDrop={() => void play(mode, true)}
-        onKeep={() => setAsking(false)}
+        onDrop={() => asking && void play(asking, true)}
+        onKeep={() => setAsking(null)}
       />
     )
   } else if (screen.kind === 'results' && results) {

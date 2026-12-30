@@ -64,7 +64,7 @@ export function QuestionScreen({ language, question, reveal, pending, onAnswer, 
   return (
     <main class="screen" data-testid="question">
       <SoundButton language={language} sound={sound} />
-      <StatusBar language={language} idx={question.idx} total={question.total} hud={hud} />
+      <StatusBar language={language} idx={question.idx} total={question.total} hud={hud} answered={locked} />
       <div class="prompt">
         <h1 class="title" lang={question.prompt.lang} tabIndex={-1} ref={heading} data-testid="prompt-title">
           {question.prompt.title}

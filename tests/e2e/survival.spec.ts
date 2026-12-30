@@ -19,24 +19,21 @@ async function choose(page: Page, right: boolean) {
 async function startSurvival(page: Page) {
   await openStart(page)
   await page.getByLabel('English', { exact: true }).check()
-  await page.getByRole('radio', { name: 'Survival' }).check()
-  await playButton(page).click()
+  await playButton(page, 'survival').click()
   await expect(page.getByTestId('question')).toBeVisible()
 }
 
 test('choose Survival with the keyboard and see the lives', async ({ page }) => {
   await openStart(page)
   await page.getByLabel('English', { exact: true }).check()
-  const classic = page.getByRole('radio', { name: 'Classic' })
-  await expect(classic).toBeChecked()
-  await expect(classic).toHaveAccessibleDescription('10 movies, easy to hard.')
+  const classic = playButton(page)
+  await expect(classic).toHaveAccessibleName('Classic 10 movies, easy to hard.')
   await classic.focus()
-  await page.keyboard.press('ArrowDown')
-  const survival = page.getByRole('radio', { name: 'Survival' })
-  await expect(survival).toBeChecked()
-  await expect(survival).toHaveAccessibleDescription('Keep going until you miss 3.')
+  await page.keyboard.press('Tab')
+  const survival = playButton(page, 'survival')
+  await expect(survival).toBeFocused()
+  await expect(survival).toHaveAccessibleName('Survival Keep going until you miss 3.')
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
-  await playButton(page).focus()
   await page.keyboard.press('Enter')
 
   await expect(page.getByTestId('question')).toBeVisible()
@@ -47,7 +44,7 @@ test('choose Survival with the keyboard and see the lives', async ({ page }) => 
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 })
 
-test('three misses end the run, and the mode is remembered', async ({ page }) => {
+test('three misses end the run, and another can start', async ({ page }) => {
   await startSurvival(page)
   await choose(page, true)
   await expect(page.getByTestId('life-lost')).toHaveCount(0)
@@ -66,8 +63,7 @@ test('three misses end the run, and the mode is remembered', async ({ page }) =>
 
   await page.reload()
   await expect(page.getByTestId('start')).toBeVisible()
-  await expect(page.getByRole('radio', { name: 'Survival' })).toBeChecked()
-  await playButton(page).click()
+  await playButton(page, 'survival').click()
   await expect(page.getByTestId('hud-lives')).toBeVisible()
 })
 

@@ -119,7 +119,7 @@ export function BoardScreen({ language, initial, player, load, onSave, onLeave, 
         {tab('survival')}
       </div>
 
-      <div class="results" role="status" data-testid="board-status">
+      <div class="board-status" role="status" data-testid="board-status">
         {failed && <p>{t(language, 'board.failed')}</p>}
         {!view && !failed && <p>{t(language, 'net.loading')}</p>}
         {view?.you && (
@@ -140,7 +140,7 @@ export function BoardScreen({ language, initial, player, load, onSave, onLeave, 
       )}
 
       {view && (
-        <section class="board" aria-label={t(language, kind === 'daily' ? 'board.daily' : 'board.survival')}>
+        <section class={view.rows.length > 0 ? 'board card' : 'board'} aria-label={t(language, kind === 'daily' ? 'board.daily' : 'board.survival')}>
           <p class="muted" data-testid="board-closes">
             {format(language, 'board.closes', { time: closingTime(language, view.closesAt) })}
           </p>

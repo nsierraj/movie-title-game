@@ -10,6 +10,10 @@
   --line: #d8d2df;
   --rosa: #d6006f; /* rosa mexicano */
   --rosa-ink: #ffffff;
+  --rosa-edge: #a10053;
+  --sun: #ffc21a;
+  --sun-edge: #d99a00;
+  --teal: #007f7a;
   --board: #2a2036;
   --board-groove: #352a43;
   --bulb: #fff6e0;
@@ -108,26 +112,70 @@ dd {
   color: var(--muted);
 }
 
-/* Buttons */
+/* Buttons, and anything else to press: a solid lower edge that goes down with the finger. */
+.button,
+.board-tab,
+.mode,
+.choice,
+.sound-row {
+  --edge: var(--line);
+  margin-bottom: 4px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--edge);
+  font: inherit;
+  cursor: pointer;
+}
+
+:is(.button, .board-tab, .mode, .choice, .sound-row):active:not([aria-disabled='true']) {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
 .button {
+  --edge: var(--rosa-edge);
   display: block;
   width: 100%;
-  min-height: 50px;
-  padding: 12px 18px;
-  border: 2px solid var(--rosa);
-  border-radius: 999px;
-  font: inherit;
+  min-height: 52px;
+  padding: 11px 18px;
+  border-color: var(--rosa);
   font-weight: 700;
   font-size: 1.05rem;
-  cursor: pointer;
   background: var(--rosa);
   color: var(--rosa-ink);
 }
 
 .button.quiet {
-  background: transparent;
+  --edge: var(--line);
+  background: var(--surface);
   color: var(--ink);
   border-color: var(--line);
+}
+
+.card,
+.daily,
+.board-note,
+.results {
+  padding: 16px;
+  border-radius: 20px;
+}
+
+.card,
+.board-note,
+.results {
+  border: 2px solid var(--line);
+  background: var(--surface);
+}
+
+.card {
+  display: grid;
+  gap: 10px;
+}
+
+.card h2 {
+  font-size: 1.15rem;
 }
 
 .text-button {
@@ -149,62 +197,51 @@ dd {
   cursor: default;
 }
 
-/* Start: language picker */
-.mode-picker {
-  border: none;
-  margin: 0;
-  padding: 0;
+/* Start: the two modes. */
+.modes {
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 12px;
 }
 
-.mode-picker legend {
-  padding: 0;
-  margin-bottom: 10px;
-  font-size: 1.15rem;
-  font-weight: 650;
-}
-
-.mode-option:has(input:checked) {
-  border-color: var(--rosa);
-}
-
-.mode-option input {
-  width: 22px;
-  height: 22px;
-  margin: 0;
-  accent-color: var(--rosa);
-}
-
-.mode-option {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 56px;
-  padding: 10px 16px;
-  border: 2px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  cursor: pointer;
-}
-
-.mode-text {
+.mode {
   display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 14px;
+  text-align: left;
+  line-height: 1.3;
 }
 
 .mode-name {
-  font-weight: 650;
+  font-family: var(--marquee);
+  font-stretch: condensed;
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.1;
 }
 
-.mode-description {
-  color: var(--muted);
-  font-size: 0.95rem;
+.mode svg {
+  box-sizing: content-box;
+  padding: 9px;
+  margin-bottom: 4px;
+  border-radius: 14px;
+  background: var(--sun);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.mode.survival svg {
+  background: var(--teal);
+  color: #fff;
+  fill: currentColor;
 }
 
 .about {
-  padding: 12px 14px;
-  border-left: 4px solid var(--rosa);
-  background: var(--surface);
+  overflow-wrap: anywhere;
 }
 
 /* Question */
@@ -247,16 +284,10 @@ dd {
   width: 100%;
   min-height: 52px;
   padding: 11px 14px;
-  border: 2px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.3;
   text-align: left;
-  cursor: pointer;
 }
 
 .choice-body {
@@ -280,11 +311,13 @@ dd {
 }
 
 .choice.is-correct {
+  --edge: var(--right);
   border-color: var(--right);
   background: var(--right-bg);
 }
 
 .choice.is-wrong-pick {
+  --edge: var(--wrong);
   border-color: var(--wrong);
   background: var(--wrong-bg);
 }
@@ -324,7 +357,7 @@ dd {
 
 .marquee {
   padding: 14px 16px 16px;
-  border-radius: 6px;
+  border-radius: 14px;
   color: var(--bulb);
   background-color: var(--board);
   background-image: repeating-linear-gradient(
@@ -468,6 +501,23 @@ dd {
   font-size: 0.95rem;
 }
 
+/* The first line leaves room for the sound button; the bar fills what is left of it. */
+.round-bar {
+  flex: 1 0 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: #e0d9e8;
+  overflow: hidden;
+}
+
+.round-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--sun);
+  box-shadow: inset 0 -4px 0 var(--sun-edge);
+}
+
 .status-bar .progress {
   margin: 0;
 }
@@ -495,13 +545,15 @@ dd {
 }
 
 .level-bar {
-  height: 0.75rem;
+  height: 1rem;
   border-radius: 999px;
   background: var(--line);
   overflow: hidden;
 }
 
 .level-bar-fill {
+  border-radius: 999px;
+  box-shadow: inset 0 -4px 0 var(--rosa-edge);
   display: block;
   height: 100%;
   background: var(--rosa);
@@ -518,6 +570,7 @@ dd {
 
 /* Taken out by a hint: struck through and labeled, not only dimmed. */
 .choice.is-removed {
+  box-shadow: none;
   border-style: dashed;
   background: none;
   color: var(--muted);
@@ -538,12 +591,23 @@ dd {
   gap: 0.5rem;
 }
 
+.board-status {
+  display: grid;
+  gap: 8px;
+}
+
 .results p {
   margin: 0;
 }
 
 .hearts {
   color: var(--rosa);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.hearts.lost {
+  color: var(--muted);
 }
 
 .life-lost {
@@ -557,43 +621,112 @@ dd {
   font-size: 1.15rem;
 }
 
+/* As many as fit, three across on a phone. */
 .badges {
-  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr));
+  gap: 12px 8px;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
-.badge {
-  padding: 10px 0 10px 14px;
-  border-left: 4px solid var(--line);
+.badges button {
+  display: grid;
+  align-content: start;
+  width: 100%;
+  height: 100%;
+  padding: 6px 2px;
+  border: none;
+  border-radius: 14px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  cursor: pointer;
 }
 
-.badge.is-earned {
-  border-left-color: var(--rosa);
+.badge-picture {
+  display: block;
+  width: min(100%, 84px);
+  margin: 0 auto 6px;
 }
 
-.badge + .badge {
-  margin-top: 8px;
+/* On the whole picture: Safari ignores a filter on part of one. */
+.badge-picture.is-locked {
+  filter: grayscale(1);
 }
 
-.badge-name {
-  font-weight: 700;
+@media (min-width: 800px) {
+  .badges {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .badge-status {
   color: var(--muted);
-  font-size: 0.95rem;
 }
 
-.is-earned .badge-status {
+.badge-status.is-earned {
   color: var(--right);
   font-weight: 650;
 }
 
+.with-badge {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.with-badge .badge-picture {
+  margin: 0;
+}
+
+/* A panel over the screen: from the bottom on a phone, in the middle on a computer. */
+.sheet {
+  width: 100%;
+  max-width: 32rem;
+  max-height: 85dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: none;
+  border-radius: 24px 24px 0 0;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.sheet::backdrop {
+  background: rgb(33 26 44 / 55%);
+}
+
+.sheet > div {
+  display: grid;
+  gap: 8px;
+  padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.sheet .badge-picture {
+  width: 140px;
+}
+
+.sheet .button {
+  margin-top: 10px;
+}
+
 .news {
   padding: 10px 14px 2px;
-  border-left: 4px solid var(--rosa);
+  border: 2px solid var(--rosa);
+  border-radius: 20px;
   background: var(--surface);
+}
+
+.news p + p {
+  margin-top: 8px;
 }
 
 /* The empty note takes no room: cancel the screen's gap. */
@@ -608,21 +741,44 @@ dd {
   /* Room for the usual state, so Play doesn't move when the card fills in. */
   min-height: 11rem;
   align-content: start;
-  padding: 14px 16px 16px;
-  border: 2px solid var(--rosa);
+  position: relative;
+  padding: 24px 22px 20px;
+  border: 4px solid var(--rosa);
+  background: var(--board);
+  color: var(--bulb);
+}
+
+/* The marquee's lights. */
+.daily::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 4px dotted #ffd76a;
   border-radius: 12px;
-  background: var(--surface);
+  pointer-events: none;
 }
 
 .daily h2 {
-  font-size: 1.15rem;
+  font-family: var(--marquee);
+  font-stretch: condensed;
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+.daily .muted {
+  color: var(--bulb-dim);
+}
+
+/* Blue on the dark board can't be seen. */
+.daily :focus-visible {
+  outline-color: var(--bulb);
 }
 
 .daily-unfinished {
   display: grid;
   gap: 8px;
   padding-left: 12px;
-  border-left: 4px solid var(--line);
+  border-left: 4px solid var(--bulb-dim);
 }
 
 .marks {
@@ -662,13 +818,6 @@ dd {
   gap: 8px;
 }
 
-.board-note {
-  padding: 14px 16px;
-  border: 2px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-}
-
 .board-note h2 {
   font-size: 1.15rem;
   overflow-wrap: anywhere;
@@ -688,16 +837,11 @@ dd {
 .board-tab {
   min-height: 50px;
   padding: 8px 12px;
-  border: 2px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+  font-weight: 700;
 }
 
 .board-tab[aria-pressed='true'] {
+  --edge: var(--rosa-edge);
   border-color: var(--rosa);
   background: var(--rosa);
   color: var(--rosa-ink);
@@ -738,7 +882,7 @@ dd {
 }
 
 .board-table .is-you {
-  background: var(--surface);
+  background: #fdeaf4;
   box-shadow: inset 4px 0 0 var(--rosa);
 }
 
@@ -751,7 +895,7 @@ dd {
   min-height: 50px;
   padding: 10px 14px;
   border: 2px solid var(--muted);
-  border-radius: 12px;
+  border-radius: 16px;
   background: var(--surface);
   color: var(--ink);
   font: inherit;
@@ -794,7 +938,7 @@ dd {
   min-height: 50px;
   padding: 10px 44px 10px 14px;
   border: 2px solid var(--muted);
-  border-radius: 12px;
+  border-radius: 16px;
   background: var(--surface);
   color: var(--ink);
   font: inherit;
@@ -855,6 +999,19 @@ dd {
 }
 
 /* Filters on the start screen. */
+.filter-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 10px;
+  padding: 4px 12px;
+  font-size: 0.95rem;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
 .filters,
 .filter-options {
   display: grid;
@@ -887,7 +1044,7 @@ dd {
   min-height: 48px;
   padding: 8px 12px;
   border: 2px solid var(--line);
-  border-radius: 12px;
+  border-radius: 16px;
   background: var(--surface);
   cursor: pointer;
 }
@@ -929,6 +1086,12 @@ dd {
   stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
+}
+
+/* On the results it goes inside the card. */
+.sound:has(~ .results) {
+  top: 14px;
+  right: 8px;
 }
 
 .sound ~ .status-bar,
@@ -1001,7 +1164,7 @@ dd {
   stroke-linejoin: round;
 }
 
-.menu .more {
+.menu .icon-more {
   stroke-width: 4;
 }
 
@@ -1090,9 +1253,10 @@ dd {
   outline-offset: 2px;
 }
 
-/* The saved round: the daily's card, without the room it keeps for its states. */
+/* The saved round stands out from the other cards. */
 .saved {
-  min-height: 0;
+  border-color: var(--sun-edge);
+  background: #fff6d9;
 }
 
 /* Sound in the More section. */
@@ -1103,13 +1267,7 @@ dd {
   width: 100%;
   min-height: 56px;
   padding: 10px 16px;
-  border: 2px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
   font-weight: 700;
-  cursor: pointer;
 }
 
 .sound-row path + path {

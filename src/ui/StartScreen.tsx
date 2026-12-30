@@ -4,6 +4,7 @@ import type { FilterChoice, MovieCounts } from '../game/filter.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { format, t, type MessageKey } from '../i18n/index.ts'
 import type { Mode } from '../storage/device.ts'
+import { Badge } from './Badge.tsx'
 import { levelLabel } from './config.ts'
 import { DailyCard } from './DailyCard.tsx'
 import { FilterPicker, filterState } from './FilterPicker.tsx'
@@ -14,14 +15,11 @@ type Props = {
   /** Interface language and preselected option: the saved one, else Spanish. */
   language: StartLanguage
   onLanguageChange: (lang: StartLanguage) => void
-  /** The mode last played, Classic on a first visit. Saved on Play. */
-  mode: Mode
-  onModeChange: (mode: Mode) => void
   filters: FilterChoice
   onFiltersChange: (choice: FilterChoice) => void
   /** Movies per decade and rating; null until the session call returns. */
   counts: MovieCounts | null
-  onPlay: () => void
+  onPlay: (mode: Mode) => void
   /** Shown only after the first finished round; null until the session call returns. */
   level: LevelView | null
   /** Today's challenge; null until the session call returns. */
@@ -37,18 +35,19 @@ type Props = {
   /** The Classic or Survival round left unfinished. */
   saved: Saved | null
   onContinue: () => void
-  /** Play was pressed with a round saved: ask before dropping it. */
-  asking: boolean
+  /** The mode chosen with a round saved: ask before dropping it. */
+  asking: Mode | null
   onDrop: () => void
   onKeep: () => void
 }
+
+const CLAPPER = 'M4 9.5h16V19H4ZM4 9.5l-.8-3.7L18.5 3l.8 3.7ZM9 4.8l2 3.3M14 3.9l2 3.3'
+const HEART = 'M12 20S4 15 4 9.5A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 8 1.5C20 15 12 20 12 20Z'
 
 /** contracts/ui-screens.md "Start". */
 export function StartScreen({
   language,
   onLanguageChange,
-  mode,
-  onModeChange,
   filters,
   onFiltersChange,
   counts,
@@ -70,9 +69,10 @@ export function StartScreen({
   const focusTarget = useRef<HTMLInputElement>(null)
   const filterToggle = useRef<HTMLButtonElement>(null)
   const filterStatus = useRef<HTMLDivElement>(null)
-  const playButton = useRef<HTMLButtonElement>(null)
+  const modes = useRef<HTMLDivElement>(null)
   const question = useRef<HTMLParagraphElement>(null)
-  const wasAsking = useRef(false)
+  /** The mode asked about, whose button gets the focus back. */
+  const asked = useRef<Mode | null>(null)
 
   useEffect(() => {
     // The preselected language option.
@@ -86,8 +86,8 @@ export function StartScreen({
   // Before the paint, so the focus never falls on the page between the two.
   useLayoutEffect(() => {
     if (asking) question.current?.focus()
-    else if (wasAsking.current) playButton.current?.focus()
-    wasAsking.current = asking
+    else if (asked.current) modes.current?.querySelector<HTMLElement>(`[value=${asked.current}]`)?.focus()
+    asked.current = asking
   }, [asking])
 
   function dismiss() {
@@ -101,32 +101,25 @@ export function StartScreen({
     if (choice.decades.length + choice.ratings.length === 0 && document.activeElement?.tagName === 'BUTTON') filterToggle.current?.focus()
   }
 
-  function play() {
-    if (!filterState(filters, counts).tooFew) return onPlay()
+  function play(mode: Mode) {
+    if (!filterState(filters, counts).tooFew) return onPlay(mode)
     setFiltersOpen(true)
     filterStatus.current?.focus()
   }
 
-  const modeOption = (value: Mode) => (
-    <label class="mode-option">
-      <input
-        type="radio"
-        name="mode"
-        value={value}
-        checked={mode === value}
-        aria-labelledby={`mode-${value}`}
-        aria-describedby={`mode-${value}-description`}
-        onChange={() => onModeChange(value)}
-      />
-      <span class="mode-text">
-        <span class="mode-name" id={`mode-${value}`}>
-          {t(language, `mode.${value}`)}
-        </span>
-        <span class="mode-description" id={`mode-${value}-description`}>
-          {t(language, `mode.${value}.description`)}
-        </span>
-      </span>
-    </label>
+  const modeButton = (value: Mode, icon: string) => (
+    <button
+      class={`mode ${value}`}
+      type="button"
+      value={value}
+      aria-disabled={busy ? 'true' : 'false'}
+      onClick={() => play(value)}
+    >
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+        <path d={icon} />
+      </svg>
+      <span class="mode-name">{t(language, `mode.${value}`)}</span> <span>{t(language, `mode.${value}.description`)}</span>
+    </button>
   )
 
   return (
@@ -142,7 +135,10 @@ export function StartScreen({
         {/* Always in the page, so a note that arrives after the session call is announced. */}
         <div role="status">
           {news.map((id) => (
-            <p key={id}>{format(language, 'progress.newSinceLastTime', { name: t(language, `badge.${id}.name` as MessageKey) })}</p>
+            <p key={id} class="with-badge">
+              <Badge id={id} earned />
+              {format(language, 'progress.newSinceLastTime', { name: t(language, `badge.${id}.name` as MessageKey) })}
+            </p>
           ))}
         </div>
         {news.length > 0 && (
@@ -158,23 +154,8 @@ export function StartScreen({
       )}
       {saved && <SavedRound language={language} saved={saved} busy={busy} onContinue={onContinue} />}
       <DailyCard language={language} daily={daily} busy={busy} onPlay={onDaily} />
-      <fieldset class="mode-picker">
-        <legend>{t(language, 'start.chooseMode')}</legend>
-        {modeOption('classic')}
-        {modeOption('survival')}
-      </fieldset>
-      <FilterPicker
-        language={language}
-        choice={filters}
-        counts={counts}
-        onChange={changeFilters}
-        open={filtersOpen}
-        onToggle={() => setFiltersOpen(!filtersOpen)}
-        toggleRef={filterToggle}
-        statusRef={filterStatus}
-      />
       {asking ? (
-        <section class="board-note" aria-labelledby="drop-question">
+        <section class="board-note asking" aria-labelledby="drop-question">
           <p id="drop-question" tabIndex={-1} ref={question} data-testid="question-note">
             {t(language, 'saved.ask')}
           </p>
@@ -189,10 +170,21 @@ export function StartScreen({
           </button>
         </section>
       ) : (
-        <button class="button" type="button" ref={playButton} onClick={play} aria-disabled={busy ? 'true' : 'false'}>
-          {busy ? t(language, 'net.loading') : t(language, 'start.play')}
-        </button>
+        <div class="modes" role="group" aria-label={t(language, 'start.chooseMode')} ref={modes}>
+          {modeButton('classic', CLAPPER)}
+          {modeButton('survival', HEART)}
+        </div>
       )}
+      <FilterPicker
+        language={language}
+        choice={filters}
+        counts={counts}
+        onChange={changeFilters}
+        open={filtersOpen}
+        onToggle={() => setFiltersOpen(!filtersOpen)}
+        toggleRef={filterToggle}
+        statusRef={filterStatus}
+      />
     </main>
   )
 }
