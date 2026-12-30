@@ -17,4 +17,4 @@
 
 - [X] T011 **Owner task**: approve the strings
 - [x] T012 **Owner task**: back up the live database before the merge, and compare after
-- [ ] T013 **Owner task**: quickstart.md step 2 on real devices
+- [X] T013 **Owner task**: quickstart.md step 2 on real devices

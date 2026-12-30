@@ -23,4 +23,4 @@
 ## Owner tasks
 
 - [X] T010 **Owner task**: approve the strings
-- [ ] T011 **Owner task**: quickstart.md step 2 on a real phone
+- [X] T011 **Owner task**: quickstart.md step 2 on a real phone
