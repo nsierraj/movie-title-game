@@ -3,8 +3,8 @@
 # specs/002-progression-survival/contracts/config-schema.md (step 2 keys) and
 # specs/003-daily-challenge/contracts/config-schema.md (daily keys) and
 # specs/004-leaderboards/contracts/config-schema.md (nickname keys) and
-# specs/005-filters/contracts/config-schema.md (filter keys).
-version: 7
+# specs/005-filters/contracts/config-schema.md (filter keys). `groups`: specs/010-family-groups/spec.md FR-006.
+version: 8
 classic:
   questionsPerRound: 10
   mix: { easy: 4, medium: 4, hard: 2 }        # must sum to questionsPerRound
@@ -62,6 +62,12 @@ limits:
   roundsPerDevicePerDay: 100
   codeTriesPerDay: 10        # wrong recovery codes a device may enter
 nickname: { minLength: 2, maxLength: 15, changesPerDay: 5 }
+groups:
+  minLength: 2               # of a group's name
+  maxLength: 25
+  perPlayer: 5               # groups one player can be in
+  members: 30
+  codeTriesPerDay: 20        # wrong invites a device may enter
 badges:                      # names and conditions live in the locale files: badge.<id>.name / .condition
   - { id: opening-night, rule: roundsFinished, n: 1 }
   - { id: full-marquee, rule: perfectClassic }

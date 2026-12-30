@@ -116,8 +116,9 @@ matters until that is answered.
 - **Platform:** installable web app (desktop and phone, portrait on mobile), frontend on GitHub
   Pages, online only. Native apps and offline play are out of scope.
 - **Backend:** a small hosted backend on a free tier. The provider MUST allow a full data export.
-- **Privacy:** store only a nickname, a random device ID, scores and answers. The game MUST NOT
-  require an email, real name or login. Nicknames MUST pass a word filter in both languages, are tied to
+- **Privacy:** store only a nickname, a random device ID, scores, answers, and the names and members
+  of private groups. The game MUST NOT require an email, real name or login. Nicknames and group
+  names MUST pass a word filter in both languages, are tied to
   their device ID, and the owner MUST be able to delete any entry. The About page states this.
 - **Leaderboard integrity:** filtered rounds MUST NOT count toward leaderboards or personal bests.
   The daily challenge allows one attempt per day per player, has no filters, and a reload resumes
@@ -161,4 +162,4 @@ matters until that is answered.
 - Compliance review: at the start of each build step and before launch, review open specs and
   plans against this document and record any drift.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-28
+**Version**: 1.3.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-30

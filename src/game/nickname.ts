@@ -22,8 +22,11 @@ export function nicknameKey(name: string): string {
 }
 
 /** The nickname as it will be shown, or null if its length or characters aren't allowed. */
-export function cleanNickname(raw: string, { nickname }: Pick<GameConfig, 'nickname'>): string | null {
+export const cleanNickname = (raw: string, { nickname }: Pick<GameConfig, 'nickname'>) => cleanName(raw, nickname)
+
+/** The same rules with other lengths, for a group's name. */
+export function cleanName(raw: string, limits: { minLength: number; maxLength: number }): string | null {
   const name = raw.normalize('NFKC').replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').trim()
-  if (name.length < nickname.minLength || name.length > nickname.maxLength) return null
+  if (name.length < limits.minLength || name.length > limits.maxLength) return null
   return ALLOWED.test(name) && nicknameKey(name) !== '' ? name : null
 }

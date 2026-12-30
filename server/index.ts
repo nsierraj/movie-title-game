@@ -4,9 +4,10 @@ import { ApiError, makeCtx, testClock, type Ctx } from './context.ts'
 import { DailyLimit, type Env } from './db.ts'
 import { viewBoard } from './routes/board.ts'
 import { startDaily } from './routes/daily.ts'
+import { createGroup, deleteGroup, joinGroup, leaveGroup, removeMember, renameGroup, replaceInvite, viewGroup, viewInvite } from './routes/groups.ts'
 import { announced } from './routes/me.ts'
 import { missedList } from './routes/missed.ts'
-import { leaveBoards, setNickname } from './routes/nickname.ts'
+import { leaveBoards, setNickname, setPublic } from './routes/nickname.ts'
 import { applyCode, recoveryCode } from './routes/recovery.ts'
 import { report } from './routes/reports.ts'
 import { answerQuestion, nextQuestion, startRound } from './routes/rounds.ts'
@@ -35,6 +36,15 @@ type Handler = (ctx: Ctx, deviceId: string, body: Record<string, unknown>) => Pr
 const deviceRoutes: Record<string, Handler> = {
   '/v1/board': viewBoard,
   '/v1/daily': startDaily,
+  '/v1/groups/create': createGroup,
+  '/v1/groups/delete': deleteGroup,
+  '/v1/groups/invite': viewInvite,
+  '/v1/groups/join': joinGroup,
+  '/v1/groups/leave': leaveGroup,
+  '/v1/groups/remove': removeMember,
+  '/v1/groups/rename': renameGroup,
+  '/v1/groups/replace': replaceInvite,
+  '/v1/groups/view': viewGroup,
   '/v1/rounds': startRound,
   '/v1/rounds/answer': answerQuestion,
   '/v1/rounds/next': nextQuestion,
@@ -42,6 +52,7 @@ const deviceRoutes: Record<string, Handler> = {
   '/v1/missed': missedList,
   '/v1/nickname': setNickname,
   '/v1/nickname/leave': leaveBoards,
+  '/v1/nickname/public': setPublic,
   '/v1/recovery': recoveryCode,
   '/v1/recovery/use': applyCode,
   '/v1/reports': report,

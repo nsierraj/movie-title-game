@@ -100,7 +100,7 @@ describe('a device with progress of its own', () => {
     const { me } = await session(other)
     const badges = me.badges.filter((b: any) => b.earned).length
     expect(badges).toBeGreaterThan(0)
-    expect((await use(other, code)).json).toEqual({ replaces: { level: me.level.level, badges, nickname: 'Se Queda Libre', hasCode: false } })
+    expect((await use(other, code)).json).toEqual({ replaces: { level: me.level.level, badges, nickname: 'Se Queda Libre', groups: 0, hasCode: false } })
     expect(await nameOf(other)).toBe('Se Queda Libre') // asking changed nothing
 
     expect((await use(other, code, { confirm: true })).json).toEqual({ deviceId: id })
@@ -120,7 +120,7 @@ describe('a device with progress of its own', () => {
     const { code } = await player()
     const other = await newDevice()
     await post('/v1/nickname', { deviceId: other, name: 'Solo Apodo' })
-    expect((await use(other, code)).json.replaces).toEqual({ level: 1, badges: 0, nickname: 'Solo Apodo', hasCode: false })
+    expect((await use(other, code)).json.replaces).toEqual({ level: 1, badges: 0, nickname: 'Solo Apodo', groups: 0, hasCode: false })
   })
 })
 

@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
 import type { StartLanguage } from '../game/types.ts'
-import { t } from '../i18n/index.ts'
+import { t, type MessageKey } from '../i18n/index.ts'
+import { pageAddress } from './groups.ts'
 import { shareText, type SharedResult } from './share.ts'
 
 type Props = { language: StartLanguage; result: SharedResult }
 
-/** The device's share sheet, else a copy, else the text to copy by hand (contracts/ui-screens.md "Share"). */
 export function ShareButton({ language, result }: Props) {
+  return <ShareText language={language} label="share.button" text={shareText(language, result, pageAddress())} />
+}
+
+/** The device's share sheet, else a copy, else the text to copy by hand (contracts/ui-screens.md "Share"). */
+export function ShareText({ language, label, text }: { language: StartLanguage; label: MessageKey; text: string }) {
   const [outcome, setOutcome] = useState<'copied' | 'manual' | null>(null)
   const box = useRef<HTMLTextAreaElement>(null)
-  // The page's own address, without ?seed or anything else after it.
-  const text = shareText(language, result, new URL(import.meta.env.BASE_URL, location.origin).href)
 
   useEffect(() => {
     if (outcome !== 'manual') return
@@ -39,7 +42,7 @@ export function ShareButton({ language, result }: Props) {
   return (
     <div class="share">
       <button class="button" type="button" onClick={share}>
-        {t(language, 'share.button')}
+        {t(language, label)}
       </button>
       {/* Always in the page, so the message is announced when it appears. */}
       <p class="share-status" role="status">

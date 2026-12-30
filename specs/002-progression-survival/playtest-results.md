@@ -33,3 +33,6 @@ https://nsierraj.github.io/movie-title-game/
 **Go / no-go for step 3:**
 
 **Notes:**
+
+- Private family groups (010) went live during the playtest, on 2026-12-30. A group could bring players back by
+  itself, so compare the days before and after that date.

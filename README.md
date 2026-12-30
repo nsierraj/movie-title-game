@@ -9,7 +9,8 @@ explains every wrong choice. Classic is a round of 10 movies, easy to hard. Surv
 you miss three. The daily challenge gives everyone the same 5 movies, once a day, with a result to
 share that gives nothing away. Points, levels and 18 badges carry over between rounds. Players who choose a nickname appear on
 two leaderboards: today's challenge and the week's Survival. Classic and Survival can be filtered by decade
-and US age rating; filtered rounds don't count for leaderboards or personal bests.
+and US age rating; filtered rounds don't count for leaderboards or personal bests. Private groups, joined with a
+link or a code, have the same leaderboards for their members only.
 The titles you missed stay on a list until you get them right. A recovery code
 brings your progress to another device. Sound is off until you turn it on with the speaker button.
 
@@ -27,7 +28,8 @@ Play it: https://nsierraj.github.io/movie-title-game/
 
 **Privacy**: the server stores a random ID for the device, the player's answers, scores, level,
 badges, daily results and streak, any titles they report, and the nickname of anyone who joins the
-leaderboards, which is public, optional and removable. It stores no real name, email, login or IP address.
+leaderboards, which is public, optional and removable. For private groups it stores the group's name and members,
+shown only to the group. It stores no real name, email, login or IP address.
 
 ## Commands
 
@@ -47,7 +49,7 @@ Requires Node 26 or later.
 | `npm run preview` | Serves `dist/` |
 | `npm run size` | Fails if the shipped JavaScript is over 50 KB gzipped, or if a movie title is in it |
 | `npm run review` | The catalog review tool: opens a page on this computer to approve, edit or reject movies. Saves to `catalog/movies.yaml` |
-| `npm run owner -- <command>` | The owner's tools: title reports, data export and deletion, the exit test, daily challenge stats, removing nicknames. Add `--local` for the local database |
+| `npm run owner -- <command>` | The owner's tools: title reports, data export and deletion, the exit test, daily challenge stats, removing nicknames, managing groups. Add `--local` for the local database |
 | `npm run catalog:import` | One-time import of the starter markdown into `catalog/movies.yaml` (done 2026-12-27; the source is in `docs/archive/`, and the import refuses to overwrite) |
 
 ## The catalog
@@ -81,6 +83,8 @@ skipped until the Cloudflare setup in
 
 ## Design documents
 
+- Private groups: [spec](specs/010-family-groups/spec.md), [plan](specs/010-family-groups/plan.md),
+  [tasks](specs/010-family-groups/tasks.md), [quickstart](specs/010-family-groups/quickstart.md)
 - Recovery code: [spec](specs/007-recovery-code/spec.md), [plan](specs/007-recovery-code/plan.md),
   [tasks](specs/007-recovery-code/tasks.md), [quickstart](specs/007-recovery-code/quickstart.md)
 - Catalog review tool: [spec](specs/009-review-tool/spec.md), [plan](specs/009-review-tool/plan.md),

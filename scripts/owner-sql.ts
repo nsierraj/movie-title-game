@@ -3,7 +3,8 @@
 // `wrangler d1 execute` has no bound parameters, so each value is checked against a strict pattern
 // that allows no quote, space or semicolon before it goes into the SQL.
 
-import { nicknameKey } from '../src/game/nickname.ts'
+import { cleanName, nicknameKey } from '../src/game/nickname.ts'
+import type { GameConfig } from '../src/game/types.ts'
 
 /** The badge for a confirmed report (rule `reportConfirmed` in config/game.yaml). */
 export const FILM_CRITIC = 'film-critic'
@@ -75,9 +76,12 @@ export function deviceSql(deviceId: string): string {
     FROM device WHERE id = ${id(deviceId)}`
 }
 
-/** Every other table references device with ON DELETE CASCADE, and D1 enforces foreign keys. */
-export function deleteDeviceSql(deviceId: string): string {
-  return `DELETE FROM device WHERE id = ${id(deviceId)}`
+/**
+ * Every other table references device with ON DELETE CASCADE, and D1 enforces foreign keys. A group has no
+ * device of its own, so one left without members goes in a second statement.
+ */
+export function deleteDeviceSql(deviceId: string): string[] {
+  return [`DELETE FROM device WHERE id = ${id(deviceId)}`, 'DELETE FROM player_group WHERE id NOT IN (SELECT group_id FROM group_member)']
 }
 
 export type ExitTestRow = { device_id: string; created_at: string; days: number }
@@ -150,4 +154,42 @@ export function unblockSql(deviceId: string): string {
 
 export function playerSql(deviceId: string): string {
   return `SELECT device_id, name, joined_at, blocked FROM player WHERE device_id = ${id(deviceId)}`
+}
+
+export type GroupRow = { id: string; name: string; created_at: string; members: number }
+
+export function groupsSql(): string {
+  return `SELECT id, name, created_at, (SELECT COUNT(*) FROM group_member m WHERE m.group_id = g.id) AS members
+    FROM player_group g ORDER BY created_at`
+}
+
+export function groupSql(groupId: string): string {
+  return `SELECT * FROM (${groupsSql()}) WHERE id = ${id(groupId)}`
+}
+
+/** Who has been in it longest, and so manages it, comes first. */
+export function groupMembersSql(groupId: string): string {
+  return `SELECT p.name, m.device_id FROM group_member m LEFT JOIN player p ON p.device_id = m.device_id
+    WHERE m.group_id = ${id(groupId)} ORDER BY m.id`
+}
+
+export function renameGroupSql(groupId: string, name: string, config: GameConfig): string {
+  // Only letters, digits, spaces and - . ' get past cleanName.
+  const clean = cleanName(name, config.groups)
+  if (clean === null) throw new Error(`Not a valid group name: ${JSON.stringify(name)}`)
+  return `UPDATE player_group SET name = '${clean.replaceAll("'", "''")}' WHERE id = ${id(groupId)}`
+}
+
+/** Also replaces the invite, so that member can't come back with it. Nobody by that name: nothing changes. */
+export function removeMemberSql(groupId: string, name: string, newInvite: string): string[] {
+  const member = `group_id = ${id(groupId)} AND device_id = (SELECT device_id FROM player WHERE key = ${nickname(name)})`
+  return [
+    `UPDATE player_group SET code = ${id(newInvite)} WHERE id = ${id(groupId)} AND EXISTS (SELECT 1 FROM group_member WHERE ${member})`,
+    `DELETE FROM group_member WHERE ${member}`,
+    `DELETE FROM player_group WHERE id = ${id(groupId)} AND NOT EXISTS (SELECT 1 FROM group_member WHERE group_id = ${id(groupId)})`,
+  ]
+}
+
+export function deleteGroupSql(groupId: string): string {
+  return `DELETE FROM player_group WHERE id = ${id(groupId)}`
 }
