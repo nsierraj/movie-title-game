@@ -9,4 +9,4 @@
 - [X] T007 PRD, README, CLAUDE.md and the 002 screen contract
 - [X] T008 Full check, with the whole browser suite once in dark
 - [X] T009 **Owner task**: approve the look and the strings
-- [ ] T010 **Owner task**: check on a real phone
+- [X] T010 **Owner task**: check on a real phone

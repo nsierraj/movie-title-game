@@ -21,6 +21,20 @@ test('the page links the manifest and the iPhone icon, and sets the theme color'
   expect(png(await res.body())).toEqual({ size: '180x180', alpha: false })
 })
 
+test('the browser tab shows Palomitas: a drawing, and a picture for browsers that need one', async ({ page, request }) => {
+  await page.goto('./')
+  const tab = await page.locator('link[rel="icon"]').evaluateAll((all) => all.map((a) => [a.getAttribute('type'), a.getAttribute('href')]))
+  expect(tab).toEqual([
+    ['image/png', `${base}icons/favicon-48.png`],
+    ['image/svg+xml', `${base}icons/favicon.svg`],
+  ])
+  const picture = await request.get(tab[0]![1]!)
+  expect(png(await picture.body()).size).toBe('48x48')
+  const drawing = await request.get(tab[1]![1]!)
+  expect(drawing.status()).toBe(200)
+  expect(drawing.headers()['content-type']).toContain('image/svg+xml')
+})
+
 test('the manifest opens the game full screen in portrait, with every icon at its declared size', async ({ request }) => {
   const res = await request.get(`${base}manifest.webmanifest`)
   expect(res.status()).toBe(200)
