@@ -9,4 +9,4 @@
 - [X] T007 PRD, README, CLAUDE.md
 - [X] T008 Full check, in both looks
 - [X] T009 **Owner task**: approve the screens and the strings
-- [ ] T010 **Owner task**: check on a real phone with someone in the group
+- [X] T010 **Owner task**: check on a real phone with someone in the group

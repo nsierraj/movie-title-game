@@ -224,7 +224,7 @@ the backend toolchain works with the step 1 code style:
   - `display: standalone`, `orientation: portrait`, and `start_url` and `scope` set to
     `/movie-title-game/`;
   - PNG icons at 192 and 512 px, a maskable icon, and a 180 px `apple-touch-icon` from the current
-    "¿?" mark.
+    "¿?" mark. *Since 2026-12-31 the icons show Palomitas on yellow (`scripts/make-icons.ts`).*
 
   No service worker, because offline play is out of scope.
 - **Rationale**: this meets FR-027. Installability is checked by hand on an Android phone and an

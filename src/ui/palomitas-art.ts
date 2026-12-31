@@ -37,12 +37,12 @@ const AROUND: Record<Mood, string> = {
 const RIM: Partial<Record<Mood, number>> = { right: 76, party: 74, sleep: 92 }
 const TILT: Partial<Record<Mood, number>> = { wrong: -7, ask: 5, sleep: 6 }
 
-/** The drawing, in a 200 by 222 box. The styles show the light outline, `halo`, where the background is dark. */
-export function draw(mood: Mood): string {
+/** The drawing, in a 200 by 222 box. The styles show the light outline, `halo`, where the background is dark. `around` adds the flying popcorn. */
+export function draw(mood: Mood, around = true): string {
   const pops = HEAP.slice(0, mood === 'wrong' ? 5 : 8).map(([x, y, s, r = 0]) => [x, (RIM[mood] ?? 88) + y, s, r] as const)
   const halo = `<g class="halo" fill="#fff6e0" stroke="#fff6e0" stroke-width="13" stroke-linejoin="round"><path d="${TUB}"/>${pops
     .map(([x, y, s, r]) => `<path d="${PUFF}" transform="translate(${x} ${y}) rotate(${r}) scale(${s})"/>`)
     .join('')}</g>`
   const id = `tub-${mood}`
-  return `<g transform="rotate(${TILT[mood] ?? 0} 100 200)">${halo}${pops.map((p) => puff(...p)).join('')}<clipPath id="${id}"><path d="${TUB}"/></clipPath><path d="${TUB}" fill="#fff"/><g clip-path="url(#${id})"><path d="M62 85h17l5 130H70ZM92 85h17v130H92ZM122 85h17l-8 130h-14Z" fill="${PINK}"/><path d="M128 80h60v140h-74Z" fill="${INK}" opacity=".1"/></g><path d="${TUB}" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><ellipse cx="100" cy="150" rx="42" ry="36" fill="#fff"/>${FACES[mood]}</g>${AROUND[mood]}`
+  return `<g transform="rotate(${TILT[mood] ?? 0} 100 200)">${halo}${pops.map((p) => puff(...p)).join('')}<clipPath id="${id}"><path d="${TUB}"/></clipPath><path d="${TUB}" fill="#fff"/><g clip-path="url(#${id})"><path d="M62 85h17l5 130H70ZM92 85h17v130H92ZM122 85h17l-8 130h-14Z" fill="${PINK}"/><path d="M128 80h60v140h-74Z" fill="${INK}" opacity=".1"/></g><path d="${TUB}" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><ellipse cx="100" cy="150" rx="42" ry="36" fill="#fff"/>${FACES[mood]}</g>${around ? AROUND[mood] : ''}`
 }
