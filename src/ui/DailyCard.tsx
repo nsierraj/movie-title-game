@@ -41,7 +41,7 @@ export function DailyCard({ language, daily, busy, onPlay }: Props) {
             </p>
           )}
         </div>
-        <Palomitas mood="hello" dark />
+        <Palomitas mood="hello" />
       </div>
       {result && <Marks language={language} marks={result.marks} />}
       {streak && streak.days > 0 && (

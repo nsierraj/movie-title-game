@@ -32,17 +32,17 @@ const AROUND: Record<Mood, string> = {
   right: puff(28, 44, .8, 30) + puff(172, 40, .85, 80) + puff(56, 18, .65, 10) + puff(146, 14, .7, 140),
   wrong: puff(24, 200, .72, 20) + puff(176, 201, .72, 90) + puff(47, 209, .5, 50),
   party: puff(28, 76, .8, 30) + puff(172, 72, .8, 80) + puff(52, 26, .8, 10) + puff(150, 24, .85, 140) + puff(100, 14, .7, 60) + star(26, 34, 11) + star(176, 30, 11) + star(18, 120, 8) + star(184, 118, 8),
-  sleep: ['M158 58h13l-13 15h13', 'M172 28h17l-17 20h17'].map((d) => `<path d="${d}" fill="none" stroke="#5d5468" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`).join(''),
+  sleep: ['M158 58h13l-13 15h13', 'M172 28h17l-17 20h17'].map((d) => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`).join(''),
 }
 const RIM: Partial<Record<Mood, number>> = { right: 76, party: 74, sleep: 92 }
 const TILT: Partial<Record<Mood, number>> = { wrong: -7, ask: 5, sleep: 6 }
 
-/** The drawing, in a 200 by 222 box. `dark`: on the marquee, where the ink outline needs a light one around it. */
-export function draw(mood: Mood, dark = false): string {
+/** The drawing, in a 200 by 222 box. The styles show the light outline, `halo`, where the background is dark. */
+export function draw(mood: Mood): string {
   const pops = HEAP.slice(0, mood === 'wrong' ? 5 : 8).map(([x, y, s, r = 0]) => [x, (RIM[mood] ?? 88) + y, s, r] as const)
-  const halo = `<g fill="#fff6e0" stroke="#fff6e0" stroke-width="13" stroke-linejoin="round"><path d="${TUB}"/>${pops
+  const halo = `<g class="halo" fill="#fff6e0" stroke="#fff6e0" stroke-width="13" stroke-linejoin="round"><path d="${TUB}"/>${pops
     .map(([x, y, s, r]) => `<path d="${PUFF}" transform="translate(${x} ${y}) rotate(${r}) scale(${s})"/>`)
     .join('')}</g>`
   const id = `tub-${mood}`
-  return `<g transform="rotate(${TILT[mood] ?? 0} 100 200)">${dark ? halo : ''}${pops.map((p) => puff(...p)).join('')}<clipPath id="${id}"><path d="${TUB}"/></clipPath><path d="${TUB}" fill="#fff"/><g clip-path="url(#${id})"><path d="M62 85h17l5 130H70ZM92 85h17v130H92ZM122 85h17l-8 130h-14Z" fill="${PINK}"/><path d="M128 80h60v140h-74Z" fill="${INK}" opacity=".1"/></g><path d="${TUB}" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><ellipse cx="100" cy="150" rx="42" ry="36" fill="#fff"/>${FACES[mood]}</g>${AROUND[mood]}`
+  return `<g transform="rotate(${TILT[mood] ?? 0} 100 200)">${halo}${pops.map((p) => puff(...p)).join('')}<clipPath id="${id}"><path d="${TUB}"/></clipPath><path d="${TUB}" fill="#fff"/><g clip-path="url(#${id})"><path d="M62 85h17l5 130H70ZM92 85h17v130H92ZM122 85h17l-8 130h-14Z" fill="${PINK}"/><path d="M128 80h60v140h-74Z" fill="${INK}" opacity=".1"/></g><path d="${TUB}" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><ellipse cx="100" cy="150" rx="42" ry="36" fill="#fff"/>${FACES[mood]}</g>${AROUND[mood]}`
 }

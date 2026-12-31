@@ -33,7 +33,7 @@ All targets are [Proposed], measured 30 days after launch.
 
 ## 3. How a question works
 
-1. The player picks a starting language. The whole interface follows it. Spanish is the default on a first visit. [You]
+1. The player picks a starting language. The whole interface follows it. A first visit opens in English on a device set to English and in Spanish on any other; after that, the language used last. [You, 2026-12-30]
 2. The prompt shows the title, year and genre. [You] *Changed 2026-12-30:* no posters. [You]
 3. Four choices appear in the other language, in random order. One is correct.
 4. The answer locks on tap.
@@ -186,7 +186,7 @@ F9 is a page on the owner's Mac (`npm run review`, `specs/009-review-tool/`), no
 
 **Should have:** all built. The "titles I missed" list (`specs/006-missed-titles/`), the recovery code that brings progress to another device (`specs/007-recovery-code/`), and sound with a mute button, off until the player turns it on (`specs/008-sound/`).
 
-**Added after launch:** private family groups (`specs/010-family-groups/`): anyone can create a group and invite people with a link or code, each group has its own daily and Survival leaderboards, and a player can stay off the public one. [You, 2026-12-30] Hints (`specs/011-hints/`), as section 4 describes. [You, 2026-12-30] A playful redesign (`specs/012-redesign/`) that keeps the cinema look, released in three steps: a menu on every screen, with unfinished rounds saved; the new look; and Palomitas, a popcorn character that reacts to the answers. [You, 2026-12-30]
+**Added after launch:** private family groups (`specs/010-family-groups/`): anyone can create a group and invite people with a link or code, each group has its own daily and Survival leaderboards, and a player can stay off the public one. [You, 2026-12-30] Hints (`specs/011-hints/`), as section 4 describes. [You, 2026-12-30] A playful redesign (`specs/012-redesign/`) that keeps the cinema look, released in three steps: a menu on every screen, with unfinished rounds saved; the new look; and Palomitas, a popcorn character that reacts to the answers. [You, 2026-12-30] Dark mode (`specs/013-dark-language/`): follows the device, or the player picks Automatic, Light or Dark in More. [You, 2026-12-30]
 
 **Dropped [You, 2026-12-30]:** posters, a locked kids mode, timed mode, themed weeks and titles from other countries. The rating filter already covers playing with kids.
 

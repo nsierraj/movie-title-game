@@ -106,6 +106,9 @@ Rules that span files:
 - `?seed=N` gives a repeatable deal, only when `TEST_SEED_ENABLED` is set (local scripts and tests).
   In Survival it covers the first question only.
 
+Colors are variables in `src/ui/styles.css`, with a dark set under `:root[data-theme='dark']`. A new color needs both, and
+pink text uses `--rosa-text`, not `--rosa`. The script in `index.html` and `src/ui/theme.ts` pick the look; keep them in step.
+
 TypeScript: imports need explicit `.ts`/`.tsx` extensions, and syntax must be erasable (no enums or
 parameter properties).
 
@@ -127,7 +130,7 @@ parameter properties).
   `movie-title-game-prd.md` defines product behavior. Each feature's spec, plan, contracts and
   `tasks.md` are in `specs/`; tick tasks off there and keep the contracts in step with the code.
 - `.specify/feature.json` is git-ignored. In a fresh clone, recreate it with
-  `{"feature_directory": "specs/012-redesign"}`.
+  `{"feature_directory": "specs/013-dark-language"}`.
 - The pre-push hook runs gitleaks and blocks the push if it isn't installed.
 - `main` takes changes only through a pull request with `verify` and `e2e` passing. **Merging deploys**:
   migrations and the API first, then the page. Put `[skip ci]` in the merge message of a docs-only

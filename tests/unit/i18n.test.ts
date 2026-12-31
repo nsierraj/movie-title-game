@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { en } from '../../src/i18n/en.ts'
 import { es } from '../../src/i18n/es.ts'
-import { format, langTag, t } from '../../src/i18n/index.ts'
+import { deviceLanguage, format, langTag, t } from '../../src/i18n/index.ts'
 import { loadConfig, readRepoFile } from './helpers.ts'
 
 describe('locale completeness (constitution Principle III)', () => {
@@ -61,4 +61,9 @@ describe('formatting', () => {
     expect(langTag('en')).toBe('en-US')
     expect(langTag('es')).toBe('es-MX')
   })
+})
+
+test("the device's first language picks English or Spanish (013 FR-006)", () => {
+  for (const tags of [['en'], ['en-US', 'es-MX'], ['EN-gb']]) expect(deviceLanguage(tags), String(tags)).toBe('en')
+  for (const tags of [['es-MX', 'en-US'], ['es'], ['fr-CA', 'en'], ['enm'], [], undefined]) expect(deviceLanguage(tags), String(tags)).toBe('es')
 })

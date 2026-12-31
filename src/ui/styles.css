@@ -10,9 +10,15 @@
   --line: #d8d2df;
   --rosa: #d6006f; /* rosa mexicano */
   --rosa-ink: #ffffff;
+  --rosa-text: #d6006f; /* pink words and symbols on the page */
+  --rosa-strong: #a10053;
+  --rosa-bg: #fdeaf4;
   --rosa-edge: #a10053;
   --sun: #ffc21a;
   --sun-edge: #d99a00;
+  --sun-bg: #fff6d9;
+  --on-sun: #211a2c;
+  --track: #e0d9e8;
   --teal: #007f7a;
   --board: #2a2036;
   --board-groove: #352a43;
@@ -32,6 +38,26 @@
   line-height: 1.45;
   color: var(--ink);
   background: var(--paper);
+}
+
+/* index.html and theme.ts set which one. What isn't here is the same in both: the marquee is always dark. */
+:root[data-theme='dark'] {
+  --paper: #17121f;
+  --surface: #231b2f;
+  --ink: #f4f0f8;
+  --muted: #b9aec6;
+  --line: #463a56;
+  --rosa-text: #ff8cc6;
+  --rosa-strong: #ffb0d8;
+  --rosa-bg: #46203a;
+  --sun-bg: #3a2d12;
+  --track: #463a56;
+  --right: #63d6a0;
+  --right-bg: #153828;
+  --wrong: #ff93ab;
+  --wrong-bg: #4a1a2a;
+  --focus: #8ab4ff;
+  color-scheme: dark;
 }
 
 *,
@@ -228,6 +254,7 @@ dd {
   margin-bottom: 4px;
   border-radius: 14px;
   background: var(--sun);
+  color: var(--on-sun);
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -345,6 +372,17 @@ dd {
 .palomitas {
   display: block;
   width: 100%;
+  color: var(--muted); /* the Zs when it sleeps */
+}
+
+/* A light outline, since its ink one can't be seen on a dark background. */
+.halo {
+  display: none;
+}
+
+:root[data-theme='dark'] .halo,
+.daily .halo {
+  display: inline;
 }
 
 .with-palomitas {
@@ -493,7 +531,7 @@ dd {
 }
 
 .missed-titles .title-row.mexico dd {
-  color: var(--rosa);
+  color: var(--rosa-text);
 }
 
 .missed-titles .title-row dd.note {
@@ -600,7 +638,7 @@ dd {
   flex: 1 0 100%;
   height: 14px;
   border-radius: 999px;
-  background: #e0d9e8;
+  background: var(--track);
   overflow: hidden;
 }
 
@@ -654,7 +692,7 @@ dd {
 }
 
 .highlight {
-  color: var(--rosa);
+  color: var(--rosa-text);
   font-weight: 700;
 }
 
@@ -695,7 +733,7 @@ dd {
 }
 
 .hearts {
-  color: var(--rosa);
+  color: var(--rosa-text);
   font-size: 1.5rem;
   line-height: 1;
 }
@@ -752,6 +790,10 @@ dd {
 /* On the whole picture: Safari ignores a filter on part of one. */
 .badge-picture.is-locked {
   filter: grayscale(1);
+}
+
+:root[data-theme='dark'] .badge-picture.is-locked {
+  filter: grayscale(1) brightness(1.6);
 }
 
 @media (min-width: 800px) {
@@ -996,7 +1038,7 @@ dd {
 }
 
 .board-table .is-you {
-  background: #fdeaf4;
+  background: var(--rosa-bg);
   box-shadow: inset 4px 0 0 var(--rosa);
 }
 
@@ -1088,7 +1130,7 @@ dd {
 .nickname-form .check input {
   width: 24px;
   min-height: 24px;
-  accent-color: var(--rosa);
+  accent-color: var(--rosa-text);
 }
 
 .member-list {
@@ -1172,7 +1214,7 @@ dd {
   width: 22px;
   height: 22px;
   margin: 0;
-  accent-color: var(--rosa);
+  accent-color: var(--rosa-text);
 }
 
 /* Sound: at the top right of a screen, beside its first line, which leaves room for it. */
@@ -1265,8 +1307,8 @@ dd {
 
 .menu button[aria-current] {
   border-color: var(--rosa);
-  background: #fdeaf4;
-  color: #a10053;
+  background: var(--rosa-bg);
+  color: var(--rosa-strong);
   font-weight: 700;
 }
 
@@ -1318,7 +1360,7 @@ dd {
   }
 }
 
-/* Start: the title, with the language beside it. */
+/* Start: the title, with the language beside it. The look in More is the same kind of switch. */
 .masthead {
   display: flex;
   align-items: flex-start;
@@ -1336,7 +1378,8 @@ dd {
   background: var(--surface);
 }
 
-.language-option {
+.language-option,
+.theme-option {
   position: relative;
   display: grid;
   place-items: center;
@@ -1347,7 +1390,8 @@ dd {
   cursor: pointer;
 }
 
-.language-option input {
+.language-option input,
+.theme-option input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1357,12 +1401,14 @@ dd {
   cursor: pointer;
 }
 
-.language-option:has(input:checked) {
+.language-option:has(input:checked),
+.theme-option:has(input:checked) {
   background: var(--ink);
   color: var(--surface);
 }
 
-.language-option:has(input:focus-visible) {
+.language-option:has(input:focus-visible),
+.theme-option:has(input:focus-visible) {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
@@ -1370,7 +1416,7 @@ dd {
 /* The saved round stands out from the other cards. */
 .saved {
   border-color: var(--sun-edge);
-  background: #fff6d9;
+  background: var(--sun-bg);
 }
 
 /* Sound in the More section. */
@@ -1389,6 +1435,35 @@ dd {
   stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
+}
+
+/* The look, in the More section. */
+.theme-picker {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.theme-picker legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 650;
+}
+
+.theme-options {
+  display: flex;
+  padding: 2px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+/* As wide as its word needs, and then an equal share of what's left. */
+.theme-option {
+  flex: 1 0 auto;
+  min-height: 48px;
+  padding: 0 8px;
 }
 
 .visually-hidden {

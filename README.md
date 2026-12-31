@@ -14,6 +14,7 @@ has two hints that remove two wrong titles for half the points. Private groups, 
 link or a code, have the same leaderboards for their members only.
 The titles you missed stay on a list until you get them right. A recovery code
 brings your progress to another device. Sound is off until you turn it on with the speaker button.
+The look, light or dark, and the first language follow your device, and you can change both.
 A menu on every screen leads to the game, the leaderboard, your progress and the rest. An unfinished round waits for you.
 
 Play it: https://nsierraj.github.io/movie-title-game/
@@ -85,6 +86,8 @@ skipped until the Cloudflare setup in
 
 ## Design documents
 
+- Dark mode and device language: [spec](specs/013-dark-language/spec.md), [plan](specs/013-dark-language/plan.md),
+  [tasks](specs/013-dark-language/tasks.md)
 - Redesign, in three steps: [design](specs/012-redesign/design.md), [step 1, the menu](specs/012-redesign/step-1-menu.md),
   [step 2, the new look](specs/012-redesign/step-2-look.md),
   [step 3, Palomitas](specs/012-redesign/step-3-palomitas.md)

@@ -10,6 +10,8 @@ export default defineConfig({
   reporter: process.env.CI ? 'github' : 'list',
   use: {
     baseURL: `http://localhost:${port}/movie-title-game/`,
+    // The device's language picks the first one shown, and most tests start in Spanish.
+    locale: 'es-MX',
     trace: 'retain-on-failure',
   },
   projects: [
