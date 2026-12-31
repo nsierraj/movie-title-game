@@ -6,7 +6,7 @@ A bilingual quiz about what American movies are called in Mexico.
 |---|---|
 | Owner | Amado Sierra |
 | Status | v1.14, 2026-12-31 |
-| Next step | Step 3 (section 13) is built: daily challenge, sharing, leaderboards, filters and 211 movies are live, and so are private groups and hints. The redesign (`specs/012-redesign/`) is live too. Next: the exit test and cost check due 2027-01-11 |
+| Next step | Step 3 (section 13) is built: daily challenge, sharing, leaderboards, filters and 211 movies are live, and so are private groups and hints. The redesign (`specs/012-redesign/`) is live too. The family playtest ended early on 2026-12-31, unfinished, to reset the database for real players. Next: the cost check due 2027-01-11 |
 
 **How to read this.** Items marked **[You]** are your answers. Items marked **[Proposed]** are defaults that stand unless you change them. **[TBD]** means nobody knows yet.
 

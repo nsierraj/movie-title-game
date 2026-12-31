@@ -488,7 +488,7 @@ checks and the exit test.
   - a Classic round plays on the live site.
 - [ ] T085 Run the manual checks in quickstart.md §4 (rows 3 to 9) with the owner, and record each result in `specs/002-progression-survival/validation.md`. Row 3 is SC-004: a fresh profile on 4G, two API requests, no preflight, first question in under 3 s.
 - [X] T086 [P] Create `specs/002-progression-survival/playtest-results.md` for the exit test: the steps from quickstart.md §5, a per-player table (P1 to P5, devices matched, days played) and the SC-001 verdict line.
-- [ ] T087 **Owner task**: send the link to the 5 family members without prompting them. After 14 days, run `npm run owner -- exit-test --since <date> --exclude <own devices>`, fill in `playtest-results.md`, and decide go or no-go for step 3 against SC-001 and SC-008.
+- [X] T087 *(ended early by the owner on 2026-12-31, day 4 of 14; see `playtest-results.md`)* **Owner task**: send the link to the 5 family members without prompting them. After 14 days, run `npm run owner -- exit-test --since <date> --exclude <own devices>`, fill in `playtest-results.md`, and decide go or no-go for step 3 against SC-001 and SC-008.
 
 ---
 

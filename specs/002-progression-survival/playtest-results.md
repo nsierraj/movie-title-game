@@ -13,6 +13,13 @@ https://nsierraj.github.io/movie-title-game/
    Safari and the iPhone home-screen icon. Count days played on either one, and a day on both once.
 5. Fill in the tables. Use P1 to P5, never names or device IDs: this repo is public.
 
+## Ended early, 2026-12-31
+
+The owner ended the playtest on day 4 of 14 to reset the database for real players. **Result: unfinished, neither pass
+nor fail.** Up to then, leaving out the owner's devices, 6 devices had finished a round and 1 of them had played on 2
+different days (target: 3 of 5 people). Devices weren't matched to players, so the table below stays empty. Later
+numbers count from the reset date.
+
 ## Results
 
 | Player | Devices matched | Days with a finished round | 2 or more days? |

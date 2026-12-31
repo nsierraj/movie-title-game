@@ -9,7 +9,7 @@ import type { BoardKind } from '../game/board.ts'
 import type { FilterChoice, MovieCounts } from '../game/filter.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { deviceLanguage, langTag, t, type MessageKey } from '../i18n/index.ts'
-import { clearLegacy, loadFilters, loadLanguage, loadResultsShown, loadSound, loadWelcomeDue, saveBoardGroup, saveFilters, saveLanguage, saveResultsShown, saveSound, saveWelcome, type Mode } from '../storage/device.ts'
+import { clearLegacy, forgetPlayer, loadFilters, loadLanguage, loadResultsShown, loadSound, loadWelcomeDue, saveBoardGroup, saveFilters, saveLanguage, saveResultsShown, saveSound, saveWelcome, type Mode } from '../storage/device.ts'
 import { BoardScreen } from './BoardScreen.tsx'
 import { config } from './config.ts'
 import { ConnectionBanner } from './ConnectionBanner.tsx'
@@ -199,7 +199,10 @@ export function App() {
 
   async function startSession(resume: boolean): Promise<Session> {
     const at = visit.current
+    const before = loadDeviceId()
     const s = await client.session<Session>()
+    const gone = before !== null && before !== s.deviceId
+    if (gone) forgetPlayer()
     setMe(s.me)
     setSaved(s.me.saved)
     setPlayer(s.me.player)
@@ -209,7 +212,10 @@ export function App() {
     setLevel(hasPlayed(s.me) ? s.me.level : null)
     const shown = now.current.screen
     // Resume only if the player hasn't moved: a late reply must not undo a round already begun.
-    if (resume && visit.current === at && shown.kind === 'start') show(s.current)
+    if (visit.current === at && shown.kind === 'start') {
+      if (gone) open({ kind: 'welcome' }, true)
+      else if (resume) show(s.current)
+    }
     if (resume && shown.kind === 'invite' && shown.from.kind === 'start') setScreen({ ...shown, from: screenFor(s.current) })
     return s
   }
@@ -314,7 +320,9 @@ export function App() {
     if (err.code === 'stale' || err.code === 'too-few-movies' || err.code === 'unknown-device' || err.code === 'not-found') {
       // Leave the refused question first, or the session's answer couldn't replace it. After
       // too-few-movies, the new counts make the start screen explain it.
-      enter({ kind: 'start' })
+      const gone = err.code === 'unknown-device'
+      if (gone) forgetPlayer()
+      enter({ kind: gone ? 'welcome' : 'start' })
       await startSession(err.code === 'stale').catch(() => setNetMessage('net.error'))
       return
     }

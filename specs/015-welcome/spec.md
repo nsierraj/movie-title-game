@@ -40,6 +40,7 @@ A new player opens the game, types a nickname, and their first daily or Survival
 - A player from before this feature: never sees it, with or without a nickname.
 - An invite link: the invite first, as it asks for a nickname itself. Turning it down leads to the welcome screen.
 - A player with a recovery code: a link goes straight to its form.
+- The owner deletes a player or resets the database: that browser's next visit starts with the welcome screen.
 - Skipping while the nickname waits for the connection: no nickname is saved.
 
 ## Requirements *(mandatory)*
@@ -52,6 +53,7 @@ A new player opens the game, types a nickname, and their first daily or Survival
 - **FR-006**: Skipping it MUST NOT count as declining the offer on the results.
 - **FR-007**: It MUST lead to the recovery form in one tap.
 - **FR-008**: An invite MUST open before it.
+- **FR-009**: A browser whose player the server no longer has MUST show it, as to a new player. Its settings stay.
 
 ## Success Criteria *(mandatory)*
 
