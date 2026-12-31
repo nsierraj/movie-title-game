@@ -869,6 +869,11 @@ dd {
   margin: 14px 0 10px;
 }
 
+.news .joined {
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
 /* The empty note takes no room: cancel the screen's gap. */
 .news-empty {
   margin-top: -16px;

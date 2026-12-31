@@ -8,6 +8,8 @@ const LANGUAGE_KEY = 'ntwic.v1.language'
 const RESULTS_SHOWN_KEY = 'ntwic.v1.resultsShown'
 /** Set once the player has said no to the leaderboard offer, which then shrinks to a link. */
 const BOARD_DECLINED_KEY = 'ntwic.v1.boardDeclined'
+/** '0' while a new player hasn't answered the welcome screen, '1' after. Absent for whoever played before it existed. */
+const WELCOME_KEY = 'ntwic.v1.welcome'
 /** The group whose board was open last; absent for the public one. */
 const BOARD_GROUP_KEY = 'ntwic.v1.boardGroup'
 const FILTERS_KEY = 'ntwic.v1.filters'
@@ -109,6 +111,16 @@ export function loadBoardDeclined(): boolean {
 
 export function saveBoardDeclined(): void {
   write(BOARD_DECLINED_KEY, '1')
+}
+
+/** `isNew`: this browser has no player yet. */
+export function loadWelcomeDue(isNew: boolean): boolean {
+  const value = read(WELCOME_KEY)
+  return value === null ? isNew : value === '0'
+}
+
+export function saveWelcome(state: 'due' | 'done'): void {
+  write(WELCOME_KEY, state === 'due' ? '0' : '1')
 }
 
 export function loadBoardGroup(): string | null {

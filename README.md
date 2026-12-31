@@ -87,6 +87,8 @@ skipped until the Cloudflare setup in
 
 ## Design documents
 
+- Welcome screen: [spec](specs/015-welcome/spec.md), [plan](specs/015-welcome/plan.md),
+  [tasks](specs/015-welcome/tasks.md)
 - Progress in private groups: [spec](specs/014-group-progress/spec.md), [plan](specs/014-group-progress/plan.md),
   [tasks](specs/014-group-progress/tasks.md)
 - Dark mode and device language: [spec](specs/013-dark-language/spec.md), [plan](specs/013-dark-language/plan.md),

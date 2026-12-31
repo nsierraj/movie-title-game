@@ -9,6 +9,11 @@ Step 1 rules still apply:
 - the layout is portrait-first;
 - every string comes from the locale files.
 
+## Welcome screen (015)
+
+Before the start screen, once, for a new player: greeting, language, nickname, skip, and a way to the recovery code.
+See [../../015-welcome/spec.md](../../015-welcome/spec.md).
+
 ## Start screen
 
 - Order: tagline, level line (`start.level`, only after the first finished round), language picker

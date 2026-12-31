@@ -5,7 +5,7 @@ A bilingual quiz about what American movies are called in Mexico.
 | | |
 |---|---|
 | Owner | Amado Sierra |
-| Status | v1.13, 2026-12-30 |
+| Status | v1.14, 2026-12-31 |
 | Next step | Step 3 (section 13) is built: daily challenge, sharing, leaderboards, filters and 211 movies are live, and so are private groups and hints. The redesign (`specs/012-redesign/`) is live too. Next: the exit test and cost check due 2027-01-11 |
 
 **How to read this.** Items marked **[You]** are your answers. Items marked **[Proposed]** are defaults that stand unless you change them. **[TBD]** means nobody knows yet.
@@ -145,7 +145,7 @@ With questions ordered easy to hard, a perfect Classic round scores 2,825 and a 
 | Ni en inglés ni en español | 0 correct in a Classic round |
 | Crítico de cine | Reporting a title error that gets confirmed |
 
-**Leaderboard.** Open to anyone with the link, nickname only, no login [You]. Ties go to the faster total answer time. Each board shows everyone who joined; the game offers it after a daily or Survival score, and skipping is fine [You]. The daily board closes at midnight US Eastern, so a daily finished later doesn't count on it, and the Survival week ends Sunday at midnight [You].
+**Leaderboard.** Open to anyone with the link, nickname only, no login [You]. Ties go to the faster total answer time. Each board shows everyone who joined; the game offers it to a new player on a welcome screen before the first round, and again after a daily or Survival score if they skip; skipping is fine [You, 2026-12-31]. A nickname with no score yet isn't listed [You, 2026-12-31]. The daily board closes at midnight US Eastern, so a daily finished later doesn't count on it, and the Survival week ends Sunday at midnight [You].
 
 ## 6. Movie catalog
 

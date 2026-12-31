@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { _resetMemory, clearLegacy, loadFilters,
   loadLanguage, loadSound, loadTheme, saveTheme, saveFilters,
-  saveLanguage, saveSound } from '../../src/storage/device.ts'
+  saveLanguage, saveSound, loadWelcomeDue, saveWelcome } from '../../src/storage/device.ts'
 
 class FakeStorage {
   data = new Map<string, string>()
@@ -123,4 +123,13 @@ test('the look is automatic until one is chosen, and again after choosing that (
   expect(store.getItem('ntwic.v1.theme')).toBeNull()
   store.setItem('ntwic.v1.theme', 'purple')
   expect(loadTheme()).toBe('auto')
+})
+
+test('the welcome is due for a new player until answered, never for one from before it (015 FR-001)', () => {
+  expect(loadWelcomeDue(true)).toBe(true)
+  expect(loadWelcomeDue(false)).toBe(false)
+  saveWelcome('due')
+  expect(loadWelcomeDue(false)).toBe(true) // a reload before answering
+  saveWelcome('done')
+  expect(loadWelcomeDue(true)).toBe(false)
 })
