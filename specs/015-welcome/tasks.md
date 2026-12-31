@@ -6,4 +6,5 @@
 - [X] T004 Strings in both locale files; PRD, README, CLAUDE.md and the 002 and 004 documents
 - [X] T005 Full check
 - [X] T006 **Owner task**: approve the look and the strings
+- [X] T008 FR-009, before the owner resets the database on 2026-12-31: `forgetPlayer` in `src/storage/device.ts`, `App.tsx`
 - [ ] T007 **Owner task**: check on a real phone, in a private tab

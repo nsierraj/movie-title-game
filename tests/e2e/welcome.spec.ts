@@ -81,6 +81,22 @@ test('a player from before the welcome screen never sees it (FR-001)', async ({ 
   await expect(start(page)).toBeVisible()
 })
 
+for (const when of ['when the game opens', 'while it is open'] as const) {
+  test(`a player the server no longer has is welcomed as new, ${when} (FR-009)`, async ({ page }) => {
+    await page.goto('./')
+    await page.getByRole('button', { name: 'Jugar sin apodo' }).click()
+    await expect(page.getByTestId('daily')).toHaveAttribute('data-status', /./)
+    await page.evaluate(() => localStorage.setItem('ntwic.v1.device', 'no-longer-there'))
+    if (when === 'when the game opens') await page.reload()
+    else await playButton(page).click()
+    await expect(welcome(page)).toBeVisible()
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('ntwic.v1.device'))).not.toBe('no-longer-there')
+    await page.getByRole('button', { name: 'Jugar sin apodo' }).click()
+    await playButton(page).click()
+    await expect(page.getByTestId('question')).toBeVisible()
+  })
+}
+
 test('skipping while a nickname waits for the connection leaves the player without one', async ({ page }) => {
   await page.route('**/v1/**', (route) => route.abort())
   await page.goto('./')

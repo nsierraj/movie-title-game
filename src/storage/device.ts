@@ -152,6 +152,12 @@ export function saveTheme(theme: Theme): void {
   else write(THEME_KEY, theme)
 }
 
+/** The server no longer has this browser's player: whoever plays here is new. Their settings stay. */
+export function forgetPlayer(): void {
+  ;[RESULTS_SHOWN_KEY, BOARD_DECLINED_KEY, BOARD_GROUP_KEY].forEach(remove)
+  saveWelcome('due')
+}
+
 /** Delete step 1 keys the game no longer uses. Safe to call on every load. */
 export function clearLegacy(): void {
   LEGACY_KEYS.forEach(remove)
