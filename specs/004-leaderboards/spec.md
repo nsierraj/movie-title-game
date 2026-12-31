@@ -18,6 +18,7 @@ step 2 spec (`specs/002-progression-survival/spec.md`), daily challenge spec
 
 ### Session 2026-12-29
 
+- *Since 2026-12-31 a new player is also asked before the first round: see [015](../015-welcome/spec.md).*
 - Q: When does the game ask for a nickname? → A: After a daily or Survival run ends, on the results
   screen. It is optional. Anyone who skips keeps playing normally and stays off the boards.
 - Q: When is *Taquillazo* earned? → A: When a board closes, by whoever is first. The player sees it the

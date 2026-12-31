@@ -2,13 +2,14 @@
 // scores and remembers everything; this component only shows what the API returns.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { ApiError, createClient, type ApiStatus } from '../api/client.ts'
+import { loadDeviceId } from '../api/device.ts'
 import type { BoardView, Current, GroupReply, GroupView, InviteView, LevelView, Me, MissedMovie, Player, QuestionView, Replaces, ReportStatus, Results, RevealView, SavedRound, Session } from '../api/types.ts'
 import { createSound } from '../audio/sound.ts'
 import type { BoardKind } from '../game/board.ts'
 import type { FilterChoice, MovieCounts } from '../game/filter.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { deviceLanguage, langTag, t, type MessageKey } from '../i18n/index.ts'
-import { clearLegacy, loadFilters, loadLanguage, loadResultsShown, loadSound, saveBoardGroup, saveFilters, saveLanguage, saveResultsShown, saveSound, type Mode } from '../storage/device.ts'
+import { clearLegacy, loadFilters, loadLanguage, loadResultsShown, loadSound, loadWelcomeDue, saveBoardGroup, saveFilters, saveLanguage, saveResultsShown, saveSound, saveWelcome, type Mode } from '../storage/device.ts'
 import { BoardScreen } from './BoardScreen.tsx'
 import { config } from './config.ts'
 import { ConnectionBanner } from './ConnectionBanner.tsx'
@@ -24,14 +25,16 @@ import type { Recovery } from './RecoveryPanel.tsx'
 import { ResultsScreen } from './ResultsScreen.tsx'
 import { RevealCard } from './RevealCard.tsx'
 import { StartScreen } from './StartScreen.tsx'
+import { WelcomeScreen } from './WelcomeScreen.tsx'
 
 type Screen =
-  | { kind: 'start' }
+  | { kind: 'welcome' }
+  | { kind: 'start'; /** Just chose a nickname on the welcome screen. */ joined?: boolean }
   | { kind: 'question'; question: QuestionView; pending: number | null; reveal: RevealView | null }
   | { kind: 'results'; /** Not shown before. */ fresh?: boolean }
   | { kind: 'progress'; /** A code just brought this player here. */ recovered?: boolean }
   | { kind: 'board'; board: BoardKind }
-  | { kind: 'more' }
+  | { kind: 'more'; /** To type a recovery code. */ entering?: boolean }
   | { kind: 'new-group' }
   | { kind: 'group'; id: string; /** Just made. */ made?: GroupView }
   | { kind: 'member'; group: string; ref: number; from: Screen }
@@ -41,6 +44,7 @@ type Screen =
 type Place = 'start' | 'round' | 'results' | 'board' | 'progress' | 'more' | 'inside'
 
 function placeOf(screen: Screen): Place {
+  if (screen.kind === 'welcome') return 'start'
   if (screen.kind === 'question') return 'round'
   if (screen.kind === 'new-group' || screen.kind === 'group' || screen.kind === 'member' || screen.kind === 'invite') return 'inside'
   return screen.kind
@@ -87,13 +91,17 @@ function questionOf(r: RevealView, choicesLang: QuestionView['choicesLang']): Qu
   return { roundId: r.roundId, mode: r.mode, idx: r.idx, total: r.total, prompt: r.prompt, choicesLang, choices: r.choices.map((c) => c.text), hintsLeft: null, removed: [], hud: r.hud }
 }
 
-/** An invite in the address opens first, over whatever the session resumes. A reload stays in its section. */
+/**
+ * An invite in the address opens first, over whatever the session resumes. A reload stays in its section.
+ * Whether the player is new is known before the session call, so the start screen never flashes by.
+ */
 function firstScreen(): Screen {
+  const home: Screen = loadWelcomeDue(loadDeviceId() === null) ? { kind: 'welcome' } : { kind: 'start' }
   const code = inviteIn(location.hash)
-  if (code) return { kind: 'invite', code, from: { kind: 'start' } }
+  if (code) return { kind: 'invite', code, from: home }
   const at = placeNow()
   if (at === 'board' || at === 'inside') return { kind: 'board', board: 'daily' }
-  return at === 'progress' || at === 'more' ? { kind: at } : { kind: 'start' }
+  return at === 'progress' || at === 'more' ? { kind: at } : home
 }
 
 /** What the start screen says of the round on show; null for a daily, which has its own card. */
@@ -195,6 +203,7 @@ export function App() {
     setMe(s.me)
     setSaved(s.me.saved)
     setPlayer(s.me.player)
+    if (s.me.player.nickname !== null) named()
     setCounts(s.movieCounts)
     setNews(s.me.unannounced)
     setLevel(hasPlayed(s.me) ? s.me.level : null)
@@ -203,6 +212,14 @@ export function App() {
     if (resume && visit.current === at && shown.kind === 'start') show(s.current)
     if (resume && shown.kind === 'invite' && shown.from.kind === 'start') setScreen({ ...shown, from: screenFor(s.current) })
     return s
+  }
+
+  /** The player has a nickname, from here or another device: nothing left to welcome them to. */
+  function named() {
+    saveWelcome('done')
+    const { screen } = now.current
+    if (screen.kind === 'welcome') open({ kind: 'start' }, true)
+    else if (screen.kind === 'invite' && screen.from.kind === 'welcome') setScreen({ ...screen, from: { kind: 'start' } })
   }
 
   /** The screen for what the server says is open. */
@@ -244,6 +261,7 @@ export function App() {
       setMe(null) // the daily's status and the points are out of date
     }
     if (from.kind === 'start' && next.kind !== 'start') setNews([]) // seen
+    if (from.kind === 'welcome') saveWelcome('done') // answered, or passed over with the menu
     setAsking(null)
     const at = placeOf(next)
     const here = placeNow()
@@ -324,6 +342,7 @@ export function App() {
     clearLegacy()
     const at = placeNow()
     const opened = now.current.screen
+    if (opened.kind === 'welcome' || (opened.kind === 'invite' && opened.from.kind === 'welcome')) saveWelcome('due')
     if (opened.kind !== 'invite') history.replaceState({ at: placeOf(opened) }, '')
     // A new visit goes on with the round; a reload does so only if that is where the player was.
     ready.current = startSession(at === undefined || at === 'round' || opened.kind === 'invite').catch((err) => handleError(err))
@@ -571,7 +590,10 @@ export function App() {
     try {
       await ready.current // an invite can open before this device has an ID
       const res = await client.post<GroupReply | InviteView>(`/v1/groups/${action}`, body)
-      if ('player' in res) setPlayer(res.player)
+      if ('player' in res) {
+        setPlayer(res.player)
+        if (res.player.nickname !== null) named()
+      }
       return res
     } catch (err) {
       if (!(err instanceof ApiError)) return 'net.error'
@@ -595,6 +617,7 @@ export function App() {
   /** Join or rename. On the results screen, also fetch the place the score just got. */
   async function saveNickname(name: string): Promise<MessageKey | null> {
     let saved: Player
+    await ready.current // the welcome screen shows before this device has an ID
     try {
       saved = await client.post<Player>('/v1/nickname', { name })
     } catch (err) {
@@ -641,7 +664,24 @@ export function App() {
 
   const boards: Screen = { kind: 'board', board: 'daily' }
   let body
-  if (screen.kind === 'start') {
+  if (screen.kind === 'welcome') {
+    body = (
+      <WelcomeScreen
+        language={language}
+        onLanguageChange={chooseLanguage}
+        onJoin={async (name) => {
+          const at = visit.current
+          await ready.current
+          if (visit.current !== at) return null // skipped while waiting for the server: don't put them on the boards
+          const problem = await saveNickname(name)
+          if (!problem && visit.current === at) open({ kind: 'start', joined: true })
+          return problem
+        }}
+        onSkip={() => open({ kind: 'start' })}
+        onCode={() => open({ kind: 'more', entering: true })}
+      />
+    )
+  } else if (screen.kind === 'start') {
     body = (
       <StartScreen
         language={language}
@@ -660,6 +700,7 @@ export function App() {
         news={news}
         onNewsShown={() => void client.post('/v1/me/announced', { badges: news }).catch(() => {})}
         onNewsDismiss={() => setNews([])}
+        joined={screen.joined ? (player?.nickname ?? null) : null}
         sharing={player !== null && player.groups.length > 0 && player.progress === null}
         onSharing={shareProgress}
         saved={saved}
@@ -747,7 +788,7 @@ export function App() {
       />
     )
   } else if (screen.kind === 'more') {
-    body = <MoreScreen language={language} sound={sound} recovery={recovery} hasProgress={me && hasPlayed(me)} player={player} onSharing={shareProgress} />
+    body = <MoreScreen language={language} sound={sound} recovery={recovery} entering={screen.entering ?? false} hasProgress={me && hasPlayed(me)} player={player} onSharing={shareProgress} />
   } else if (screen.kind === 'question') {
     body = (
       <QuestionScreen

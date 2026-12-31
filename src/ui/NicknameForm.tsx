@@ -10,12 +10,14 @@ type Props = {
   /** Save the name; resolves to what went wrong, or null. */
   onSave: (name: string) => Promise<MessageKey | null>
   onCancel?: () => void
+  /** The words on the button that cancels. */
+  cancel?: MessageKey
   /** Set when the player asked for the form, so typing can start at once. */
   autoFocus?: boolean
 }
 
 /** specs/004-leaderboards/contracts/ui-screens.md "Nickname form". */
-export function NicknameForm({ language, current, onSave, onCancel, autoFocus }: Props) {
+export function NicknameForm({ language, current, onSave, onCancel, cancel = current === null ? 'nickname.skip' : 'nickname.cancel', autoFocus }: Props) {
   const id = useId()
   const input = useRef<HTMLInputElement>(null)
   const [name, setName] = useState(current ?? '')
@@ -67,7 +69,7 @@ export function NicknameForm({ language, current, onSave, onCancel, autoFocus }:
         </button>
         {onCancel && (
           <button class="button quiet" type="button" onClick={onCancel}>
-            {t(language, current === null ? 'nickname.skip' : 'nickname.cancel')}
+            {t(language, cancel)}
           </button>
         )}
       </div>

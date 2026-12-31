@@ -12,6 +12,8 @@ export default defineConfig({
     baseURL: `http://localhost:${port}/movie-title-game/`,
     // The device's language picks the first one shown, and most tests start in Spanish.
     locale: 'es-MX',
+    // Every test has a new player. Only welcome.spec.ts starts on the welcome screen; the rest have been through it.
+    storageState: { cookies: [], origins: [{ origin: `http://localhost:${port}`, localStorage: [{ name: 'ntwic.v1.welcome', value: '1' }] }] },
     trace: 'retain-on-failure',
   },
   projects: [

@@ -9,7 +9,7 @@ on GitHub Pages, and a Cloudflare Worker with a D1 database that deals and score
 (`specs/002-progression-survival/`), the daily challenge (`specs/003-daily-challenge/`), leaderboards
 with nicknames (`specs/004-leaderboards/`), decade and rating filters (`specs/005-filters/`), the list of
 missed titles (`specs/006-missed-titles/`), recovery codes (`specs/007-recovery-code/`), sound
-(`specs/008-sound/`), private groups (`specs/010-family-groups/`), hints (`specs/011-hints/`), and the redesign: a menu on every
+(`specs/008-sound/`), private groups (`specs/010-family-groups/`), hints (`specs/011-hints/`), a welcome screen that offers new players a nickname (`specs/015-welcome/`), and the redesign: a menu on every
 screen, saved rounds, the marquee look and Palomitas, the character (`specs/012-redesign/`).
 
 ## Commands
@@ -130,7 +130,7 @@ parameter properties).
   `movie-title-game-prd.md` defines product behavior. Each feature's spec, plan, contracts and
   `tasks.md` are in `specs/`; tick tasks off there and keep the contracts in step with the code.
 - `.specify/feature.json` is git-ignored. In a fresh clone, recreate it with
-  `{"feature_directory": "specs/014-group-progress"}`.
+  `{"feature_directory": "specs/015-welcome"}`.
 - The pre-push hook runs gitleaks and blocks the push if it isn't installed.
 - `main` takes changes only through a pull request with `verify` and `e2e` passing. **Merging deploys**:
   migrations and the API first, then the page. Put `[skip ci]` in the merge message of a docs-only

@@ -34,6 +34,8 @@ type Props = {
   /** The note is on screen, so the server can stop listing them. */
   onNewsShown: () => void
   onNewsDismiss: () => void
+  /** The nickname just chosen on the welcome screen. */
+  joined: string | null
   /** In a group, and not told yet that it can see this player's progress. */
   sharing: boolean
   onSharing: (show: boolean) => Promise<boolean>
@@ -64,6 +66,7 @@ export function StartScreen({
   news,
   onNewsShown,
   onNewsDismiss,
+  joined,
   sharing,
   onSharing,
   saved,
@@ -78,12 +81,13 @@ export function StartScreen({
   const filterStatus = useRef<HTMLDivElement>(null)
   const modes = useRef<HTMLDivElement>(null)
   const question = useRef<HTMLParagraphElement>(null)
+  const welcomed = useRef<HTMLParagraphElement>(null)
   /** The mode asked about, whose button gets the focus back. */
   const asked = useRef<Mode | null>(null)
 
   useEffect(() => {
-    // The preselected language option.
-    focusTarget.current?.focus()
+    // What just happened, or the preselected language option.
+    ;(welcomed.current ?? focusTarget.current)?.focus()
   }, [])
 
   useEffect(() => {
@@ -139,6 +143,13 @@ export function StartScreen({
         </h1>
         <LanguageSwitch language={language} onChange={onLanguageChange} chosen={focusTarget} />
       </header>
+      {joined !== null && (
+        <section class="news">
+          <p class="joined" tabIndex={-1} ref={welcomed} data-testid="joined">
+            {format(language, 'welcome.joined', { name: joined })}
+          </p>
+        </section>
+      )}
       <div class={news.length > 0 ? 'news' : 'news-empty'}>
         {/* Always in the page, so a note that arrives after the session call is announced. */}
         <div role="status">
