@@ -11,7 +11,8 @@ share that gives nothing away. Points, levels and 18 badges carry over between r
 two leaderboards: today's challenge and the week's Survival. Classic and Survival can be filtered by decade
 and US age rating; filtered rounds don't count for leaderboards or personal bests. Each Classic or Survival round
 has two hints that remove two wrong titles for half the points. Private groups, joined with a
-link or a code, have the same leaderboards for their members only.
+link or a code, have the same leaderboards for their members only, who can also see each other's level, badges and bests
+unless a player hides theirs.
 The titles you missed stay on a list until you get them right. A recovery code
 brings your progress to another device. Sound is off until you turn it on with the speaker button.
 The look, light or dark, and the first language follow your device, and you can change both.
@@ -86,6 +87,8 @@ skipped until the Cloudflare setup in
 
 ## Design documents
 
+- Progress in private groups: [spec](specs/014-group-progress/spec.md), [plan](specs/014-group-progress/plan.md),
+  [tasks](specs/014-group-progress/tasks.md)
 - Dark mode and device language: [spec](specs/013-dark-language/spec.md), [plan](specs/013-dark-language/plan.md),
   [tasks](specs/013-dark-language/tasks.md)
 - Redesign, in three steps: [design](specs/012-redesign/design.md), [step 1, the menu](specs/012-redesign/step-1-menu.md),

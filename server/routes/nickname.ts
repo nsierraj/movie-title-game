@@ -13,13 +13,15 @@ export type Player = {
   canJoin: boolean
   /** On the public boards. */
   public: boolean
+  /** What their groups see of their progress: all that is shared, nothing (false), or nothing until they're told (null). */
+  progress: boolean | null
   groups: GroupRef[]
 }
 
-type PlayerRow = { name: string | null; public: 0 | 1; blocked: 0 | 1; day: string; changes: number }
+type PlayerRow = { name: string | null; public: 0 | 1; progress: 0 | 1 | null; blocked: 0 | 1; day: string; changes: number }
 
 const playerRow = (ctx: Ctx, deviceId: string) =>
-  ctx.db.first<PlayerRow>('SELECT name, public, blocked, day, changes FROM player WHERE device_id = ?', deviceId)
+  ctx.db.first<PlayerRow>('SELECT name, public, progress, blocked, day, changes FROM player WHERE device_id = ?', deviceId)
 
 export async function playerOf(ctx: Ctx, deviceId: string): Promise<Player> {
   const [row, groups] = await Promise.all([
@@ -30,7 +32,7 @@ export async function playerOf(ctx: Ctx, deviceId: string): Promise<Player> {
     ),
   ])
   const nickname = row?.name ?? null
-  return { nickname, canJoin: row?.blocked !== 1, public: nickname !== null && row!.public === 1, groups }
+  return { nickname, canJoin: row?.blocked !== 1, public: nickname !== null && row!.public === 1, progress: row?.progress == null ? null : row.progress === 1, groups }
 }
 
 /** POST /v1/nickname: join, or change the name. Repeating the same name changes nothing. `public` counts only on a join. */
@@ -83,6 +85,13 @@ export async function setPublic(ctx: Ctx, deviceId: string, body: Record<string,
     deviceId,
     on,
   )
+  return playerOf(ctx, deviceId)
+}
+
+/** POST /v1/progress/share: whether the player's groups see their progress (014). */
+export async function shareProgress(ctx: Ctx, deviceId: string, body: Record<string, unknown>): Promise<Player> {
+  if (typeof body.show !== 'boolean') throw new ApiError(400, 'bad-request')
+  await ctx.db.run('UPDATE player SET progress = ? WHERE device_id = ?', body.show ? 1 : 0, deviceId)
   return playerOf(ctx, deviceId)
 }
 

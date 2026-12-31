@@ -75,7 +75,14 @@ test('step 2 data survives, and the new indexes allow exactly one daily per date
   const six = [...five.filter((t) => t !== 'round_question'), 'player']
   const beforeHints = await Promise.all(six.map((t) => all(`SELECT * FROM ${t}`)))
   const questions = await all('SELECT * FROM round_question')
-  await applyD1Migrations(db, env.TEST_MIGRATIONS)
+  await applyD1Migrations(db, env.TEST_MIGRATIONS.slice(0, 7))
   expect(await Promise.all(six.map((t) => all(`SELECT * FROM ${t}`)))).toEqual(beforeHints)
   expect(await all('SELECT * FROM round_question')).toEqual(questions.map((q) => ({ ...q, hint_json: null })))
+
+  // Progress in groups: nothing changes, and nobody's is shared until they're told.
+  const seven = [...six.filter((t) => t !== 'player'), 'round_question', 'player_group', 'group_member', 'invite_try']
+  const beforeProgress = await Promise.all(seven.map((t) => all(`SELECT * FROM ${t}`)))
+  await applyD1Migrations(db, env.TEST_MIGRATIONS)
+  expect(await Promise.all(seven.map((t) => all(`SELECT * FROM ${t}`)))).toEqual(beforeProgress)
+  expect(await all('SELECT * FROM player')).toEqual([{ ...player, public: 1, progress: null }])
 })

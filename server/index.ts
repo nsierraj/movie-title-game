@@ -4,10 +4,10 @@ import { ApiError, makeCtx, testClock, type Ctx } from './context.ts'
 import { DailyLimit, type Env } from './db.ts'
 import { viewBoard } from './routes/board.ts'
 import { startDaily } from './routes/daily.ts'
-import { createGroup, deleteGroup, joinGroup, leaveGroup, removeMember, renameGroup, replaceInvite, viewGroup, viewInvite } from './routes/groups.ts'
+import { createGroup, deleteGroup, joinGroup, leaveGroup, removeMember, renameGroup, replaceInvite, viewGroup, viewInvite, viewMember } from './routes/groups.ts'
 import { announced } from './routes/me.ts'
 import { missedList } from './routes/missed.ts'
-import { leaveBoards, setNickname, setPublic } from './routes/nickname.ts'
+import { leaveBoards, setNickname, setPublic, shareProgress } from './routes/nickname.ts'
 import { applyCode, recoveryCode } from './routes/recovery.ts'
 import { report } from './routes/reports.ts'
 import { answerQuestion, nextQuestion, startRound, useHint, resumeSaved } from './routes/rounds.ts'
@@ -41,6 +41,7 @@ const deviceRoutes: Record<string, Handler> = {
   '/v1/groups/invite': viewInvite,
   '/v1/groups/join': joinGroup,
   '/v1/groups/leave': leaveGroup,
+  '/v1/groups/member': viewMember,
   '/v1/groups/remove': removeMember,
   '/v1/groups/rename': renameGroup,
   '/v1/groups/replace': replaceInvite,
@@ -55,6 +56,7 @@ const deviceRoutes: Record<string, Handler> = {
   '/v1/nickname': setNickname,
   '/v1/nickname/leave': leaveBoards,
   '/v1/nickname/public': setPublic,
+  '/v1/progress/share': shareProgress,
   '/v1/recovery': recoveryCode,
   '/v1/recovery/use': applyCode,
   '/v1/reports': report,

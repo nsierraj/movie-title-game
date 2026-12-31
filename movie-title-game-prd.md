@@ -186,7 +186,7 @@ F9 is a page on the owner's Mac (`npm run review`, `specs/009-review-tool/`), no
 
 **Should have:** all built. The "titles I missed" list (`specs/006-missed-titles/`), the recovery code that brings progress to another device (`specs/007-recovery-code/`), and sound with a mute button, off until the player turns it on (`specs/008-sound/`).
 
-**Added after launch:** private family groups (`specs/010-family-groups/`): anyone can create a group and invite people with a link or code, each group has its own daily and Survival leaderboards, and a player can stay off the public one. [You, 2026-12-30] Hints (`specs/011-hints/`), as section 4 describes. [You, 2026-12-30] A playful redesign (`specs/012-redesign/`) that keeps the cinema look, released in three steps: a menu on every screen, with unfinished rounds saved; the new look; and Palomitas, a popcorn character that reacts to the answers. [You, 2026-12-30] Dark mode (`specs/013-dark-language/`): follows the device, or the player picks Automatic, Light or Dark in More. [You, 2026-12-30]
+**Added after launch:** private family groups (`specs/010-family-groups/`): anyone can create a group and invite people with a link or code, each group has its own daily and Survival leaderboards, and a player can stay off the public one. [You, 2026-12-30] Hints (`specs/011-hints/`), as section 4 describes. [You, 2026-12-30] A playful redesign (`specs/012-redesign/`) that keeps the cinema look, released in three steps: a menu on every screen, with unfinished rounds saved; the new look; and Palomitas, a popcorn character that reacts to the answers. [You, 2026-12-30] Dark mode (`specs/013-dark-language/`): follows the device, or the player picks Automatic, Light or Dark in More. [You, 2026-12-30] Progress in private groups (`specs/014-group-progress/`): people in a group with a player can see their level, badges, personal bests and streak, unless the player hides them. [You, 2026-12-30]
 
 **Dropped [You, 2026-12-30]:** posters, a locked kids mode, timed mode, themed weeks and titles from other countries. The rating filter already covers playing with kids.
 
@@ -202,7 +202,7 @@ F9 is a page on the owner's Mac (`npm run review`, `specs/009-review-tool/`), no
 
 ## 9. Privacy
 
-The game stores a nickname, a random device ID, scores, answers, and the names and members of private groups. No email and no real name required. Nicknames and group names pass a basic word filter in both languages, and you can delete any entry. The app says all this on its About page.
+The game stores a nickname, a random device ID, scores, answers, and the names and members of private groups. No email and no real name required. Nicknames and group names pass a basic word filter in both languages, and you can delete any entry. People in a private group with a player also see their level, earned badges, personal bests and streak, once the player has been told and unless they hide it; the titles they missed stay private. The app says all this on its About page.
 
 Without a login, progress belongs to one browser. Clearing it wipes XP and badges unless the player saved a recovery code, which brings everything back on any device. Whoever has the code can play as that player.
 

@@ -26,8 +26,9 @@ export function NewGroupScreen({ language, player, call, onCreated, onClose }: N
         submit="group.createSubmit"
         cancel="nickname.cancel"
         autoFocus
+        sharing={player?.progress !== false}
         onSubmit={async (fields) => {
-          const res = await call('create', { id, ...fields })
+          const res = await call('create', { id, ...fields, told: true })
           if (typeof res === 'string') return res
           onCreated(res.group!)
           return null
@@ -44,13 +45,14 @@ type Props = {
   /** Just made, so it needn't load. */
   initial?: GroupView
   call: GroupCall
+  onMember: (ref: number) => void
   onBack: () => void
 }
 
 type Panel = { kind: 'none' | 'rename' | 'replace' | 'leave' | 'delete' } | { kind: 'remove'; ref: number; name: string }
 
 /** specs/010-family-groups/contracts/ui-screens.md "Group". */
-export function GroupScreen({ language, id, initial, call, onBack }: Props) {
+export function GroupScreen({ language, id, initial, call, onMember, onBack }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   const [group, setGroup] = useState<GroupView | null>(initial ?? null)
   const [panel, setPanel] = useState<Panel>({ kind: 'none' })
@@ -169,7 +171,13 @@ export function GroupScreen({ language, id, initial, call, onBack }: Props) {
               return (
                 <li key={m.ref}>
                   <span>
-                    {m.you ? format(language, 'board.you', { name }) : name}
+                    {m.you ? (
+                      format(language, 'board.you', { name })
+                    ) : (
+                      <button class="text-button" type="button" aria-label={format(language, 'member.see', { name })} onClick={() => onMember(m.ref)}>
+                        {name}
+                      </button>
+                    )}
                     {m.manager && <span class="muted"> · {t(language, 'group.manages')}</span>}
                   </span>
                   {group.manager && !m.you && (

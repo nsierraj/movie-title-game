@@ -22,12 +22,14 @@ type Props = {
   /** Go on the public boards. */
   onPublic: () => Promise<boolean>
   onGroup: (id: string) => void
+  /** A name on a group's board. */
+  onMember: (group: string, ref: number, kind: BoardKind) => void
   onNewGroup: () => void
   onCode: () => void
 }
 
 /** specs/004-leaderboards/contracts/ui-screens.md "Leaderboard". */
-export function BoardScreen({ language, initial, player, load, onSave, onLeave, onPublic, onGroup, onNewGroup, onCode }: Props) {
+export function BoardScreen({ language, initial, player, load, onSave, onLeave, onPublic, onGroup, onMember, onNewGroup, onCode }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   const manage = useRef<HTMLHeadingElement>(null)
   const scopeId = useId()
@@ -171,7 +173,17 @@ export function BoardScreen({ language, initial, player, load, onSave, onLeave, 
                   {view.rows.map((r) => (
                     <tr key={r.name} class={r.you ? 'is-you' : undefined}>
                       <td>{r.rank}</td>
-                      <th scope="row">{r.you ? format(language, 'board.you', { name: r.name }) : r.name}</th>
+                      <th scope="row">
+                        {r.you ? (
+                          format(language, 'board.you', { name: r.name })
+                        ) : group && r.ref !== undefined ? (
+                          <button class="text-button" type="button" aria-label={format(language, 'member.see', { name: r.name })} onClick={() => onMember(group.id, r.ref!, kind)}>
+                            {r.name}
+                          </button>
+                        ) : (
+                          r.name
+                        )}
+                      </th>
                       <td>{r.score}</td>
                       <td>{clockTime(r.ms)}</td>
                     </tr>

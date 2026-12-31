@@ -7,7 +7,7 @@ export const en = {
   'start.spanish': 'Español',
   'start.about': 'About this game',
   'about.body':
-    "What the game stores: a random ID for this device, your answers, the hints you use, scores, level, badges, daily results and streak, and any titles you report, on the game's server. If you join the leaderboards, it also stores the nickname you choose, which anyone with the link can see. If you're in a private group, it stores the group's name and who is in it. Only its members see who's in it and their scores, and only your groups see your nickname if you stay off the public leaderboard. All of this is optional, and you can leave on the leaderboard screen. No real name, email or login. Your progress belongs to this browser on this device, unless you save a recovery code. The game stores that code too, and anyone who has it can play as you. Without one, clearing the browser's data loses your progress.",
+    "What the game stores: a random ID for this device, your answers, the hints you use, scores, level, badges, daily results and streak, and any titles you report, on the game's server. If you join the leaderboards, it also stores the nickname you choose, which anyone with the link can see. If you're in a private group, it stores the group's name and who is in it. Only its members see who's in it, their scores and, unless they hide it, their level, badges, personal bests and streak. Only your groups see your nickname if you stay off the public leaderboard. All of this is optional, and you can leave on the leaderboard screen. No real name, email or login. Your progress belongs to this browser on this device, unless you save a recovery code. The game stores that code too, and anyone who has it can play as you. Without one, clearing the browser's data loses your progress.",
   'question.progress': 'Movie {n} of {total}',
   'question.prompt': 'What was it called in Mexico?',
   'question.choicesLabel': 'Choose a title',
@@ -312,6 +312,20 @@ export const en = {
   'theme.auto': "Automatic",
   'theme.light': "Light",
   'theme.dark': "Dark",
+  // Progress in private groups (specs/014-group-progress/contracts/locale-keys.md).
+  'member.see': "See {name}'s progress",
+  'member.badges': "Badges: {n} of {of}",
+  'member.noBest': "Not played yet",
+  'member.hidden': "{name} keeps their progress private.",
+  'member.waiting': "{name}'s progress isn't available yet. It appears once they open the game and see the notice.",
+  'member.gone': "That person is no longer in the group.",
+  'sharing.title': "New: your groups can see your progress",
+  'sharing.notice': "If someone in your private groups taps your name, they see your level, badges, personal bests and streak. Only you see the titles you missed. You can change this in More.",
+  'sharing.ok': "Got it",
+  'sharing.hide': "Hide my progress",
+  'sharing.label': "Show my progress to my groups",
+  'sharing.what': "They see your level, badges, personal bests and streak.",
+  'sharing.note': "People in the group can see your level, badges, personal bests and streak. You can change this in More.",
 } as const
 
 export type MessageKey = keyof typeof en
