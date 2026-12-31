@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-30
 
-**Status**: In progress. Design approved by the owner on 2026-12-30; screens and strings not yet.
+**Status**: Built; design, screens and strings approved by the owner on 2026-12-30
 
 **Input**: "Allow to see other users' progress."
 

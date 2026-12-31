@@ -8,5 +8,5 @@
 - [X] T006 Strings in both locale files and `contracts/locale-keys.md`, with the About text
 - [X] T007 PRD, README, CLAUDE.md
 - [X] T008 Full check, in both looks
-- [ ] T009 **Owner task**: approve the screens and the strings
+- [X] T009 **Owner task**: approve the screens and the strings
 - [ ] T010 **Owner task**: check on a real phone with someone in the group
