@@ -10,6 +10,7 @@ import { Popcorn } from './Palomitas.tsx'
 import { DailyCard } from './DailyCard.tsx'
 import { FilterPicker, filterState } from './FilterPicker.tsx'
 import { LanguageSwitch } from './LanguageSwitch.tsx'
+import { SharingNotice } from './SharingNotice.tsx'
 import { SavedRound } from './SavedRound.tsx'
 
 type Props = {
@@ -33,6 +34,9 @@ type Props = {
   /** The note is on screen, so the server can stop listing them. */
   onNewsShown: () => void
   onNewsDismiss: () => void
+  /** In a group, and not told yet that it can see this player's progress. */
+  sharing: boolean
+  onSharing: (show: boolean) => Promise<boolean>
   /** The Classic or Survival round left unfinished. */
   saved: Saved | null
   onContinue: () => void
@@ -60,6 +64,8 @@ export function StartScreen({
   news,
   onNewsShown,
   onNewsDismiss,
+  sharing,
+  onSharing,
   saved,
   onContinue,
   asking,
@@ -149,6 +155,13 @@ export function StartScreen({
           </button>
         )}
       </div>
+      <SharingNotice
+        language={language}
+        ask={sharing}
+        onChoose={async (show) => {
+          if (await onSharing(show)) focusTarget.current?.focus() // the button that had focus is gone
+        }}
+      />
       {level && (
         <p class="level-line" data-testid="start-level">
           {format(language, 'start.level', { n: level.level, name: levelLabel(level.level, language) })}

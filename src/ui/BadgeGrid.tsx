@@ -4,7 +4,7 @@ import type { StartLanguage } from '../game/types.ts'
 import { format, t, type MessageKey } from '../i18n/index.ts'
 import { Badge } from './Badge.tsx'
 
-type Item = Me['badges'][number]
+type Item = Pick<Me['badges'][number], 'id' | 'earned' | 'progress'>
 
 /** Every badge as a picture. A tap opens its name, how to earn it and the progress so far. */
 export function BadgeGrid({ language, badges }: { language: StartLanguage; badges: Item[] }) {

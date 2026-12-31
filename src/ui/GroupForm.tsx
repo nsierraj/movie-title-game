@@ -14,13 +14,15 @@ type Props = {
   submit: MessageKey
   cancel: MessageKey
   autoFocus?: boolean
+  /** Say that the group will see this player's progress. The caller then sends `told`. */
+  sharing?: boolean
   /** Resolves to what went wrong, or null. */
   onSubmit: (fields: GroupFields) => Promise<MessageKey | null>
   onCancel: () => void
 }
 
 /** Create, rename or join a group (specs/010-family-groups/contracts/ui-screens.md). */
-export function GroupForm({ language, name, nickname, submit, cancel, autoFocus, onSubmit, onCancel }: Props) {
+export function GroupForm({ language, name, nickname, submit, cancel, autoFocus, sharing, onSubmit, onCancel }: Props) {
   const id = useId()
   const nameInput = useRef<HTMLInputElement>(null)
   const nicknameInput = useRef<HTMLInputElement>(null)
@@ -86,6 +88,7 @@ export function GroupForm({ language, name, nickname, submit, cancel, autoFocus,
           <span>{t(language, 'group.public')}</span>
         </label>
       )}
+      {sharing && <p class="muted">{t(language, 'sharing.note')}</p>}
       <p class="form-error" role="alert">
         {error && at === null && format(language, error, { n: config.groups.perPlayer })}
       </p>

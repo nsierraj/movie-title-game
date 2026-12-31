@@ -22,7 +22,7 @@ const setTime = (roundId: string, ms: number) =>
 
 async function player(name: string, now: string): Promise<string> {
   const id = await newDevice()
-  expect((await join(id, name, now)).json).toEqual({ nickname: name, canJoin: true, public: true, groups: [] })
+  expect((await join(id, name, now)).json).toEqual({ nickname: name, canJoin: true, public: true, progress: null, groups: [] })
   return id
 }
 async function daily(id: string, now: string, right = 5, ms = 1000) {
@@ -48,7 +48,7 @@ describe('joining', () => {
     expect((await board(a, 'survival', now)).rows).toHaveLength(1)
     await join(b, 'Beto', now)
     expect((await daily(b, now, 1)).board).toEqual({ kind: 'daily', counts: true, rank: 2, groups: [] })
-    expect((await session(a, now)).me.player).toEqual({ nickname: 'Ana', canJoin: true, public: true, groups: [] })
+    expect((await session(a, now)).me.player).toEqual({ nickname: 'Ana', canJoin: true, public: true, progress: null, groups: [] })
   })
 
   test('says which thing is wrong with a nickname', async () => {
@@ -88,7 +88,7 @@ describe('joining', () => {
     const id = await player('Bloqueo', now)
     await env.DB.prepare('UPDATE player SET name = NULL, key = NULL, joined_at = NULL, blocked = 1 WHERE device_id = ?').bind(id).run()
     expect(await join(id, 'Otro', now)).toMatchObject({ status: 403, json: { error: 'name-blocked' } })
-    expect((await session(id, now)).me.player).toEqual({ nickname: null, canJoin: false, public: false, groups: [] })
+    expect((await session(id, now)).me.player).toEqual({ nickname: null, canJoin: false, public: false, progress: null, groups: [] })
     expect((await daily(id, now)).score).toBe(950)
   })
 })
@@ -288,7 +288,7 @@ describe('changing and leaving', () => {
     await leave(a, now)
     expect((await board(b, 'daily', now)).rows).toEqual([])
     const { player: after, ...rest } = (await session(a, now)).me
-    expect(after).toEqual({ nickname: null, canJoin: true, public: false, groups: [] })
+    expect(after).toEqual({ nickname: null, canJoin: true, public: false, progress: null, groups: [] })
     expect(rest).toEqual(before)
     await join(a, 'Vuelve', now)
     expect(list(await board(b, 'daily', now))).toEqual(['1 Vuelve 950'])

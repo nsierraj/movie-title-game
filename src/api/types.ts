@@ -93,8 +93,8 @@ export type SavedRound = { roundId: string; mode: 'classic' | 'survival'; idx: n
 
 export type GroupRef = { id: string; name: string }
 
-/** `public`: on the public leaderboards. */
-export type Player = { nickname: string | null; canJoin: boolean; public: boolean; groups: GroupRef[] }
+/** `public`: on the public leaderboards. `progress`: shared with their groups, hidden, or null until they're told (014). */
+export type Player = { nickname: string | null; canJoin: boolean; public: boolean; progress: boolean | null; groups: GroupRef[] }
 
 export type GroupView = {
   id: string
@@ -106,10 +106,16 @@ export type GroupView = {
 }
 /** `group` is null once the player is out of it. */
 export type GroupReply = { group: GroupView | null; player: Player }
+/** Someone in a group. `progress` is null unless they share it. */
+export type MemberView = {
+  name: string | null
+  shared: boolean | null
+  progress: { level: LevelView; best: Me['best']; streak: number; badges: string[] } | null
+}
 /** What an invite shows. `joined` is the group's ID if this player is in it. */
 export type InviteView = { name: string; members: number; joined: string | null }
 
-export type BoardRow = { rank: number; name: string; score: number; ms: number; you: boolean }
+export type BoardRow = { rank: number; name: string; score: number; ms: number; you: boolean; /** Only on a group's board. */ ref?: number }
 
 export type BoardView = {
   kind: BoardKind

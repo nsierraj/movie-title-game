@@ -15,6 +15,7 @@ import { ConnectionBanner } from './ConnectionBanner.tsx'
 import { GROUP_ERRORS, inviteIn, type GroupCall } from './groups.ts'
 import { GroupScreen, NewGroupScreen } from './GroupScreen.tsx'
 import { InviteScreen } from './InviteScreen.tsx'
+import { MemberScreen } from './MemberScreen.tsx'
 import { Menu, type Section } from './Menu.tsx'
 import { MoreScreen } from './MoreScreen.tsx'
 import { ProgressScreen } from './ProgressScreen.tsx'
@@ -33,6 +34,7 @@ type Screen =
   | { kind: 'more' }
   | { kind: 'new-group' }
   | { kind: 'group'; id: string; /** Just made. */ made?: GroupView }
+  | { kind: 'member'; group: string; ref: number; from: Screen }
   | { kind: 'invite'; code: string | null; from: Screen }
 
 /** What the browser's history remembers of a screen, so the phone's Back button works (012 step 1). */
@@ -40,7 +42,7 @@ type Place = 'start' | 'round' | 'results' | 'board' | 'progress' | 'more' | 'in
 
 function placeOf(screen: Screen): Place {
   if (screen.kind === 'question') return 'round'
-  if (screen.kind === 'new-group' || screen.kind === 'group' || screen.kind === 'invite') return 'inside'
+  if (screen.kind === 'new-group' || screen.kind === 'group' || screen.kind === 'member' || screen.kind === 'invite') return 'inside'
   return screen.kind
 }
 
@@ -626,6 +628,17 @@ export function App() {
     }
   }
 
+  /** Whether this player's groups see their progress (014). */
+  async function shareProgress(show: boolean): Promise<boolean> {
+    try {
+      setPlayer(await client.post<Player>('/v1/progress/share', { show }))
+      return true
+    } catch (err) {
+      await handleError(err)
+      return false
+    }
+  }
+
   const boards: Screen = { kind: 'board', board: 'daily' }
   let body
   if (screen.kind === 'start') {
@@ -647,6 +660,8 @@ export function App() {
         news={news}
         onNewsShown={() => void client.post('/v1/me/announced', { badges: news }).catch(() => {})}
         onNewsDismiss={() => setNews([])}
+        sharing={player !== null && player.groups.length > 0 && player.progress === null}
+        onSharing={shareProgress}
         saved={saved}
         onContinue={() => void continueRound()}
         asking={asking}
@@ -682,6 +697,7 @@ export function App() {
         onLeave={leaveBoards}
         onPublic={goPublic}
         onGroup={(id) => open({ kind: 'group', id })}
+        onMember={(group, ref, board) => open({ kind: 'member', group, ref, from: { kind: 'board', board } })}
         onNewGroup={() => open({ kind: 'new-group' })}
         onCode={() => open({ kind: 'invite', code: null, from: screen })}
       />
@@ -700,7 +716,10 @@ export function App() {
       />
     )
   } else if (screen.kind === 'group') {
-    body = <GroupScreen key={screen.id} language={language} id={screen.id} initial={screen.made} call={groups} onBack={() => open(boards)} />
+    body = <GroupScreen key={screen.id} language={language} id={screen.id} initial={screen.made} call={groups} onMember={(ref) => open({ kind: 'member', group: screen.id, ref, from: { kind: 'group', id: screen.id } })} onBack={() => open(boards)} />
+  } else if (screen.kind === 'member') {
+    const { from } = screen
+    body = <MemberScreen key={screen.ref} language={language} group={screen.group} member={screen.ref} call={groups} onBack={() => open(from)} />
   } else if (screen.kind === 'invite') {
     const { from } = screen
     body = (
@@ -728,7 +747,7 @@ export function App() {
       />
     )
   } else if (screen.kind === 'more') {
-    body = <MoreScreen language={language} sound={sound} recovery={recovery} hasProgress={me && hasPlayed(me)} />
+    body = <MoreScreen language={language} sound={sound} recovery={recovery} hasProgress={me && hasPlayed(me)} player={player} onSharing={shareProgress} />
   } else if (screen.kind === 'question') {
     body = (
       <QuestionScreen

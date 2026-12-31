@@ -206,7 +206,7 @@ describe('nicknames', () => {
     await run(removeNicknameSql('senor malo', false))
     expect(await run(nicknameSql('Señor Malo'))).toEqual([])
     const { player, ...after } = (await post('/v1/session', { deviceId: id })).json.me
-    expect(player).toEqual({ nickname: null, canJoin: true, public: false, groups: [] })
+    expect(player).toEqual({ nickname: null, canJoin: true, public: false, progress: null, groups: [] })
     expect(after).toEqual(before)
     expect((await join(id, 'Bueno')).status).toBe(200)
   })

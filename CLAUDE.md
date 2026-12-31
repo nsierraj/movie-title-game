@@ -130,7 +130,7 @@ parameter properties).
   `movie-title-game-prd.md` defines product behavior. Each feature's spec, plan, contracts and
   `tasks.md` are in `specs/`; tick tasks off there and keep the contracts in step with the code.
 - `.specify/feature.json` is git-ignored. In a fresh clone, recreate it with
-  `{"feature_directory": "specs/013-dark-language"}`.
+  `{"feature_directory": "specs/014-group-progress"}`.
 - The pre-push hook runs gitleaks and blocks the push if it isn't installed.
 - `main` takes changes only through a pull request with `verify` and `e2e` passing. **Merging deploys**:
   migrations and the API first, then the page. Put `[skip ci]` in the merge message of a docs-only

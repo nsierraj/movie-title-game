@@ -1,11 +1,12 @@
 // What the group screens share (specs/010-family-groups/contracts/ui-screens.md).
-import type { GroupReply, InviteView, Player } from '../api/types.ts'
+import type { GroupReply, InviteView, MemberView, Player } from '../api/types.ts'
 import { cleanCode, INVITE_LENGTH } from '../game/recovery.ts'
 import type { MessageKey } from '../i18n/index.ts'
 
 /** Calls /v1/groups/<action>. Resolves to the reply, or to what went wrong. */
 export type GroupCall = {
   (action: 'invite', body: { code: string }): Promise<InviteView | MessageKey>
+  (action: 'member', body: { id: string; ref: number }): Promise<MemberView | MessageKey>
   (action: 'create' | 'delete' | 'join' | 'leave' | 'remove' | 'rename' | 'replace' | 'view', body: Record<string, unknown>): Promise<GroupReply | MessageKey>
 }
 
@@ -15,6 +16,7 @@ export const GROUP_ERRORS: Record<string, MessageKey> = {
   'group-full': 'group.full',
   'too-many-groups': 'group.tooMany',
   'group-gone': 'group.gone',
+  'member-gone': 'member.gone',
   'not-manager': 'group.notManager',
   'group-name-invalid': 'group.nameInvalid',
   'group-name-not-allowed': 'group.nameNotAllowed',

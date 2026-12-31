@@ -42,7 +42,7 @@ describe('creating and joining', () => {
         { ref: expect.any(Number), name: 'Hugo', you: true, manager: false },
       ],
     })
-    expect(json.player).toEqual({ nickname: 'Hugo', canJoin: true, public: false, groups: [{ id, name: 'Familia Sierra' }] })
+    expect(json.player).toEqual({ nickname: 'Hugo', canJoin: true, public: false, progress: null, groups: [{ id, name: 'Familia Sierra' }] })
     expect(JSON.stringify(json)).not.toContain(ids[0])
     expect(code).toMatch(/^[A-Z0-9]{8}$/)
   })
@@ -76,7 +76,7 @@ describe('creating and joining', () => {
     expect(await make({ nickname: undefined })).toEqual([400, 'name-invalid'])
     expect(await make({ nickname: 'put0' })).toEqual([400, 'name-not-allowed'])
     expect(error(await call('create', d, { id: 'mine', name: 'Bien', nickname: 'Lalo' }))).toEqual([400, 'bad-request'])
-    expect(await player(d)).toEqual({ nickname: null, canJoin: true, public: false, groups: [] })
+    expect(await player(d)).toEqual({ nickname: null, canJoin: true, public: false, progress: null, groups: [] })
     await env.DB.prepare("INSERT INTO player (device_id, day, blocked) VALUES (?, 'x', 1)").bind(d).run()
     expect(await make({})).toEqual([403, 'name-blocked'])
   })

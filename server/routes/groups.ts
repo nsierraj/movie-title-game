@@ -5,6 +5,7 @@ import { cleanCode, INVITE_LENGTH, newCode } from '../../src/game/recovery.ts'
 import { ApiError, type Ctx } from '../context.ts'
 import { easternDay } from '../day.ts'
 import { isOffensive } from '../word-filter.ts'
+import { me, type Me } from './me.ts'
 import { playerOf, setNickname, type Player } from './nickname.ts'
 
 type Body = Record<string, unknown>
@@ -16,6 +17,12 @@ export type GroupView = {
   /** The player asking manages it: they have been in it the longest. */
   manager: boolean
   members: { ref: number; name: string | null; you: boolean; manager: boolean }[]
+}
+/** What a group sees of someone in it (014). `shared` is null until that player is told, and `progress` null unless it's true. */
+export type MemberView = {
+  name: string | null
+  shared: boolean | null
+  progress: { level: Me['level']; best: Me['best']; streak: number; badges: string[] } | null
 }
 /** `group` is null once the player is out of it. */
 export type GroupReply = { group: GroupView | null; player: Player }
@@ -64,6 +71,11 @@ function groupName(ctx: Ctx, raw: unknown): string {
   return name
 }
 
+/** The page said what the group will see, so sharing starts, unless the player has already chosen. */
+async function told(ctx: Ctx, deviceId: string, body: Body): Promise<void> {
+  if (body.told === true) await ctx.db.run('UPDATE player SET progress = 1 WHERE device_id = ? AND progress IS NULL', deviceId)
+}
+
 /** A first nickname, off the public boards unless the player ticked the box. */
 async function needNickname(ctx: Ctx, deviceId: string, player: Player, body: Body): Promise<void> {
   if (player.nickname === null) await setNickname(ctx, deviceId, { name: body.nickname, public: body.public === true })
@@ -93,6 +105,7 @@ export async function createGroup(ctx: Ctx, deviceId: string, body: Body): Promi
     ),
     ctx.db.prepare('INSERT INTO group_member (group_id, device_id, joined_at) SELECT ?, ?, ? WHERE changes() = 1', id, deviceId, now),
   ])
+  await told(ctx, deviceId, body)
   const after = await reply(ctx, deviceId, id)
   if (!after.group) throw new ApiError(409, 'too-many-groups')
   return after
@@ -148,6 +161,7 @@ export async function joinGroup(ctx: Ctx, deviceId: string, body: Body): Promise
     deviceId,
     limits.perPlayer,
   )
+  await told(ctx, deviceId, body)
   const after = await reply(ctx, deviceId, id)
   if (!after.group) throw new ApiError(409, 'group-full')
   return after
@@ -157,6 +171,18 @@ export async function joinGroup(ctx: Ctx, deviceId: string, body: Body): Promise
 export async function viewGroup(ctx: Ctx, deviceId: string, body: Body): Promise<GroupReply> {
   const { id } = await memberOf(ctx, deviceId, body)
   return reply(ctx, deviceId, id)
+}
+
+/** POST /v1/groups/member: someone's progress, for the people in a group with them. */
+export async function viewMember(ctx: Ctx, deviceId: string, body: Body): Promise<MemberView> {
+  const { id } = await memberOf(ctx, deviceId, body)
+  const member =
+    typeof body.ref === 'number' ? await ctx.db.first<{ device_id: string }>('SELECT device_id FROM group_member WHERE id = ? AND group_id = ?', body.ref, id) : null
+  if (!member) throw new ApiError(404, 'member-gone')
+  const { nickname: name, progress: shared } = await playerOf(ctx, member.device_id)
+  if (!shared) return { name, shared, progress: null }
+  const { level, best, daily, badges } = await me(ctx, member.device_id)
+  return { name, shared, progress: { level, best, streak: daily.streak.days, badges: badges.filter((b) => b.earned).map((b) => b.id) } }
 }
 
 /** POST /v1/groups/leave. The last one out deletes the group. */

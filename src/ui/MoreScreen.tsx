@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'preact/hooks'
+import type { Player } from '../api/types.ts'
 import type { StartLanguage } from '../game/types.ts'
 import { t } from '../i18n/index.ts'
 import { Palomitas } from './Palomitas.tsx'
@@ -12,10 +13,13 @@ type Props = {
   recovery: Recovery
   /** null while it loads. */
   hasProgress: boolean | null
+  player: Player | null
+  /** Resolves to false if it didn't work. */
+  onSharing: (show: boolean) => Promise<boolean>
 }
 
-/** Sound, the look, the recovery code and About. */
-export function MoreScreen({ language, sound, recovery, hasProgress }: Props) {
+/** Sound, the look, what groups see, the recovery code and About. */
+export function MoreScreen({ language, sound, recovery, hasProgress, player, onSharing }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
     heading.current?.focus()
@@ -27,6 +31,26 @@ export function MoreScreen({ language, sound, recovery, hasProgress }: Props) {
       </h1>
       <SoundButton language={language} sound={sound} wide />
       <ThemePicker language={language} />
+      {player && player.groups.length > 0 && (
+        <section class="board-note" aria-labelledby="sharing-heading">
+          <h2 id="sharing-heading">{t(language, 'groups.title')}</h2>
+          <label class="check">
+            <input
+              type="checkbox"
+              checked={player.progress === true}
+              aria-describedby="sharing-what"
+              onChange={async (e) => {
+                const box = e.currentTarget
+                if (!(await onSharing(box.checked))) box.checked = !box.checked
+              }}
+            />
+            <span>{t(language, 'sharing.label')}</span>
+          </label>
+          <p id="sharing-what" class="muted">
+            {t(language, 'sharing.what')}
+          </p>
+        </section>
+      )}
       {hasProgress === null ? <p>{t(language, 'net.loading')}</p> : <RecoveryPanel language={language} hasProgress={hasProgress} {...recovery} />}
       <section class="board-note" aria-labelledby="about-heading">
         <h2 id="about-heading">{t(language, 'start.about')}</h2>

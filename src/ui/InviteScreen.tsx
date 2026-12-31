@@ -69,8 +69,9 @@ export function InviteScreen({ language, onLanguageChange, code: linked, player,
             nickname={needsNickname(player)}
             submit="group.join"
             cancel="group.notNow"
+            sharing={player?.progress !== false}
             onSubmit={async ({ nickname, public: isPublic }) => {
-              const res = await call('join', { code: found.code, nickname, public: isPublic })
+              const res = await call('join', { code: found.code, nickname, public: isPublic, told: true })
               if (typeof res === 'string') return res
               onJoined(res.group!)
               return null

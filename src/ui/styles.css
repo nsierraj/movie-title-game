@@ -865,6 +865,10 @@ dd {
   margin-top: 8px;
 }
 
+.news .form-actions {
+  margin: 14px 0 10px;
+}
+
 /* The empty note takes no room: cancel the screen's gap. */
 .news-empty {
   margin-top: -16px;
@@ -1118,7 +1122,7 @@ dd {
   pointer-events: none;
 }
 
-.nickname-form .check {
+.check {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
@@ -1127,6 +1131,7 @@ dd {
   font-weight: 400;
 }
 
+.check input,
 .nickname-form .check input {
   width: 24px;
   min-height: 24px;
@@ -1152,6 +1157,23 @@ dd {
 
 .member-list li:last-child {
   border-bottom: none;
+}
+
+/* A name to tap. */
+:is(.member-list, .board-table) .text-button {
+  text-align: left;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* On one line with Remove. */
+.member-list .text-button {
+  align-self: center;
+}
+
+/* The row's own room is part of the button's. */
+.board-table .text-button {
+  margin: -9px 0;
 }
 
 /* Filters on the start screen. */

@@ -10,7 +10,7 @@ export const es = {
   'start.spanish': 'Español',
   'start.about': 'Acerca del juego',
   'about.body':
-    "Qué guarda el juego: un identificador al azar para este dispositivo, tus respuestas, las pistas que usas, puntos, nivel, insignias, resultados del reto del día y racha, y los títulos que reportes, en el servidor del juego. Si entras a las tablas de posiciones, también guarda el apodo que elijas, que cualquiera con el enlace puede ver. Si estás en un grupo privado, guarda el nombre del grupo y quiénes están en él. Solo sus integrantes ven quiénes están y sus puntos, y si no sales en la tabla pública, solo tus grupos ven tu apodo. Todo esto es opcional y te puedes salir en la pantalla de la tabla. Sin nombre real, correo ni cuenta. Tu progreso es de este navegador en este dispositivo, a menos que guardes un código de recuperación. El juego también guarda ese código, y cualquiera que lo tenga puede jugar como si fuera tú. Sin código, si borras los datos del navegador, pierdes tu progreso.",
+    "Qué guarda el juego: un identificador al azar para este dispositivo, tus respuestas, las pistas que usas, puntos, nivel, insignias, resultados del reto del día y racha, y los títulos que reportes, en el servidor del juego. Si entras a las tablas de posiciones, también guarda el apodo que elijas, que cualquiera con el enlace puede ver. Si estás en un grupo privado, guarda el nombre del grupo y quiénes están en él. Solo sus integrantes ven quiénes están, sus puntos y, si no lo ocultan, su nivel, insignias, récords y racha. Si no sales en la tabla pública, solo tus grupos ven tu apodo. Todo esto es opcional y te puedes salir en la pantalla de la tabla. Sin nombre real, correo ni cuenta. Tu progreso es de este navegador en este dispositivo, a menos que guardes un código de recuperación. El juego también guarda ese código, y cualquiera que lo tenga puede jugar como si fuera tú. Sin código, si borras los datos del navegador, pierdes tu progreso.",
   'question.progress': 'Película {n} de {total}',
   'question.prompt': '¿Cómo se llama en inglés?',
   'question.choicesLabel': 'Elige un título',
@@ -315,4 +315,18 @@ export const es = {
   'theme.auto': "Automático",
   'theme.light': "Claro",
   'theme.dark': "Oscuro",
+  // Progress in private groups (specs/014-group-progress/contracts/locale-keys.md).
+  'member.see': "Ver el progreso de {name}",
+  'member.badges': "Insignias: {n} de {of}",
+  'member.noBest': "Todavía no juega",
+  'member.hidden': "{name} prefiere no mostrar su progreso.",
+  'member.waiting': "El progreso de {name} todavía no está disponible. Aparecerá cuando abra el juego y vea el aviso.",
+  'member.gone': "Esa persona ya no está en el grupo.",
+  'sharing.title': "Nuevo: tus grupos pueden ver tu progreso",
+  'sharing.notice': "Si alguien de tus grupos privados toca tu apodo, ve tu nivel, insignias, récords y racha. Las películas que se te fueron solo las ves tú. Lo puedes cambiar en Más.",
+  'sharing.ok': "Entendido",
+  'sharing.hide': "Ocultar mi progreso",
+  'sharing.label': "Mostrar mi progreso a mis grupos",
+  'sharing.what': "Ven tu nivel, insignias, récords y racha.",
+  'sharing.note': "Las personas del grupo pueden ver tu nivel, insignias, récords y racha. Lo puedes cambiar en Más.",
 } as const satisfies Record<MessageKey, string>

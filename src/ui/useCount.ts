@@ -26,5 +26,6 @@ export function useCount(value: number, from = value): number {
     })
     return () => cancelAnimationFrame(frame)
   }, [value])
-  return shown
+  // Not `shown`, which the effect only updates after a frame with the old number.
+  return calm() ? value : shown
 }

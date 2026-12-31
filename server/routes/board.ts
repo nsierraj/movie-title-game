@@ -17,7 +17,7 @@ export type BoardView = {
   /** The date, or the week's Monday. */
   period: string
   closesAt: string
-  rows: { rank: number; name: string; score: number; ms: number; you: boolean }[]
+  rows: { rank: number; name: string; score: number; ms: number; you: boolean; /** Names them to /v1/groups/member; only on a group's board. */ ref?: number }[]
   more: boolean
   you: { rank: number; score: number; ms: number } | null
   /** Survival personal best; null on the daily board. */
@@ -164,6 +164,8 @@ export async function viewBoard(ctx: Ctx, deviceId: string, body: Record<string,
     scope === 'public' ? previousWinner(ctx, kind, period) : previousInGroup(ctx, scope.group, kind, period),
     kind === 'survival' ? ctx.db.progress(deviceId) : null,
   ])
+  const members = scope === 'public' ? [] : await ctx.db.all<{ id: number; device_id: string }>('SELECT id, device_id FROM group_member WHERE group_id = ?', scope.group)
+  const refOf = new Map(members.map((m) => [m.device_id, m.id]))
   const mine = ranked.find((e) => e.deviceId === deviceId)
   return {
     kind,
@@ -171,7 +173,7 @@ export async function viewBoard(ctx: Ctx, deviceId: string, body: Record<string,
     closesAt: closesAt(ctx, kind, period),
     rows: ranked
       .slice(from, from + PAGE)
-      .map((e) => ({ rank: e.rank, name: e.name, score: e.score, ms: e.ms, you: e.deviceId === deviceId })),
+      .map((e) => ({ rank: e.rank, name: e.name, score: e.score, ms: e.ms, you: e.deviceId === deviceId, ...(scope !== 'public' && { ref: refOf.get(e.deviceId) }) })),
     more: ranked.length > from + PAGE,
     you: mine ? { rank: mine.rank, score: mine.score, ms: mine.ms } : null,
     best: progress?.best_survival ?? null,
