@@ -8,5 +8,5 @@
 - [X] T006 [US1] `src/ui/ThemePicker.tsx` in More; strings in both locale files and `contracts/locale-keys.md`
 - [X] T007 PRD, README, CLAUDE.md and the 002 screen contract
 - [X] T008 Full check, with the whole browser suite once in dark
-- [ ] T009 **Owner task**: approve the look and the strings
+- [X] T009 **Owner task**: approve the look and the strings
 - [ ] T010 **Owner task**: check on a real phone

@@ -1,6 +1,6 @@
 # Contract: strings
 
-**Status**: waiting for the owner's approval (T009).
+**Status**: approved by the owner on 2026-12-30 (T009).
 
 | Key | en | es |
 |---|---|---|

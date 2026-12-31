@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-30
 
-**Status**: In progress. Design approved by the owner on 2026-12-30; look and strings not yet.
+**Status**: Built; design, look and strings approved by the owner on 2026-12-30
 
 **Input**: "Dark mode. Select the language automatically based on user's device." Seeing other players' progress, asked
 for at the same time, is feature 014.
