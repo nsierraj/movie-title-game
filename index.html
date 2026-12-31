@@ -9,6 +9,17 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Not Its Name" />
+    <script>
+      // The look, before anything is drawn. src/ui/theme.ts takes over from here: keep them in step.
+      ;(function () {
+        var theme = null
+        try {
+          theme = localStorage.getItem('ntwic.v1.theme')
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
     <meta name="theme-color" content="#2a2036" />
   </head>
   <body>

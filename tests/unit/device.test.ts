@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { _resetMemory, clearLegacy, loadFilters,
-  loadLanguage, loadSound, saveFilters,
+  loadLanguage, loadSound, loadTheme, saveTheme, saveFilters,
   saveLanguage, saveSound } from '../../src/storage/device.ts'
 
 class FakeStorage {
@@ -112,4 +112,15 @@ test('sound is off until it is turned on, and stays as it was left', () => {
   expect(loadSound()).toBe(true)
   saveSound(false)
   expect(loadSound()).toBe(false)
+})
+
+test('the look is automatic until one is chosen, and again after choosing that (013 FR-003)', () => {
+  expect(loadTheme()).toBe('auto')
+  saveTheme('dark')
+  expect(loadTheme()).toBe('dark')
+  saveTheme('auto')
+  expect(loadTheme()).toBe('auto')
+  expect(store.getItem('ntwic.v1.theme')).toBeNull()
+  store.setItem('ntwic.v1.theme', 'purple')
+  expect(loadTheme()).toBe('auto')
 })

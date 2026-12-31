@@ -307,6 +307,11 @@ export const en = {
   'saved.ask': "You have a round in progress. If you start another one, you lose it.",
   'saved.keep': "Go back to my round",
   'saved.drop': "Start another one",
+  // The look (specs/013-dark-language/contracts/locale-keys.md).
+  'theme.label': "Appearance",
+  'theme.auto': "Automatic",
+  'theme.light': "Light",
+  'theme.dark': "Dark",
 } as const
 
 export type MessageKey = keyof typeof en

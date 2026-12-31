@@ -65,14 +65,32 @@ test('Spanish comes first, and each language has its own game title', async ({ p
   await expect(page.getByRole('heading', { level: 1 })).toContainText("That's Not What It's Called")
 })
 
-test('a first visit is in Spanish, with Spanish preselected, even in an English browser', async ({ page }) => {
-  await page.goto('./')
-  expect(await page.evaluate(() => navigator.language)).toMatch(/^en/)
-  await expect(page.locator('html')).toHaveAttribute('lang', 'es-MX')
-  await expect(page.getByLabel('Español', { exact: true })).toBeChecked()
-  await expect(page.getByLabel('Español', { exact: true })).toBeFocused()
-  await playButton(page).click()
-  await expect(page.getByTestId('prompt-title')).toHaveAttribute('lang', 'es-MX')
+for (const [device, option, tag] of [
+  ['en-GB', 'English', 'en-US'],
+  ['es-US', 'Español', 'es-MX'],
+  ['fr-CA', 'Español', 'es-MX'],
+] as const) {
+  test.describe(`on a ${device} device`, () => {
+    test.use({ locale: device })
+    test(`a first visit is in ${option} (013 FR-006)`, async ({ page }) => {
+      await page.goto('./')
+      await expect(page.locator('html')).toHaveAttribute('lang', tag)
+      await expect(page.getByLabel(option, { exact: true })).toBeChecked()
+      await expect(page.getByLabel(option, { exact: true })).toBeFocused()
+      await playButton(page).click()
+      await expect(page.getByTestId('prompt-title')).toHaveAttribute('lang', tag)
+    })
+  })
+}
+
+test.describe('on an English device', () => {
+  test.use({ locale: 'en-US' })
+  test('a player who chose Spanish keeps it (013 FR-007)', async ({ page }) => {
+    await page.goto('./')
+    await page.getByLabel('Español', { exact: true }).check()
+    await page.reload()
+    await expect(page.getByLabel('Español', { exact: true })).toBeChecked()
+  })
 })
 
 test('a player who chose English gets English on the next visit', async ({ page }) => {

@@ -60,8 +60,9 @@ test("the round's bar grows with each answer, and Survival has none", async ({ p
   await expect(page.getByTestId('round-bar')).toHaveCount(0)
 })
 
-for (const [size, width, height] of [['phone', 360, 740], ['computer', 1200, 800]] as const) {
-  test(`every screen in its new look on a ${size}`, async ({ page }, info) => {
+for (const [size, width, height, colorScheme] of [['phone', 360, 740, 'light'], ['phone', 360, 740, 'dark'], ['computer', 1200, 800, 'light'], ['computer', 1200, 800, 'dark']] as const) {
+  test(`every screen in its new look on a ${size}, ${colorScheme}`, async ({ page }, info) => {
+    await page.emulateMedia({ colorScheme })
     await page.setViewportSize({ width, height })
     const shot = async (name: string) => {
       await noViolations(page, name)

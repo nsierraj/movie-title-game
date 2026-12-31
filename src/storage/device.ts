@@ -12,10 +12,13 @@ const BOARD_DECLINED_KEY = 'ntwic.v1.boardDeclined'
 const BOARD_GROUP_KEY = 'ntwic.v1.boardGroup'
 const FILTERS_KEY = 'ntwic.v1.filters'
 const SOUND_SETTING = 'ntwic.v1.sound'
+const THEME_KEY = 'ntwic.v1.theme'
 /** No longer used, deleted on first load: step 1's freshness map, and the mode played last. */
 const LEGACY_KEYS = ['ntwic.v1.seen', 'ntwic.v1.mode']
 
 export type Mode = 'classic' | 'survival'
+export const THEMES = ['auto', 'light', 'dark'] as const
+export type Theme = (typeof THEMES)[number]
 
 /** Mirrors every write, so a storage that throws (some private modes) still works for the session. */
 const memory = new Map<string, string>()
@@ -124,6 +127,17 @@ export function loadSound(): boolean {
 
 export function saveSound(on: boolean): void {
   write(SOUND_SETTING, on ? '1' : '0')
+}
+
+/** Automatic until the player chooses. */
+export function loadTheme(): Theme {
+  const value = read(THEME_KEY)
+  return value === 'light' || value === 'dark' ? value : 'auto'
+}
+
+export function saveTheme(theme: Theme): void {
+  if (theme === 'auto') remove(THEME_KEY)
+  else write(THEME_KEY, theme)
 }
 
 /** Delete step 1 keys the game no longer uses. Safe to call on every load. */

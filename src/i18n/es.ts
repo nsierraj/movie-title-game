@@ -310,4 +310,9 @@ export const es = {
   'saved.ask': "Tienes una ronda pendiente. Si empiezas otra, la pierdes.",
   'saved.keep': "Volver a mi ronda",
   'saved.drop': "Empezar otra",
+  // The look (specs/013-dark-language/contracts/locale-keys.md).
+  'theme.label': "Apariencia",
+  'theme.auto': "Automático",
+  'theme.light': "Claro",
+  'theme.dark': "Oscuro",
 } as const satisfies Record<MessageKey, string>

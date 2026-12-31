@@ -21,6 +21,11 @@ export function format(
   )
 }
 
+/** The language of a first visit: English if it's the device's first language, Spanish for any other. */
+export function deviceLanguage(tags: readonly string[] = []): StartLanguage {
+  return /^en(-|$)/i.test(tags[0] ?? '') ? 'en' : 'es'
+}
+
 /** Interface language → BCP 47 tag (American English / Mexican Spanish only). */
 export function langTag(lang: StartLanguage): LangTag {
   return lang === 'en' ? 'en-US' : 'es-MX'

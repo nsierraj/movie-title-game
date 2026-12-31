@@ -7,7 +7,7 @@ import { createSound } from '../audio/sound.ts'
 import type { BoardKind } from '../game/board.ts'
 import type { FilterChoice, MovieCounts } from '../game/filter.ts'
 import type { StartLanguage } from '../game/types.ts'
-import { langTag, t, type MessageKey } from '../i18n/index.ts'
+import { deviceLanguage, langTag, t, type MessageKey } from '../i18n/index.ts'
 import { clearLegacy, loadFilters, loadLanguage, loadResultsShown, loadSound, saveBoardGroup, saveFilters, saveLanguage, saveResultsShown, saveSound, type Mode } from '../storage/device.ts'
 import { BoardScreen } from './BoardScreen.tsx'
 import { config } from './config.ts'
@@ -55,9 +55,6 @@ function sectionOf(screen: Screen): Section {
 function placeNow(): Place | undefined {
   return (history.state as { at?: Place } | null)?.at
 }
-
-/** First visit, whatever the browser's language. index.html is written in it too. */
-const DEFAULT_LANGUAGE: StartLanguage = 'es'
 
 /** `?seed=N` goes to the server, which honors it only in local test runs (contracts/api.md). */
 function seedFromUrl(): number | undefined {
@@ -126,7 +123,7 @@ const CODE_ERRORS: Record<string, MessageKey> = {
 }
 
 export function App() {
-  const [language, setLanguage] = useState<StartLanguage>(() => loadLanguage() ?? DEFAULT_LANGUAGE)
+  const [language, setLanguage] = useState<StartLanguage>(() => loadLanguage() ?? deviceLanguage(navigator.languages))
   const [filters, setFilters] = useState<FilterChoice>(() => loadFilters(config.filters.decades.map((d) => d.id)))
   const [counts, setCounts] = useState<MovieCounts | null>(null)
   const [screen, setScreen] = useState<Screen>(firstScreen)

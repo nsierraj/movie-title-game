@@ -1,7 +1,7 @@
 import { draw, puff, type Mood } from './palomitas-art.ts'
 
 /** The character. Decoration: whatever it shows is also said in text. */
-export function Palomitas({ mood, dark }: { mood: Mood; dark?: boolean }) {
+export function Palomitas({ mood }: { mood: Mood }) {
   // Fixed drawings from this repository, never text from a player.
   return (
     <svg
@@ -10,7 +10,7 @@ export function Palomitas({ mood, dark }: { mood: Mood; dark?: boolean }) {
       aria-hidden="true"
       data-testid="palomitas"
       data-mood={mood}
-      dangerouslySetInnerHTML={{ __html: draw(mood, dark) }}
+      dangerouslySetInnerHTML={{ __html: draw(mood) }}
     />
   )
 }
